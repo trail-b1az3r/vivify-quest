@@ -27,7 +27,7 @@ namespace {
 
 // GPU at or above this (degrees C), or Android throttling (MODERATE or
 // worse), counts as hot; two minutes of it in total arms the popup.
-constexpr float kHotGpuCelsius = 72.0f;
+constexpr float kHotGpuCelsius = 89.5f;
 constexpr int kThermalStatusModerate = 2;  // ATHERMAL_STATUS_MODERATE
 constexpr double kHotSecondsToWarn = 120.0;
 constexpr double kSampleSeconds = 5.0;
