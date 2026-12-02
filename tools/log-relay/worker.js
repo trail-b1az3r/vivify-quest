@@ -64,18 +64,18 @@ function githubFailure(label, result) {
 // Cache the branch index briefly: the dashboard refreshes every 15 seconds,
 // and without this each page view makes three GitHub API calls.
 const LOG_INDEX_CACHE_SECONDS = 20;
-function logIndexCacheKey(env) {
+function logIndexCacheKey(env, onlyDate = null) {
   const repo = encodeURIComponent(env.REPO || "trail-b1az3r/vivify-quest");
   const branch = encodeURIComponent(env.BRANCH || "LOGS");
-  return new Request(`https://vivify-log-relay-cache.internal/api/logs?repo=${repo}&branch=${branch}`);
+  return new Request(`https://vivify-log-relay-cache.internal/api/logs?repo=${repo}&branch=${branch}&date=${onlyDate || "all"}`);
 }
-async function readLogsCached(env) {
-  if (typeof caches === "undefined" || !caches.default) return readLogs(env);
+async function readLogsCached(env, onlyDate = null) {
+  if (typeof caches === "undefined" || !caches.default) return readLogs(env, onlyDate);
   const cache = caches.default;
-  const key = logIndexCacheKey(env);
+  const key = logIndexCacheKey(env, onlyDate);
   const cached = await cache.match(key);
   if (cached) return cached.json();
-  const data = await readLogs(env);
+  const data = await readLogs(env, onlyDate);
   await cache.put(key, new Response(JSON.stringify(data), {
     headers: { "Content-Type": "application/json", "Cache-Control": `public, max-age=${LOG_INDEX_CACHE_SECONDS}` },
   }));
@@ -84,6 +84,7 @@ async function readLogsCached(env) {
 async function invalidateLogIndexCache(env) {
   if (typeof caches === "undefined" || !caches.default) return;
   await caches.default.delete(logIndexCacheKey(env));
+  await caches.default.delete(logIndexCacheKey(env, new Date().toISOString().slice(0, 10)));
 }
 
 // Content hashes for deduplication: SHA-256 through Web Crypto, which runs
@@ -108,118 +109,139 @@ function uploadTimestamp(path) {
   return match ? Date.parse(match[1] + "T" + match[2] + ":" + match[3] + ":" + match[4] + "Z") : NaN;
 }
 
+// Branch reads, one folder level at a time (0.16.8). The LOGS branch grew to
+// tens of thousands of files; reading it recursively in one request -- every
+// upload did, and the size cleanup after it again -- went past the Worker's
+// CPU and memory limits ("Worker exceeded resource limits") and past what
+// GitHub returns untruncated, so uploads failed and the cleanup that should
+// have shrunk the branch never ran. Uploads now read only the branch's top
+// folder; the dashboard and maintenance read one day folder at a time.
+async function branchHead(env) {
+  const branch = env.BRANCH || "LOGS";
+  const ref = await github(env, "GET", `/git/ref/heads/${branch}`);
+  if (ref.status === 404) return null;
+  if (ref.status !== 200) throw githubFailure("reading the logs branch", ref);
+  const headSha = ref.data.object.sha;
+  const commitResult = await github(env, "GET", `/git/commits/${headSha}`);
+  if (commitResult.status !== 200) throw githubFailure("reading the logs commit", commitResult);
+  return { headSha, rootTree: commitResult.data.tree.sha };
+}
+async function treeItems(env, sha, recursive = false) {
+  const result = await github(env, "GET", `/git/trees/${sha}${recursive ? "?recursive=1" : ""}`);
+  if (result.status !== 200) throw githubFailure("reading a logs folder", result);
+  if (recursive && result.data.truncated) throw new Error("GitHub returned a truncated logs folder");
+  return result.data.tree || [];
+}
+// [{ date, sha }] for logs/<date>/, oldest first.
+async function logDays(env, rootItems) {
+  const logs = rootItems.find(item => item.path === "logs" && item.type === "tree");
+  if (!logs) return [];
+  return (await treeItems(env, logs.sha))
+    .filter(item => item.type === "tree" && /^\d{4}-\d{2}-\d{2}$/.test(item.path))
+    .map(item => ({ date: item.path, sha: item.sha }))
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+// Every file of one day: [{ path: "logs/<date>/<upload>/<file>", size, sha }].
+async function dayFiles(env, day) {
+  return (await treeItems(env, day.sha, true))
+    .filter(item => item.type === "blob")
+    .map(item => ({ path: `logs/${day.date}/${item.path}`, size: Number(item.size) || 0, sha: item.sha }));
+}
+async function readIndex(env, rootItems) {
+  const indexItem = rootItems.find(item => item.path === DEDUPE_INDEX_PATH && item.type === "blob");
+  if (!indexItem) return null;
+  const result = await github(env, "GET", `/git/blobs/${indexItem.sha}`);
+  if (result.status !== 200 || typeof result.data.content !== "string") throw new Error("reading the dedupe index failed");
+  const parsed = JSON.parse(decodeBase64Text(result.data.content));
+  if (parsed.version !== 1 || !parsed.hashes || typeof parsed.hashes !== "object") throw new Error("invalid dedupe index format");
+  if (!parsed.lastSeen || typeof parsed.lastSeen !== "object") parsed.lastSeen = {};
+  return parsed;
+}
+// The index is parsed and rewritten by every upload; it had grown to 1.6 MB.
+// Duplicates come from the same game session uploading again soon after, so
+// only content seen in the last two days is remembered.
+const INDEX_KEEP_MS = 2 * 24 * 60 * 60 * 1000;
+function trimIndex(index, now) {
+  for (const hash of Object.keys(index.hashes)) {
+    if (!(Number(index.lastSeen[hash]) >= now - INDEX_KEEP_MS)) { delete index.hashes[hash]; delete index.lastSeen[hash]; }
+  }
+  for (const hash of Object.keys(index.lastSeen)) if (!(hash in index.hashes)) delete index.lastSeen[hash];
+}
+function forgetPaths(index, removed) {
+  if (!index) return;
+  for (const [hash, storedPath] of Object.entries(index.hashes)) {
+    if (removed(storedPath)) { delete index.hashes[hash]; delete index.lastSeen[hash]; }
+  }
+}
+
 // One commit holding only new, content-unique blobs on the branch. Re-check
 // after every branch race so concurrent identical uploads cannot both commit.
 async function commit(env, entries, message) {
   const branch = env.BRANCH || "LOGS";
   for (let attempt = 0; attempt < 4; attempt++) {
-    const ref = await github(env, "GET", `/git/ref/heads/${branch}`);
-    let parent = null;
-    let baseTree = undefined;
-    let hashIndex = {};
-    let lastSeen = {};
-    let dedupeStats = { savedBytes: 0, savedFiles: 0 };
-    let indexNeedsWrite = false;
-    if (ref.status === 200) {
-      parent = ref.data.object.sha;
-      const parentCommit = await github(env, "GET", `/git/commits/${parent}`);
-      if (parentCommit.status !== 200) throw new Error(`reading the branch head: ${parentCommit.status}`);
-      baseTree = parentCommit.data.tree.sha;
-      const currentTree = await github(env, "GET", `/git/trees/${baseTree}?recursive=1`);
-      if (currentTree.status !== 200) throw githubFailure("reading existing log blobs for deduplication", currentTree);
-      if (currentTree.data.truncated) throw new Error("deduplication aborted: GitHub returned a truncated logs tree");
-      const items = currentTree.data.tree || [];
-      const indexItem = items.find(item => item.path === DEDUPE_INDEX_PATH && item.type === "blob");
-      if (indexItem) {
-        const result = await github(env, "GET", `/git/blobs/${indexItem.sha}`);
-        if (result.status !== 200 || typeof result.data.content !== "string") throw new Error("reading the dedupe index failed");
-        const raw = atob(result.data.content.replace(/\n/g, ""));
-        const parsed = JSON.parse(new TextDecoder().decode(Uint8Array.from(raw, ch => ch.charCodeAt(0))));
-        if (parsed.version !== 1 || !parsed.hashes || typeof parsed.hashes !== "object") throw new Error("invalid dedupe index format");
-        hashIndex = parsed.hashes;
-        lastSeen = parsed.lastSeen && typeof parsed.lastSeen === "object" ? parsed.lastSeen : {};
-        dedupeStats = { savedBytes: Number(parsed.stats?.savedBytes) || 0, savedFiles: Number(parsed.stats?.savedFiles) || 0 };
-      } else {
-        indexNeedsWrite = true;
-        // No backfill: hashing every stored log would take one GitHub request
-        // per file inside a single upload (534 on LOGS when this was
-        // written), past the Worker's subrequest limit. Logs stored before
-        // the index existed are left as they are; they leave with the 30-day
-        // retention, and every log uploaded from now on is indexed.
-      }
-    } else if (ref.status !== 404) throw githubFailure("reading the branch", ref);
+    const head = await branchHead(env);
+    const parent = head ? head.headSha : null;
+    const baseTree = head ? head.rootTree : undefined;
+    let index = head ? await readIndex(env, await treeItems(env, head.rootTree)) : null;
+    const indexNeedsWrite = !index;
+    if (!index) index = { version: 1, algorithm: "sha256", stats: { savedBytes: 0, savedFiles: 0 }, hashes: {}, lastSeen: {} };
+    const stats = { savedBytes: Number(index.stats?.savedBytes) || 0, savedFiles: Number(index.stats?.savedFiles) || 0 };
+    const now = Date.now();
     const uniqueEntries = [], incoming = new Set();
-    let savedThisUpload = 0;
-    let savedFilesThisUpload = 0;
+    let savedThisUpload = 0, savedFilesThisUpload = 0;
     for (const entry of entries) {
       const hash = await contentHash(entry.text);
       const size = new TextEncoder().encode(entry.text).byteLength;
-      lastSeen[hash] = Date.now();
-      if (hashIndex[hash] || incoming.has(hash)) {
-        savedThisUpload += size;
-        savedFilesThisUpload++;
-        continue;
-      }
-      incoming.add(hash); hashIndex[hash] = entry.path; uniqueEntries.push(entry);
+      index.lastSeen[hash] = now;
+      if (index.hashes[hash] || incoming.has(hash)) { savedThisUpload += size; savedFilesThisUpload++; continue; }
+      incoming.add(hash); index.hashes[hash] = entry.path; uniqueEntries.push(entry);
     }
     const deduplicated = entries.length - uniqueEntries.length;
-    dedupeStats.savedBytes += savedThisUpload;
-    dedupeStats.savedFiles += savedFilesThisUpload;
-    if (savedFilesThisUpload) indexNeedsWrite = true;
-    if (!uniqueEntries.length && !indexNeedsWrite) return { sha: null, stored: 0, deduplicated, savedBytes: dedupeStats.savedBytes };
-    const indexText = JSON.stringify({ version: 1, algorithm: "sha256", stats: dedupeStats, hashes: hashIndex, lastSeen });
+    stats.savedBytes += savedThisUpload;
+    stats.savedFiles += savedFilesThisUpload;
+    if (!uniqueEntries.length && !indexNeedsWrite && !savedFilesThisUpload) return { sha: null, stored: 0, deduplicated, savedBytes: stats.savedBytes };
+    trimIndex(index, now);
+    const indexText = JSON.stringify({ version: 1, algorithm: "sha256", stats, hashes: index.hashes, lastSeen: index.lastSeen });
     const tree = await github(env, "POST", "/git/trees", {
       ...(baseTree ? { base_tree: baseTree } : {}),
       tree: [...uniqueEntries.map(entry => ({ path: entry.path, mode: "100644", type: "blob", content: entry.text })),
         { path: DEDUPE_INDEX_PATH, mode: "100644", type: "blob", content: indexText }],
     });
     if (tree.status !== 201) throw new Error(`writing the files: ${tree.status}`);
-    const made = await github(env, "POST", "/git/commits", {
-      message,
-      tree: tree.data.sha,
-      parents: parent ? [parent] : [],
-    });
+    const made = await github(env, "POST", "/git/commits", { message, tree: tree.data.sha, parents: parent ? [parent] : [] });
     if (made.status !== 201) throw new Error(`making the commit: ${made.status}`);
     const moved = parent
       ? await github(env, "PATCH", `/git/refs/heads/${branch}`, { sha: made.data.sha, force: false })
       : await github(env, "POST", "/git/refs", { ref: `refs/heads/${branch}`, sha: made.data.sha });
-    if (moved.status === 200 || moved.status === 201) return { sha: made.data.sha, stored: uniqueEntries.length, deduplicated, savedBytes: dedupeStats.savedBytes };
+    if (moved.status === 200 || moved.status === 201) return { sha: made.data.sha, stored: uniqueEntries.length, deduplicated, savedBytes: stats.savedBytes };
     // Another upload moved the branch first: build on top of it and try again.
     if (moved.status !== 422) throw new Error(`moving the branch: ${moved.status}`);
   }
   throw new Error("the branch kept moving; giving up");
 }
 
-async function readLogs(env) {
-  const branch = env.BRANCH || "LOGS";
-  const ref = await github(env, "GET", `/git/ref/heads/${branch}`);
-  if (ref.status === 404) return { uploads: [], days: [], totalBytes: 0, dedupeSavedBytes: 0, dedupeSavedFiles: 0 };
-  if (ref.status !== 200) throw githubFailure("reading the logs branch", ref);
-  const commitResult = await github(env, "GET", `/git/commits/${ref.data.object.sha}`);
-  if (commitResult.status !== 200) throw githubFailure("reading the logs commit", commitResult);
-  const treeResult = await github(env, "GET", `/git/trees/${commitResult.data.tree.sha}?recursive=1`);
-  if (treeResult.status !== 200) throw githubFailure("reading the logs tree", treeResult);
-  const treeItems = treeResult.data.tree || [];
-  const dedupeItem = treeItems.find(item => item.path === DEDUPE_INDEX_PATH && item.type === "blob");
+// The dashboard listing. With a date, only that day's folder is read.
+async function readLogs(env, onlyDate = null) {
+  const head = await branchHead(env);
+  if (!head) return { uploads: [], days: [], totalBytes: 0, dedupeSavedBytes: 0, dedupeSavedFiles: 0 };
+  const rootItems = await treeItems(env, head.rootTree);
   let dedupeStats = { savedBytes: 0, savedFiles: 0 };
-  if (dedupeItem) {
-    const blob = await github(env, "GET", `/git/blobs/${dedupeItem.sha}`);
-    if (blob.status === 200 && typeof blob.data.content === "string") {
-      try {
-        const parsed = JSON.parse(decodeBase64Text(blob.data.content));
-        dedupeStats = { savedBytes: Number(parsed.stats?.savedBytes) || 0, savedFiles: Number(parsed.stats?.savedFiles) || 0 };
-      } catch { /* A malformed optional metric must not hide uploaded logs. */ }
-    }
-  }
+  try {
+    const index = await readIndex(env, rootItems);
+    if (index) dedupeStats = { savedBytes: Number(index.stats?.savedBytes) || 0, savedFiles: Number(index.stats?.savedFiles) || 0 };
+  } catch { /* A malformed optional metric must not hide uploaded logs. */ }
   const groups = new Map();
-  for (const item of treeItems) {
-    const match = item.path.match(/^(logs\/\d{4}-\d{2}-\d{2}\/[^/]+)\/([^/]+)$/);
-    if (!match || item.type !== "blob") continue;
-    const [folder, file] = [match[1], match[2]];
-    if (!groups.has(folder)) groups.set(folder, { id: folder.split("/").pop(), date: folder.split("/")[1], path: folder, files: [], bytes: 0 });
-    const group = groups.get(folder);
-    group.files.push({ name: file, path: item.path, size: item.size || 0, sha: item.sha });
-    group.bytes += item.size || 0;
+  for (const day of await logDays(env, rootItems)) {
+    if (onlyDate && day.date !== onlyDate) continue;
+    for (const file of await dayFiles(env, day)) {
+      const match = file.path.match(/^(logs\/\d{4}-\d{2}-\d{2}\/[^/]+)\/([^/]+)$/);
+      if (!match) continue;
+      const [folder, name] = [match[1], match[2]];
+      if (!groups.has(folder)) groups.set(folder, { id: folder.split("/").pop(), date: folder.split("/")[1], path: folder, files: [], bytes: 0 });
+      const group = groups.get(folder);
+      group.files.push({ name, path: file.path, size: file.size, sha: file.sha });
+      group.bytes += file.size;
+    }
   }
   const uploads = [...groups.values()].sort((a, b) => b.path.localeCompare(a.path));
   const daysMap = new Map();
@@ -230,133 +252,83 @@ async function readLogs(env) {
   return { uploads, days: [...daysMap.values()].sort((a, b) => a.date.localeCompare(b.date)), totalBytes: uploads.reduce((sum, item) => sum + item.bytes, 0), dedupeSavedBytes: dedupeStats.savedBytes, dedupeSavedFiles: dedupeStats.savedFiles };
 }
 
-
-async function pruneLogsWhenOversized(env, now = Date.now()) {
+// Commits removals on top of the branch head (never a forced rewrite).
+async function commitRemovals(env, head, changes, index, message) {
   const branch = env.BRANCH || "LOGS";
-  const limit = Math.max(1, Number(env.MAX_LOG_STORAGE_BYTES) || DEFAULT_MAX_LOG_STORAGE_BYTES);
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const ref = await github(env, "GET", "/git/ref/heads/" + branch);
-    if (ref.status === 404) return { triggered: false, deletedFiles: 0, bytesBefore: 0 };
-    if (ref.status !== 200) throw githubFailure("reading logs for size cleanup", ref);
-    const headSha = ref.data.object.sha;
-    const commitResult = await github(env, "GET", "/git/commits/" + headSha);
-    if (commitResult.status !== 200) throw githubFailure("reading log commit for size cleanup", commitResult);
-    const treeResult = await github(env, "GET", "/git/trees/" + commitResult.data.tree.sha + "?recursive=1");
-    if (treeResult.status !== 200) throw githubFailure("reading log tree for size cleanup", treeResult);
-    if (treeResult.data.truncated) throw new Error("size cleanup aborted: GitHub returned a truncated logs tree");
-    const items = treeResult.data.tree || [];
-    const logs = items.filter(item => item.type === "blob" && item.path.startsWith("logs/"));
-    const bytesBefore = logs.reduce((sum, item) => sum + (Number(item.size) || 0), 0);
-    if (bytesBefore <= limit) return { triggered: false, deletedFiles: 0, bytesBefore };
-    const cutoff = now - RECENT_LOG_WINDOW_MS;
-    const candidates = logs.filter(item => {
-      const timestamp = uploadTimestamp(item.path);
-      return !Number.isFinite(timestamp) || timestamp < cutoff;
-    });
-    const indexItem = items.find(item => item.path === DEDUPE_INDEX_PATH && item.type === "blob");
-    let index = null;
-    const protectedPaths = new Set();
-    if (indexItem) {
-      const indexBlob = await github(env, "GET", `/git/blobs/${indexItem.sha}`);
-      if (indexBlob.status !== 200 || typeof indexBlob.data.content !== "string") throw new Error("reading the dedupe index during size cleanup failed");
-      index = JSON.parse(decodeBase64Text(indexBlob.data.content));
-      for (const [hash, storedPath] of Object.entries(index.hashes || {})) {
-        if (Number(index.lastSeen?.[hash]) >= cutoff) protectedPaths.add(storedPath);
-      }
-    }
-    // A recent duplicate can point at an older canonical blob; retain that blob
-    // until its content has not been seen for the full two-hour window.
-    const expired = candidates.filter(item => !protectedPaths.has(item.path));
-    if (!expired.length) return { triggered: true, deletedFiles: 0, bytesBefore, protectedRecentBytes: bytesBefore };
-    const expiredPaths = new Set(expired.map(item => item.path));
-    const changes = expired.map(item => ({ path: item.path, sha: null }));
-    if (index) {
-      for (const [hash, storedPath] of Object.entries(index.hashes || {})) {
-        if (expiredPaths.has(storedPath)) { delete index.hashes[hash]; delete index.lastSeen?.[hash]; }
-      }
-      changes.push({ path: DEDUPE_INDEX_PATH, mode: "100644", type: "blob", content: JSON.stringify(index) });
-    }
-    const tree = await github(env, "POST", "/git/trees", { base_tree: commitResult.data.tree.sha, tree: changes });
-    if (tree.status !== 201) throw githubFailure("building size-cleanup tree", tree);
-    const made = await github(env, "POST", "/git/commits", {
-      message: `Automatic storage cleanup: remove ${expired.length} old log file(s), preserve two hours`,
-      // Append-only: an ordinary commit on top of the branch, never a forced
-      // rewrite of its history.
-      tree: tree.data.sha, parents: [headSha],
-    });
-    if (made.status !== 201) throw githubFailure("committing size cleanup", made);
-    const moved = await github(env, "PATCH", "/git/refs/heads/" + branch, { sha: made.data.sha, force: false });
-    if (moved.status === 200) {
-      await invalidateLogIndexCache(env);
-      return { triggered: true, deletedFiles: expired.length, bytesBefore, protectedRecentBytes: logs.filter(item => !expiredPaths.has(item.path)).reduce((sum, item) => sum + (Number(item.size) || 0), 0) };
-    }
-    if (moved.status !== 422) throw githubFailure("updating branch after size cleanup", moved);
-  }
-  throw new Error("logs branch kept moving during size cleanup; retry on the next run");
+  if (index) changes.push({ path: DEDUPE_INDEX_PATH, mode: "100644", type: "blob", content: JSON.stringify(index) });
+  const tree = await github(env, "POST", "/git/trees", { base_tree: head.rootTree, tree: changes });
+  if (tree.status !== 201) throw githubFailure("building the cleanup tree", tree);
+  const made = await github(env, "POST", "/git/commits", { message, tree: tree.data.sha, parents: [head.headSha] });
+  if (made.status !== 201) throw githubFailure("committing the cleanup", made);
+  const moved = await github(env, "PATCH", "/git/refs/heads/" + branch, { sha: made.data.sha, force: false });
+  if (moved.status === 200) { await invalidateLogIndexCache(env); return true; }
+  if (moved.status !== 422) throw githubFailure("updating the branch after cleanup", moved);
+  return false;  // the branch moved: the caller retries
 }
 
+// Retention: day folders older than 30 days go whole, without listing them.
 async function pruneExpiredLogs(env, now = Date.now()) {
-  const branch = env.BRANCH || "LOGS";
-  const cutoff = now - 30 * 24 * 60 * 60 * 1000;
+  const cutoffDate = new Date(now - 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   for (let attempt = 0; attempt < 4; attempt++) {
-    const ref = await github(env, "GET", "/git/ref/heads/" + branch);
-    if (ref.status === 404) return { deletedFiles: 0, deletedUploads: 0 };
-    if (ref.status !== 200) throw githubFailure("reading the logs branch for retention", ref);
-    const headSha = ref.data.object.sha;
-    const commitResult = await github(env, "GET", "/git/commits/" + headSha);
-    if (commitResult.status !== 200) throw githubFailure("reading the logs commit for retention", commitResult);
-    const treeResult = await github(env, "GET", "/git/trees/" + commitResult.data.tree.sha + "?recursive=1");
-    if (treeResult.status !== 200) throw githubFailure("reading the logs tree for retention", treeResult);
-    if (treeResult.data.truncated) throw new Error("retention aborted: GitHub returned a truncated logs tree");
-    const indexItem = (treeResult.data.tree || []).find(item => item.path === DEDUPE_INDEX_PATH && item.type === "blob");
-    let index = null;
-    const recentlySeenPaths = new Set();
-    if (indexItem) {
-      const indexBlob = await github(env, "GET", `/git/blobs/${indexItem.sha}`);
-      if (indexBlob.status !== 200 || typeof indexBlob.data.content !== "string") throw new Error("reading the dedupe index during retention failed");
-      index = JSON.parse(decodeBase64Text(indexBlob.data.content));
-      for (const [hash, storedPath] of Object.entries(index.hashes || {})) {
-        if (Number(index.lastSeen?.[hash]) >= now - RECENT_LOG_WINDOW_MS) recentlySeenPaths.add(storedPath);
-      }
-    }
-    const expired = (treeResult.data.tree || []).filter(item => {
-      const match = item.path.match(/^logs\/(\d{4}-\d{2}-\d{2})\/([^/]+)\/[^/]+$/);
-      if (!match || recentlySeenPaths.has(item.path)) return false;
-      const time = match[2].match(/^(\d{2})(\d{2})(\d{2})_/);
-      const timestamp = time
-        ? Date.parse(match[1] + "T" + time[1] + ":" + time[2] + ":" + time[3] + "Z")
-        : Date.parse(match[1] + "T00:00:00Z");
-      return timestamp < cutoff;
-    });
-    if (!expired.length) return { deletedFiles: 0, deletedUploads: 0 };
-    const folders = new Set(expired.map(item => item.path.split("/").slice(0, 3).join("/")));
-    const expiredPaths = new Set(expired.map(item => item.path));
-    const changes = expired.map(item => ({ path: item.path, sha: null }));
-    if (index) {
-      for (const [hash, storedPath] of Object.entries(index.hashes || {})) {
-        if (expiredPaths.has(storedPath)) { delete index.hashes[hash]; delete index.lastSeen?.[hash]; }
-      }
-      changes.push({ path: DEDUPE_INDEX_PATH, mode: "100644", type: "blob", content: JSON.stringify(index) });
-    }
-    const tree = await github(env, "POST", "/git/trees", {
-      base_tree: commitResult.data.tree.sha,
-      tree: changes,
-    });
-    if (tree.status !== 201) throw githubFailure("building the retention tree", tree);
-    const made = await github(env, "POST", "/git/commits", {
-      message: "Expire " + expired.length + " diagnostic log file(s) older than 30 days",
-      tree: tree.data.sha,
-      parents: [headSha],
-    });
-    if (made.status !== 201) throw githubFailure("committing log retention", made);
-    const moved = await github(env, "PATCH", "/git/refs/heads/" + branch, { sha: made.data.sha, force: false });
-    if (moved.status === 200) {
-      await invalidateLogIndexCache(env);
-      return { deletedFiles: expired.length, deletedUploads: folders.size };
-    }
-    if (moved.status !== 422) throw githubFailure("updating the branch after retention", moved);
+    const head = await branchHead(env);
+    if (!head) return { deletedFiles: 0, deletedUploads: 0, deletedDays: 0 };
+    const rootItems = await treeItems(env, head.rootTree);
+    const expired = (await logDays(env, rootItems)).filter(day => day.date < cutoffDate);
+    if (!expired.length) return { deletedFiles: 0, deletedUploads: 0, deletedDays: 0 };
+    const index = await readIndex(env, rootItems);
+    const prefixes = expired.map(day => `logs/${day.date}/`);
+    forgetPaths(index, path => prefixes.some(prefix => path.startsWith(prefix)));
+    const changes = expired.map(day => ({ path: `logs/${day.date}`, mode: "040000", type: "tree", sha: null }));
+    if (await commitRemovals(env, head, changes, index, `Expire ${expired.length} day(s) of diagnostic logs older than 30 days`))
+      return { deletedDays: expired.length };
   }
   throw new Error("the logs branch kept moving during retention; retry on the next scheduled run");
+}
+
+// Size budget: oldest uploads go first, whole days at a time where every
+// upload in the day is older than two hours; the last two hours stay.
+async function pruneLogsWhenOversized(env, now = Date.now()) {
+  const limit = Math.max(1, Number(env.MAX_LOG_STORAGE_BYTES) || DEFAULT_MAX_LOG_STORAGE_BYTES);
+  const cutoff = now - RECENT_LOG_WINDOW_MS;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const head = await branchHead(env);
+    if (!head) return { triggered: false, deletedFiles: 0, bytesBefore: 0 };
+    const rootItems = await treeItems(env, head.rootTree);
+    const days = await logDays(env, rootItems);
+    const files = new Map();
+    let bytesBefore = 0;
+    for (const day of days) {
+      const list = await dayFiles(env, day);
+      files.set(day.date, list);
+      bytesBefore += list.reduce((sum, file) => sum + file.size, 0);
+    }
+    if (bytesBefore <= limit) return { triggered: false, deletedFiles: 0, bytesBefore };
+    const index = await readIndex(env, rootItems);
+    // A recent duplicate points at an older stored blob: keep that blob.
+    const protectedPaths = new Set();
+    if (index) for (const [hash, storedPath] of Object.entries(index.hashes)) if (Number(index.lastSeen[hash]) >= cutoff) protectedPaths.add(storedPath);
+    const changes = [], removedPrefixes = [], removedPaths = new Set();
+    let remaining = bytesBefore, deletedFiles = 0;
+    for (const day of days) {
+      if (remaining <= limit) break;
+      const list = files.get(day.date);
+      const old = list.filter(file => { const t = uploadTimestamp(file.path); return (!Number.isFinite(t) || t < cutoff) && !protectedPaths.has(file.path); });
+      if (!old.length) continue;
+      if (old.length === list.length) {
+        changes.push({ path: `logs/${day.date}`, mode: "040000", type: "tree", sha: null });
+        removedPrefixes.push(`logs/${day.date}/`);
+      } else {
+        for (const file of old) { changes.push({ path: file.path, mode: "100644", type: "blob", sha: null }); removedPaths.add(file.path); }
+      }
+      deletedFiles += old.length;
+      remaining -= old.reduce((sum, file) => sum + file.size, 0);
+    }
+    if (!changes.length) return { triggered: true, deletedFiles: 0, bytesBefore, protectedRecentBytes: bytesBefore };
+    forgetPaths(index, path => removedPaths.has(path) || removedPrefixes.some(prefix => path.startsWith(prefix)));
+    if (await commitRemovals(env, head, changes, index, `Automatic storage cleanup: remove ${deletedFiles} old log file(s), preserve two hours`))
+      return { triggered: true, deletedFiles, bytesBefore, protectedRecentBytes: remaining };
+  }
+  throw new Error("logs branch kept moving during size cleanup; retry on the next run");
 }
 
 function json(status, data) {
@@ -373,18 +345,21 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/api/health") {
+      // Cheap on purpose (0.16.8): the mod calls this before every manual
+      // upload. Only the branch's top folder and day list are read.
       try {
-        const data = await readLogsCached(env);
+        const head = await branchHead(env);
+        const days = head ? await logDays(env, await treeItems(env, head.rootTree)) : [];
         // writeReady indicates that the upload secret is configured.
-        return json(200, { ok: true, writeReady: Boolean(env.GITHUB_TOKEN), uploadCount: data.uploads.length, fileCount: data.uploads.reduce((n, u) => n + u.files.length, 0), totalBytes: data.totalBytes, dedupeSavedBytes: data.dedupeSavedBytes, dedupeSavedFiles: data.dedupeSavedFiles, updatedAt: new Date().toISOString() });
+        return json(200, { ok: true, writeReady: Boolean(env.GITHUB_TOKEN), dayCount: days.length, latestDay: days.at(-1)?.date || null, updatedAt: new Date().toISOString() });
       } catch (error) { return json(502, { error: error.message }); }
     }
     if (request.method === "GET" && url.pathname === "/api/logs") {
       try {
-        const index = await readLogsCached(env);
         const date = url.searchParams.get("date");
         const uploadId = url.searchParams.get("upload");
         if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return json(400, { error: "Invalid date filter" });
+        const index = await readLogsCached(env, date || null);
         const uploads = index.uploads.filter(item => (!date || item.date === date) && (!uploadId || item.id === uploadId));
         return json(200, { ...index, uploads, totalBytes: uploads.reduce((sum, item) => sum + item.bytes, 0) });
       } catch (error) { return json(502, { error: error.message }); }
@@ -393,7 +368,7 @@ export default {
       const path = url.searchParams.get("path") || "";
       if (!/^logs\/\d{4}-\d{2}-\d{2}\/[^/]+\/(?:VivifyCrash|VivifyReport|RecoveryMaps|PlayingLevel|VivifySession)(?:-part\d{3})?\.txt$|^logs\/\d{4}-\d{2}-\d{2}\/[^/]+\/vivify_global(?:-p\d{1,3})?(?:-part\d{3})?\.txt$/.test(path)) return json(400, { error: "Invalid log path" });
       try {
-        const index = await readLogsCached(env);
+        const index = await readLogsCached(env, path.split("/")[1]);
         const file = index.uploads.flatMap((upload) => upload.files).find((entry) => entry.path === path);
         if (!file) return json(404, { error: "Log file unavailable" });
         // Use the Git blob endpoint: the Contents endpoint stops returning JSON
@@ -441,15 +416,11 @@ export default {
       try {
         const result = await commit(env, entries, `Logs from Vivify ${version} (${upload})`);
         await invalidateLogIndexCache(env);
-        // Check the active LOGS branch after every accepted upload; scheduled maintenance
-        // is a fallback for manual changes and storage growth between uploads.
-        const cleanup = await pruneLogsWhenOversized(env).catch(error => {
-          console.error("post-upload size cleanup failed:", error);
-          return null;
-        });
+        // The size cleanup runs from the hourly scheduled task only (0.16.8):
+        // run after every upload it put each upload over the Worker's limits.
         return reply(200, result.stored === 0
           ? `deduplicated ${result.deduplicated} file(s); ${result.savedBytes || 0} bytes saved cumulatively`
-          : `${folder} ${result.sha.slice(0, 7)}; stored ${result.stored}, deduplicated ${result.deduplicated}; ${result.savedBytes || 0} bytes saved cumulatively${cleanup?.deletedFiles ? `; cleaned ${cleanup.deletedFiles} old file(s)` : ""}`);
+          : `${folder} ${result.sha.slice(0, 7)}; stored ${result.stored}, deduplicated ${result.deduplicated}; ${result.savedBytes || 0} bytes saved cumulatively`);
       } catch (error) { return reply(502, `could not commit: ${error.message}`); }
     }
     if (request.method === "GET" && env.ASSETS) return env.ASSETS.fetch(request);

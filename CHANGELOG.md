@@ -11,6 +11,38 @@ conversion cache version, and cached conversions are redone automatically.
 
 ## [Unreleased]
 
+## [0.16.8] - beta 9
+
+Not tried on a headset. No conversion change. The log relay changes take
+effect once the relay is deployed (`npx wrangler deploy` in tools/log-relay).
+
+### Fixed
+
+- **Send Logs failing with "Worker exceeded resource limits".** The LOGS
+  branch had grown to about 49,000 files (2.2 GB). Every upload read the whole
+  branch listing in one request, and then again for a size cleanup, which
+  went past the relay's limits -- and past what GitHub returns untruncated --
+  so uploads failed and the cleanup that should have shrunk the branch never
+  ran. The relay now reads the branch one folder level at a time: an upload
+  reads only the top folder, the size and 30-day cleanups run from the hourly
+  scheduled task one day folder at a time and remove whole old days at once,
+  the dashboard reads one day at a time, and the health check reads only the
+  day list. The dedupe index (1.6 MB, rewritten by every upload) keeps only
+  content seen in the last two days. New relay tests.
+- **Through The Screen's lighting turned off again by the stall guard.** When
+  a frame stalled with geometry-shader effects drawn per eye, every such
+  effect in view was turned off for the rest of the map, AreaLit's light pass
+  included -- which draws nothing in the eye views and so cannot have caused
+  the stall, but turning it off emptied the light texture and the room went
+  black. Geometry stages that draw nothing in a perspective camera are no
+  longer suspended.
+- **Log floods.** The main camera's culling mask is logged only during levels,
+  at most 20 changes a level (another mod flipping the menu camera's headset
+  layers wrote 721 lines in one session); "scene depth texture enabled" once a
+  level instead of every frame; a crash-recovery skipped effect once a level
+  instead of every time the map starts it; the VRCenterAdjust isolation note
+  once per method instead of every frame.
+
 ## [0.16.7] - beta 8
 
 Not tried on a headset. No conversion change.

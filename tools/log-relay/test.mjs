@@ -11,13 +11,23 @@ globalThis.fetch = async (url, init) => {
   if (init.method === "GET" && path === "/git/ref/heads/LOGS") return refSha ? json(200, { object: { sha: refSha } }) : json(404, { message: "Not Found" });
   if (init.method === "GET" && path.startsWith("/git/commits/")) return json(200, commits[path.split("/").pop()]);
   if (init.method === "GET" && path.startsWith("/git/trees/")) {
-    const sha = path.split("/").pop().split("?")[0];
-    const tree = (trees[sha]?.tree || []).map((entry, i) => {
+    // Trees are stored flat; a folder is served as "<tree>|<prefix/>", like
+    // GitHub's per-folder tree objects. recursive=1 lists every blob below.
+    const id = decodeURIComponent(path.split("/git/trees/")[1].split("?")[0]);
+    const recursive = path.includes("recursive=1");
+    const [treeSha, prefix = ""] = id.split("|");
+    const children = new Map();
+    const tree = [];
+    for (const entry of trees[treeSha]?.tree || []) {
+      if (!entry.path.startsWith(prefix)) continue;
+      const rest = entry.path.slice(prefix.length);
       const blobSha = createHash("sha1").update(`blob ${Buffer.byteLength(entry.content)}\0`).update(entry.content).digest("hex");
       blobs[blobSha] = entry.content;
-      return { path: entry.path, type: "blob", size: entry.content.length, sha: blobSha };
-    });
-    return json(200, { tree });
+      if (recursive || !rest.includes("/")) { tree.push({ path: rest, type: "blob", size: entry.content.length, sha: blobSha }); continue; }
+      const dir = rest.split("/")[0];
+      if (!children.has(dir)) children.set(dir, { path: dir, type: "tree", sha: `${treeSha}|${prefix}${dir}/` });
+    }
+    return json(200, { tree: [...children.values(), ...tree] });
   }
   if (init.method === "GET" && path.startsWith("/git/blobs/")) {
     const content = blobs[path.split("/").pop()];
@@ -28,6 +38,10 @@ globalThis.fetch = async (url, init) => {
     const inherited = body.base_tree ? (trees[body.base_tree]?.tree || []).map(entry => ({ ...entry })) : [];
     for (const entry of body.tree || []) {
       const at = inherited.findIndex(item => item.path === entry.path);
+      if (entry.sha === null && entry.type === "tree") {
+        for (let i = inherited.length - 1; i >= 0; i--) if (inherited[i].path.startsWith(entry.path + "/")) inherited.splice(i, 1);
+        continue;
+      }
       if (entry.sha === null) { if (at >= 0) inherited.splice(at, 1); }
       else if (at >= 0) inherited[at] = entry;
       else inherited.push(entry);
@@ -127,5 +141,40 @@ check("no token refused", (await worker.fetch(new Request("https://relay/api/upl
   check("storage-pressure cleanup removes logs older than two hours", !afterCleanup.uploads.some(item => item.id.includes("old_upload")));
   check("storage-pressure cleanup preserves all uploads from the last two hours", afterCleanup.uploads.length > 0 && afterCleanup.uploads.every(item => Date.now() - Date.parse(item.date + "T" + item.id.slice(0,6).replace(/(\d{2})(\d{2})(\d{2})/, "$1:$2:$3") + "Z") <= 2 * 60 * 60 * 1000));
   check("storage-pressure cleanup preserves LOGS branch history without a forced rewrite", commits[refSha].parents[0] === beforeCleanup);
+}
+{
+  // 0.16.8: uploads and health never read the whole branch recursively.
+  calls.length = 0;
+  r = await post({ ...good, upload: "5123456789abcdef", files: [{ name: "VivifyCrash.txt", text: "recursion check " + Date.now() }] });
+  check("an upload reads no tree recursively", r.status === 200 && !calls.some(call => call.includes("recursive=1")));
+  calls.length = 0;
+  check("health answers without listing files", (await worker.fetch(new Request("https://relay/api/health"), env)).status === 200 && !calls.some(call => call.includes("recursive=1")));
+  calls.length = 0;
+  const today = new Date().toISOString().slice(0, 10);
+  const one = await (await worker.fetch(new Request("https://relay/api/logs?date=" + today), env)).json();
+  check("a dated listing reads only that day's folder", one.uploads.length > 0 && calls.filter(call => call.includes("recursive=1")).length === 1);
+}
+{
+  // Whole expired day folders go as one tree entry; the index forgets them.
+  const tree = trees[commits[refSha].tree.sha];
+  for (let i = 0; i < 3; i++) tree.tree.push({ path: `logs/2000-02-0${i + 1}/000000_old_${i}/VivifyReport.txt`, content: "old " + i });
+  let done;
+  await worker.scheduled({}, env, { waitUntil: promise => { done = promise; } });
+  await done;
+  const lastTreePost = Object.values(trees).at(-1);
+  const after = await (await worker.fetch(new Request("https://relay/api/logs"), env)).json();
+  check("retention removes expired day folders", !after.uploads.some(item => item.date.startsWith("2000-02")));
+}
+{
+  // The dedupe index forgets content not seen for two days.
+  const tree = trees[commits[refSha].tree.sha];
+  const at = tree.tree.findIndex(entry => entry.path === ".vivify-sha3-index.json");
+  const index = JSON.parse(tree.tree[at].content);
+  index.hashes["sha256:stale"] = "logs/2000-03-01/x/VivifyReport.txt";
+  index.lastSeen["sha256:stale"] = Date.now() - 3 * 24 * 60 * 60 * 1000;
+  tree.tree[at] = { ...tree.tree[at], content: JSON.stringify(index) };
+  r = await post({ ...good, upload: "6123456789abcdef", files: [{ name: "VivifyCrash.txt", text: "index trim " + Date.now() }] });
+  const written = JSON.parse(trees[commits[refSha].tree.sha].tree.find(entry => entry.path === ".vivify-sha3-index.json").content);
+  check("the dedupe index drops content older than two days", r.status === 200 && !("sha256:stale" in written.hashes) && Object.keys(written.hashes).length > 0);
 }
 console.log(fails + " failure(s)"); process.exit(fails ? 1 : 0);
