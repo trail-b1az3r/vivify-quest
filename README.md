@@ -2,7 +2,7 @@
 
 
 
-### If your having an issue, please create one following the issue template.
+### If you’re having an issue with the mod, please create an issue following the issue template.
 
 ### Log help
 
