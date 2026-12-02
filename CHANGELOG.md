@@ -11,6 +11,30 @@ conversion cache version, and cached conversions are redone automatically.
 
 ## [Unreleased]
 
+## [0.16.9] - beta 10
+
+Not tried on a headset. No conversion change.
+
+### Added
+
+- **Replay4Vivify, a separate QMOD in each release.** Built from the new
+  replay4vivify/ folder (from donoigabriel6-a11y/Replay4Vivify, itself a fork
+  of Metalit's Replay; see replay4vivify/UPSTREAM.txt). It watches and renders
+  the replays Vivify records on the headset, with no BeatLeader or ScoreSaber
+  installed: it now counts Vivify as a recording mod, where it used to show
+  "Install BeatLeader or ScoreSaber to record replays". Install it instead of
+  Replay, and turn on Record Replays in Vivify's settings. Built for Beat
+  Saber 1.40.8 by a new build-replay4vivify job; a failure there does not hold
+  Vivify's release.
+
+### Fixed
+
+- **Vivify did not see Replay4Vivify.** Vivify looked for the Replay mod only
+  by the id "replay", so with Replay4Vivify ("replay4vivify") its recorder
+  said the Replay mod was missing, and renders were not recognised (no
+  single-view shaders for the render camera). Both ids are now recognised,
+  Replay4Vivify first.
+
 ## [0.16.8] - beta 9
 
 Not tried on a headset. No conversion change. The log relay changes take

@@ -152,7 +152,7 @@ bool ModLoaded(char const* id) { return LoadedModHandle(id) != nullptr; }
 char const* SkipReason() {
   if constexpr (kLiteBuild) return "lite build";
   if (!GetRecordReplays()) return "Record Replays is off";
-  if (!ModLoaded("replay")) return "the Replay mod is not installed";
+  if (!ModLoaded("replay") && !ModLoaded("replay4vivify")) return "the Replay mod is not installed (Replay or Replay4Vivify)";
   if (GetReplayPlaying()) return "a replay is being watched or rendered";
   if (ModLoaded("bl") && !GetRecordReplaysWithBeatLeader())
     return "BeatLeader is installed and records its own (Record With BeatLeader is off)";

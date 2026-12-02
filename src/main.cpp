@@ -1941,10 +1941,18 @@ struct ExposedApi {
 
 using IsInRenderFunction = bool (*)();
 
+// The Replay mod as loaded: Replay4Vivify (its fork for Vivify, built from
+// this repository's replay4vivify/ folder, id "replay4vivify") first, then
+// Metalit's Replay ("replay"). Both export the same IsInRender/IsInReplay.
+void* ReplayModHandle() {
+  if (void* fork = LoadedModHandle("replay4vivify")) return fork;
+  return LoadedModHandle("replay");
+}
+
 // Replay's IsInRender, found through the loader rather than by file path, and
 // type checked the way conditional-dependencies does before using it.
 IsInRenderFunction FindReplayIsInRender() {
-  void* handle = LoadedModHandle("replay");
+  void* handle = ReplayModHandle();
   if (handle == nullptr) return nullptr;
   auto* exported = reinterpret_cast<ExposedApi (*)()>(dlsym(handle, "__IsInRender"));
   if (exported == nullptr) return nullptr;
@@ -1955,7 +1963,7 @@ IsInRenderFunction FindReplayIsInRender() {
 
 // Replay's IsInReplay: a replay is being watched or rendered (0.15.19).
 IsInRenderFunction FindReplayIsInReplay() {
-  void* handle = LoadedModHandle("replay");
+  void* handle = ReplayModHandle();
   if (handle == nullptr) return nullptr;
   auto* exported = reinterpret_cast<ExposedApi (*)()>(dlsym(handle, "__IsInReplay"));
   if (exported == nullptr) return nullptr;
@@ -1976,7 +1984,7 @@ bool ReplayModIsReplaying() {
 }
 
 bool ReplayModInstalled() {
-  return LoadedModHandle("replay") != nullptr;
+  return ReplayModHandle() != nullptr;
 }
 
 // Whether the Replay mod is rendering a replay right now. The lookup is

@@ -476,8 +476,56 @@ jobs:
 
   # Fires on a v* tag push, and on a manual run with `release` ticked. Waits
   # for the 1.45.3 build, but publishes the 1.40.8 QMODs even when it failed.
+  # Replay4Vivify (replay4vivify/, from donoigabriel6-a11y/Replay4Vivify, itself
+  # a fork of Metalit's Replay): watches and renders replays that Vivify
+  # records on the headset, without BeatLeader or ScoreSaber. Its own QMOD,
+  # published beside Vivify's; a failure here does not hold Vivify's release.
+  build-replay4vivify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: replay4vivify
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Install Ninja
+      uses: seanmiddleditch/gha-setup-ninja@v3
+
+    - name: Create the QPM cache directory qpm-action saves
+      run: |
+        mkdir -p "$HOME/.local/share/QPM-RS/cache"
+        touch "$HOME/.local/share/QPM-RS/cache/.keep"
+
+    - name: Install qpm
+      uses: Fernthedev/qpm-action@v1
+      with:
+        workflow_token: ${{ secrets.GITHUB_TOKEN }}
+        restore: false
+        cache: false
+
+    - name: Build Replay4Vivify
+      run: |
+        qpm ndk resolve -d
+        qpm restore
+        qpm s qmod
+        version=$(python3 -c "import json; print(json.load(open('qpm.json'))['info']['version'])")
+        built=(./*.qmod)
+        if [ ! -e "${built[0]}" ]; then
+          echo "::error::qpm s qmod produced no .qmod file"
+          exit 1
+        fi
+        mv "${built[0]}" "../Replay4Vivify-v${version}.qmod"
+
+    - name: Upload the QMOD
+      uses: actions/upload-artifact@v4
+      with:
+        name: Replay4Vivify
+        path: ./Replay4Vivify-v*.qmod
+        if-no-files-found: error
+
   release:
-    needs: [build, build-1-45-3]
+    needs: [build, build-1-45-3, build-replay4vivify]
     if: >-
       always() && needs.build.result == 'success' &&
       ((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
@@ -514,6 +562,9 @@ jobs:
           - **…-bs1.45.3.qmod**: the same two for Beat Saber 1.45.3, when that build succeeded. The other
             QMODs here (CustomJSONData, Tracks, Noodle Extensions, Chroma) are 1.45.3 ports Vivify needs there,
             since they have no release for it yet.
+          - **Replay4Vivify-v….qmod**: Beat Saber 1.40.8, Replay for Vivify: watch and render the replays
+            Vivify records on the headset (Record Replays in Vivify's settings), no BeatLeader or ScoreSaber
+            needed. Install it instead of Replay.
 
           Built from `${{ github.ref_name }}` (dependency source:
           ${{ needs.build.outputs.source }}).
