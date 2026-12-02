@@ -26,7 +26,7 @@ Not tried on a headset. No conversion change.
   Replay, and turn on Record Replays in Vivify's settings. Built for Beat
   Saber 1.40.8 by a new build-replay4vivify job; a failure there does not hold
   Vivify's release.
-- **Replay4Vivify's replay button always shows** (0.1.1). It used to appear
+- **Replay4Vivify's replay button always shows** (0.5.3). It used to appear
   only for levels that already had a replay, and because Vivify did not
   recognise Replay4Vivify (below) nothing was ever recorded, so the button
   never showed up. For a level without replays it is now shown greyed out,
