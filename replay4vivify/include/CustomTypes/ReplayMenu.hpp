@@ -48,3 +48,9 @@ DECLARE_CLASS_CODEGEN(Replay, MenuView, HMUI::ViewController) {
 
     static MenuView* instance;
 };
+
+namespace Replay {
+    // Replay4Vivify: show the replay button greyed out, with a hint, for a
+    // level without replays (it used to disappear).
+    void ShowReplayButtonWithoutReplays();
+}

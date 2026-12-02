@@ -218,7 +218,7 @@ void Manager::DeleteCurrentReplay() {
     replays.erase(replay);
     if (replays.empty()) {
         Replay::MenuView::Dismiss();
-        Replay::MenuView::SetEnabled(false);
+        Replay::ShowReplayButtonWithoutReplays();
     } else
         Replay::MenuView::GetInstance()->UpdateUI(false);
 }
@@ -265,7 +265,10 @@ ON_EVENT(MetaCore::Events::MapSelected) {
     local = true;
     hasRotations = map.beatmapCharacteristic->_containsRotationEvents;
     Replay::MenuView::CreateShortcut();
-    Replay::MenuView::SetEnabled(!replays.empty());
+    if (replays.empty())
+        Replay::ShowReplayButtonWithoutReplays();
+    else
+        Replay::MenuView::SetEnabled(true);
 }
 
 ON_EVENT(MetaCore::Events::MapStarted) {

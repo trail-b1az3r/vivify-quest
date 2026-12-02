@@ -340,15 +340,31 @@ void Replay::MenuView::SetEnabled(bool value) {
     canvas->transform->parent->GetComponent<RectTransform*>()->anchoredPosition = {xpos, -55};
 }
 
-void Replay::MenuView::DisableWithRecordingHint() {
+// Replay4Vivify: the button stays on the level screen when the level has no
+// replay yet, greyed out with a hint, instead of disappearing -- players took
+// a missing button for a broken mod.
+static ConstString NoReplaysHint = "No replays of this map yet: play it with Record Replays on in Vivify's settings";
+
+static void DisableReplayButtonWithHint(StringW text) {
     if (!canvas)
         return;
     auto replayButton = canvas->GetComponentInChildren<UI::Button*>();
     replayButton->interactable = false;
     if (auto hint = replayButton->GetComponent<HMUI::HoverHint*>())
-        hint->text = RecordingHint;
+        hint->text = text;
     else
-        BSML::Lite::AddHoverHint(replayButton, RecordingHint);
+        BSML::Lite::AddHoverHint(replayButton, text);
+}
+
+void Replay::MenuView::DisableWithRecordingHint() {
+    DisableReplayButtonWithHint(RecordingHint);
+}
+
+void Replay::ShowReplayButtonWithoutReplays() {
+    if (!canvas)
+        return;
+    MenuView::SetEnabled(true);
+    DisableReplayButtonWithHint(recorderInstalled ? NoReplaysHint : RecordingHint);
 }
 
 void Replay::MenuView::CheckMultiplayer() {
