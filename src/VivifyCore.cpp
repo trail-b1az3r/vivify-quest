@@ -798,6 +798,9 @@ void Runtime::ResetRuntime(std::string_view reason) {
   ReleaseMidRenderTextures();
   _hasMainDescriptor = false;
   _sceneDepthSkipLogged = false;
+  _sceneDepthEnableLogged = false;
+  _cullingMaskChangesLogged = 0;
+  _recoverySkipLogged.clear();
   _lastGameplayFrame = {};
   _stallsLogged = 0;
   ReleaseCachedBlitTextures();

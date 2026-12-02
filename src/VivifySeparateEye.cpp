@@ -928,13 +928,20 @@ void RenderEyeImage(UnityEngine::Camera* camera, UnityEngine::RenderTexture* src
   if (!captureComplete) UnityEngine::Graphics::Blit(src, dest);
 }
 
+bool CanUsePerspectiveEmpty(UnityEngine::Material* source, bool perspective, bool noShadows);
 std::vector<std::string> SuspendStalledGeometryEffects() {
   std::vector<std::string> names;
   if (sceneRoute != SceneRoute::Separate || rendering) return names;
+  bool const noShadows = ShadowsDisabled();
   for (auto& swap : sceneSwaps) {
     if (!swap.active || !swap.renderer || !Alive(swap.renderer.ptr())) continue;
     for (auto* material : ArrayW<UnityEngine::Material*>(swap.original.ptr())) {
       auto name = GeometryShaderOf(material);
+      // A geometry stage that draws nothing in a perspective camera costs the
+      // eye renders nothing and cannot be what stalled them. AreaLit's light
+      // pass is one: suspended, its renderers stopped filling the light data
+      // texture too and Through The Screen went black again (0.16.8).
+      if (!name.empty() && CanUsePerspectiveEmpty(material, true, noShadows)) continue;
       if (!name.empty() && suspendedGeometryShaders.insert(name).second) names.push_back(name);
     }
   }

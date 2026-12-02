@@ -158,7 +158,9 @@ void Runtime::HandleCustomEvent(GlobalNamespace::BeatmapCallbacksController* cal
   auto* json = GetEventJson(customEventData);
   if (json == nullptr) return;
   if (GetVivifyDebugLogging()) {
-    PaperLogger.info("Vivify custom event: type='{}' time={} songTime={}",
+    // One line per event filled sessions with thousands of lines (0.16.8):
+    // with Debug Logging only.
+    VIVIFY_DEBUG("Vivify custom event: type='{}' time={} songTime={}",
                      std::string(type), customEventData->time, CurrentSongTime());
   }
   DispatchEvent(type, customEventData, *json);

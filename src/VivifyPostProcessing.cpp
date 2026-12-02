@@ -1020,9 +1020,13 @@ void Runtime::HandleBlit(CustomJSONData::CustomEventData* customEventData, rapid
   // next launch knows which one to blame if this run goes down too.
   if (asset.has_value() && !clear) {
     if (IsRecoverySkippedBlit(normalizedAsset)) {
-      PaperLogger.warn("Vivify Blit skipped at time {}: '{}' was starting when this map last went down (crash "
-                       "recovery; 'Forget Crash Recovery' in the advanced settings brings it back)",
-                       customEventData->time, std::string(*asset));
+      // Once per effect per level: a map that starts the effect every beat
+      // logged it hundreds of times (0.16.8).
+      if (_recoverySkipLogged.insert(normalizedAsset).second) {
+        PaperLogger.warn("Vivify Blit skipped at time {}: '{}' was starting when this map last went down (crash "
+                         "recovery; 'Forget Crash Recovery' in the advanced settings brings it back; logged once)",
+                         customEventData->time, std::string(*asset));
+      }
       return;
     }
     Recovery::BlitStarted(normalizedAsset, CurrentSongTime(), static_cast<int64_t>(std::time(nullptr)));
@@ -2151,10 +2155,13 @@ void Runtime::RefreshCameraComponents(bool allowCameraApplier) {
 
   ApplyFieldOfView(mainCamPtr);
 
-  if (IsAlive(mainCamPtr)) {
+  // Logged during levels only, and at most 20 changes a level: another mod
+  // flipping the menu camera's headset layers every frame filled sessions with
+  // hundreds of these lines (0.16.8).
+  if (IsAlive(mainCamPtr) && _currentBeatmapData != nullptr && _cullingMaskChangesLogged < 20) {
     static int sLastLoggedCullingMask = -2;
     int const mask = mainCamPtr->get_cullingMask();
-    if (mask != sLastLoggedCullingMask) {
+    if (mask != sLastLoggedCullingMask && ++_cullingMaskChangesLogged) {
       sLastLoggedCullingMask = mask;
       PaperLogger.info("Vivify main camera cullingMask is now 0x{:08x}", static_cast<uint32_t>(mask));
     }
@@ -2191,7 +2198,12 @@ void Runtime::RefreshCameraComponents(bool allowCameraApplier) {
       if ((mode & UnityEngine::DepthTextureMode::Depth.value__) == 0) {
         CaptureMainCameraOriginals(mainCamPtr, mainCamGO);
         mainCamPtr->set_depthTextureMode(UnityEngine::DepthTextureMode(mode | UnityEngine::DepthTextureMode::Depth.value__));
-        PaperLogger.info("Vivify main camera: scene depth texture enabled for this map");
+        // Something else turns it off again every frame on some setups; it is
+        // turned back on each time, logged once per level (0.16.8).
+        if (!_sceneDepthEnableLogged) {
+          _sceneDepthEnableLogged = true;
+          PaperLogger.info("Vivify main camera: scene depth texture enabled for this map");
+        }
       }
     }
   }

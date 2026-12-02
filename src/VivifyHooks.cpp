@@ -503,7 +503,10 @@ bool ShouldSkipVRCenterAdjust(GlobalNamespace::VRCenterAdjust* self, std::string
   bool const missingSettingsApplicator = !IsManagedAlive(self->____settingsApplicator.unsafePtr());
   if (GetDisableVRCenterAdjust()) {
     if (GetVivifyDebugLogging()) {
-      PaperLogger.info("VRCenterAdjust.{} skipped: isolation toggle enabled", method);
+      // Once per method: Update logged it every frame (0.16.8).
+      static std::set<std::string> logged;
+      if (logged.insert(std::string(method)).second)
+        PaperLogger.info("VRCenterAdjust.{} skipped: isolation toggle enabled (logged once)", method);
     }
     return true;
   }

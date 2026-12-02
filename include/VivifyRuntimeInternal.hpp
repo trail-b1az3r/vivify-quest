@@ -575,6 +575,9 @@ private:
   // camera's culling mask for it.
   uint32_t _mapHeadsetLayers = 0;
   uint32_t _addedMainCamLayers = 0;
+  bool _sceneDepthEnableLogged = false;
+  int _cullingMaskChangesLogged = 0;
+  std::set<std::string> _recoverySkipLogged;
   float _lastSaberHideSweep = 0.0f;
   GlobalNamespace::SaberTrailRenderer* FindSaberTrailRendererPrefab(GlobalNamespace::SaberModelController* smc);
   void ApplySaberTrailVisuals(GlobalNamespace::SaberModelController* smc, GlobalNamespace::Saber* saber,

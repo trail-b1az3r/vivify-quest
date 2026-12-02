@@ -11,6 +11,67 @@ conversion cache version, and cached conversions are redone automatically.
 
 ## [Unreleased]
 
+## [0.16.9] - beta 10
+
+Not tried on a headset. No conversion change.
+
+### Added
+
+- **Replay4Vivify, a separate QMOD in each release.** Built from the new
+  replay4vivify/ folder (from donoigabriel6-a11y/Replay4Vivify, itself a fork
+  of Metalit's Replay; see replay4vivify/UPSTREAM.txt). It watches and renders
+  the replays Vivify records on the headset, with no BeatLeader or ScoreSaber
+  installed: it now counts Vivify as a recording mod, where it used to show
+  "Install BeatLeader or ScoreSaber to record replays". Install it instead of
+  Replay, and turn on Record Replays in Vivify's settings. Built for Beat
+  Saber 1.40.8 by a new build-replay4vivify job; a failure there does not hold
+  Vivify's release.
+- **Replay4Vivify's replay button always shows** (0.5.3). It used to appear
+  only for levels that already had a replay, and because Vivify did not
+  recognise Replay4Vivify (below) nothing was ever recorded, so the button
+  never showed up. For a level without replays it is now shown greyed out,
+  with a hint saying how to record one.
+
+### Fixed
+
+- **Vivify did not see Replay4Vivify.** Vivify looked for the Replay mod only
+  by the id "replay", so with Replay4Vivify ("replay4vivify") its recorder
+  said the Replay mod was missing, and renders were not recognised (no
+  single-view shaders for the render camera). Both ids are now recognised,
+  Replay4Vivify first.
+
+## [0.16.8] - beta 9
+
+Not tried on a headset. No conversion change. The log relay changes take
+effect once the relay is deployed (`npx wrangler deploy` in tools/log-relay).
+
+### Fixed
+
+- **Send Logs failing with "Worker exceeded resource limits".** The LOGS
+  branch had grown to about 49,000 files (2.2 GB). Every upload read the whole
+  branch listing in one request, and then again for a size cleanup, which
+  went past the relay's limits -- and past what GitHub returns untruncated --
+  so uploads failed and the cleanup that should have shrunk the branch never
+  ran. The relay now reads the branch one folder level at a time: an upload
+  reads only the top folder, the size and 30-day cleanups run from the hourly
+  scheduled task one day folder at a time and remove whole old days at once,
+  the dashboard reads one day at a time, and the health check reads only the
+  day list. The dedupe index (1.6 MB, rewritten by every upload) keeps only
+  content seen in the last two days. New relay tests.
+- **Through The Screen's lighting turned off again by the stall guard.** When
+  a frame stalled with geometry-shader effects drawn per eye, every such
+  effect in view was turned off for the rest of the map, AreaLit's light pass
+  included -- which draws nothing in the eye views and so cannot have caused
+  the stall, but turning it off emptied the light texture and the room went
+  black. Geometry stages that draw nothing in a perspective camera are no
+  longer suspended.
+- **Log floods.** The main camera's culling mask is logged only during levels,
+  at most 20 changes a level (another mod flipping the menu camera's headset
+  layers wrote 721 lines in one session); "scene depth texture enabled" once a
+  level instead of every frame; a crash-recovery skipped effect once a level
+  instead of every time the map starts it; the VRCenterAdjust isolation note
+  once per method instead of every frame.
+
 ## [0.16.7] - beta 8
 
 Not tried on a headset. No conversion change.
