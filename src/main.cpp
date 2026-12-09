@@ -867,10 +867,11 @@ char const* SettingHint(std::u16string_view label) {
        "Grass, sparkles and wireframes of PC maps are drawn by a shader stage the Quest only runs for the left "
        "eye. On: each is drawn again for the right eye. Turn off if those effects look doubled. Changing it "
        "reconverts the map."},
-      {u"Flat Geometry Effects",
-       "Draws grass, fur and wireframe effects of PC maps without their geometry shader: plain meshes, and "
-       "some effects then draw nothing. Only for a map where those effects still go wrong. Changing it "
-       "reconverts the map."},
+      {u"CPU Geometry Shader Patch (exp.)",
+       "Forces geometry stages through Vivify's CPU mesh patch and vertex-stage lowering. Supported triangle "
+       "wireframe-style stages can work; other geometry programs fall back to plain meshes and may lose their "
+       "effect. Mesh copies use extra memory. Off leaves geometry stages on the normal conversion path. "
+       "Changing this reconverts the map."},
       {u"Triangle Tessellation (heavy, exp.)",
        "Turns the Separate-Eye Renderer on too: it only works inside it. "
        "Optional dense geometry for supported uniform triangle patterns, using the Separate-Eye Renderer. "
@@ -1616,8 +1617,9 @@ void RegisterModSettings() {
         advanced(toggle(u"Geometry Effects In Right Eye", gGeometryEyeCopy, [](bool value) {
           SetBoolConfigValue(kGeometryEyeCopyConfigKey, value, gGeometryEyeCopy);
         }));
-        advanced(toggle(u"Flat Geometry Effects", gGeometryBothEyes, [](bool value) {
+        advanced(toggle(u"CPU Geometry Shader Patch (exp.)", gGeometryBothEyes, [](bool value) {
           SetBoolConfigValue(kGeometryBothEyesConfigKey, value, gGeometryBothEyes);
+          if (!gSettingsMenuBuilding) Vivify::ReselectSelectedMap();
         }));
         advanced(toggle(u"Geometry-Shader Effects (exp.)", GetDrawGeometryShaderEffects(),
                         [](bool value) { SetBoolConfigValue(kGeometryEffectsConfigKey, value, gGeometryEffects); }));
