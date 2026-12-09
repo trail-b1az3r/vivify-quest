@@ -319,7 +319,6 @@ jobs:
         qpm qmod zip
 
     - name: Build Noodle Extensions (port, for players)
-      continue-on-error: true
       working-directory: ports/NoodleExtensions
       run: |
         # The port's BeatmapCallbacksUpdater hook reads
@@ -332,7 +331,8 @@ jobs:
         if grep -q 'beatmapOpt && (controller != selfController' "$f"; then
           echo "Patched Noodle's level-start null check"
         else
-          echo "::warning::Noodle's level-start check was not patched (the port changed)"
+          echo "::error::Noodle's level-start check was not patched (the port changed)"
+          exit 1
         fi
         qpm ndk resolve -d
         qpm restore
@@ -344,7 +344,6 @@ jobs:
     # the same upstream commit when it is missing. Chroma's build script also
     # reads the NDK path from scripts/ndkpath.txt, not the root file qpm writes.
     - name: Build Chroma (port, for players)
-      continue-on-error: true
       working-directory: ports/Chroma
       run: |
         if [ ! -f CMakeLists.txt ]; then
@@ -453,16 +452,16 @@ jobs:
         fi
         mv "${built[0]}" "./Vivify-Lite-v${{ steps.mod_version.outputs.version }}-bs1.45.3.qmod"
 
-    # Noodle Extensions and Chroma build with continue-on-error (Vivify does
-    # not need them); say so when one is missing from the upload.
-    - name: Check the ports' QMODs
+    # Fail rather than publish a release missing one of the requested mods.
+    - name: Require all 1.45.3 port QMODs
       run: |
         for port in CustomJSONData Tracks NoodleExtensions Chroma; do
-          if ls ports/$port/*.qmod >/dev/null 2>&1; then
-            echo "$port: $(ls ports/$port/*.qmod)"
-          else
-            echo "::warning::the $port port produced no QMOD; it is not in the upload"
+          files=(ports/$port/*.qmod)
+          if [ ! -f "${files[0]}" ]; then
+            echo "::error::the $port port produced no QMOD"
+            exit 1
           fi
+          echo "$port: ${files[*]}"
         done
 
     - name: Upload Artifact
