@@ -1,6 +1,7 @@
 #include "VivifyXrFieldOfView.hpp"
 
 #include <dlfcn.h>
+#include <link.h>
 
 #include <algorithm>
 #include <array>
@@ -9,6 +10,7 @@
 #include <cstdint>
 #include <cstring>
 #include <mutex>
+#include <string>
 #include <vector>
 
 #include "beatsaber-hook/shared/utils/hooking.hpp"
@@ -189,10 +191,19 @@ MAKE_HOOK_NO_CATCH(Xr_EndFrame, nullptr, XrResult, XrHandle session, XrFrameEndI
     for (uint32_t v = 0; v < projection->viewCount; v++) {
       XrCompositionLayerProjectionView view = projection->views[v];
       XrFovf original{};
+      float const scale = gTangentScale.load(std::memory_order_relaxed);
       if (view.type == XR_TYPE_COMPOSITION_LAYER_PROJECTION_VIEW && Original(view.fov, original)) {
         view.fov = original;
         restored = true;
         gViewsRestored.fetch_add(1, std::memory_order_relaxed);
+      } else if (view.type == XR_TYPE_COMPOSITION_LAYER_PROJECTION_VIEW && scale > 1.0f) {
+        // Angles the game worked out itself from widened ones (the Oculus XR
+        // plugin's symmetric projection on 1.40.8): narrowed by the same factor.
+        float const inverse = 1.0f / scale;
+        view.fov = {Widen(view.fov.angleLeft, inverse), Widen(view.fov.angleRight, inverse),
+                    Widen(view.fov.angleUp, inverse), Widen(view.fov.angleDown, inverse)};
+        restored = true;
+        gViewsUnmatched.fetch_add(1, std::memory_order_relaxed);
       } else {
         gViewsUnmatched.fetch_add(1, std::memory_order_relaxed);
       }
@@ -217,14 +228,40 @@ namespace Vivify::XrFieldOfView {
 namespace {
 enum class HookState { NotTried, Installed, Failed };
 HookState gHookState = HookState::NotTried;
+int gInstallTries = 0;
+constexpr int kMaxInstallTries = 3;  // one per map start
+
+// A library the game has loaded, by file name. Beat Saber 1.40.8 (Oculus XR
+// plugin) and 1.45.3 (OpenXR plugin) both load OVRPlugin and the OpenXR
+// loader, but from the APK's own library folder, which a bare name may not
+// reach from Vivify's linker namespace: the full path is found and used.
+void* FindLoaded(char const* name) {
+  if (void* handle = dlopen(name, RTLD_NOW | RTLD_NOLOAD)) return handle;
+  struct Search {
+    std::string suffix;
+    std::string path;
+  } search{std::string("/") + name, {}};
+  dl_iterate_phdr(
+      [](dl_phdr_info* info, size_t, void* data) {
+        auto* s = static_cast<Search*>(data);
+        if (info->dlpi_name == nullptr) return 0;
+        std::string_view const path(info->dlpi_name);
+        if (!path.ends_with(s->suffix)) return 0;
+        s->path = path;
+        return 1;
+      },
+      &search);
+  if (search.path.empty()) return nullptr;
+  return dlopen(search.path.c_str(), RTLD_NOW | RTLD_NOLOAD);
+}
 
 // The runtime's own xrLocateViews and xrEndFrame, which every caller ends up
 // in (the game resolves them through the loader, which hands out the
 // runtime's pointers). The instance comes from OVRPlugin, which both game
 // versions ship.
 bool Install() {
-  void* ovrp = dlopen("libOVRPlugin.so", RTLD_NOW | RTLD_NOLOAD);
-  void* loader = dlopen("libopenxr_loader.so", RTLD_NOW | RTLD_NOLOAD);
+  void* ovrp = FindLoaded("libOVRPlugin.so");
+  void* loader = FindLoaded("libopenxr_loader.so");
   if (ovrp == nullptr || loader == nullptr) {
     PaperLogger.warn("Vivify field of view: {} is not loaded; Field Of View % cannot change the view",
                      ovrp == nullptr ? "libOVRPlugin.so" : "libopenxr_loader.so");
@@ -234,11 +271,17 @@ bool Install() {
   using GetProcAddr = XrResult (*)(XrHandle, char const*, PFN_xrVoidFunction*);
   auto const getHandles = reinterpret_cast<GetHandles>(dlsym(ovrp, "ovrp_GetNativeOpenXRHandles"));
   auto const getProcAddr = reinterpret_cast<GetProcAddr>(dlsym(loader, "xrGetInstanceProcAddr"));
+  // Which XR API OVRPlugin runs on (3 is OpenXR), for the log.
+  using GetApiType = int32_t (*)(int32_t*);
+  int32_t apiType = -1;
+  if (auto const getApiType = reinterpret_cast<GetApiType>(dlsym(ovrp, "ovrp_GetNativeXrApiType")))
+    getApiType(&apiType);
   uint64_t instance = 0, session = 0;
   int32_t const handlesResult = getHandles != nullptr ? getHandles(&instance, &session) : -1;
   if (getProcAddr == nullptr || handlesResult < 0 || instance == 0) {
-    PaperLogger.warn("Vivify field of view: no OpenXR instance (OVRPlugin {}, result {}, xrGetInstanceProcAddr {})",
-                     getHandles != nullptr ? "found" : "missing", handlesResult,
+    PaperLogger.warn("Vivify field of view: no OpenXR instance (OVRPlugin XR API {}, handles {}, result {}, "
+                     "xrGetInstanceProcAddr {})",
+                     apiType, getHandles != nullptr ? "found" : "missing", handlesResult,
                      getProcAddr != nullptr ? "found" : "missing");
     return false;
   }
@@ -253,16 +296,21 @@ bool Install() {
   dladdr(reinterpret_cast<void*>(locate), &where);
   INSTALL_HOOK_DIRECT(PaperLogger, Xr_LocateViews, reinterpret_cast<void*>(locate));
   INSTALL_HOOK_DIRECT(PaperLogger, Xr_EndFrame, reinterpret_cast<void*>(endFrame));
-  PaperLogger.info("Vivify field of view: hooked the OpenXR runtime's xrLocateViews and xrEndFrame (in {})",
-                   where.dli_fname != nullptr ? where.dli_fname : "an unnamed library");
+  PaperLogger.info("Vivify field of view: hooked the OpenXR runtime's xrLocateViews and xrEndFrame (in {}; OVRPlugin "
+                   "XR API {})",
+                   where.dli_fname != nullptr ? where.dli_fname : "an unnamed library", apiType);
   return true;
 }
 }  // namespace
 
 bool SetPercent(int percent) {
   float const scale = percent > 100 ? static_cast<float>(percent) / 100.0f : 1.0f;
-  if (scale > 1.0f && gHookState == HookState::NotTried)
+  // Tried again at the next map's start when it failed: the XR session may
+  // not have been up yet.
+  if (scale > 1.0f && gHookState != HookState::Installed && gInstallTries < kMaxInstallTries) {
+    gInstallTries++;
     gHookState = Install() ? HookState::Installed : HookState::Failed;
+  }
   gTangentScale.store(gHookState == HookState::Installed ? scale : 1.0f, std::memory_order_relaxed);
   if (scale <= 1.0f) {
     // Frames still in flight are submitted as drawn; xrEndFrame stops copying.
@@ -278,7 +326,7 @@ void LogActivity() {
   uint32_t const restored = gViewsRestored.exchange(0);
   uint32_t const unmatched = gViewsUnmatched.exchange(0);
   PaperLogger.info("Vivify field of view: {} eye view(s) widened, {} submitted view(s) given their real angles, "
-                   "{} submitted without a match",
+                   "{} narrowed back by the factor (angles the game changed)",
                    widened, restored, unmatched);
 }
 

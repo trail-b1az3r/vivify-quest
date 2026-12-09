@@ -25,6 +25,12 @@ Not tried on a headset. No conversion change.
   the frame is submitted (xrEndFrame), so the wider picture is fitted into
   the headset's view, like a flat game's FOV slider. The log says whether the
   runtime could be hooked, and 30 frames in whether the camera draws widened.
+  Both builds: on Beat Saber 1.40.8 the Oculus XR plugin's OVRPlugin runs on
+  OpenXR as well. OVRPlugin and the OpenXR loader are found by their loaded
+  path when the bare name does not reach them, hooking is tried again at the
+  next two map starts if it fails, and angles the game submits that do not
+  match the widened ones (the Oculus XR plugin's symmetric projection) are
+  narrowed back by the same factor.
 - **Beat Saber 1.45.3: Vivify maps did not play (issue #166).** No mod manager
   has Noodle Extensions, CustomJSONData or Tracks for 1.45.3, and the 1.45.3
   QMOD listed CustomJSONData and Tracks without a download and did not list
