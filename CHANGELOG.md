@@ -11,6 +11,42 @@ conversion cache version, and cached conversions are redone automatically.
 
 ## [Unreleased]
 
+## [0.16.10] - beta 11
+
+Not tried on a headset. No conversion change.
+
+### Fixed
+
+- **Field Of View % changes the view now.** 0.15.12-0.16.9 widened the main
+  camera's projection, and the headset put its own back before every draw
+  (every log: "the headset replaced the widened projection"; set m00 0.7976,
+  drawn with 0.9173). Vivify now widens the view angles the OpenXR runtime
+  hands the game (xrLocateViews) and gives the compositor the real ones when
+  the frame is submitted (xrEndFrame), so the wider picture is fitted into
+  the headset's view, like a flat game's FOV slider. The log says whether the
+  runtime could be hooked, and 30 frames in whether the camera draws widened.
+- **Beat Saber 1.45.3: Vivify maps did not play (issue #166).** No mod manager
+  has Noodle Extensions, CustomJSONData or Tracks for 1.45.3, and the 1.45.3
+  QMOD listed CustomJSONData and Tracks without a download and did not list
+  Noodle Extensions, which every Vivify map needs. The 1.45.3 QMOD now names
+  all three with links to the ports on the latest release, so a mod manager
+  installs them with Vivify. The first level selected logs which of them is
+  not loaded, and the log headers say which game the build is for.
+- **Replay4Vivify 0.5.4 reads replays again.** The fork it came from read
+  BeatLeader-format replays wrongly (five header strings skipped, the header
+  read twice), so neither Vivify's nor BeatLeader's replays played. Its code is
+  now Metalit's Replay unchanged, plus Vivify counting as a recorder and the
+  greyed-out button for levels without replays (replay4vivify/UPSTREAM.txt).
+
+### Changed
+
+- **Replays with BeatLeader installed.** Vivify used to record nothing when
+  BeatLeader was installed. It now records every play, and when the level ends
+  waits up to 20 seconds for BeatLeader's replay of the same play: if
+  BeatLeader saved one (and uploads it, where the map is supported), Vivify's
+  copy is dropped and the Replay mod uses BeatLeader's; if not, Vivify's is
+  kept. Record With BeatLeader keeps Vivify's copy either way.
+
 ## [0.16.9] - beta 10
 
 Not tried on a headset. No conversion change.

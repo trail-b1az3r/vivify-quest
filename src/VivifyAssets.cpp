@@ -1091,6 +1091,7 @@ bool MapAllowsImmutableMaterialFeatures(std::string const& sourceBundlePath) {
 }
 
 void Runtime::HandleLevelSelected(SongCore::API::LevelSelect::LevelWasSelectedEventArgs const& event) {
+  WarnMissingMapMods();
   // Getting back to level selection means whatever was loading last is done.
   DisarmLoadGuard();
   // Before anything here converts a bundle: which way to convert depends on it.

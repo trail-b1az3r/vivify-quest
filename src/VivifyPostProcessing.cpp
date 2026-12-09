@@ -1,3 +1,4 @@
+#include "VivifyXrFieldOfView.hpp"
 #include "VivifyRuntimeInternal.hpp"
 #include "VivifyMirrorProbe.hpp"
 #include "UnityEngine/MeshRenderer.hpp"
@@ -1956,21 +1957,19 @@ void Runtime::RestoreMainCameraOriginals(bool restoreAuxiliary) {
   RestoreFieldOfView();
 }
 
-// Field Of View % (0.15.12): during a Vivify map the main camera's two eye
-// projections are widened by this factor, the way a flat game's FOV slider
-// works. Each eye's picture then holds more of the scene, shown smaller, so a
-// map's effects that sit at the edge of a narrower headset's view come into
-// it. The scene no longer matches head movement exactly, which some players
-// feel; 100 % leaves the projection as the headset gives it. Culling is
-// widened with it, or what the wider view takes in would not be drawn.
-namespace {
-UnityEngine::Matrix4x4 ScaledXY(UnityEngine::Matrix4x4 m, float sx, float sy) {
-  m.m00 *= sx; m.m01 *= sx; m.m02 *= sx; m.m03 *= sx;
-  m.m10 *= sy; m.m11 *= sy; m.m12 *= sy; m.m13 *= sy;
-  return m;
-}
-}  // namespace
-
+// Field Of View % (0.15.12): during a Vivify map each eye's view is widened
+// by this factor, the way a flat game's FOV slider works. Each eye's picture
+// then holds more of the scene, shown smaller, so a map's effects that sit at
+// the edge of a narrower headset's view come into it. The scene no longer
+// matches head movement exactly, which some players feel; 100 % leaves the
+// view as the headset gives it.
+//
+// 0.15.12-0.16.9 widened the main camera's stereo projection matrices, and
+// the headset's runtime put its own back before every draw (each log: "the
+// headset replaced the widened projection"), so the setting did nothing.
+// 0.16.10 widens the view angles OpenXR hands the game instead, and gives the
+// compositor the real ones (VivifyXrFieldOfView.cpp); Unity builds the
+// projection and the culling from the widened angles itself.
 void Runtime::ApplyFieldOfView(UnityEngine::Camera* mainCam) {
   int const percent = GetFieldOfViewPercent();
   bool const wanted = percent > 100 && _currentBeatmapData != nullptr && !_isResetting && IsAlive(mainCam);
@@ -1984,55 +1983,33 @@ void Runtime::ApplyFieldOfView(UnityEngine::Camera* mainCam) {
     _fovAppliedPercent = percent;
     _fovFramesChecked = 0;
     _fovReported = false;
-    PaperLogger.info("Vivify field of view: {}% for this map", percent);
+    _fovBaseM00 = mainCam->GetStereoProjectionMatrix(UnityEngine::Camera_StereoscopicEye(0)).m00;
+    bool const hooked = XrFieldOfView::SetPercent(percent);
+    PaperLogger.info("Vivify field of view: {}% for this map{}", percent,
+                     hooked ? "" : " (not applied: the OpenXR runtime could not be hooked)");
   }
-  WidenFieldOfView(mainCam);
 }
 
-// The headset's runtime puts its own projection back between the frame's
-// update and the camera drawing (every 0.15.16-0.15.55 log: "the headset
-// replaced the widened projection"), so Field Of View % did nothing. It is now
-// widened again just before the main camera culls (CameraApplier::OnPreCull,
-// 0.16.0), and checked just before it draws.
-void Runtime::FieldOfViewPreCull(UnityEngine::Camera* camera) {
-  if (_fovCamera == nullptr || camera != _fovCamera || !IsAlive(camera)) return;
-  WidenFieldOfView(camera);
-}
+void Runtime::FieldOfViewPreCull(UnityEngine::Camera*) {}
 
+// Once, 30 frames in: the left eye's projection as the camera draws, against
+// the one before widening (m00 shrinks by the factor when it works).
 void Runtime::FieldOfViewPreRender(UnityEngine::Camera* camera) {
   if (_fovCamera == nullptr || camera != _fovCamera || !IsAlive(camera) || _fovReported) return;
   if (++_fovFramesChecked < 30) return;
   float const now = camera->GetStereoProjectionMatrix(UnityEngine::Camera_StereoscopicEye(0)).m00;
-  bool const kept = std::abs(now - _fovSetM00[0]) < 1e-4f;
-  PaperLogger.info("Vivify field of view: as the camera draws, the headset {} the widened projection (set m00 "
-                   "{:.4f}, now {:.4f})",
-                   kept ? "kept" : "replaced", _fovSetM00[0], now);
+  float const expected = _fovBaseM00 * 100.0f / static_cast<float>(_fovAppliedPercent);
+  PaperLogger.info("Vivify field of view: as the camera draws, left eye m00 {:.4f} (before {:.4f}, widened "
+                   "would be {:.4f}): {}",
+                   now, _fovBaseM00, expected, std::abs(now - expected) < 2e-3f ? "widened" : "NOT widened");
+  XrFieldOfView::LogActivity();
   _fovReported = true;
 }
 
-void Runtime::WidenFieldOfView(UnityEngine::Camera* mainCam) {
-  int const percent = _fovAppliedPercent;
-  if (percent <= 100) return;
-  // From the headset's own projection each time: the runtime hands the
-  // camera a new one each frame (0.15.16; 0.15.13 set it once).
-  mainCam->ResetStereoProjectionMatrices();
-  float const scale = 100.0f / static_cast<float>(percent);
-  UnityEngine::Matrix4x4 widened[2];
-  for (int eye = 0; eye < 2; eye++) {
-    auto const which = UnityEngine::Camera_StereoscopicEye(eye);
-    widened[eye] = ScaledXY(mainCam->GetStereoProjectionMatrix(which), scale, scale);
-    mainCam->SetStereoProjectionMatrix(which, widened[eye]);
-    _fovSetM00[eye] = widened[eye].m00;
-  }
-  _fovLeftProjection = widened[0];
-  mainCam->set_cullingMatrix(
-      UnityEngine::Matrix4x4::op_Multiply(BothEyesCulling(widened[0], widened[1]), mainCam->get_worldToCameraMatrix()));
-}
-
 void Runtime::RestoreFieldOfView() {
-  if (IsAlive(_fovCamera)) {
-    _fovCamera->ResetStereoProjectionMatrices();
-    _fovCamera->ResetCullingMatrix();
+  if (_fovCamera != nullptr) {
+    XrFieldOfView::SetPercent(100);
+    XrFieldOfView::LogActivity();
   }
   _fovCamera = nullptr;
   _fovAppliedPercent = 0;

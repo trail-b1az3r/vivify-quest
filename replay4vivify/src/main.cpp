@@ -64,9 +64,10 @@ extern "C" void late_load() {
     if (std::erase_if(queue, [](LevelSelection level) { return level.Temporary; }) > 0)
         getConfig().RenderQueue.SetValue(queue);
 
-    // Vivify records BeatLeader-format replays itself (Record Replays in its
-    // settings), on the headset, into Mods/bl/replays where this mod reads
-    // them, so neither BeatLeader nor ScoreSaber is needed to record.
+    // Replay4Vivify: Vivify records BeatLeader-format replays itself, on the
+    // headset, into Mods/bl/replays where this mod reads them, so neither
+    // BeatLeader nor ScoreSaber is needed to record. With BeatLeader installed
+    // its own replays (and uploads) are used as before.
     CModInfo vivify{.id = "vivify"};
     CModInfo beatleader{.id = "bl"};
     CModInfo scoresaber{.id = "ScoreSaber"};

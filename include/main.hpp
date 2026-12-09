@@ -93,6 +93,8 @@ bool GetRecordReplays();
 bool GetEstimatedLook();
 // A loaded mod's handle by id, ignoring case; nullptr when not loaded.
 void* LoadedModHandle(std::string_view id);
+// Logs, once, which of Noodle Extensions, CustomJSONData and Tracks is not loaded.
+void WarnMissingMapMods();
 bool GetRecordReplaysWithBeatLeader();
 // Flushes the session and global logs to disk now.
 void FlushVivifyLogs();

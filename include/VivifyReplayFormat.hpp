@@ -124,4 +124,9 @@ std::string FileName(Info const& info, bool failed, bool quit);
 // as `fileName`; returns the ones to delete.
 std::vector<std::string> NamesToPrune(std::vector<std::string> const& names, std::string const& fileName, size_t keep);
 
+// A replay of the same map, difficulty and mode that another recorder
+// (BeatLeader) saved for a play that started at `startSeconds` or later
+// (BeatLeader's name ends in the time its play started), or "" when none.
+std::string OtherRecorderReplay(std::vector<std::string> const& names, Info const& info, long long startSeconds);
+
 }  // namespace Vivify::ReplayFormat

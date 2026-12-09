@@ -54,6 +54,13 @@
 static modloader::ModInfo modInfo{MOD_ID, VERSION, 0};
 // A rebuild of the same version, shown beside it in the menu and the logs.
 constexpr char const* kBuildLabel = "";
+// The Beat Saber build this library targets, in the log headers (issue #166:
+// a report named only the game version, and no log said which build it was).
+#ifdef VIVIFY_GAME_1_45_3
+constexpr char const* kGameLabel = " for Beat Saber 1.45.3";
+#else
+constexpr char const* kGameLabel = " for Beat Saber 1.40.8";
+#endif
 
 // Defined below, outside this namespace; the settings reset button re-applies it.
 void EnsureConfigDefaults();
@@ -344,13 +351,13 @@ void InstallVivifyFileLogSink() {
   gVivifyLogFile.open(std::string(kVivifyLogPath), std::ios::out | std::ios::trunc);
   int const sessionOpenErrno = errno;
   if (gVivifyLogFile.is_open()) {
-    gVivifyLogFile << "=== Vivify " << VERSION << kBuildLabel << (kLiteBuild ? " (lite)" : "") << " session log, started "
+    gVivifyLogFile << "=== Vivify " << VERSION << kBuildLabel << (kLiteBuild ? " (lite)" : "") << kGameLabel << " session log, started "
                    << WallClockText() << " ===\n";
     gVivifyLogFile.flush();
   }
   gVivifyLogLastFlush = std::chrono::steady_clock::now();
   try {
-    gVivifyGlobalLog.Open("=== Vivify " + std::string(VERSION) + kBuildLabel + (kLiteBuild ? " (lite)" : "") + " session started " +
+    gVivifyGlobalLog.Open("=== Vivify " + std::string(VERSION) + kBuildLabel + (kLiteBuild ? " (lite)" : "") + kGameLabel + " session started " +
                           WallClockText() + " ===");
   } catch (...) {
   }
@@ -735,10 +742,11 @@ char const* SettingHint(std::u16string_view label) {
        "Each map's own Use Windows Bundle choice is kept and applies again when this is off."},
       {u"Record Replays",
        "Records every single-player level to Mods/bl/replays, where the Replay mod (needed) finds it to watch "
-       "or render. Nothing is uploaded and BeatLeader is not needed. Keeps the last 10 tries per map."},
+       "or render. Vivify uploads nothing and BeatLeader is not needed; with BeatLeader installed its replays "
+       "(and uploads) are used where it saves one. Keeps the last 10 tries per map."},
       {u"Record With BeatLeader",
-       "Also record when BeatLeader is installed. Off by default, since BeatLeader saves its own replays and "
-       "the Replay mod would list both."},
+       "Keep Vivify's replay even when BeatLeader saved (and uploaded) its own of the same play. Off: with "
+       "BeatLeader installed Vivify still records, and keeps its copy only when BeatLeader saved none."},
       {u"Estimated Look",
        "For a material whose shader cannot run here (or that a map shipped empty), uses a stand-in that draws "
        "the way it was meant to -- see-through, cut-out or glowing -- judged from what the material still "
@@ -1923,6 +1931,30 @@ void* LoadedModHandle(std::string_view id) {
   }
   modloader_free_results(&results);
   return handle;
+}
+
+// Every Vivify map also needs Noodle Extensions, and Vivify itself needs
+// CustomJSONData and Tracks. On 1.45.3 no mod manager has them; they come
+// from this repository's release (issue #166: "no Vivify maps work"). Run
+// when a level is first selected: Noodle loads after Vivify.
+void WarnMissingMapMods() {
+  static bool checked = false;
+  if (checked) return;
+  checked = true;
+  std::string missing;
+  for (char const* id : {"NoodleExtensions", "custom-json-data", "tracks"}) {
+    if (LoadedModHandle(id) != nullptr) continue;
+    if (!missing.empty()) missing += ", ";
+    missing += id;
+  }
+  if (missing.empty()) return;
+  PaperLogger.warn("Vivify: not loaded: {}. Vivify maps need them; {}", missing,
+#ifdef VIVIFY_GAME_1_45_3
+                   "for Beat Saber 1.45.3 install the ports from the Vivify Quest release (custom-json-data.qmod, "
+                   "Tracks.qmod, NoodleExtensions.qmod)");
+#else
+                   "install them from your mod manager");
+#endif
 }
 
 namespace {

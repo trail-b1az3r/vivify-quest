@@ -498,13 +498,11 @@ private:
   void UpdateDesktopHud();
   SafePtrUnity<UnityEngine::GameObject> _desktopHud;
   SafePtrUnity<UnityEngine::Material> _desktopHudMaterial;
-  void WidenFieldOfView(UnityEngine::Camera* mainCam);
   void RestoreFieldOfView();
   UnityEngine::Camera* _fovCamera = nullptr;
   int _fovAppliedPercent = 0;
-  UnityEngine::Matrix4x4 _fovLeftProjection{};
+  float _fovBaseM00 = 1.0f;
   // What was set last frame, to tell whether the headset kept it (0.15.16).
-  float _fovSetM00[2] = {0.0f, 0.0f};
   int _fovFramesChecked = 0;
   bool _fovReported = false;
   void ApplyVivifyFoveation();

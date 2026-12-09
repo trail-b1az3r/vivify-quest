@@ -201,4 +201,15 @@ std::vector<std::string> NamesToPrune(std::vector<std::string> const& names, std
   return {same.begin() + static_cast<std::ptrdiff_t>(keep), same.end()};
 }
 
+std::string OtherRecorderReplay(std::vector<std::string> const& names, Info const& info, long long startSeconds) {
+  std::string const key = MapKey(info);
+  // A few seconds' slack: the two recorders read the clock at different points of the level start.
+  constexpr long long kSlack = 10;
+  for (auto const& name : names)
+    if (name.rfind(kPlayerPrefix, 0) != 0 && name.ends_with(".bsor") && name.find(key) != std::string::npos &&
+        Timestamp(name) >= startSeconds - kSlack)
+      return name;
+  return "";
+}
+
 }  // namespace Vivify::ReplayFormat
