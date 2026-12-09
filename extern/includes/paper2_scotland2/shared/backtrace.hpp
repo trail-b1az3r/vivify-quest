@@ -2,6 +2,7 @@
 #include <optional>
 #include <string_view>
 #include <sstream>
+#include <fstream>
 
 #include "logger.hpp"
 
