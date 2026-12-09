@@ -11,6 +11,14 @@ conversion cache version, and cached conversions are redone automatically.
 
 ## [Unreleased]
 
+### Changed
+
+- **CPU Geometry Shader Patch (experimental)** is the settings name for the
+  existing forced geometry-stage fallback. The CPU mesh patch and vertex-stage
+  lowering support triangle-in, exactly-three-vertex wireframe-style geometry
+  programs; unsupported geometry programs still use the plain-mesh fallback.
+  The setting remains off by default and keeps the existing config key.
+
 ## [0.16.11] - beta 12
 
 Not tried on a headset. No conversion change.

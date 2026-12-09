@@ -1,8 +1,10 @@
-// Meshes for shaders whose geometry stage the converter moved into the vertex
-// stage (0.15.55, VivifyGeometryLowering.hpp). Each renderer drawn with such a
-// shader gets a copy of its mesh in which every triangle has its own three
-// vertices, each carrying all three corners of its triangle (UV channels 5, 6
-// and 7) and which corner it is (UV channel 4: x the corner, w = 1).
+// CPU mesh patch for the opt-in geometry-shader fallback. The converter moves
+// a supported triangle-in/three-vertex geometry stage into the vertex stage
+// (VivifyGeometryLowering.hpp). Each matching renderer gets a mesh copy in
+// which every triangle has its own three vertices, each carrying all three
+// corners (UV channels 5, 6 and 7) and its own corner index (UV channel 4).
+// Other topologies and unsupported geometry programs continue through the
+// converter's plain-mesh fallback; this patch cannot emulate arbitrary GS code.
 
 #include "VivifyLoweredGeometry.hpp"
 

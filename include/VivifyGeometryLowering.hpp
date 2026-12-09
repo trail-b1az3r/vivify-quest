@@ -43,7 +43,7 @@ Result LowerTriangleGeometry(std::string const& vertex, std::string const& geome
 // light-mesh pass starts with
 //   r0.x = (unity_OrthoParams.w != 1.0) ? -1 : 0;  if (r0.x != 0) { return; }
 // so it only ever writes the light data texture from the map's orthographic
-// light camera. Where the stage is dropped (Flat Geometry Effects, or a stage
+// light camera. Where the stage is dropped (CPU Geometry Shader Patch, or a stage
 // that does not translate), the plain mesh used to be drawn in every camera:
 // the light meshes -- a sky sphere around the player, the light box inside
 // the TV -- appeared in the headset view. The check is kept in the vertex

@@ -2,7 +2,7 @@
 
 
 
-### If you have an issue, please create one and follow the issue template.
+### If you’re having an issue with the mod, please create an issue following the issue template.
 
 ### Log help
 
@@ -114,8 +114,8 @@ If you genuinely cannot access `VivifySession.txt`, say so in the issue. Do not 
 
 
 
--# personally i recommend version 0.15.3-2 nightly
-but if your having lag issues, then downgrade to 0.14.29
+-# personally i recommend the nightly version
+but if your having lag issues, then downgrade to 0.15.53
 
 A Quest port of [Vivify](https://github.com/Aeroluna/Vivify) for **Beat Saber
 1.40.8**. It plays Vivify maps on the headset, including maps that were only
@@ -202,7 +202,7 @@ ships a Quest bundle, for a Quest build that draws less than its PC build (the c
 | Blit Fix For Screen Textures (experimental) | off | Builds converted maps' shaders a second time for blits into screen textures, where they otherwise draw nothing. |
 | Prepare Shaders Before Playing | off | Compiles a converted map's shaders in the menu after you select it, instead of freezing at song start. |
 | Draw Geometry-Shader Effects (experimental) | off | Draws wireframe/exploding-triangle style effects on converted maps without their geometry stage instead of grey. |
-| Flat Geometry Effects | off | Upstream fallback that drops geometry stages. Leave off to use the current upstream eye routing; some geometry-generated shapes disappear when enabled. |
+| CPU Geometry Shader Patch (experimental) | off | Forces converted geometry stages through Vivify's CPU mesh patch. Supported triangle wireframe-style stages can be lowered into the vertex shader; other geometry programs fall back to plain meshes and may lose their effect. Mesh copies use extra memory. |
 | Separate-Eye Renderer (prototype) | off | Uses supported native multiview materials first, including upstream geometry. Retains separate eye renders for unsupported native materials or the optional paired tessellation feature. Experimental; fallback sections can be substantially slower. |
 | Triangle Tessellation (heavy, exp.) | off | Adds supported uniform triangle tessellation to the Separate-Eye Renderer's main views. Yoi grass was verified on Quest 3, with substantial frame-time cost. Adaptive tessellation and tessellation in map cameras/blits remain unsupported. |
 | Disable Custom Note Visuals | off | Keeps the game's own notes, sabers and debris. |
