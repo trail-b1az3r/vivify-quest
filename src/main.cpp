@@ -1,3 +1,4 @@
+#include "FPSDetectFallback.cpp"
 #include "VivifyUpdater.hpp"
 #include "main.hpp"
 #include "VivifySeparateEye.hpp"
