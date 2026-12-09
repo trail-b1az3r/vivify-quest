@@ -592,6 +592,7 @@ void SeparateEyeCapture::OnRenderImage(UnityEngine::RenderTexture* src, UnityEng
 
 void CameraApplier::OnPreCull() {
   Runtime::Instance().ValidateFixedMaterialFeatures();
+  if (cameraName == "_Main") Runtime::Instance().FollowReeSabersTricks();
   if (cameraName == "_Main") Runtime::Instance().FieldOfViewPreCull(GetComponent<UnityEngine::Camera*>());
 
   Runtime::Instance().RestoreSecondaryCullingLayers();

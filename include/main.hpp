@@ -30,6 +30,11 @@ bool GetExperimentalSeparateEye();
 void NoteMapGrabsScreen(std::string const& levelPath);
 bool SelectedMapGrabsScreen();
 bool GetUniformTriangleTessellation();
+// The selected map's shaders tessellate (found by the bundle scan). Returns
+// true when that newly turns the Separate-Eye Renderer and Triangle
+// Tessellation on for it, so the map should be selected again.
+bool NoteMapNeedsTessellation(std::string const& levelPath, std::string const& shaders);
+bool SelectedMapNeedsTessellation();
 bool GetVivifyDebugLogging();
 // Send Logs (0.15.20); only acts with Debug Logging on too.
 bool GetSendLogs();
@@ -44,6 +49,7 @@ int GetVivifyFoveationLevel();
 bool GetGeometryEffectsBothEyes();
 bool GetSaberLightsOnMapObjects();
 bool GetTurnOffSaberModsForMapSabers();
+bool GetReeSabersTricksOnMapSabers();
 bool GetFlatScreenGuard();
 bool GetDisableVisualsInMultiplayer();
 bool GetDisableVRCenterAdjust();

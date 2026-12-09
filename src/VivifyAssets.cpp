@@ -2685,6 +2685,14 @@ void NoteMapGrabsScreenInMenu(std::string const& levelPath) {
   if (Runtime::Instance().SelectedLevelPath() != levelPath) return;
   NoteMapGrabsScreen(levelPath);
 }
+
+void NoteMapNeedsTessellationInMenu(std::string const& levelPath, std::string const& shaders) {
+  if (Runtime::Instance().SelectedLevelPath() != levelPath) return;
+  if (NoteMapNeedsTessellation(levelPath, shaders)) {
+    SeparateEye::Reset(true);
+    ReselectSelectedMap();
+  }
+}
 }
 
 void Runtime::ScanBundleForSceneDepth(std::string const& bundlePath) {
@@ -2693,15 +2701,21 @@ void Runtime::ScanBundleForSceneDepth(std::string const& bundlePath) {
   std::string const key = DepthScanKey(bundlePath);
   std::string const levelPath = _selectedLevelPath;
   bool cached = false, cachedGrabs = false;
+  std::string cachedTessellation;
   {
     std::lock_guard lock(_depthScanMutex);
     cached = _depthScanResults.contains(key);
     cachedGrabs = cached && _grabBundles.contains(key);
+    if (auto found = _tessellationBundles.find(key); cached && found != _tessellationBundles.end())
+      cachedTessellation = found->second;
     if (!cached && !_depthScansRunning.insert(key).second) return;
   }
   if (cached) {
     // On the main thread, like the scan's own result.
     if (cachedGrabs) BSML::MainThreadScheduler::Schedule([levelPath]() { NoteMapGrabsScreenInMenu(levelPath); });
+    if (!cachedTessellation.empty())
+      BSML::MainThreadScheduler::Schedule(
+          [levelPath, cachedTessellation]() { NoteMapNeedsTessellationInMenu(levelPath, cachedTessellation); });
     return;
   }
   std::thread([this, bundlePath, key, levelPath]() {
@@ -2731,6 +2745,15 @@ void Runtime::ScanBundleForSceneDepth(std::string const& bundlePath) {
         for (auto const& name : scan.grabTextureNames) _grabTextureNames.insert(name);
         _grabBundles.insert(key);
         BSML::MainThreadScheduler::Schedule([levelPath]() { NoteMapGrabsScreenInMenu(levelPath); });
+      }
+      if (!scan.tessellationShaderNames.empty()) {
+        std::string names;
+        for (auto const& name : scan.tessellationShaderNames) names += (names.empty() ? "" : ", ") + name;
+        {
+          std::lock_guard lock(_depthScanMutex);
+          _tessellationBundles[key] = names;
+        }
+        BSML::MainThreadScheduler::Schedule([levelPath, names]() { NoteMapNeedsTessellationInMenu(levelPath, names); });
       }
     } catch (...) {
     }

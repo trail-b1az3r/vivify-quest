@@ -492,6 +492,31 @@ private:
   bool SuppressSaberMods(GlobalNamespace::SaberModelController* smc, GlobalNamespace::Saber* saber);
   bool _mapSaberReplacesSaber = false;  // a map saber model this level that is not "Additive"
   void SweepSaberMods();
+  // ReeSabers tricks on map sabers (0.16.11): ReeSabers' per-hand saber
+  // (ReeSaberController) is kept running with its renderers off, and the map's
+  // saber is moved by what a trick does to it, relative to where it rests.
+  struct ReeTrickSaber {
+    UnityEngine::Transform* ree = nullptr;
+    GlobalNamespace::Saber* saber = nullptr;
+    UnityEngine::Vector3 restPosition{};
+    UnityEngine::Quaternion restRotation{0.0f, 0.0f, 0.0f, 1.0f};
+    UnityEngine::Vector3 lastPosition{};
+    UnityEngine::Quaternion lastRotation{0.0f, 0.0f, 0.0f, 1.0f};
+    bool hasRest = false;
+    bool hasLast = false;
+    int stableFrames = 0;
+    // The map saber objects moved this frame, with the local pose they had.
+    std::vector<std::tuple<UnityEngine::Transform*, UnityEngine::Vector3, UnityEngine::Quaternion>> moved;
+  };
+  std::vector<ReeTrickSaber> _reeTrickSabers;
+  bool _reeTrickLogged = false;
+  int _reeTrickFrames = 0;
+  bool KeepReeSaberForTricks(UnityEngine::GameObject* gameObject, Il2CppClass const* klass);
+  void UndoReeTrickPoses();
+  void RestoreReeSabersTricks();
+public:
+  void FollowReeSabersTricks();
+private:
   void RestoreSaberMods();
   void RestoreForeignSaberLights();
   void ApplyFieldOfView(UnityEngine::Camera* mainCam);
@@ -755,6 +780,7 @@ private:
   std::set<std::string> _grabTextureNames;
   // Scan keys of bundles with a named GrabPass (0.15.48).
   std::set<std::string> _grabBundles;
+  std::unordered_map<std::string, std::string> _tessellationBundles;  // scan key -> tessellating shader names
   bool _skipMapTrailsLogged = false;
   std::chrono::steady_clock::time_point _lastRecoveryHeartbeat{};
   float _lastSyncSongTime = -1.0f;

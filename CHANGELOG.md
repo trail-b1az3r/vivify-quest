@@ -11,6 +11,34 @@ conversion cache version, and cached conversions are redone automatically.
 
 ## [Unreleased]
 
+## [0.16.11] - beta 12
+
+Not tried on a headset. No conversion change.
+
+### Added
+
+- **ReeSabers tricks on maps with their own saber** ("ReeSabers Tricks On Map
+  Sabers", on by default). ReeSabers does its tricks (spin, throw) on its own
+  per-hand saber, ReeSabers::ReeSaberController, which Vivify switched off on
+  such maps with the other saber mods, so a trick moved nothing visible. That
+  saber now keeps running with its renderers off, and just before the main
+  camera draws, the map's saber is moved by how far ReeSaber has gone from
+  where it rests relative to the game's saber (learnt from 15 still frames,
+  so ReeSabers' own offsets carry over). The map's trail stays with the hand.
+  The log names the kept ReeSaber per hand and the first trick that moved
+  the map's saber.
+- **Lifelike's grass draws without changing settings** ("Auto Tessellation
+  Maps", on by default). Its Bytesized/Grass is a tessellation and geometry
+  shader, which only the Separate-Eye Renderer with Triangle Tessellation can
+  draw, and both default off. The background bundle scan now notes a map
+  whose shaders tessellate, and turns both on for that map alone (its own map
+  settings still win), selecting it again so its eye bundles are prepared.
+  Checked on the host with Lifelike's real PC bundle: Bytesized/Grass
+  translates for the tessellated scene eyes (0 refused, 0 left untranslated),
+  all 30 of its tessellation programs compile and link with glslang, and the
+  scan of a normally converted bundle names Bytesized/Grass. Not drawn on a
+  headset yet; the Lite build still has no tessellation.
+
 ## [0.16.10] - beta 11
 
 Not tried on a headset. No conversion change.
