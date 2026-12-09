@@ -411,24 +411,16 @@ MAKE_AUTO_HOOK_MATCH(
     bool screenDisplacementEffects
 ) {
     if (Manager::Rendering()) {
-        // Quest optimization: use lower quality walls
-        bool questOptimized = getConfig().QuestOptimizedRendering.GetValue();
-        bool reducedWallQuality = getConfig().ReducedWallQuality.GetValue();
-
-        if (questOptimized && reducedWallQuality) {
-            renderer->sharedMaterial = self->_lwCoreMaterial;  // Always use low quality
-        } else {
-            switch (getConfig().Walls.GetValue()) {
-                case 1:
-                    renderer->sharedMaterial = self->_texturedCoreMaterial;
-                    break;
-                case 2:
-                    renderer->sharedMaterial = self->_hwCoreMaterial;
-                    break;
-                default:
-                    renderer->sharedMaterial = self->_lwCoreMaterial;
-                    break;
-            }
+        switch (getConfig().Walls.GetValue()) {
+            case 1:
+                renderer->sharedMaterial = self->_texturedCoreMaterial;
+                break;
+            case 2:
+                renderer->sharedMaterial = self->_hwCoreMaterial;
+                break;
+            default:
+                renderer->sharedMaterial = self->_lwCoreMaterial;
+                break;
         }
     } else
         ObstacleMaterialSetter_SetCoreMaterial(self, renderer, obstacleQuality, screenDisplacementEffects);
@@ -442,17 +434,9 @@ MAKE_AUTO_HOOK_MATCH(
     UnityEngine::Renderer* renderer,
     BeatSaber::Settings::QualitySettings::ObstacleQuality obstacleQuality
 ) {
-    if (Manager::Rendering()) {
-        // Quest optimization: use lower quality fake glow
-        bool questOptimized = getConfig().QuestOptimizedRendering.GetValue();
-        bool reducedWallQuality = getConfig().ReducedWallQuality.GetValue();
-
-        if (questOptimized && reducedWallQuality) {
-            renderer->sharedMaterial = self->_fakeGlowLWMaterial;  // Always use low quality
-        } else {
-            renderer->sharedMaterial = getConfig().Walls.GetValue() == 0 ? self->_fakeGlowLWMaterial : self->_fakeGlowTexturedMaterial;
-        }
-    } else
+    if (Manager::Rendering())
+        renderer->sharedMaterial = getConfig().Walls.GetValue() == 0 ? self->_fakeGlowLWMaterial : self->_fakeGlowTexturedMaterial;
+    else
         ObstacleMaterialSetter_SetFakeGlowMaterial(self, renderer, obstacleQuality);
 }
 
@@ -473,27 +457,13 @@ MAKE_AUTO_HOOK_MATCH(ConditionalActivation_Awake, &ConditionalActivation::Awake,
 MAKE_AUTO_HOOK_MATCH(ShockwaveEffect_Start, &ShockwaveEffect::Start, void, ShockwaveEffect* self) {
     ShockwaveEffect_Start(self);
 
-    if (Manager::Rendering()) {
-        int maxParticles = 0;
-        if (getConfig().ShockwavesOn.GetValue() && getConfig().Shockwaves.GetValue() > 0) {
-            maxParticles = getConfig().Shockwaves.GetValue();
-            // Quest optimization: limit particles
-            if (getConfig().QuestOptimizedRendering.GetValue() && getConfig().DisableParticles.GetValue()) {
-                maxParticles = 0;
-            }
-        }
-        self->_shockwavePS->main.maxParticles = maxParticles;
-    }
+    if (Manager::Rendering())
+        self->_shockwavePS->main.maxParticles = getConfig().ShockwavesOn.GetValue() ? getConfig().Shockwaves.GetValue() : 0;
 }
 
 // I think graphics tweaks is what unnecessarily disables the component in addition to the game object
 MAKE_AUTO_HOOK_MATCH(ShockwaveEffect_SpawnShockwave, &ShockwaveEffect::SpawnShockwave, void, ShockwaveEffect* self, UnityEngine::Vector3 pos) {
-    bool shouldEnable = getConfig().ShockwavesOn.GetValue() && getConfig().Shockwaves.GetValue() > 0;
-    // Quest optimization: disable particles if configured
-    if (getConfig().QuestOptimizedRendering.GetValue() && getConfig().DisableParticles.GetValue()) {
-        shouldEnable = false;
-    }
-    if (shouldEnable) {
+    if (getConfig().ShockwavesOn.GetValue() && getConfig().Shockwaves.GetValue() > 0) {
         self->gameObject->active = true;
         self->enabled = true;
     }

@@ -161,6 +161,15 @@ int main() {
   auto prune = NamesToPrune(names, name, 1);
   Check("prunes only the older attempt of the same map", prune.size() == 1 && prune[0] == FileName(older, false, false));
   Check("keeps other players' files", NamesToPrune(names, name, 0).size() == 2);
+  // r.info.timestamp is 1794700000: BeatLeader's copy of the same play.
+  std::vector<std::string> bl = {name, "76561198000000000-FallAway-ExpertPlus-Standard-ABCDEF-1794700002.bsor",
+                                 "76561198000000000-FallAway-Hard-Standard-ABCDEF-1794700003.bsor",
+                                 "76561198000000000-exit-FallAway-ExpertPlus-Standard-ABCDEF-1794600000.bsor"};
+  Check("finds BeatLeader's replay of this play",
+        OtherRecorderReplay(bl, r.info, 1794700000) == "76561198000000000-FallAway-ExpertPlus-Standard-ABCDEF-1794700002.bsor");
+  Check("ignores BeatLeader's older plays and other difficulties",
+        OtherRecorderReplay({bl[2], bl[3]}, r.info, 1794700000).empty());
+  Check("ignores Vivify's own file", OtherRecorderReplay({name}, r.info, 1794700000).empty());
   std::printf("%d failure(s)\n", fails);
   return fails ? 1 : 0;
 }

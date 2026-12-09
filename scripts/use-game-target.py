@@ -157,10 +157,18 @@ def apply(target, resolved, local=None):
             if link:
                 dep["downloadIfMissing"] = link
     # Mod-only dependencies whose release differs per game (GraphicsTweaks).
+    # 1.45.3 also links the ports it builds itself (issue #166), and adds Noodle
+    # Extensions, which no mod manager offers for that game.
     for package, data in target.get("modDependencies", {}).items():
+        data = dict(data)
+        add = data.pop("addIfMissing", False)
+        found = False
         for dep in mod.get("dependencies", []):
             if dep["id"] == package:
                 dep.update(data)
+                found = True
+        if not found and add:
+            mod.setdefault("dependencies", []).append({"id": package, **data})
     mod_path.write_text(json.dumps(mod, indent=2) + "\n")
 
 

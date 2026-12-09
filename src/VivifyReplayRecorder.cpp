@@ -154,8 +154,9 @@ char const* SkipReason() {
   if (!GetRecordReplays()) return "Record Replays is off";
   if (!ModLoaded("replay") && !ModLoaded("replay4vivify")) return "the Replay mod is not installed (Replay or Replay4Vivify)";
   if (GetReplayPlaying()) return "a replay is being watched or rendered";
-  if (ModLoaded("bl") && !GetRecordReplaysWithBeatLeader())
-    return "BeatLeader is installed and records its own (Record With BeatLeader is off)";
+  // With BeatLeader installed Vivify records too (0.16.10): BeatLeader saves
+  // no replay of some plays (maps it does not take, its own saving off), and
+  // Vivify's copy is dropped at the end when BeatLeader did save one (Save).
   return nullptr;
 }
 
@@ -242,11 +243,37 @@ void FetchHmd() {
 #endif
 }
 
+// Whether BeatLeader saved this play itself. It writes its replay when the
+// level ends and uploads it where the map is supported; the Replay mod then
+// lists BeatLeader's, so Vivify's own copy is only kept as the fallback.
+bool BeatLeaderSaved(std::string const& dir, RF::Info const& info) {
+  long long start = 0;
+  try {
+    start = std::stoll(info.timestamp);
+  } catch (...) {
+    return false;
+  }
+  for (int waited = 0; waited < 20; waited++) {
+    std::vector<std::string> names;
+    std::error_code ec;
+    for (auto const& entry : std::filesystem::directory_iterator(dir, ec)) names.push_back(entry.path().filename().string());
+    auto const found = RF::OtherRecorderReplay(names, info, start);
+    if (!found.empty()) {
+      PaperLogger.info("Vivify replay recorder: BeatLeader saved this play ({}); Vivify's copy is not kept", found);
+      return true;
+    }
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+  }
+  return false;
+}
+
 void Save(RF::Replay finished, bool failed, bool quit) {
-  std::thread([finished = std::move(finished), failed, quit]() {
+  bool const beatLeader = ModLoaded("bl") && !GetRecordReplaysWithBeatLeader();
+  std::thread([finished = std::move(finished), failed, quit, beatLeader]() {
     try {
       std::string const dir = Directory();
       std::filesystem::create_directories(dir);
+      if (beatLeader && BeatLeaderSaved(dir, finished.info)) return;
       std::string const name = RF::FileName(finished.info, failed, quit);
       std::string const path = dir + name;
       {

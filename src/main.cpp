@@ -54,6 +54,13 @@
 static modloader::ModInfo modInfo{MOD_ID, VERSION, 0};
 // A rebuild of the same version, shown beside it in the menu and the logs.
 constexpr char const* kBuildLabel = "";
+// The Beat Saber build this library targets, in the log headers (issue #166:
+// a report named only the game version, and no log said which build it was).
+#ifdef VIVIFY_GAME_1_45_3
+constexpr char const* kGameLabel = " for Beat Saber 1.45.3";
+#else
+constexpr char const* kGameLabel = " for Beat Saber 1.40.8";
+#endif
 
 // Defined below, outside this namespace; the settings reset button re-applies it.
 void EnsureConfigDefaults();
@@ -105,6 +112,9 @@ constexpr std::string_view kSaberLightsConfigKey = "saberLightsOnMapObjects";
 // sabers (CustomModels, ReeSabers) are switched off for the level, so the
 // map's model and trail are what is drawn and follow the saber (0.15.51).
 constexpr std::string_view kTurnOffSaberModsConfigKey = "turnOffSaberModsForMapSabers";
+// ReeSabers' tricks (spin, throw) move the map's saber too (0.16.11): its own
+// saber keeps running, unseen, and the map's follows what a trick does to it.
+constexpr std::string_view kReeSabersTricksConfigKey = "reeSabersTricksOnMapSabers";
 // Switches off a screen effect that turns a normal picture into one flat
 // colour for three seconds, and logs what went in and out (0.15.7).
 constexpr std::string_view kFlatScreenGuardConfigKey = "flatScreenGuard";
@@ -146,6 +156,11 @@ bool gExperimentalSeparateEye = false;
 constexpr std::string_view kExperimentalSeparateEyeKey = "experimentalSeparateEyeRenderer";
 bool gUniformTriangleTessellation = false;
 constexpr std::string_view kUniformTriangleTessellationKey = "uniformTriangleTessellation";
+// Maps whose shaders tessellate (Lifelike's Bytesized/Grass) get the
+// Separate-Eye Renderer and Triangle Tessellation by themselves (0.16.11):
+// with both off, which is the default, their grass never drew.
+bool gAutoTessellationMaps = true;
+constexpr std::string_view kAutoTessellationMapsConfigKey = "autoTessellationMaps";
 bool gVivifyDebugLogging = false;
 bool gSendLogs = true;
 // Set when the in-game updater installed a dev (latest main) or nightly
@@ -208,6 +223,7 @@ bool gMapReflectionProbes = true;
 bool gMapSabers = true;
 bool gSaberLights = false;
 bool gTurnOffSaberMods = true;
+bool gReeSabersTricks = true;
 bool gFlatScreenGuard = true;
 // The game's own mirrors during a Vivify map (0.15.18); per map only.
 bool gGameMirrors = true;
@@ -344,13 +360,13 @@ void InstallVivifyFileLogSink() {
   gVivifyLogFile.open(std::string(kVivifyLogPath), std::ios::out | std::ios::trunc);
   int const sessionOpenErrno = errno;
   if (gVivifyLogFile.is_open()) {
-    gVivifyLogFile << "=== Vivify " << VERSION << kBuildLabel << (kLiteBuild ? " (lite)" : "") << " session log, started "
+    gVivifyLogFile << "=== Vivify " << VERSION << kBuildLabel << (kLiteBuild ? " (lite)" : "") << kGameLabel << " session log, started "
                    << WallClockText() << " ===\n";
     gVivifyLogFile.flush();
   }
   gVivifyLogLastFlush = std::chrono::steady_clock::now();
   try {
-    gVivifyGlobalLog.Open("=== Vivify " + std::string(VERSION) + kBuildLabel + (kLiteBuild ? " (lite)" : "") + " session started " +
+    gVivifyGlobalLog.Open("=== Vivify " + std::string(VERSION) + kBuildLabel + (kLiteBuild ? " (lite)" : "") + kGameLabel + " session started " +
                           WallClockText() + " ===");
   } catch (...) {
   }
@@ -562,6 +578,7 @@ constexpr std::string_view kForceBloomConfigKey = "forceBloom";
 std::mutex gMapOverridesMutex;
 std::string gMapOverridesFor;  // song folder name the cache below is for
 std::string gGrabMapKey;  // map whose shaders read a named screen grab (NoteMapGrabsScreen)
+std::string gTessMapKey;  // map whose shaders tessellate (NoteMapNeedsTessellation)
 std::unordered_map<std::string, bool> gMapOverrides;
 // Number settings set for the map (0.16.3): Effect Resolution, Field Of
 // View and the rest of Performance, stored as JSON numbers beside the bools.
@@ -735,10 +752,11 @@ char const* SettingHint(std::u16string_view label) {
        "Each map's own Use Windows Bundle choice is kept and applies again when this is off."},
       {u"Record Replays",
        "Records every single-player level to Mods/bl/replays, where the Replay mod (needed) finds it to watch "
-       "or render. Nothing is uploaded and BeatLeader is not needed. Keeps the last 10 tries per map."},
+       "or render. Vivify uploads nothing and BeatLeader is not needed; with BeatLeader installed its replays "
+       "(and uploads) are used where it saves one. Keeps the last 10 tries per map."},
       {u"Record With BeatLeader",
-       "Also record when BeatLeader is installed. Off by default, since BeatLeader saves its own replays and "
-       "the Replay mod would list both."},
+       "Keep Vivify's replay even when BeatLeader saved (and uploaded) its own of the same play. Off: with "
+       "BeatLeader installed Vivify still records, and keeps its copy only when BeatLeader saved none."},
       {u"Estimated Look",
        "For a material whose shader cannot run here (or that a map shipped empty), uses a stand-in that draws "
        "the way it was meant to -- see-through, cut-out or glowing -- judged from what the material still "
@@ -757,6 +775,14 @@ char const* SettingHint(std::u16string_view label) {
       {u"Auto Effect Resolution",
        "Lowers the effect resolution by itself while a map runs slowly, and raises it again when there is "
        "room. The separate-eye prototype keeps effects at 100% and ignores automatic scaling."},
+      {u"ReeSabers Tricks On Map Sabers",
+       "On (default): on a map with its own saber, ReeSabers' tricks (spin, throw) move the map's saber. ReeSabers' "
+       "own saber keeps running unseen and the map's follows it. The map's trail stays with your hand. Off: "
+       "ReeSabers' saber is switched off with the other saber mods."},
+      {u"Auto Tessellation Maps",
+       "On (default): a map whose shaders tessellate (Lifelike's grass) turns on the Separate-Eye Renderer and "
+       "Triangle Tessellation for itself, which draw that grass; other maps are unchanged. Slower on that map. "
+       "Its own map settings still win. Off: only the two settings decide."},
       {u"Separate Eyes Keep Scene Depth (slow)",
        "Separate-Eye Renderer on Beat Saber 1.45.3 only. Off (default): the two eye images replace the main camera's scene, so map "
        "effects that read scene depth (fog, outlines, raymarching) get none. On: the main camera still draws the "
@@ -1427,6 +1453,8 @@ void RegisterModSettings() {
                [](bool value) { SetBoolConfigValue(kSaberLightsConfigKey, value, gSaberLights); });
         toggle(u"Map Sabers Turn Off Saber Mods", gTurnOffSaberMods,
                [](bool value) { SetBoolConfigValue(kTurnOffSaberModsConfigKey, value, gTurnOffSaberMods); });
+        toggle(u"ReeSabers Tricks On Map Sabers", gReeSabersTricks,
+               [](bool value) { SetBoolConfigValue(kReeSabersTricksConfigKey, value, gReeSabersTricks); });
         toggle(u"No Vivify Visuals In Multiplayer", GetDisableVisualsInMultiplayer(), [](bool value) {
           SetBoolConfigValue(kDisableVisualsInMultiplayerConfigKey, value, gDisableVisualsInMultiplayer);
         });
@@ -1527,6 +1555,11 @@ void RegisterModSettings() {
               if (separateEyePtr) separateEyePtr->set_Value(true);
               PaperLogger.info("Vivify settings: Triangle Tessellation needs the Separate-Eye Renderer; turned it on");
             }
+            Vivify::SeparateEye::Reset(true);
+            Vivify::ReselectSelectedMap();
+          }));
+          advanced(toggle(u"Auto Tessellation Maps", gAutoTessellationMaps, [](bool value) {
+            SetBoolConfigValue(kAutoTessellationMapsConfigKey, value, gAutoTessellationMaps);
             Vivify::SeparateEye::Reset(true);
             Vivify::ReselectSelectedMap();
           }));
@@ -1775,10 +1808,48 @@ bool SelectedMapGrabsScreen() {
   return !gGrabMapKey.empty() && gGrabMapKey == gMapOverridesFor;
 }
 
+bool SelectedMapNeedsTessellation() {
+  std::lock_guard lock(gMapOverridesMutex);
+  return !gTessMapKey.empty() && gTessMapKey == gMapOverridesFor;
+}
+
+namespace {
+// The selected map tessellates, Auto Tessellation Maps is on, and the player
+// did not turn Triangle Tessellation off for this map.
+bool AutoTessellation() {
+  if (kLiteBuild || !gAutoTessellationMaps || !SelectedMapNeedsTessellation()) return false;
+  auto const own = MapOverride(kUniformTriangleTessellationKey);
+  return !own.has_value() || *own;
+}
+}  // namespace
+
+bool NoteMapNeedsTessellation(std::string const& levelPath, std::string const& shaders) {
+  if (kLiteBuild || levelPath.empty()) return false;
+  std::string const key = MapKeyOf(levelPath);
+  {
+    std::lock_guard lock(gMapOverridesMutex);
+    if (key == gTessMapKey) return false;
+    gTessMapKey = key;
+  }
+  bool const separateBefore = MapOverride(kExperimentalSeparateEyeKey).value_or(GlobalSeparateEye());
+  bool const tessBefore = MapBool(kUniformTriangleTessellationKey, gUniformTriangleTessellation);
+  bool const now = AutoTessellation();
+  PaperLogger.info("Vivify: '{}' tessellates ({}); {}", key, shaders,
+                   now ? "the Separate-Eye Renderer and Triangle Tessellation are on for it (Auto Tessellation Maps)"
+                       : "Auto Tessellation Maps is off or Triangle Tessellation is off for this map");
+  // Already drawn that way: nothing to prepare again.
+  if (!now || (separateBefore && tessBefore)) return false;
+  if (MapOverride(kExperimentalSeparateEyeKey).value_or(true) == false) {
+    PaperLogger.info("Vivify: the Separate-Eye Renderer is off for this map, so its tessellation is not drawn");
+    return false;
+  }
+  return true;
+}
+
 bool GetExperimentalSeparateEye() {
   if (kLiteBuild) return false;
   if (auto const value = MapOverride(kExperimentalSeparateEyeKey)) return *value;
-  return GlobalSeparateEye();
+  return GlobalSeparateEye() || AutoTessellation();
 }
 bool GetSeparateEyeKeepSceneDepth() {
   return !kLiteBuild && MapBool(kSeparateEyeKeepSceneDepthConfigKey, gSeparateEyeKeepSceneDepth);
@@ -1786,7 +1857,7 @@ bool GetSeparateEyeKeepSceneDepth() {
 // Per map too (0.15.24): it swapped Yoi Okashi's grass shader for its
 // tessellated build when turned on for Lifelike's grass.
 bool GetUniformTriangleTessellation() {
-  return !kLiteBuild && MapBool(kUniformTriangleTessellationKey, gUniformTriangleTessellation);
+  return !kLiteBuild && (MapBool(kUniformTriangleTessellationKey, gUniformTriangleTessellation) || AutoTessellation());
 }
 
 bool GetSendLogs() {
@@ -1818,6 +1889,10 @@ bool GetSaberLightsOnMapObjects() {
 
 bool GetTurnOffSaberModsForMapSabers() {
   return gTurnOffSaberMods;
+}
+
+bool GetReeSabersTricksOnMapSabers() {
+  return gReeSabersTricks;
 }
 
 bool GetGeometryEffectsBothEyes() {
@@ -1923,6 +1998,30 @@ void* LoadedModHandle(std::string_view id) {
   }
   modloader_free_results(&results);
   return handle;
+}
+
+// Every Vivify map also needs Noodle Extensions, and Vivify itself needs
+// CustomJSONData and Tracks. On 1.45.3 no mod manager has them; they come
+// from this repository's release (issue #166: "no Vivify maps work"). Run
+// when a level is first selected: Noodle loads after Vivify.
+void WarnMissingMapMods() {
+  static bool checked = false;
+  if (checked) return;
+  checked = true;
+  std::string missing;
+  for (char const* id : {"NoodleExtensions", "custom-json-data", "tracks"}) {
+    if (LoadedModHandle(id) != nullptr) continue;
+    if (!missing.empty()) missing += ", ";
+    missing += id;
+  }
+  if (missing.empty()) return;
+  PaperLogger.warn("Vivify: not loaded: {}. Vivify maps need them; {}", missing,
+#ifdef VIVIFY_GAME_1_45_3
+                   "for Beat Saber 1.45.3 install the ports from the Vivify Quest release (custom-json-data.qmod, "
+                   "Tracks.qmod, NoodleExtensions.qmod)");
+#else
+                   "install them from your mod manager");
+#endif
 }
 
 namespace {
@@ -2274,6 +2373,7 @@ void EnsureConfigDefaults() {
   needsWrite |= EnsureBoolConfigValue(kMapSabersConfigKey, true, gMapSabers);
   needsWrite |= EnsureBoolConfigValue(kSaberLightsConfigKey, false, gSaberLights);
   needsWrite |= EnsureBoolConfigValue(kTurnOffSaberModsConfigKey, true, gTurnOffSaberMods);
+  needsWrite |= EnsureBoolConfigValue(kReeSabersTricksConfigKey, true, gReeSabersTricks);
   needsWrite |= EnsureBoolConfigValue(kFlatScreenGuardConfigKey, true, gFlatScreenGuard);
   needsWrite |= EnsureBoolConfigValue(kFullReflectionProbesConfigKey, false, gFullReflectionProbes);
   needsWrite |= EnsureBoolConfigValue(kSingleViewMapCamerasConfigKey, true, gSingleViewMapCameras);
@@ -2281,6 +2381,7 @@ void EnsureConfigDefaults() {
   needsWrite |= EnsureBoolConfigValue(kSeparateEyeFollowsEffectResolutionConfigKey, false,
                                       gSeparateEyeFollowsEffectResolution);
   needsWrite |= EnsureBoolConfigValue(kSeparateEyeKeepSceneDepthConfigKey, false, gSeparateEyeKeepSceneDepth);
+  needsWrite |= EnsureBoolConfigValue(kAutoTessellationMapsConfigKey, true, gAutoTessellationMaps);
   needsWrite |= EnsureBoolConfigValue(kCrashRecoveryConfigKey, true, gCrashRecovery);
   needsWrite |= EnsureBoolConfigValue(kForceBloomConfigKey, false, gForceBloom);
   needsWrite |= EnsureBoolConfigValue(kReplayRenderModeConfigKey, true, gReplayRenderMode);

@@ -11,6 +11,76 @@ conversion cache version, and cached conversions are redone automatically.
 
 ## [Unreleased]
 
+## [0.16.11] - beta 12
+
+Not tried on a headset. No conversion change.
+
+### Added
+
+- **ReeSabers tricks on maps with their own saber** ("ReeSabers Tricks On Map
+  Sabers", on by default). ReeSabers does its tricks (spin, throw) on its own
+  per-hand saber, ReeSabers::ReeSaberController, which Vivify switched off on
+  such maps with the other saber mods, so a trick moved nothing visible. That
+  saber now keeps running with its renderers off, and just before the main
+  camera draws, the map's saber is moved by how far ReeSaber has gone from
+  where it rests relative to the game's saber (learnt from 15 still frames,
+  so ReeSabers' own offsets carry over). The map's trail stays with the hand.
+  The log names the kept ReeSaber per hand and the first trick that moved
+  the map's saber.
+- **Lifelike's grass draws without changing settings** ("Auto Tessellation
+  Maps", on by default). Its Bytesized/Grass is a tessellation and geometry
+  shader, which only the Separate-Eye Renderer with Triangle Tessellation can
+  draw, and both default off. The background bundle scan now notes a map
+  whose shaders tessellate, and turns both on for that map alone (its own map
+  settings still win), selecting it again so its eye bundles are prepared.
+  Checked on the host with Lifelike's real PC bundle: Bytesized/Grass
+  translates for the tessellated scene eyes (0 refused, 0 left untranslated),
+  all 30 of its tessellation programs compile and link with glslang, and the
+  scan of a normally converted bundle names Bytesized/Grass. Not drawn on a
+  headset yet; the Lite build still has no tessellation.
+
+## [0.16.10] - beta 11
+
+Not tried on a headset. No conversion change.
+
+### Fixed
+
+- **Field Of View % changes the view now.** 0.15.12-0.16.9 widened the main
+  camera's projection, and the headset put its own back before every draw
+  (every log: "the headset replaced the widened projection"; set m00 0.7976,
+  drawn with 0.9173). Vivify now widens the view angles the OpenXR runtime
+  hands the game (xrLocateViews) and gives the compositor the real ones when
+  the frame is submitted (xrEndFrame), so the wider picture is fitted into
+  the headset's view, like a flat game's FOV slider. The log says whether the
+  runtime could be hooked, and 30 frames in whether the camera draws widened.
+  Both builds: on Beat Saber 1.40.8 the Oculus XR plugin's OVRPlugin runs on
+  OpenXR as well. OVRPlugin and the OpenXR loader are found by their loaded
+  path when the bare name does not reach them, hooking is tried again at the
+  next two map starts if it fails, and angles the game submits that do not
+  match the widened ones (the Oculus XR plugin's symmetric projection) are
+  narrowed back by the same factor.
+- **Beat Saber 1.45.3: Vivify maps did not play (issue #166).** No mod manager
+  has Noodle Extensions, CustomJSONData or Tracks for 1.45.3, and the 1.45.3
+  QMOD listed CustomJSONData and Tracks without a download and did not list
+  Noodle Extensions, which every Vivify map needs. The 1.45.3 QMOD now names
+  all three with links to the ports on the latest release, so a mod manager
+  installs them with Vivify. The first level selected logs which of them is
+  not loaded, and the log headers say which game the build is for.
+- **Replay4Vivify 0.5.4 reads replays again.** The fork it came from read
+  BeatLeader-format replays wrongly (five header strings skipped, the header
+  read twice), so neither Vivify's nor BeatLeader's replays played. Its code is
+  now Metalit's Replay unchanged, plus Vivify counting as a recorder and the
+  greyed-out button for levels without replays (replay4vivify/UPSTREAM.txt).
+
+### Changed
+
+- **Replays with BeatLeader installed.** Vivify used to record nothing when
+  BeatLeader was installed. It now records every play, and when the level ends
+  waits up to 20 seconds for BeatLeader's replay of the same play: if
+  BeatLeader saved one (and uploads it, where the map is supported), Vivify's
+  copy is dropped and the Replay mod uses BeatLeader's; if not, Vivify's is
+  kept. Record With BeatLeader keeps Vivify's copy either way.
+
 ## [0.16.9] - beta 10
 
 Not tried on a headset. No conversion change.

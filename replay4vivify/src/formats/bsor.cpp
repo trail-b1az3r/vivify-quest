@@ -9,24 +9,33 @@
 namespace BSOR {
     struct Info {
         std::string version;
+        std::string gameVersion;
+        std::string timestamp;
+
         std::string playerID;
+        std::string playerName;
+        std::string platform;
+
+        std::string trackingSytem;
+        std::string hmd;
+        std::string controller;
+
         std::string hash;
         std::string songName;
         std::string mapper;
+        std::string difficulty;
+
+        int score;
+        std::string mode;
+        std::string environment;
         std::string modifiers;
         float jumpDistance = 0;
         bool leftHanded = false;
         float height = 0;
+
         float startTime = 0;
         float failTime = 0;
         float speed = 0;
-        int score;
-        // Fields read from BSOR but not stored in replay (size optimization)
-        std::string gameVersion;
-        std::string timestamp;
-        std::string difficulty;
-        std::string mode;
-        std::string environment;
     };
 
 #pragma pack(1)
@@ -105,6 +114,13 @@ static BSOR::Info ReadInfo(std::ifstream& input) {
     READ_STRING(info.timestamp);
 
     READ_STRING(info.playerID);
+    READ_UTF16(info.playerName);
+    READ_STRING(info.platform);
+
+    READ_STRING(info.trackingSytem);
+    READ_STRING(info.hmd);
+    READ_STRING(info.controller);
+
     READ_STRING(info.hash);
     READ_UTF16(info.songName);
     READ_UTF16(info.mapper);
@@ -128,9 +144,11 @@ static BSOR::Info ParseInfo(std::ifstream& input, Replay::Data& replay, bool pra
     auto info = ReadInfo(input);
     replay.info.modifiers = ParseModifierString(info.modifiers);
     replay.info.modifiers.leftHanded = info.leftHanded;
+    replay.info.timestamp = std::stol(info.timestamp);
     replay.info.score = info.score;
     replay.info.source = "BeatLeader";
     replay.info.positionsAreLocal = true;
+    replay.info.playerName.emplace(info.playerName);
 
     static auto getPlayerId = CondDeps::Find<std::optional<std::string>>("bl", "LoggedInPlayerId");
     static auto getPlayerQuestId = CondDeps::Find<std::optional<std::string>>("bl", "LoggedInPlayerQuestId");
@@ -163,12 +181,6 @@ static BSOR::Info ParseInfo(std::ifstream& input, Replay::Data& replay, bool pra
     replay.info.failed = failed;
     if (failed)
         replay.info.failTime = info.failTime;
-
-    // Vivify-Quest compatibility: detect and mark replays from vivify-quest
-    // Check if the replay was recorded on a map that has vivify-quest modifications
-    // We can detect this by checking for specific map characteristics or metadata
-    // For now, we'll allow the flag to be set via custom data if present
-    // The replay system will check this flag during note matching
 
     return info;
 }
@@ -319,26 +331,33 @@ static void ParseWalls(std::ifstream& input, Replay::Data& replay, BSOR::Info co
         if (replay.info.modifiers.fourLives || replay.info.modifiers.oneLife)
             continue;
 
-        // we don't care about energy or end time in this case
-        // theoretically we should use end time to keep playerHeadIsInObstacle accurate, but since the PC version
-        // records end energy instead of end time, it's not possible to know the end time on those replays in this case
-        if (replay.info.modifiers.fourLives || replay.info.modifiers.oneLife)
-            continue;
-
         // "oculus" means standalone - PC is either "steam" or "oculuspc"
-        // Removed platform check as the field was removed for size optimization.
-        float diff = energy - wallEvent.energy;
-        // this should never happen
-        if (diff < 0)
-            diff = 0;
-        float seconds = diff / 1.3;
-        wall.endTime = wallEvent.time + seconds;
-        // now we also correct for any cuts that happen during the wall...
-        while (note != notes.end() && note->time < wall.endTime) {
-            wall.endTime += Utils::EnergyForNote(note->info, replay.events->hasOldScoringTypes) / 1.3;
-            note++;
+        if (info.platform == "oculus") {
+            wall.endTime = wallEvent.energy;
+            // should be in order, but doesn't hurt to check
+            if (wall.time > latestWallTime)
+                latestWallTime = wall.time;
+        } else {
+            // process all note events up to event time
+            while (note != notes.end() && note->time < wallEvent.time) {
+                energy += Utils::EnergyForNote(note->info, replay.events->hasOldScoringTypes);
+                if (energy > 1)
+                    energy = 1;
+                note++;
+            }
+            float diff = energy - wallEvent.energy;
+            // this should never happen
+            if (diff < 0)
+                diff = 0;
+            float seconds = diff / 1.3;
+            wall.endTime = wallEvent.time + seconds;
+            // now we also correct for any cuts that happen during the wall...
+            while (note != notes.end() && note->time < wall.endTime) {
+                wall.endTime += Utils::EnergyForNote(note->info, replay.events->hasOldScoringTypes) / 1.3;
+                note++;
+            }
+            energy = wallEvent.energy;
         }
-        energy = wallEvent.energy;
     }
 
     // replays on yet another BL version just forgot to record wall event end times
@@ -406,12 +425,6 @@ static void ParseCustomData(std::ifstream& input, Replay::Data& replay) {
         input.read(content.data(), length);
 
         replay.customData.emplace(key, std::move(content));
-
-        // Vivify-Quest detection: check for vivify-quest custom data
-        if (key == "vivifyQuest" || key == "vivify-quest" || key.find("vivify") != std::string::npos) {
-            replay.info.vivifyQuest = true;
-            logger.info("Detected vivify-quest replay from custom data: {}", key);
-        }
     }
 }
 
@@ -454,8 +467,7 @@ std::shared_ptr<Replay::Data> Parsing::ReadBSOR(std::string const& path) {
     replay->events.emplace();
 
     auto flags = GetFilenameFlags(std::filesystem::path(path).filename());
-    auto info = ReadInfo(input);
-    ParseInfo(input, *replay, flags.contains("practice"), flags.contains("fail"));
+    auto info = ParseInfo(input, *replay, flags.contains("practice"), flags.contains("fail"));
 
     replay->events->hasOldScoringTypes = Utils::LowerVersion(info.gameVersion, "1.40");
     replay->events->hasBombCutInfo = false;
