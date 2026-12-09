@@ -1,5 +1,5 @@
-#include "beatsaber-hook/shared/utils/hooking.hpp"
-#include "beatsaber-hook/shared/utils/il2cpp-utils.hpp"
+// VivifyCompat: this game's beatsaber-hook headers (6 on 1.40.8, 9 on 1.45.3).
+#include "VivifyCompat.hpp"
 #include "paper2_scotland2/shared/logger.hpp"
 
 #include "GlobalNamespace/MainFlowCoordinator.hpp"
@@ -89,19 +89,20 @@ MAKE_HOOK_MATCH(
     startWatchdogThread();
 }
 
-// Ticks every single rendered frame in both menus and gameplay
+// Ticks every frame in both menus and gameplay: the EventSystem calls the
+// active input module's Process once per frame (VRInputModule has no Update).
 MAKE_HOOK_MATCH(
-    Watchdog_VRInputModule_Update,
-    &VRUIControls::VRInputModule::Update,
+    Watchdog_VRInputModule_Process,
+    &VRUIControls::VRInputModule::Process,
     void,
     VRUIControls::VRInputModule* self
 ) {
     lastFrameTimeMs.store(getNowMs(), std::memory_order_relaxed);
-    Watchdog_VRInputModule_Update(self);
+    Watchdog_VRInputModule_Process(self);
 }
 
 // Call this from late_load() in main.cpp
 void InstallFPSDetectFallbackHooks() {
     INSTALL_HOOK(WatchdogLogger, Watchdog_MainFlowCoordinator_DidActivate);
-    INSTALL_HOOK(WatchdogLogger, Watchdog_VRInputModule_Update);
+    INSTALL_HOOK(WatchdogLogger, Watchdog_VRInputModule_Process);
 }

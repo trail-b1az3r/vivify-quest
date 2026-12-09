@@ -14,8 +14,21 @@
 #include <string>
 #include <vector>
 
-#include "beatsaber-hook/shared/utils/hooking.hpp"
+// VivifyCompat picks the hooking header of this game's beatsaber-hook (6 on
+// 1.40.8, 9 on 1.45.3), after <fstream>, which paperlog's backtrace.hpp uses.
+#include "VivifyCompat.hpp"
 #include "main.hpp"
+
+// Hooks on a raw address: beatsaber-hook 6 names them MAKE_HOOK_NO_CATCH and
+// INSTALL_HOOK_DIRECT; beatsaber-hook 9 takes the address in MAKE_HOOK's
+// parentheses and as INSTALL_HOOK's last argument.
+#ifdef VIVIFY_GAME_1_45_3
+#define VIVIFY_ADDRESS_HOOK(name_, ret, ...) MAKE_HOOK(name_, (static_cast<void*>(nullptr)), ret, __VA_ARGS__)
+#define VIVIFY_INSTALL_ADDRESS_HOOK(name_, addr) INSTALL_HOOK(PaperLogger, name_, addr)
+#else
+#define VIVIFY_ADDRESS_HOOK(name_, ret, ...) MAKE_HOOK_NO_CATCH(name_, nullptr, ret, __VA_ARGS__)
+#define VIVIFY_INSTALL_ADDRESS_HOOK(name_, addr) INSTALL_HOOK_DIRECT(PaperLogger, name_, addr)
+#endif
 
 // The OpenXR types used here, laid out as in openxr.h for 64-bit Android.
 // The headers are not a dependency of this mod; only these few are needed.
@@ -140,7 +153,7 @@ bool Original(XrFovf const& widened, XrFovf& original) {
 }
 }  // namespace
 
-MAKE_HOOK_NO_CATCH(Xr_LocateViews, nullptr, XrResult, XrHandle session, XrViewLocateInfo const* info, void* state,
+VIVIFY_ADDRESS_HOOK(Xr_LocateViews, XrResult, XrHandle session, XrViewLocateInfo const* info, void* state,
                    uint32_t capacity, uint32_t* countOutput, XrView* views) {
   XrResult const result = Xr_LocateViews(session, info, state, capacity, countOutput, views);
   float const scale = gTangentScale.load(std::memory_order_relaxed);
@@ -160,7 +173,7 @@ MAKE_HOOK_NO_CATCH(Xr_LocateViews, nullptr, XrResult, XrHandle session, XrViewLo
   return result;
 }
 
-MAKE_HOOK_NO_CATCH(Xr_EndFrame, nullptr, XrResult, XrHandle session, XrFrameEndInfo const* info) {
+VIVIFY_ADDRESS_HOOK(Xr_EndFrame, XrResult, XrHandle session, XrFrameEndInfo const* info) {
   if (info == nullptr || info->layerCount == 0 || info->layers == nullptr)
     return Xr_EndFrame(session, info);
   {
@@ -295,8 +308,8 @@ bool Install() {
   }
   Dl_info where{};
   dladdr(reinterpret_cast<void*>(locate), &where);
-  INSTALL_HOOK_DIRECT(PaperLogger, Xr_LocateViews, reinterpret_cast<void*>(locate));
-  INSTALL_HOOK_DIRECT(PaperLogger, Xr_EndFrame, reinterpret_cast<void*>(endFrame));
+  VIVIFY_INSTALL_ADDRESS_HOOK(Xr_LocateViews, reinterpret_cast<void*>(locate));
+  VIVIFY_INSTALL_ADDRESS_HOOK(Xr_EndFrame, reinterpret_cast<void*>(endFrame));
   PaperLogger.info("Vivify field of view: hooked the OpenXR runtime's xrLocateViews and xrEndFrame (in {}; OVRPlugin "
                    "XR API {})",
                    where.dli_fname != nullptr ? where.dli_fname : "an unnamed library", apiType);
