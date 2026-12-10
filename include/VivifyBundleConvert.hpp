@@ -175,6 +175,9 @@ struct ShaderScan {
   // Shaders whose geometry stage the conversion moved into the vertex stage
   // (VivifyGeometryLowering.hpp); their meshes need preparing at run time.
   std::vector<std::string> loweredGeometryShaderNames;
+  // Shaders whose source bundle contains a geometry program. Used by the
+  // low-frame-rate safety path to disable only affected renderers.
+  std::vector<std::string> geometryShaderNames;
   bool samplesCameraDepth = false;
   std::vector<std::string> cameraDepthShaderNames;
   // Conservative stage classification for runtime multiview reuse. Complete

@@ -3023,6 +3023,7 @@ ShaderScan ScanShaders(std::string const& bundlePath) {
       }
       if (!shader.name.empty()) scan.stereoBindingMasks[shader.name] |= bindings;
       size_t realPrograms = 0;
+      bool hasGeometryProgram = false;
       for (auto const& program : decoded.programs) {
         if (!program.raw) realPrograms++;
         if (!program.raw && (program.programType == SerializedFileParse::kGpuProgramDX11HullSM50 ||
@@ -3033,8 +3034,11 @@ ShaderScan ScanShaders(std::string const& bundlePath) {
             program.programType == SerializedFileParse::kGpuProgramDX11GeometrySM50 ||
             program.programType == SerializedFileParse::kGpuProgramDX11HullSM50 ||
             program.programType == SerializedFileParse::kGpuProgramDX11DomainSM50)) needsSeparateEye = true;
+        if (!program.raw && (program.programType == SerializedFileParse::kGpuProgramDX11GeometrySM40 ||
+            program.programType == SerializedFileParse::kGpuProgramDX11GeometrySM50)) hasGeometryProgram = true;
       }
       if (needsSeparateEye) scan.separateEyeShaderNames.push_back(shader.name);
+      if (hasGeometryProgram && !shader.name.empty()) scan.geometryShaderNames.push_back(shader.name);
       if (needsTessellation) scan.tessellationShaderNames.push_back(shader.name.empty() ? "shader@" + std::to_string(shader.pathID) : shader.name);
       if (decoded.ok && realPrograms == 0 && !shader.name.empty()) scan.emptyShaderNames.push_back(shader.name);
       for (auto const& grab : shader.grabTextures)

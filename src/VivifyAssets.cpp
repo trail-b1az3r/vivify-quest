@@ -1113,6 +1113,7 @@ void Runtime::HandleLevelSelected(SongCore::API::LevelSelect::LevelWasSelectedEv
 
   _activeSabers.clear();
   _selectedLevelPath.clear();
+  LoweredGeometry::SelectLevel("");
   _selectedBundlePath.clear();
   _selectedMapHasVivifyRequirement = false;
   CancelPendingDownload();
@@ -1122,6 +1123,7 @@ void Runtime::HandleLevelSelected(SongCore::API::LevelSelect::LevelWasSelectedEv
     return;
   }
   _selectedLevelPath = std::string(event.customBeatmapLevel->customLevelPath);
+  LoweredGeometry::SelectLevel(_selectedLevelPath);
   // Always logged and flushed (0.15.0): returning from a level re-selects it,
   // and a crash on the way back to the menu should show how far that got.
   PaperLogger.info("Vivify level selected: path='{}' isCustom={} hasDetails={}", _selectedLevelPath,
@@ -2702,16 +2704,20 @@ void Runtime::ScanBundleForSceneDepth(std::string const& bundlePath) {
   std::string const levelPath = _selectedLevelPath;
   bool cached = false, cachedGrabs = false;
   std::string cachedTessellation;
+  std::vector<std::string> cachedGeometryShaders;
   {
     std::lock_guard lock(_depthScanMutex);
     cached = _depthScanResults.contains(key);
     cachedGrabs = cached && _grabBundles.contains(key);
     if (auto found = _tessellationBundles.find(key); cached && found != _tessellationBundles.end())
       cachedTessellation = found->second;
+    if (auto found = _geometryBundles.find(key); cached && found != _geometryBundles.end())
+      cachedGeometryShaders = found->second;
     if (!cached && !_depthScansRunning.insert(key).second) return;
   }
   if (cached) {
     // On the main thread, like the scan's own result.
+    LoweredGeometry::NoteGeometryShaders(levelPath, cachedGeometryShaders);
     if (cachedGrabs) BSML::MainThreadScheduler::Schedule([levelPath]() { NoteMapGrabsScreenInMenu(levelPath); });
     if (!cachedTessellation.empty())
       BSML::MainThreadScheduler::Schedule(
@@ -2736,6 +2742,23 @@ void Runtime::ScanBundleForSceneDepth(std::string const& bundlePath) {
         for (auto const& name : scan.loweredGeometryShaderNames) names += (names.empty() ? "" : ", ") + name;
         PaperLogger.info("Vivify lowered geometry: '{}' has wireframe-style geometry stages done in the vertex "
                          "stage: {}", bundlePath, names);
+      }
+      if (!scan.geometryShaderNames.empty()) {
+        auto geometryNames = scan.geometryShaderNames;
+        for (auto const& name : scan.loweredGeometryShaderNames)
+          if (std::find(geometryNames.begin(), geometryNames.end(), name) == geometryNames.end())
+            geometryNames.push_back(name);
+        {
+          std::lock_guard lock(_depthScanMutex);
+          _geometryBundles[key] = geometryNames;
+        }
+        LoweredGeometry::NoteGeometryShaders(levelPath, geometryNames);
+      } else if (!scan.loweredGeometryShaderNames.empty()) {
+        {
+          std::lock_guard lock(_depthScanMutex);
+          _geometryBundles[key] = scan.loweredGeometryShaderNames;
+        }
+        LoweredGeometry::NoteGeometryShaders(levelPath, scan.loweredGeometryShaderNames);
       }
       if (!scan.grabTextureNames.empty()) {
         std::string grabs;

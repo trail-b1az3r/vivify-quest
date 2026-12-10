@@ -15,6 +15,24 @@ namespace Vivify::LoweredGeometry {
 // Shader names a bundle scan found lowered (any thread).
 void NoteShaders(std::vector<std::string> const& names);
 
+// Active map geometry inventory for the low-FPS guard. The background bundle
+// scan may finish after the player has selected another song, so each update
+// is tied to its level path.
+void SelectLevel(std::string const& levelPath);
+void NoteGeometryShaders(std::string const& levelPath, std::vector<std::string> const& names);
+bool HasGeometryShaders();
+
+struct SuspendResult { int matched = 0; int disabled = 0; int remaining = 0; };
+SuspendResult SuspendGeometryRenderers();
+void RestoreSuspendedGeometryRenderers();
+void ReapplySuspensionIfGuarded();
+
+// Called once per gameplay update. A sustained frame time above 1/15 s for a
+// second disables geometry controls, suspends its renderers, then requests a
+// normal pause-menu exit if two disable checks cannot clear them.
+void UpdateLowFpsWatchdog(float deltaSeconds, bool paused, bool playing);
+void ResetLowFpsWatchdog();
+
 // Gives every renderer under root that draws with a lowered shader the
 // per-triangle copy of its mesh (main thread). Cheap when nothing is lowered.
 void Prepare(UnityEngine::GameObject* root);

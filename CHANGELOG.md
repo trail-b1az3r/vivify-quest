@@ -19,6 +19,15 @@ conversion cache version, and cached conversions are redone automatically.
   programs; unsupported geometry programs still use the plain-mesh fallback.
   The setting remains off by default and keeps the existing config key.
 
+### Added
+
+- **Geometry shader low-FPS guard.** While playing a map with geometry
+  programs, a sustained rate below about 15 FPS for one second turns off the
+  geometry settings and disables matching renderers. It retries once; if any
+  remain active, it requests the game's normal pause-menu exit and records the
+  failure in Vivify's logs. If the pause-menu exit cannot complete, it saves
+  the disabled settings and requests an orderly game shutdown as a last resort.
+
 ## [0.16.11] - beta 12
 
 Not tried on a headset. No conversion change.

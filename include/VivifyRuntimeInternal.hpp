@@ -781,6 +781,7 @@ private:
   // Scan keys of bundles with a named GrabPass (0.15.48).
   std::set<std::string> _grabBundles;
   std::unordered_map<std::string, std::string> _tessellationBundles;  // scan key -> tessellating shader names
+  std::unordered_map<std::string, std::vector<std::string>> _geometryBundles;  // scan key -> geometry shader names
   bool _skipMapTrailsLogged = false;
   std::chrono::steady_clock::time_point _lastRecoveryHeartbeat{};
   float _lastSyncSongTime = -1.0f;

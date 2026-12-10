@@ -116,6 +116,7 @@ bool GetBlitScreenTextureFix();
 bool GetPrepareShadersBeforePlaying();
 // Draw geometry-shader effects without their geometry stage (opt-in, 0.14.17).
 bool GetDrawGeometryShaderEffects();
+void DisableGeometryShaderSettingsForWatchdog();
 // Conservative chart proof, shared by every main/helper/donor conversion.
 namespace Vivify { bool MapAllowsImmutableMaterialFeatures(std::string const& sourceBundlePath); }
 // Whether a shader a map's Quest bundle shipped empty is replaced by the PC

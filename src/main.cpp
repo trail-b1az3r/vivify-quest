@@ -2182,6 +2182,31 @@ bool GetDrawGeometryShaderEffects() {
   return gGeometryEffects;
 }
 
+void DisableGeometryShaderSettingsForWatchdog() {
+  try {
+    auto& config = getConfig();
+    auto& doc = config.config;
+    EnsureConfigObject();
+    auto disable = [&](std::string_view key, bool& value) {
+      auto member = doc.FindMember(key.data());
+      if (member == doc.MemberEnd())
+        doc.AddMember(rapidjson::Value(key.data(), doc.GetAllocator()), rapidjson::Value(false), doc.GetAllocator());
+      else
+        member->value.SetBool(false);
+      value = false;
+    };
+    disable(kGeometryEffectsConfigKey, gGeometryEffects);
+    disable(kGeometryBothEyesConfigKey, gGeometryBothEyes);
+    disable(kGeometryEyeCopyConfigKey, gGeometryEyeCopy);
+    config.Write();
+  } catch (std::exception const& ex) {
+    PaperLogger.error("Vivify geometry watchdog: geometry settings were disabled in memory, but saving them failed: {}",
+                      ex.what());
+  } catch (...) {
+    PaperLogger.error("Vivify geometry watchdog: geometry settings were disabled in memory, but saving them failed");
+  }
+}
+
 bool GetUsePcShadersForEmptyShaders() {
   return gPcShadersForEmpty;
 }

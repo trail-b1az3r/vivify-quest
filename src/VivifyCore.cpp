@@ -2,6 +2,7 @@
 #include "VivifySeparateEye.hpp"
 #include "VivifyThermal.hpp"
 #include "VivifyRecovery.hpp"
+#include "VivifyLoweredGeometry.hpp"
 #include "VivifyLogUpload.hpp"
 #include "GlobalNamespace/StandardLevelDetailView.hpp"
 #include "HMUI/HoverHint.hpp"
@@ -200,6 +201,8 @@ void Runtime::Update() {
       _lastGameplayFrame = {};
       return;
     }
+    LoweredGeometry::UpdateLowFpsWatchdog(UnityEngine::Time::get_unscaledDeltaTime(), _pauseMenuActive,
+                                           _currentBeatmapData != nullptr);
     // Only while a screen effect is on: lowering effect resolution cannot
     // help a slow scene that has none (Heartbeat stepped down to 40% with no
     // effect running, 0.15.9).
@@ -659,7 +662,13 @@ void Runtime::RefreshIsolationSettings() {
 }
 
 void Runtime::ResetRuntime(std::string_view reason) {
+  bool const restartingSameLevel = reason == "song restarted";
+  if (!restartingSameLevel) {
+    LoweredGeometry::RestoreSuspendedGeometryRenderers();
+    LoweredGeometry::ResetLowFpsWatchdog();
+  }
   SeparateEye::Reset();
+  if (restartingSameLevel) LoweredGeometry::ReapplySuspensionIfGuarded();
   // Breadcrumbs through a level's teardown, each flushed to disk (0.15.0):
   // "the game crashes after a Vivify level" came with no log, and a native
   // crash here loses whatever was still buffered. The last "level end:" line
