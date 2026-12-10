@@ -18,6 +18,7 @@
 #include <unordered_set>
 
 #include "VivifyRuntimeInternal.hpp"
+#include "VivifySeparateEye.hpp"
 #include "UnityEngine/Bounds.hpp"
 #include "UnityEngine/Application.hpp"
 #include "UnityEngine/Color32.hpp"
@@ -318,6 +319,17 @@ bool HasGeometryShaders() {
 
 SuspendResult SuspendGeometryRenderers() {
   SuspendResult result;
+  // SeparateEye swaps the live renderer materials to per-eye donor shaders.
+  // Their names no longer match the source bundle inventory below, so use its
+  // source-material-aware suspension path before checking live renderers.
+  try {
+    for (auto const& shader : SeparateEye::SuspendStalledGeometryEffects())
+      PaperLogger.warn("Vivify geometry watchdog: suspended separate-eye geometry shader '{}'", shader);
+  } catch (std::exception const& ex) {
+    PaperLogger.warn("Vivify geometry watchdog: separate-eye geometry suspension failed: {}", ex.what());
+  } catch (...) {
+    PaperLogger.warn("Vivify geometry watchdog: separate-eye geometry suspension failed");
+  }
   auto const names = GeometryNamesSnapshot();
   if (names.empty()) return result;
   auto renderers = UnityEngine::Object::FindObjectsOfType<UnityEngine::Renderer*>();

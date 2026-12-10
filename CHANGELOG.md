@@ -23,7 +23,9 @@ conversion cache version, and cached conversions are redone automatically.
 
 - **Geometry shader low-FPS guard.** While playing a map with geometry
   programs, a sustained rate below about 15 FPS for one second turns off the
-  geometry settings and disables matching renderers. It retries once; if any
+  geometry settings and disables matching renderers, including source geometry
+  renderers whose live materials were replaced by Separate-Eye donor shaders.
+  It retries once; if any
   remain active, it requests the game's normal pause-menu exit and records the
   failure in Vivify's logs. If the pause-menu exit cannot complete, it saves
   the disabled settings and requests an orderly game shutdown as a last resort.
