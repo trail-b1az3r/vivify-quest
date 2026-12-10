@@ -17,7 +17,8 @@ conversion cache version, and cached conversions are redone automatically.
   existing forced geometry-stage fallback. The CPU mesh patch and vertex-stage
   lowering support triangle-in, exactly-three-vertex wireframe-style geometry
   programs; unsupported geometry programs still use the plain-mesh fallback.
-  The setting remains off by default and keeps the existing config key.
+  The setting now defaults on, and uses a new config key so existing installs
+  receive the updated default. The low-FPS watchdog can still disable it.
 
 ### Added
 

@@ -122,12 +122,7 @@ constexpr std::string_view kFlatScreenGuardConfigKey = "flatScreenGuard";
 // as on, and it may be what froze converted maps in the menu.
 constexpr std::string_view kPrepareShadersConfigKey = "prepareShadersInMenu";
 constexpr std::string_view kGeometryEffectsConfigKey = "drawGeometryShaderEffects";
-// Geometry-shader effects drawn without their geometry stage, so they show in
-// both eyes (flat) and not in the left eye only (0.15.9).
-// Renamed in 0.15.11 so it starts off for everyone: with the stage dropped,
-// effects whose shapes the geometry stage makes (grass blades from points)
-// drew nothing. Geometry stages now route their eyes themselves.
-constexpr std::string_view kGeometryBothEyesConfigKey = "geometryEffectsFlatV2";
+constexpr std::string_view kGeometryBothEyesConfigKey = "geometryCpuPatchV3";
 // Geometry-shader effects drawn a second time for the right eye (0.15.12).
 constexpr std::string_view kGeometryEyeCopyConfigKey = "geometryRightEyeCopy";
 constexpr std::string_view kPcShadersForEmptyConfigKey = "pcShadersForEmptyQuestShaders";
@@ -282,7 +277,7 @@ bool gReplayRenderMode = true;
 bool gBlitFix = false;
 bool gPrepareShaders = true;
 bool gGeometryEffects = false;
-bool gGeometryBothEyes = false;
+bool gGeometryBothEyes = true;
 bool gGeometryEyeCopy = true;
 bool gPcShadersForEmpty = true;
 // Which shader to use as the stand-in, by name, overriding the automatic pick.
@@ -2415,7 +2410,7 @@ void EnsureConfigDefaults() {
   needsWrite |= EnsureBoolConfigValue(kBlitFixConfigKey, false, gBlitFix);
   needsWrite |= EnsureBoolConfigValue(kPrepareShadersConfigKey, false, gPrepareShaders);
   needsWrite |= EnsureBoolConfigValue(kGeometryEffectsConfigKey, false, gGeometryEffects);
-  needsWrite |= EnsureBoolConfigValue(kGeometryBothEyesConfigKey, false, gGeometryBothEyes);
+  needsWrite |= EnsureBoolConfigValue(kGeometryBothEyesConfigKey, true, gGeometryBothEyes);
   needsWrite |= EnsureBoolConfigValue(kGeometryEyeCopyConfigKey, true, gGeometryEyeCopy);
   needsWrite |= EnsureBoolConfigValue(kPcShadersForEmptyConfigKey, true, gPcShadersForEmpty);
   needsWrite |= EnsureStringConfigValue(kStandInShaderNameConfigKey, std::string(),
