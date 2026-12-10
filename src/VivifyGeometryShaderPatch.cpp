@@ -81,7 +81,7 @@ bool UsesLoweredShader(UnityEngine::Renderer* renderer) {
 
 bool UsesAnyGeometryShader(UnityEngine::Renderer* renderer, std::unordered_set<std::string> const& names) {
   if (!renderer || !renderer->get_enabled()) return false;
-  auto* gameObject = renderer->get_gameObject();
+  auto* gameObject = renderer->get_gameObject().unsafePtr();
   if (!IsManagedAlive(gameObject) || !gameObject->get_activeInHierarchy()) return false;
   auto materials = renderer->get_sharedMaterials();
   for (int i = 0; materials && i < materials.size(); ++i) {
