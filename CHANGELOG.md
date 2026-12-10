@@ -30,6 +30,11 @@ conversion cache version, and cached conversions are redone automatically.
   failure in Vivify's logs. If the pause-menu exit cannot complete, it saves
   the disabled settings and requests an orderly game shutdown as a last resort.
 
+### Fixed
+
+- Fixed a Quest Android compile error in the geometry watchdog's renderer
+  activity check by using Unity's `GameObject` wrapper correctly.
+
 ## [0.16.11] - beta 12
 
 Not tried on a headset. No conversion change.
