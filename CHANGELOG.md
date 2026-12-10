@@ -21,6 +21,12 @@ conversion cache version, and cached conversions are redone automatically.
 
 ### Added
 
+- **Vivify tab in the level setup** (beside the modifiers, Solo, full build):
+  the selected map's own Effect Resolution %, Foveated Rendering, Auto Effect
+  Resolution and Offscreen Culling, the rows from "Map Settings..." that trade
+  looks for frame time. Same per-map storage as that window, so a heavy map
+  can be eased off for itself where it is picked. It follows the song
+  selection while open; on a map without Vivify its controls are greyed out.
 - **Geometry shader low-FPS guard.** While playing a map with geometry
   programs, a sustained rate below about 15 FPS for one second turns off the
   geometry settings and disables matching renderers, including source geometry
