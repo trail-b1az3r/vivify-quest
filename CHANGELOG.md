@@ -18,6 +18,15 @@ conversion cache version, and cached conversions are redone automatically.
   lowering support triangle-in, exactly-three-vertex wireframe-style geometry
   programs; unsupported geometry programs still use the plain-mesh fallback.
   The setting remains off by default and keeps the existing config key.
+- **Prepare Shaders Before Playing** also prepares native Android bundles,
+  not only converted ones. A map that spawns its scenes mid-song made the
+  driver compile each new prefab's programs on its first frame. On a Quest 3S
+  (0.16.11, 1.40.8), 43a1f "you" had 7 mid-song stalls of 8 or more dropped
+  frames in a row without it and 4 with it; the ones at the first scene
+  changes (26-48 s) are gone. The stalls at 87 and 99 s remain: the materials
+  spawned there (BlackHole, GlassNote) have GrabPass passes, which SetPass
+  does not bind. Preparing the map's 50 materials takes 0.3 s in the menu.
+  The crash guard still arms only for converted bundles.
 
 ### Added
 
