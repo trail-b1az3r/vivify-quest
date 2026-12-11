@@ -22,6 +22,12 @@ conversion cache version, and cached conversions are redone automatically.
 
 ### Added
 
+- **Automatic per-eye geometry fallback for Android bundles.** The shader scan
+  now detects geometry stages from Unity's per-pass stage metadata, including
+  Android GLSL programs, and prepares Separate-Eye donors from the map's PC
+  shader bundle without requiring a manually converted map. Maps with no PC
+  donor still use their existing Android bundle fallback.
+
 - **Geometry shader low-FPS guard.** While playing a map with geometry
   programs, a sustained rate below about 15 FPS for one second turns off the
   geometry settings and disables matching renderers, including source geometry

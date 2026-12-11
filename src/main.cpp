@@ -149,6 +149,7 @@ constexpr std::string_view kNoteDrawDistanceConfigKey = "noteDrawDistance";
 bool gMultipassRenderingEnabled = true;
 bool gExperimentalSeparateEye = false;
 constexpr std::string_view kExperimentalSeparateEyeKey = "experimentalSeparateEyeRenderer";
+std::string gGeometrySeparateEyeLevel;
 bool gUniformTriangleTessellation = false;
 constexpr std::string_view kUniformTriangleTessellationKey = "uniformTriangleTessellation";
 // Maps whose shaders tessellate (Lifelike's Bytesized/Grass) get the
@@ -1846,7 +1847,15 @@ bool NoteMapNeedsTessellation(std::string const& levelPath, std::string const& s
 bool GetExperimentalSeparateEye() {
   if (kLiteBuild) return false;
   if (auto const value = MapOverride(kExperimentalSeparateEyeKey)) return *value;
-  return GlobalSeparateEye() || AutoTessellation();
+  return GlobalSeparateEye() || AutoTessellation() ||
+         (!gGeometrySeparateEyeLevel.empty() && gGeometrySeparateEyeLevel == Runtime::Instance().SelectedLevelPath());
+}
+bool NoteMapNeedsGeometrySeparateEye(std::string const& levelPath) {
+  if (levelPath.empty()) return false;
+  if (auto const value = MapOverride(kExperimentalSeparateEyeKey); value && !*value) return false;
+  if (gGeometrySeparateEyeLevel == levelPath) return false;
+  gGeometrySeparateEyeLevel = levelPath;
+  return true;
 }
 bool GetSeparateEyeKeepSceneDepth() {
   return !kLiteBuild && MapBool(kSeparateEyeKeepSceneDepthConfigKey, gSeparateEyeKeepSceneDepth);

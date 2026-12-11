@@ -26,6 +26,9 @@ inline constexpr bool kLiteBuild = false;
 Configuration &getConfig();
 bool GetMultipassRenderingEnabled();
 bool GetExperimentalSeparateEye();
+// Enables the separate-eye geometry fallback automatically for the selected
+// map when its Android bundle contains geometry programs and a PC donor exists.
+bool NoteMapNeedsGeometrySeparateEye(std::string const& levelPath);
 // The selected map's shaders read a named screen grab (bundle scan).
 void NoteMapGrabsScreen(std::string const& levelPath);
 bool SelectedMapGrabsScreen();

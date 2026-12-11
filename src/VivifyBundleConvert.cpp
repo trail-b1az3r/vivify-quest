@@ -2942,6 +2942,7 @@ ShaderScan ScanShaders(std::string const& bundlePath) {
     for (auto const& shader : file.shaders) {
       bool needsSeparateEye = false;
       bool needsTessellation = false;
+      bool hasGeometryStageReference = false;
       if (shader.parsedFormRead) {
         ++shadersWithStageInfo;
         needsSeparateEye = std::any_of(shader.programRefs.begin(), shader.programRefs.end(), [](auto const& ref) {
@@ -2950,6 +2951,9 @@ ShaderScan ScanShaders(std::string const& bundlePath) {
             });
         needsTessellation = std::any_of(shader.programRefs.begin(), shader.programRefs.end(), [](auto const& ref) {
           return ref.stage == SerializedFileParse::kProgramStageHull || ref.stage == SerializedFileParse::kProgramStageDomain;
+        });
+        hasGeometryStageReference = std::any_of(shader.programRefs.begin(), shader.programRefs.end(), [](auto const& ref) {
+          return ref.stage == SerializedFileParse::kProgramStageGeometry;
         });
       }
       if (!shader.name.empty()) scan.shaderNames.push_back(shader.name);
@@ -3023,7 +3027,7 @@ ShaderScan ScanShaders(std::string const& bundlePath) {
       }
       if (!shader.name.empty()) scan.stereoBindingMasks[shader.name] |= bindings;
       size_t realPrograms = 0;
-      bool hasGeometryProgram = false;
+      bool hasGeometryProgram = hasGeometryStageReference;
       for (auto const& program : decoded.programs) {
         if (!program.raw) realPrograms++;
         if (!program.raw && (program.programType == SerializedFileParse::kGpuProgramDX11HullSM50 ||

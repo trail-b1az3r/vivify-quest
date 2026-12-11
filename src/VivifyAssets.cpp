@@ -2695,6 +2695,26 @@ void NoteMapNeedsTessellationInMenu(std::string const& levelPath, std::string co
     ReselectSelectedMap();
   }
 }
+
+void NoteMapNeedsGeometrySeparateEyeInMenu(std::string const& levelPath) {
+  if (Runtime::Instance().SelectedLevelPath() != levelPath) return;
+  std::string const pcBundle = ResolvePcBundlePath(levelPath);
+  if (pcBundle.empty()) {
+    PaperLogger.warn("Vivify: the Android bundle contains geometry shaders, but no PC shader donor is available; "
+                     "automatic per-eye geometry rendering is unavailable for '{}'", levelPath);
+    return;
+  }
+  if (!NoteMapNeedsGeometrySeparateEye(levelPath)) return;
+  std::string const androidBundle = ResolveBundlePath(levelPath);
+  if (!androidBundle.empty() && std::filesystem::path(androidBundle) == std::filesystem::path(pcBundle)) {
+    PaperLogger.warn("Vivify: the Android bundle contains geometry shaders, but this map has no separate PC "
+                     "shader donor; automatic per-eye geometry rendering is unavailable for '{}'", levelPath);
+    return;
+  }
+  PaperLogger.info("Vivify: geometry shaders found in the Android bundle; preparing automatic left/right-eye "
+                   "shader donors from '{}'", pcBundle);
+  Runtime::Instance().PrepareBlitCompanion(levelPath, pcBundle);
+}
 }
 
 void Runtime::ScanBundleForSceneDepth(std::string const& bundlePath) {
@@ -2722,6 +2742,8 @@ void Runtime::ScanBundleForSceneDepth(std::string const& bundlePath) {
     if (!cachedTessellation.empty())
       BSML::MainThreadScheduler::Schedule(
           [levelPath, cachedTessellation]() { NoteMapNeedsTessellationInMenu(levelPath, cachedTessellation); });
+    if (!cachedGeometryShaders.empty())
+      BSML::MainThreadScheduler::Schedule([levelPath]() { NoteMapNeedsGeometrySeparateEyeInMenu(levelPath); });
     return;
   }
   std::thread([this, bundlePath, key, levelPath]() {
@@ -2753,6 +2775,7 @@ void Runtime::ScanBundleForSceneDepth(std::string const& bundlePath) {
           _geometryBundles[key] = geometryNames;
         }
         LoweredGeometry::NoteGeometryShaders(levelPath, geometryNames);
+        BSML::MainThreadScheduler::Schedule([levelPath]() { NoteMapNeedsGeometrySeparateEyeInMenu(levelPath); });
       } else if (!scan.loweredGeometryShaderNames.empty()) {
         {
           std::lock_guard lock(_depthScanMutex);
