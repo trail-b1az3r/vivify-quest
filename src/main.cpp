@@ -1962,7 +1962,7 @@ bool GetExperimentalSeparateEye() {
   if (kLiteBuild) return false;
   if (auto const value = MapOverride(kExperimentalSeparateEyeKey)) return *value;
   return GlobalSeparateEye() || AutoTessellation() ||
-         (!gGeometrySeparateEyeLevel.empty() && gGeometrySeparateEyeLevel == Runtime::Instance().SelectedLevelPath());
+         (!gGeometrySeparateEyeLevel.empty() && gGeometrySeparateEyeLevel == Vivify::Runtime::Instance().SelectedLevelPath());
 }
 bool NoteMapNeedsGeometrySeparateEye(std::string const& levelPath) {
   if (levelPath.empty()) return false;
