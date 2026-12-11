@@ -6,6 +6,8 @@
 #include "VivifyLogUpload.hpp"
 #include "VivifyReplayRecorder.hpp"
 #include "bsml/shared/BSML.hpp"
+#include "bsml/shared/BSML/MainThreadScheduler.hpp"
+#include "songcore/shared/SongCore.hpp"
 #include "bsml/shared/BSML/Components/ModalView.hpp"
 #include "bsml/shared/BSML/Components/Settings/ToggleSetting.hpp"
 #include "bsml/shared/BSML/Components/Settings/IncrementSetting.hpp"
@@ -1161,6 +1163,117 @@ void RefreshThisMapRow() {
     }
     BSML::Lite::SetButtonText(gThisMapButton.ptr(), StringW(text));
   }
+}
+
+// The level-setup tab (beside the modifiers): this map's performance rows from
+// "Map Settings...", where the map is picked, so a heavy map can be eased off
+// for itself without a trip to the mod settings. Same per-map storage and the
+// same rows as that window; only these four, the ones that trade looks for
+// frame time.
+constexpr std::string_view kTabBoolKeys[] = {kAutoEffectResolutionConfigKey, kOffscreenCullingConfigKey};
+constexpr std::string_view kTabIntKeys[] = {kEffectResolutionConfigKey, kFoveationConfigKey};
+SafePtrUnity<HMUI::CurvedTextMeshPro> gTabMapText;
+std::vector<std::pair<size_t, SafePtrUnity<UnityEngine::UI::Button>>> gTabBoolButtons;
+std::vector<std::pair<size_t, SafePtrUnity<BSML::IncrementSetting>>> gTabIntSettings;
+
+template <typename Row, size_t N>
+std::optional<size_t> MapRowIndex(Row const (&rows)[N], std::string_view key) {
+  for (size_t i = 0; i < N; i++) {
+    if (rows[i].key == key) return i;
+  }
+  return std::nullopt;
+}
+
+void RefreshLevelSetupTab() {
+  std::string const path = Vivify::SelectedVivifyMapPath();
+  if (gTabMapText) {
+    std::string name = path;
+    while (!name.empty() && (name.back() == '/' || name.back() == '\\')) name.pop_back();
+    name = std::filesystem::path(name).filename().string();
+    gTabMapText->set_text(StringW(path.empty() ? "<size=80%>Not a Vivify map</size>"
+                                               : "<size=80%>For this map: " + name + "</size>"));
+  }
+  for (auto& [index, button] : gTabBoolButtons) {
+    if (button) BSML::Lite::SetButtonText(button.ptr(), StringW(MapSettingButtonText(kMapSettingRows[index], path)));
+    if (button) button->set_interactable(!path.empty());
+  }
+  for (auto& [index, setting] : gTabIntSettings) {
+    if (!setting) continue;
+    setting->currentValue = MapIntRowValue(kMapIntRows[index], path);
+    setting->UpdateState();
+    setting->set_interactable(!path.empty());
+  }
+}
+
+void RegisterLevelSetupTab() {
+  if constexpr (kLiteBuild) return;
+  BSML::Register::RegisterGameplaySetupTab(
+      "Vivify",
+      [](UnityEngine::GameObject* host, bool firstActivation) {
+        try {
+          if (!firstActivation || host == nullptr) {
+            RefreshLevelSetupTab();
+            return;
+          }
+          auto* layout = BSML::Lite::CreateVerticalLayoutGroup(host->get_transform());
+          if (layout == nullptr) return;
+          UnityEngine::Transform* const parent = layout->get_transform().unsafePtr();
+          gTabMapText = BSML::Lite::CreateText(parent, u"");
+          gTabBoolButtons.clear();
+          gTabIntSettings.clear();
+          for (auto key : kTabIntKeys) {
+            auto const index = MapRowIndex(kMapIntRows, key);
+            if (!index.has_value()) continue;
+            size_t const i = *index;
+            auto const& row = kMapIntRows[i];
+            auto* created = BSML::Lite::CreateIncrementSetting(
+                parent, StringW(std::string(row.label)), 0, static_cast<float>(row.step),
+                MapIntRowValue(row, Vivify::SelectedVivifyMapPath()), true, true,
+                static_cast<float>(row.min - row.step), static_cast<float>(row.max), [i](float value) {
+                  std::string const path = Vivify::SelectedVivifyMapPath();
+                  if (path.empty()) return;
+                  auto const& row = kMapIntRows[i];
+                  int const v = static_cast<int>(value + (value < 0 ? -0.5f : 0.5f));
+                  SetMapIntSetting(path, row.key,
+                                   v < row.min ? std::nullopt : std::optional<int>(std::clamp(v, row.min, row.max)));
+                });
+            if (created == nullptr) continue;
+            created->formatter = [i](float value) { return StringW(MapIntRowText(kMapIntRows[i], value)); };
+            created->UpdateState();
+            BSML::Lite::AddHoverHint(created->get_gameObject().unsafePtr(),
+                                     StringW("This map only: the lowest step is default, which follows the "
+                                             "Performance setting"));
+            gTabIntSettings.emplace_back(i, created);
+          }
+          for (auto key : kTabBoolKeys) {
+            auto const index = MapRowIndex(kMapSettingRows, key);
+            if (!index.has_value()) continue;
+            size_t const i = *index;
+            auto* created = BSML::Lite::CreateUIButton(parent, StringW(std::string(kMapSettingRows[i].label)), [i]() {
+              CycleMapSetting(i);
+              RefreshLevelSetupTab();
+              RefreshThisMapRow();
+            });
+            if (created == nullptr) continue;
+            BSML::Lite::AddHoverHint(created->get_gameObject().unsafePtr(),
+                                     StringW("This map only: default follows the main setting, then on, then off."));
+            gTabBoolButtons.emplace_back(i, created);
+          }
+          RefreshLevelSetupTab();
+        } catch (std::exception const& ex) {
+          PaperLogger.error("Vivify level-setup tab failed: {}", ex.what());
+        } catch (...) {
+          PaperLogger.error("Vivify level-setup tab failed: non-std exception");
+        }
+      },
+      BSML::MenuType::Solo);
+  // Picking another song while the tab is open: shown once Vivify has taken
+  // the selection (its own handler runs first, being registered first; the
+  // next frame makes that certain).
+  SongCore::API::LevelSelect::GetLevelWasSelectedEvent() +=
+      [](SongCore::API::LevelSelect::LevelWasSelectedEventArgs const&) {
+        BSML::MainThreadScheduler::ScheduleNextFrame([]() { RefreshLevelSetupTab(); });
+      };
 }
 
 void RegisterModSettings() {
@@ -2530,6 +2643,8 @@ MOD_EXTERN_FUNC void late_load() noexcept {
     custom_types::Register::AutoRegister();
     RegisterModSettings();
     Vivify::LateLoad();
+    // After LateLoad, so Vivify's level-selected handler runs before the tab's.
+    RegisterLevelSetupTab();
     // Full build only; whether a level is recorded is decided at its start.
     if constexpr (!kLiteBuild) Vivify::ReplayRecorder::InstallHooks();
   } catch (std::exception const& ex) {

@@ -17,8 +17,17 @@ conversion cache version, and cached conversions are redone automatically.
   existing forced geometry-stage fallback. The CPU mesh patch and vertex-stage
   lowering support triangle-in, exactly-three-vertex wireframe-style geometry
   programs; unsupported geometry programs still use the plain-mesh fallback.
-  The setting now defaults on, and uses a new config key so existing installs
-  receive the updated default. The low-FPS watchdog can still disable it.
+  The setting now defaults on and uses a new config key so existing installs
+  receive that default. The low-FPS watchdog can still disable it.
+- **Prepare Shaders Before Playing** also prepares native Android bundles,
+  not only converted ones. A map that spawns its scenes mid-song made the
+  driver compile each new prefab's programs on its first frame. On a Quest 3S
+  (0.16.11, 1.40.8), 43a1f "you" had 7 mid-song stalls of 8 or more dropped
+  frames in a row without it and 4 with it; the ones at the first scene
+  changes (26-48 s) are gone. The stalls at 87 and 99 s remain: the materials
+  spawned there (BlackHole, GlassNote) have GrabPass passes, which SetPass
+  does not bind. Preparing the map's 50 materials takes 0.3 s in the menu.
+  The crash guard still arms only for converted bundles.
 
 ### Added
 
@@ -28,6 +37,12 @@ conversion cache version, and cached conversions are redone automatically.
   shader bundle without requiring a manually converted map. Maps with no PC
   donor still use their existing Android bundle fallback.
 
+- **Vivify tab in the level setup** (beside the modifiers, Solo, full build):
+  the selected map's own Effect Resolution %, Foveated Rendering, Auto Effect
+  Resolution and Offscreen Culling, the rows from "Map Settings..." that trade
+  looks for frame time. Same per-map storage as that window, so a heavy map
+  can be eased off for itself where it is picked. It follows the song
+  selection while open; on a map without Vivify its controls are greyed out.
 - **Geometry shader low-FPS guard.** While playing a map with geometry
   programs, a sustained rate below about 15 FPS for one second turns off the
   geometry settings and disables matching renderers, including source geometry
