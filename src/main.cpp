@@ -21,6 +21,7 @@
 #include <cstring>
 #include <cstdlib>
 #include "VivifyRuntime.hpp"
+#include "VivifyRuntimeInternal.hpp"
 #include "VivifyReport.hpp"
 #include "VivifyRecovery.hpp"
 #include <string>
