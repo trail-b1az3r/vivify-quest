@@ -2832,7 +2832,11 @@ void Runtime::StartShaderWarmup(std::string const& bundlePath) {
   _warmupPassAttempts = _warmupPassFailures = 0;
   _warmupUnboundPasses.clear();
   if (!GetPrepareShadersBeforePlaying()) return;
-  if (bundlePath.rfind(ConvertedBundleCacheDir(), 0) != 0) return;  // only bundles this mod translated
+  // Native Android bundles are prepared too. Their programs are not
+  // translated, but the driver still compiles each one the first time a
+  // prefab draws it, and on a map that spawns its scenes mid-song that is a
+  // stall at the scene change (43a1f "you", Quest 3S). The load guard only
+  // arms for converted bundles, so this changes nothing there.
   std::set<UnityEngine::Material*> seen;
   auto add = [&](UnityEngine::Material* material) {
     if (IsAlive(material) && seen.insert(material).second) _warmupQueue.push_back(material);
