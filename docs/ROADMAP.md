@@ -1,24 +1,37 @@
-
-
 # DONE:
-###  bug fixes (0.15.8 full)/0.15.17:
+
+### Bug Fixes (0.15.8 full)/0.15.17:
 
 - heart beat
 - fall away
 - most of aether
 - get your wish
 - fix zfighting
-### 2: new 
+
+### Features:
+
 - tool tips
+- updater
 
-- updater (will be fixed as well)
-
+---
 
 # TODO:
-### 0.15.x to 0.16.x
-- 42 flux ABANDONED (unless braxed wants to fix it lol)
+
+### Bug Fixes 0.15.x to 0.16.x:
+
 - fix through the screen
-- rendering 
+- rendering issues
+- broken glass effect in Aether
+- Grass tesselation in lifelike
 
+---
 
-1.0.0 (when official release is made I'll add some of its major fixes)
+# ABANDONED:
+
+- 42Flux (unless braxed wants to fix it lol)
+
+---
+
+### Ignore
+
+- 1.0.0 (when official release is made I'll add some of its major fixes)
