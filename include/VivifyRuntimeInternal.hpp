@@ -87,6 +87,9 @@ class Runtime {
 public:
   // Runs bundle selection again for the selected map (its Windows-bundle
   // choice changed in the menu). Not during a level.
+
+  void PrepareBlitCompanion(std::string const& levelPath, std::string const& pcBundlePath);
+
   void ReselectCurrentLevel();
   std::string const& SelectedLevelPath() const { return _selectedLevelPath; }
   bool SelectedMapHasVivify() const { return _selectedMapHasVivifyRequirement; }
@@ -265,7 +268,6 @@ private:
   // Blit companion (0.14.10): the single-view build of a converted map's
   // shaders, for blits into single-screen textures, which the multiview
   // programs of the main conversion cannot draw into.
-  void PrepareBlitCompanion(std::string const& levelPath, std::string const& pcBundlePath);
   void LoadBlitCompanion(std::string const& levelPath, std::string const& companionPath, bool wantsPrefabs,
                          uint64_t generation);
   void ClearBlitCompanion(bool resetSeparateEye = true);
