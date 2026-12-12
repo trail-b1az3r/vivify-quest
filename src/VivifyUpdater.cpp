@@ -1,4 +1,5 @@
 // Settings > Update Vivify, Install Nightly / Dev Build / Version (0.15.12).
+// The 1.40.8 full build installs Replay4Vivify from the same build too.
 //
 // A QMOD is a zip holding the mod's library and its mod.json. Installing one
 // here means: download it, check that every mod it depends on is installed at
@@ -152,14 +153,22 @@ bool IsThisBuildsQmod(std::string_view name) {
   return kGameTag.empty() ? !tagged : name.find(kGameTag) != std::string_view::npos;
 }
 
-// The asset of a release that matches this build: the same game version, and
-// the Lite QMOD for the Lite build, the full one otherwise.
-std::string PickAsset(rapidjson::Value const& release) {
+// Replay4Vivify is installed with Vivify: it plays back the replays Vivify
+// records. It is built for 1.40.8 only, and the Lite build records none.
+constexpr char const* kReplayModId = "replay4vivify";
+constexpr bool kWithReplay = kGameTag.empty() && !kLiteBuild;
+bool IsReplayQmod(std::string_view name) {
+  return name.starts_with("Replay4Vivify") && name.ends_with(".qmod");
+}
+
+// The asset of a release that a QMOD name test accepts: for Vivify, the same
+// game version, and the Lite QMOD for the Lite build, the full one otherwise.
+std::string PickAsset(rapidjson::Value const& release, bool (*accepts)(std::string_view)) {
   if (!release.HasMember("assets") || !release["assets"].IsArray()) return {};
   for (auto const& asset : release["assets"].GetArray()) {
     auto name = ReadStringView(asset, "name");
     auto url = ReadStringView(asset, "browser_download_url");
-    if (name && url && IsThisBuildsQmod(*name)) return std::string(*url);
+    if (name && url && accepts(*name)) return std::string(*url);
   }
   return {};
 }
@@ -176,25 +185,34 @@ std::optional<rapidjson::Document> GetReleases(std::string& error) {
   return doc;
 }
 
-// The QMOD to download for a channel, and the name to report.
-bool Resolve(Channel channel, std::string const& tag, std::string& url, std::string& label, std::string& error) {
+// The QMOD to download for a channel, and the name to report. replayUrl is
+// Replay4Vivify's download from the same build or release, or empty when it
+// has none (releases before it, or a build it is not made for).
+bool Resolve(Channel channel, std::string const& tag, std::string& url, std::string& replayUrl, std::string& label,
+             std::string& error) {
+  replayUrl.clear();
   if (channel == Channel::Dev) {
     // nightly.link serves the newest successful build.yml artifact of main
     // without a GitHub login; its page links the artifact by name.
     auto page = GetText(std::string("https://nightly.link/") + kRepo + "/workflows/build/main", error);
     if (!page) return false;
     // One artifact per game version: "Vivify-v<version>.zip" (1.40.8) and
-    // "Vivify-v<version>-bs1.45.3.zip".
+    // "Vivify-v<version>-bs1.45.3.zip". The run also uploads other
+    // artifacts ("Replay4Vivify.zip"), which nightly.link lists first and
+    // which carry no game tag: only "Vivify-v" artifacts hold Vivify's QMODs,
+    // or the 1.40.8 build downloads Replay4Vivify and finds no matching QMOD.
     std::regex const link("https://nightly\\.link/[^\"' <>]+?\\.zip");
     url.clear();
     for (std::sregex_iterator it(page->begin(), page->end(), link), end; it != end; ++it) {
       std::string const found = it->str();
       std::string_view const file = std::string_view(found).substr(found.rfind('/') + 1);
-      bool const tagged = file.find("-bs") != std::string_view::npos;
-      if (kGameTag.empty() ? !tagged : file.find(kGameTag) != std::string_view::npos) {
-        url = found;
-        break;
+      if (file.starts_with("Replay4Vivify")) {
+        if (kWithReplay && replayUrl.empty()) replayUrl = found;
+        continue;
       }
+      if (!file.starts_with("Vivify-v") || !url.empty()) continue;
+      bool const tagged = file.find("-bs") != std::string_view::npos;
+      if (kGameTag.empty() ? !tagged : file.find(kGameTag) != std::string_view::npos) url = found;
     }
     if (url.empty()) {
       error = "no build of main is available for this game version";
@@ -215,7 +233,8 @@ bool Resolve(Channel channel, std::string const& tag, std::string& url, std::str
     if (channel == Channel::Stable) wanted = !prerelease && *releaseTag != "nightly";
     if (channel == Channel::Version) wanted = *releaseTag == tag;
     if (!wanted) continue;
-    url = PickAsset(release);
+    url = PickAsset(release, IsThisBuildsQmod);
+    if (kWithReplay) replayUrl = PickAsset(release, IsReplayQmod);
     auto name = ReadStringView(release, "name");
     label = name ? std::string(*name) : std::string(*releaseTag);
     if (url.empty()) {
@@ -229,7 +248,7 @@ bool Resolve(Channel channel, std::string const& tag, std::string& url, std::str
   return false;
 }
 
-bool InstallQmod(std::vector<uint8_t> const& qmod, std::string& version, std::string& error) {
+bool InstallQmod(std::vector<uint8_t> const& qmod, char const* modId, std::string& version, std::string& error) {
   std::error_code ec;
   std::filesystem::path const staging(kStagingDir);
   std::filesystem::remove_all(staging, ec);
@@ -245,8 +264,8 @@ bool InstallQmod(std::vector<uint8_t> const& qmod, std::string& version, std::st
     error = "the QMOD has no readable mod.json";
     return false;
   }
-  if (ReadStringView(mod, "id").value_or("") != kModId) {
-    error = "the download is not a Vivify QMOD";
+  if (ReadStringView(mod, "id").value_or("") != modId) {
+    error = std::string("the download is not a ") + modId + " QMOD";
     return false;
   }
   version = std::string(ReadStringView(mod, "version").value_or("?"));
@@ -307,8 +326,8 @@ bool InstallQmod(std::vector<uint8_t> const& qmod, std::string& version, std::st
   // The running copy's name, for the log: a build that renamed its library
   // would otherwise leave the old one behind to load as well.
   Dl_info info{};
-  if (dladdr(reinterpret_cast<void*>(&InstallQmod), &info) != 0 && info.dli_fname != nullptr &&
-      std::filesystem::path(info.dli_fname).filename() != target.filename()) {
+  if (std::string_view(modId) == kModId && dladdr(reinterpret_cast<void*>(&InstallQmod), &info) != 0 &&
+      info.dli_fname != nullptr && std::filesystem::path(info.dli_fname).filename() != target.filename()) {
     PaperLogger.warn("Vivify updater: the running library is {}, the new one is {}", info.dli_fname,
                      target.filename().string());
   }
@@ -331,7 +350,8 @@ bool InstallQmod(std::vector<uint8_t> const& qmod, std::string& version, std::st
 }
 
 // A build.yml artifact zip holds the QMODs themselves.
-std::optional<std::vector<uint8_t>> QmodFromArtifact(std::vector<uint8_t> const& zip, std::string& error) {
+std::optional<std::vector<uint8_t>> QmodFromArtifact(std::vector<uint8_t> const& zip,
+                                                     bool (*accepts)(std::string_view), std::string& error) {
   std::error_code ec;
   std::filesystem::path const unpack = std::string(kStagingDir) + "-artifact";
   std::filesystem::remove_all(unpack, ec);
@@ -339,7 +359,7 @@ std::optional<std::vector<uint8_t>> QmodFromArtifact(std::vector<uint8_t> const&
   std::filesystem::path chosen;
   for (auto const& entry : std::filesystem::directory_iterator(unpack, ec)) {
     std::string const name = entry.path().filename().string();
-    if (IsThisBuildsQmod(name)) chosen = entry.path();
+    if (accepts(name)) chosen = entry.path();
   }
   if (chosen.empty()) {
     error = "the build has no matching QMOD";
@@ -365,21 +385,37 @@ void Install(Channel channel, std::string const& tag, std::function<void(std::st
   std::thread([channel, tag, status = std::move(status)]() {
     std::string error;
     std::string url;
+    std::string replayUrl;
     std::string label;
     std::string version;
     bool ok = false;
     Report(status, "Looking for the build...");
-    if (Resolve(channel, tag, url, label, error)) {
+    if (Resolve(channel, tag, url, replayUrl, label, error)) {
       Report(status, "Downloading " + label + "...");
       auto data = GetData(url, error);
-      if (data && channel == Channel::Dev) data = QmodFromArtifact(*data, error);
+      if (data && channel == Channel::Dev) data = QmodFromArtifact(*data, IsThisBuildsQmod, error);
       if (data) {
         Report(status, "Installing " + label + "...");
-        ok = InstallQmod(*data, version, error);
+        ok = InstallQmod(*data, kModId, version, error);
+      }
+    }
+    // Replay4Vivify from the same build, once Vivify is in place. Vivify stays
+    // installed if this part fails; the message says so.
+    std::string replayNote;
+    if (ok && !replayUrl.empty()) {
+      std::string replayError;
+      std::string replayVersion;
+      Report(status, "Downloading Replay4Vivify...");
+      auto replay = GetData(replayUrl, replayError);
+      if (replay && channel == Channel::Dev) replay = QmodFromArtifact(*replay, IsReplayQmod, replayError);
+      if (replay && InstallQmod(*replay, kReplayModId, replayVersion, replayError)) {
+        replayNote = " and Replay4Vivify " + replayVersion;
+      } else {
+        replayNote = "; Replay4Vivify was not installed: " + replayError;
       }
     }
     if (ok) {
-      Report(status, "Installed Vivify " + version + " (" + label + "). Restart Beat Saber to use it.");
+      Report(status, "Installed Vivify " + version + replayNote + " (" + label + "). Restart Beat Saber to use it.");
     } else {
       Report(status, "Not installed: " + error);
     }
