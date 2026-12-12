@@ -11,6 +11,17 @@ conversion cache version, and cached conversions are redone automatically.
 
 ## [Unreleased]
 
+### Changed
+
+- **CPU Geometry Shader Patch V4 (experimental, partial).** When the CPU
+  triangle lowerer cannot handle a geometry program but the DXBC translator
+  can, the converter now retains the translated geometry stage instead of
+  immediately dropping it. The runtime can use its native geometry path or
+  the existing automatic Separate-Eye donor path, preserving GPU-side
+  control flow and emission behavior. This is limited to the DXBC translator's
+  supported subset; it is not arbitrary-GS emulation. The existing V3 CPU
+  lowering path remains in place for supported triangle wireframe programs.
+
 ### Fixed
 
 - **Deterministic flat geometry fallback (V4 groundwork).** When a geometry
