@@ -104,6 +104,7 @@ void RemoveEyeCopyBlocks(std::string& body) {
     if (end == std::string::npos) return;
     body.erase(at, end - at + 1);
   }
+}
 
 bool UnrollBoundedForLoops(std::string& source) {
   // Only unroll canonical integer loops with a compile-time bound. The
