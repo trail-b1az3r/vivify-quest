@@ -114,7 +114,7 @@ void main() {
 
 REFUSED = {
     "four vertices": GS_WIREFRAME.replace("max_vertices = 3", "max_vertices = 4"),
-    "a loop": GS_WIREFRAME.replace("  return;\n}\n", "  for (int i = 0; i < 1; i++) {}\n  return;\n}\n"),
+    "a dynamic loop": GS_WIREFRAME.replace("  return;\n}\n", "  while (true) {}\n  return;\n}\n"),
     "points in": GS_WIREFRAME.replace("layout(triangles) in;", "layout(points) in;"),
 }
 
