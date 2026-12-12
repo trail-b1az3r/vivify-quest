@@ -13,6 +13,7 @@ conversion cache version, and cached conversions are redone automatically.
 
 ### Changed
 
+- **Bounded geometry-loop lowering.** The CPU triangle lowerer now expands canonical integer `for` loops with compile-time bounds of one to three iterations, then validates the expanded program still emits exactly three vertices. Dynamic loops, nested loops, early loop exits, other topologies, and different emission counts remain on the preserved GPU geometry route or deterministic flat fallback.
 - **CPU Geometry Shader Patch V4 (experimental, partial).** When the CPU
   triangle lowerer cannot handle a geometry program but the DXBC translator
   can, the converter now retains the translated geometry stage instead of
