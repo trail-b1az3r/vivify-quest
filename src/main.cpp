@@ -24,6 +24,7 @@
 #include "VivifyRuntimeInternal.hpp"
 #include "VivifyReport.hpp"
 #include "VivifyRecovery.hpp"
+#include "VivifyGeometryRouting.hpp"
 #include <string>
 #include <string_view>
 #include <fstream>
@@ -125,9 +126,25 @@ constexpr std::string_view kFlatScreenGuardConfigKey = "flatScreenGuard";
 // as on, and it may be what froze converted maps in the menu.
 constexpr std::string_view kPrepareShadersConfigKey = "prepareShadersInMenu";
 constexpr std::string_view kGeometryEffectsConfigKey = "drawGeometryShaderEffects";
-// Keep the V3 key so existing installs retain their saved preference; V4
-// extends the route taken when the CPU lowerer refuses a translated GS.
+// The CPU Geometry Shader Patch switch. The key keeps its V3 name so existing
+// installs retain their saved preference; which patch version runs is its
+// own setting below.
 constexpr std::string_view kGeometryBothEyesConfigKey = "geometryCpuPatchV3";
+// Which CPU Geometry Shader Patch the switch above runs (3 or 4), and who
+// chose it: "default" (follows the build default), "user" (the setting) or
+// "watchdog" (V4 fell back to V3 after a low-frame-rate trip).
+// docs/GEOMETRY_CPU_PATCH_V4.md, "Default migration".
+constexpr std::string_view kGeometryPatchVersionConfigKey = "geometryCpuPatchVersion";
+constexpr std::string_view kGeometryPatchVersionSourceConfigKey = "geometryCpuPatchVersionSource";
+// V3 stays the shipped default until the Quest validation matrix is complete.
+// Build with -DVIVIFY_GEOMETRY_V4_DEFAULT to make V4 the default; installs
+// whose version was never chosen by the player then move to V4, and V3 stays
+// available as the fallback.
+#ifdef VIVIFY_GEOMETRY_V4_DEFAULT
+constexpr int kGeometryPatchBuildDefault = 4;
+#else
+constexpr int kGeometryPatchBuildDefault = 3;
+#endif
 // Geometry-shader effects drawn a second time for the right eye (0.15.12).
 constexpr std::string_view kGeometryEyeCopyConfigKey = "geometryRightEyeCopy";
 constexpr std::string_view kPcShadersForEmptyConfigKey = "pcShadersForEmptyQuestShaders";
@@ -284,6 +301,8 @@ bool gBlitFix = false;
 bool gPrepareShaders = true;
 bool gGeometryEffects = false;
 bool gGeometryBothEyes = true;
+int gGeometryPatchVersion = kGeometryPatchBuildDefault;
+std::string gGeometryPatchVersionSource{Vivify::GeometryRouting::kVersionSourceDefault};
 bool gGeometryEyeCopy = true;
 bool gPcShadersForEmpty = true;
 // Which shader to use as the stand-in, by name, overriding the automatic pick.
@@ -868,11 +887,15 @@ char const* SettingHint(std::u16string_view label) {
        "Grass, sparkles and wireframes of PC maps are drawn by a shader stage the Quest only runs for the left "
        "eye. On: each is drawn again for the right eye. Turn off if those effects look doubled. Changing it "
        "reconverts the map."},
-      {u"CPU Geometry Shader Patch V4 (exp.)",
-       "Uses CPU mesh expansion for supported triangle wireframe stages. If a geometry shader is outside that "
-       "subset but translates successfully, V4 keeps the full geometry stage for native or automatic separate-eye "
-       "rendering instead of flattening it. Unsupported translation still uses the flat-mesh fallback. Mesh copies "
-       "use extra memory; the geometry low-FPS watchdog remains active. Changing this reconverts the map."},
+      {u"CPU Geometry Shader Patch (exp.)",
+       "Draws geometry-shader effects in both eyes by doing their work on a prepared copy of the mesh, or, where "
+       "that is not possible, without the geometry stage. Mesh copies use extra memory; the geometry low-FPS "
+       "watchdog remains active. Changing this reconverts the map."},
+      {u"Geometry Patch V4 (exp.)",
+       "Off: the V3 patch, which handles triangle wireframe stages and flattens the rest. On: V4, which also "
+       "handles points, lines, several primitives and conditional emission, and keeps a translated stage it "
+       "cannot handle for the native or Separate-Eye route. If V4 trips the low-FPS watchdog, it falls back to "
+       "V3. Changing this reconverts the map."},
       {u"Triangle Tessellation (heavy, exp.)",
        "Turns the Separate-Eye Renderer on too: it only works inside it. "
        "Optional dense geometry for supported uniform triangle patterns, using the Separate-Eye Renderer. "
@@ -1729,9 +1752,14 @@ void RegisterModSettings() {
         advanced(toggle(u"Geometry Effects In Right Eye", gGeometryEyeCopy, [](bool value) {
           SetBoolConfigValue(kGeometryEyeCopyConfigKey, value, gGeometryEyeCopy);
         }));
-        advanced(toggle(u"CPU Geometry Shader Patch V4 (exp.)", gGeometryBothEyes, [](bool value) {
+        advanced(toggle(u"CPU Geometry Shader Patch (exp.)", gGeometryBothEyes, [](bool value) {
           SetBoolConfigValue(kGeometryBothEyesConfigKey, value, gGeometryBothEyes);
           if (!gSettingsMenuBuilding) Vivify::ReselectSelectedMap();
+        }));
+        advanced(toggle(u"Geometry Patch V4 (exp.)", gGeometryPatchVersion >= 4, [](bool value) {
+          if (gSettingsMenuBuilding) return;
+          SetGeometryPatchVersion(value ? 4 : 3, Vivify::GeometryRouting::kVersionSourceUser);
+          Vivify::ReselectSelectedMap();
         }));
         advanced(toggle(u"Geometry-Shader Effects (exp.)", GetDrawGeometryShaderEffects(),
                         [](bool value) { SetBoolConfigValue(kGeometryEffectsConfigKey, value, gGeometryEffects); }));
@@ -2021,6 +2049,42 @@ bool GetGeometryEffectsBothEyes() {
   return gGeometryBothEyes;
 }
 
+int GetGeometryPatchVersion() {
+  return gGeometryPatchVersion >= 4 ? 4 : 3;
+}
+
+void SetGeometryPatchVersion(int version, std::string_view source) {
+  version = version >= 4 ? 4 : 3;
+  try {
+    auto& config = getConfig();
+    auto& doc = config.config;
+    EnsureConfigObject();
+    auto& allocator = doc.GetAllocator();
+    auto setInt = [&](std::string_view key, int value) {
+      auto it = doc.FindMember(key.data());
+      if (it == doc.MemberEnd()) doc.AddMember(rapidjson::Value(key.data(), allocator), rapidjson::Value(value), allocator);
+      else it->value.SetInt(value);
+    };
+    auto setString = [&](std::string_view key, std::string_view value) {
+      rapidjson::Value stored(value.data(), static_cast<rapidjson::SizeType>(value.size()), allocator);
+      auto it = doc.FindMember(key.data());
+      if (it == doc.MemberEnd()) doc.AddMember(rapidjson::Value(key.data(), allocator), stored, allocator);
+      else it->value = stored;
+    };
+    setInt(kGeometryPatchVersionConfigKey, version);
+    setString(kGeometryPatchVersionSourceConfigKey, source);
+    config.Write();
+  } catch (std::exception const& ex) {
+    PaperLogger.error("Vivify settings: saving the geometry patch version failed: {}", ex.what());
+  } catch (...) {
+    PaperLogger.error("Vivify settings: saving the geometry patch version failed");
+  }
+  if (version != gGeometryPatchVersion || gGeometryPatchVersionSource != source)
+    PaperLogger.info("Vivify settings: CPU Geometry Shader Patch V{} ({})", version, source);
+  gGeometryPatchVersion = version;
+  gGeometryPatchVersionSource = std::string(source);
+}
+
 bool GetGeometryRightEyeCopy() {
   return gGeometryEyeCopy;
 }
@@ -2303,6 +2367,13 @@ bool GetDrawGeometryShaderEffects() {
 }
 
 void DisableGeometryShaderSettingsForWatchdog() {
+  // V4 tripped the watchdog: fall back to V3, the compatibility path, rather
+  // than turning geometry effects off. A trip under V3 turns them off.
+  if (gGeometryPatchVersion >= 4 && gGeometryBothEyes) {
+    PaperLogger.warn("Vivify geometry watchdog: falling back from Geometry CPU Patch V4 to V3 for the next map");
+    SetGeometryPatchVersion(3, Vivify::GeometryRouting::kVersionSourceWatchdog);
+    return;
+  }
   try {
     auto& config = getConfig();
     auto& doc = config.config;
@@ -2536,6 +2607,36 @@ void EnsureConfigDefaults() {
   needsWrite |= EnsureBoolConfigValue(kPrepareShadersConfigKey, false, gPrepareShaders);
   needsWrite |= EnsureBoolConfigValue(kGeometryEffectsConfigKey, false, gGeometryEffects);
   needsWrite |= EnsureBoolConfigValue(kGeometryBothEyesConfigKey, true, gGeometryBothEyes);
+  {
+    // Default migration (docs/GEOMETRY_CPU_PATCH_V4.md): a version the player
+    // chose stays; one the watchdog chose stays on V3; anything else follows
+    // the build default.
+    auto const& doc = config.config;
+    std::optional<int> storedVersion;
+    std::optional<std::string> storedSource;
+    if (auto it = doc.FindMember(kGeometryPatchVersionConfigKey.data()); it != doc.MemberEnd() && it->value.IsInt())
+      storedVersion = it->value.GetInt();
+    if (auto it = doc.FindMember(kGeometryPatchVersionSourceConfigKey.data());
+        it != doc.MemberEnd() && it->value.IsString())
+      storedSource = std::string(it->value.GetString(), it->value.GetStringLength());
+    auto const resolved =
+        Vivify::GeometryRouting::ResolvePatchVersion(storedVersion, storedSource, kGeometryPatchBuildDefault);
+    gGeometryPatchVersion = resolved.version;
+    gGeometryPatchVersionSource = resolved.source;
+    if (resolved.rewrite) {
+      auto& allocator = config.config.GetAllocator();
+      auto setMember = [&](std::string_view key, rapidjson::Value value) {
+        auto it = config.config.FindMember(key.data());
+        if (it == config.config.MemberEnd()) config.config.AddMember(rapidjson::Value(key.data(), allocator), value, allocator);
+        else it->value = value;
+      };
+      setMember(kGeometryPatchVersionConfigKey, rapidjson::Value(resolved.version));
+      setMember(kGeometryPatchVersionSourceConfigKey,
+                rapidjson::Value(resolved.source.c_str(), static_cast<rapidjson::SizeType>(resolved.source.size()),
+                                 allocator));
+      needsWrite = true;
+    }
+  }
   needsWrite |= EnsureBoolConfigValue(kGeometryEyeCopyConfigKey, true, gGeometryEyeCopy);
   needsWrite |= EnsureBoolConfigValue(kPcShadersForEmptyConfigKey, true, gPcShadersForEmpty);
   needsWrite |= EnsureStringConfigValue(kStandInShaderNameConfigKey, std::string(),

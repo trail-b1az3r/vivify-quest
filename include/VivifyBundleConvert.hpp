@@ -43,8 +43,10 @@
 #include <vector>
 #include <unordered_map>
 
+#include "VivifyGeometryRouting.hpp"
+
 namespace Vivify::BundleConvert {
-inline constexpr int kShaderConversionVersion = 39;
+inline constexpr int kShaderConversionVersion = 40;
 inline constexpr std::string_view kRenderDependencyCacheProof = "render-dependencies-v5-unique-asset-identity";
 inline constexpr std::string_view kRenderDependencyAssetPrefix = "assets/__vivify_internal__/render/";
 // Main, companion and explicit-eye caches must agree on translator changes.
@@ -175,6 +177,14 @@ struct ShaderScan {
   // Shaders whose geometry stage the conversion moved into the vertex stage
   // (VivifyGeometryLowering.hpp); their meshes need preparing at run time.
   std::vector<std::string> loweredGeometryShaderNames;
+  // Geometry CPU Patch V4 (docs/GEOMETRY_CPU_PATCH_V4.md): per shader, the
+  // layout signature its V4-lowered programs carry ("in=triangles
+  // out=triangle_strip max=6"). A shader whose variants lowered to different
+  // layouts maps to "conflict"; the runtime leaves its meshes unprepared.
+  std::map<std::string, std::string> loweredGeometryV4Layouts;
+  // Per shader, the route every converted geometry variant took and why
+  // (the "// vivify:geometry-route" tags the conversion writes).
+  Vivify::GeometryRouting::Table geometryRoutes;
   // Shaders whose source bundle contains a geometry program. Used by the
   // low-frame-rate safety path to disable only affected renderers.
   std::vector<std::string> geometryShaderNames;
@@ -215,6 +225,15 @@ struct ShaderConversion {
   int meshesMarkedReadable = 0;   // meshes kept readable so a lowered geometry stage can be prepared
   int geometryStagesLowered = 0;  // of those, wireframe-style stages moved into the vertex stage
   int geometryStagesGated = 0;    // of those, flattened ones that keep the stage's camera check (0.16.4)
+  int geometryStagesLoweredV4 = 0;  // of the lowered ones, those lowered by the V4 lowering
+  int geometryStagesKept = 0;       // V4: variants that kept a translated stage the lowering refused
+  // Every converted variant with a geometry stage: its shader and the route
+  // it took, for diagnostics and the V3/V4 comparison (tools/geometry-compare).
+  struct GeometryRouteRecord {
+    std::string shader;
+    Vivify::GeometryRouting::Decision decision;
+  };
+  std::vector<GeometryRouteRecord> geometryRoutes;
   int geometryOrthographicSingleView = 0;  // variants whose geometry stage draws only in orthographic cameras,
                                            // linked single-view with it (0.16.4)
   int variantsSkipped = 0;  // program refs of variants a Quest never selects, left untranslated
@@ -333,6 +352,14 @@ struct ShaderConversionOptions {
   // Geometry stages under multiview draw a copy of their output into the
   // right eye (GlslOptions::geometryRightEyeCopy, 0.15.12).
   bool geometryRightEyeCopy = false;
+  // Which CPU Geometry Shader Patch handles a geometry stage that cannot run
+  // (docs/GEOMETRY_CPU_PATCH_V4.md). 3: lower triangle-in, three-vertex
+  // stages, flatten the rest. 4: lower points, lines and triangles with any
+  // number of emissions and primitive boundaries; keep a translated stage
+  // the lowering refuses for the native or Separate-Eye routes when
+  // dropGeometryStages is set; flatten only what does not translate. 3 is
+  // the default until the Quest validation matrix is complete.
+  int geometryPatchVersion = 3;
   // Leave untranslated the variants a Quest never selects in a converted
   // map: GPU instancing (turned off on converted materials) and unsplit
   // single-pass stereo. Most of a PC bundle's programs; far less to load and

@@ -50,6 +50,10 @@ int GetFieldOfViewPercent();
 bool GetGeometryRightEyeCopy();
 int GetVivifyFoveationLevel();
 bool GetGeometryEffectsBothEyes();
+// Which CPU Geometry Shader Patch runs: 3 (default, compatibility) or 4.
+int GetGeometryPatchVersion();
+// Saves the patch version and who chose it (GeometryRouting::kVersionSource*).
+void SetGeometryPatchVersion(int version, std::string_view source);
 bool GetSaberLightsOnMapObjects();
 bool GetTurnOffSaberModsForMapSabers();
 bool GetReeSabersTricksOnMapSabers();

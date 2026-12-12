@@ -1,7 +1,11 @@
 #include "VivifyGeometryLowering.hpp"
 
+#include "VivifyGeometryExpansion.hpp"
+
 #include <cctype>
+#include <algorithm>
 #include <map>
+#include <optional>
 #include <set>
 #include <regex>
 #include <sstream>
@@ -405,6 +409,436 @@ bool WithGate(std::string& vertex, Gate const& gate) {
   vertex.replace(mainAt, std::string("void main()").size(), "void vivify_gated_main()");
   vertex.insert(mainAt, declarations);
   return true;
+}
+
+// ---------------------------------------------------------------------------
+// Geometry CPU Patch V4: generalized lowering.
+
+namespace {
+
+namespace GX = Vivify::GeometryExpansion;
+
+std::string ZeroOf(std::string const& type) {
+  // "highp int" -> "int(0)", "vec4" -> "vec4(0)".
+  size_t const space = type.find_last_of(' ');
+  return (space == std::string::npos ? type : type.substr(space + 1)) + "(0)";
+}
+
+bool Mentions(std::string const& text, std::string const& word) {
+  return std::regex_search(text, std::regex("\\b" + word + "\\b"));
+}
+
+// Unrolls canonical constant-bounded integer for-loops, innermost first:
+//   for (int i = A; i < B; i++) { ... }   (also <=, ++i, i += 1)
+// A loop whose body writes the counter, or leaves early (break/continue),
+// is not unrolled; nor is one over maxTrip iterations, or past maxTotal in
+// all. The caller refuses whatever loop is left.
+bool UnrollConstantLoops(std::string& body, V4Options const& options, std::string& why) {
+  static std::regex const loop(
+      R"(for\s*\(\s*int\s+([A-Za-z_]\w*)\s*=\s*(\d+)\s*;\s*\1\s*(<=|<)\s*(\d+)\s*;\s*(?:\1\s*\+\+|\+\+\s*\1|\1\s*\+=\s*1)\s*\)\s*\{)");
+  static std::regex const inner(R"(\b(for|while|do)\b)");
+  static std::regex const exits(R"(\b(break|continue)\s*;)");
+  int total = 0;
+  for (int guard = 0; guard < 4096; ++guard) {
+    // The first canonical loop with no loop inside it.
+    bool found = false;
+    size_t start = 0, open = 0, close = 0;
+    std::string var;
+    int trip = 0;
+    for (auto it = std::sregex_iterator(body.begin(), body.end(), loop); it != std::sregex_iterator(); ++it) {
+      auto const& m = *it;
+      size_t const s = static_cast<size_t>(m.position());
+      size_t const o = s + static_cast<size_t>(m.length()) - 1;
+      int depth = 1;
+      size_t c = o + 1;
+      for (; c < body.size() && depth > 0; ++c) {
+        if (body[c] == '{') ++depth;
+        else if (body[c] == '}') --depth;
+      }
+      if (depth != 0) {
+        why = "an unbalanced loop body";
+        return false;
+      }
+      std::string const inside = body.substr(o + 1, c - 1 - (o + 1));
+      if (std::regex_search(inside, inner)) continue;  // an outer loop: its inner one first
+      if (std::regex_search(inside, exits)) {
+        why = "a loop that leaves early (break/continue)";
+        return false;
+      }
+      std::string const name = m[1].str();
+      if (std::regex_search(inside, std::regex("\\b" + name + R"(\s*(=[^=]|\+\+|--|[-+*/%&|^]=))")) ||
+          std::regex_search(inside, std::regex(R"((\+\+|--)\s*)" + name + "\\b"))) {
+        why = "a loop whose body changes its counter";
+        return false;
+      }
+      long const from = std::stol(m[2].str());
+      long const to = std::stol(m[4].str());
+      long const n = (m[3].str() == "<=" ? to + 1 : to) - from;
+      trip = n > 0 ? static_cast<int>(std::min<long>(n, 1L << 20)) : 0;
+      if (trip > options.maxLoopTrip) {
+        why = "a loop of " + std::to_string(n) + " iterations, over the limit of " + std::to_string(options.maxLoopTrip);
+        return false;
+      }
+      start = s;
+      open = o;
+      close = c;  // one past the closing brace
+      var = name;
+      found = true;
+      // Iteration values start at `from`.
+      trip = trip;  // (kept for clarity)
+      total += trip;
+      if (total > options.maxUnrolledIterations) {
+        why = "loops that unroll to more than " + std::to_string(options.maxUnrolledIterations) + " iterations";
+        return false;
+      }
+      std::string const inner_body = inside;
+      std::string expanded;
+      for (int i = 0; i < trip; ++i) {
+        std::string iteration = inner_body;
+        Rename(iteration, var, std::to_string(from + i));
+        expanded += "{\n" + iteration + "\n}\n";
+      }
+      body.replace(start, close - start, expanded);
+      if (body.size() > (512u << 10)) {
+        why = "loops that unroll to more than 512 KiB of source";
+        return false;
+      }
+      break;
+    }
+    if (!found) return true;
+    (void)open;
+  }
+  why = "too many loops";
+  return false;
+}
+
+}  // namespace
+
+V4Result LowerGeometryV4(std::string const& vertex, std::string const& geometry, V4Options const& options) {
+  V4Result result;
+  auto refuse = [&](std::string why) {
+    result.ok = false;
+    result.reason = std::move(why);
+    result.source.clear();
+    return result;
+  };
+  if (vertex.find(kMarker) != std::string::npos || vertex.find(kMarkerV4) != std::string::npos)
+    return refuse("already lowered");
+  if (vertex.find("gl_Position") == std::string::npos) return refuse("the vertex stage does not write gl_Position");
+
+  std::string vsHeader, vsBody, gsHeader, gsBody;
+  if (!SplitMain(vertex, vsHeader, vsBody) || !SplitMain(geometry, gsHeader, gsBody)) return refuse("no main() to lower");
+
+  // The geometry program's header: topologies, interface, uniforms.
+  std::optional<GX::InputTopology> input;
+  std::optional<GX::OutputTopology> output;
+  int maxVertices = 0;
+  std::vector<Declaration> gsOutputs;
+  std::vector<Declaration> gsInputs;
+  std::string gsGlobals;
+  {
+    static std::regex const inLayout(R"(^layout\s*\(\s*(\w+)\s*\)\s*in\s*;$)");
+    static std::regex const outLayout(R"(^layout\s*\(\s*(\w+)\s*,\s*max_vertices\s*=\s*(\d+)\s*\)\s*out\s*;$)");
+    int skipDepth = 0;  // inside the converter's "#ifdef GL_EXT_multiview_tessellation_geometry_shader" blocks
+    for (auto const& line : Lines(gsHeader)) {
+      std::string const t = Trim(line);
+      if (t.empty() || t.starts_with("//")) continue;
+      if (skipDepth > 0) {
+        if (t.starts_with("#if")) skipDepth++;
+        else if (t.starts_with("#endif")) skipDepth--;
+        continue;
+      }
+      if (t == "#ifdef GL_EXT_multiview_tessellation_geometry_shader") {
+        skipDepth = 1;
+        continue;
+      }
+      if (t.starts_with("#version") || t.starts_with("#extension") || t.starts_with("precision ") ||
+          t.starts_with("#define VIVIFY_EYE_COPY"))
+        continue;
+      if (t.starts_with("#")) return refuse("a preprocessor line in the geometry stage: " + t);
+      std::smatch m;
+      if (std::regex_match(t, m, inLayout)) {
+        auto parsed = GX::ParseInputTopology(m[1].str());
+        if (!parsed) return refuse("the geometry stage takes " + m[1].str());
+        input = parsed;
+        continue;
+      }
+      if (std::regex_match(t, m, outLayout)) {
+        auto parsed = GX::ParseOutputTopology(m[1].str());
+        if (!parsed) return refuse("the geometry stage emits " + m[1].str());
+        output = parsed;
+        maxVertices = std::stoi(m[2].str().substr(0, 6));
+        continue;
+      }
+      if (t.starts_with("layout(invocations") || t.starts_with("layout (invocations"))
+        return refuse("an instanced geometry stage (invocations)");
+      if (t.find("stream") != std::string::npos && t.starts_with("layout"))
+        return refuse("a geometry stage with output streams");
+      if (t.starts_with("layout(num_views")) continue;
+      if (auto in = ParseInterface(t, "in")) {
+        if (!in->array) return refuse("a geometry input that is not per vertex: " + in->name);
+        gsInputs.push_back(*in);
+        continue;
+      }
+      if (auto out = ParseInterface(t, "out")) {
+        if (out->array) return refuse("an array output from the geometry stage");
+        gsOutputs.push_back(*out);
+        continue;
+      }
+      if (t.find("uniform") == std::string::npos) return refuse("a geometry declaration not understood: " + t);
+      gsGlobals += t + "\n";
+    }
+  }
+  if (!input) return refuse("the geometry stage declares no input topology");
+  if (!output) return refuse("the geometry stage declares no output topology");
+  if (maxVertices < 1) return refuse("the geometry stage declares max_vertices = 0");
+  if (maxVertices > options.maxOutputVertices)
+    return refuse("max_vertices = " + std::to_string(maxVertices) + ", over the V4 limit of " +
+                  std::to_string(options.maxOutputVertices));
+  GX::Layout const layout{*input, *output, maxVertices};
+  if (GX::ElementsPerPrimitive(layout) == 0)
+    return refuse("max_vertices = " + std::to_string(maxVertices) + " cannot complete one " +
+                  std::string(GX::Name(*output)) + " element");
+  int const corners = GX::Corners(*input);
+  bool const points = *input == GX::InputTopology::Points;
+
+  // The vertex program's header.
+  std::vector<Declaration> vsOutputs;
+  std::string vsGlobals, vsPreamble, vsInputs;
+  bool position = false;
+  for (auto const& line : Lines(vsHeader)) {
+    std::string const t = Trim(line);
+    if (t.empty()) continue;
+    if (t.starts_with("#version") || t.starts_with("#extension") || t.starts_with("layout(num_views") ||
+        t.starts_with("precision ")) {
+      vsPreamble += t + "\n";
+      continue;
+    }
+    if (auto in = ParseInterface(t, "in")) {
+      if (in->array) return refuse("an array input to the vertex stage");
+      if (in->name == "in_TEXCOORD4" || in->name == "in_TEXCOORD5" || in->name == "in_TEXCOORD6" ||
+          in->name == "in_TEXCOORD7")
+        return refuse("the vertex stage reads " + in->name + ", which carries the V4 selector or corners");
+      if (in->name == "in_POSITION0") position = true;
+      else if (!points)
+        return refuse("the vertex stage reads " + in->name + " (only in_POSITION0 reaches every " +
+                      std::string(GX::Name(*input)) + " corner)");
+      vsInputs += t + "\n";
+      continue;
+    }
+    if (auto out = ParseInterface(t, "out")) {
+      if (out->array) return refuse("an array output from the vertex stage");
+      vsOutputs.push_back(*out);
+      continue;
+    }
+    if (t.starts_with("in ") || t.starts_with("out ") || t.find(" in ") != std::string::npos ||
+        t.find(" out ") != std::string::npos) {
+      if (t.find("uniform") == std::string::npos) return refuse("an interface declaration not understood: " + t);
+    }
+    vsGlobals += t + "\n";
+  }
+  if (!points && !position) return refuse("the vertex stage has no in_POSITION0");
+  if (Mentions(vsBody, "gl_VertexID")) return refuse("the vertex stage reads gl_VertexID");
+  for (auto const& in : gsInputs) {
+    bool found = false;
+    for (auto const& out : vsOutputs) found = found || out.name == in.name;
+    if (!found) return refuse("the geometry stage reads " + in.name + ", which the vertex stage does not write");
+  }
+  // A uniform both stages declare is declared once; the same name declared
+  // differently is a conflict.
+  {
+    std::string kept;
+    for (auto const& line : Lines(gsGlobals)) {
+      if (vsGlobals.find(line) != std::string::npos) continue;
+      static std::regex const named(R"(\b(\w+)\s*(\[\d+\])?\s*;\s*$)");
+      std::smatch m;
+      if (std::regex_search(line, m, named) && Mentions(vsGlobals, m[1].str()))
+        return refuse("the stages declare " + m[1].str() + " differently");
+      kept += line + "\n";
+    }
+    gsGlobals = kept;
+  }
+
+  // The geometry body.
+  std::string gs = gsBody;
+  RemoveEyeCopyBlocks(gs);
+  {
+    std::string kept;
+    for (auto const& line : Lines(gs)) {
+      std::string const t = Trim(line);
+      if (t.starts_with("int vivify_EyeCopy =") || t.starts_with("mat4 vivify_LeftToRight =")) continue;
+      kept += line + "\n";
+    }
+    gs = kept;
+  }
+  struct Banned {
+    char const* word;
+    char const* why;
+  };
+  static Banned const banned[] = {
+      {"gl_Layer", "writes gl_Layer"},
+      {"gl_ViewportIndex", "writes gl_ViewportIndex"},
+      {"gl_PrimitiveID", "writes gl_PrimitiveID"},
+      {"gl_InvocationID", "reads gl_InvocationID"},
+      {"VIVIFY_EYE_COPY", "keeps a per-eye copy the lowering cannot remove"},
+      {"vivify_EyeCopy", "keeps a per-eye copy the lowering cannot remove"},
+      {"vivify_LeftToRight", "keeps a per-eye copy the lowering cannot remove"},
+      {"gl_PointSize", "uses gl_PointSize"},
+      {"EmitStreamVertex", "uses output streams"},
+      {"EndStreamPrimitive", "uses output streams"},
+      {"imageStore", "writes an image"},
+      {"barrier", "uses a barrier"},
+      {"memoryBarrier", "uses a memory barrier"},
+  };
+  for (auto const& ban : banned)
+    if (Mentions(gs, ban.word)) return refuse(std::string("the geometry stage ") + ban.why);
+  if (std::regex_search(gs, std::regex(R"(\b(imageAtomic\w*|atomic\w*)\s*\()")))
+    return refuse("the geometry stage uses atomics");
+  {
+    std::string why;
+    if (!UnrollConstantLoops(gs, options, why)) return refuse("the geometry stage has " + why);
+  }
+  if (std::regex_search(gs, std::regex(R"(\b(for|while|do)\b)")))
+    return refuse("the geometry stage has a loop that is not canonical and constant-bounded");
+  result.emitCalls = static_cast<int>(Count(gs, "EmitVertex"));
+  if (result.emitCalls == 0) return refuse("the geometry stage never emits a vertex");
+  gs = std::regex_replace(gs, std::regex(R"(gl_in\s*\.\s*length\s*\(\s*\))"), std::to_string(corners));
+  gs = std::regex_replace(gs, std::regex(R"(gl_in\[\s*([^\]]+?)\s*\]\.gl_Position)"), "vivify_c_Position[$1]");
+  if (gs.find("gl_in") != std::string::npos) return refuse("the geometry stage reads gl_in beyond gl_Position");
+  Rename(gs, "gl_PrimitiveIDIn", "vivify_primitive_id");
+  for (auto const& in : gsInputs) Rename(gs, in.name, "vivify_c_" + in.name);
+  for (auto const& out : gsOutputs) Rename(gs, out.name, "vivify_g_" + out.name);
+  Rename(gs, "gl_Position", "vivify_g_Position");
+  Rename(gs, "EmitVertex", "vivify_emit_vertex");
+  Rename(gs, "EndPrimitive", "vivify_end_primitive");
+  if (std::regex_search(gs, std::regex(R"(\bgl_\w+)"))) {
+    std::smatch m;
+    std::regex_search(gs, m, std::regex(R"(\bgl_\w+)"));
+    return refuse("the geometry stage uses " + m[0].str());
+  }
+
+  // The vertex body, as a function over globals.
+  std::string vs = vsBody;
+  if (!points) {
+    Rename(vs, "in_POSITION0", "vivify_corner_position");
+    Rename(vsGlobals, "in_POSITION0", "vivify_corner_position");
+  }
+  Rename(vs, "gl_Position", "vivify_v_Position");
+  for (auto const& out : vsOutputs) Rename(vs, out.name, "vivify_v_" + out.name);
+
+  std::string const C = std::to_string(corners);
+  std::string const MAX = std::to_string(maxVertices);
+  int const candidates = GX::CornersPerElement(*output);  // 1, 2 or 3 kept emissions
+  int const elements = GX::ElementsPerPrimitive(layout);
+  result.signature = GX::Signature(layout);
+
+  std::string text;
+  text += vsPreamble;
+  text += std::string(kMarkerV4) + " " + result.signature + "\n";
+  if (points) text += vsInputs;
+  else text += "in vec4 in_POSITION0;\n";
+  text += "in vec4 in_TEXCOORD4;\n";
+  for (int c = 0; c < GX::CornerChannels(*input); ++c) text += "in vec4 in_TEXCOORD" + std::to_string(5 + c) + ";\n";
+  for (auto const& out : gsOutputs) text += out.qualifiers + "out " + out.type + " " + out.name + ";\n";
+  if (!points) text += "vec4 vivify_corner_position;\n";
+  text += "vec4 vivify_v_Position;\nvec4 vivify_c_Position[" + C + "];\nvec4 vivify_g_Position;\n";
+  text += "int vivify_primitive_id;\nint vivify_emit;\nint vivify_strip;\nint vivify_want;\nint vivify_pos[" + MAX + "];\n";
+  for (auto const& out : vsOutputs) {
+    text += out.type + " vivify_v_" + out.name + ";\n";
+    text += out.type + " vivify_c_" + out.name + "[" + C + "];\n";
+  }
+  for (auto const& out : gsOutputs) text += out.type + " vivify_g_" + out.name + ";\n";
+  for (int k = 0; k < candidates; ++k) {
+    text += "vec4 vivify_o" + std::to_string(k) + "_Position;\n";
+    for (auto const& out : gsOutputs) text += out.type + " vivify_o" + std::to_string(k) + "_" + out.name + ";\n";
+  }
+  text += vsGlobals;
+  text += gsGlobals;
+  text += "void vivify_vertex() " + vs + "\n";
+
+  // EmitVertex: record where in its strip this vertex is, and keep it when
+  // it is one this mesh vertex may draw (element .. element + 2).
+  text += "void vivify_emit_vertex() {\n  if (vivify_emit < " + MAX + ") {\n    vivify_pos[vivify_emit] = vivify_strip;\n";
+  text += "    int vivify_k = vivify_emit - vivify_want;\n";
+  for (int k = 0; k < candidates; ++k) {
+    std::string const o = "vivify_o" + std::to_string(k) + "_";
+    text += std::string(k == 0 ? "    if" : "    else if") + " (vivify_k == " + std::to_string(k) + ") {\n";
+    text += "      " + o + "Position = vivify_g_Position;\n";
+    for (auto const& out : gsOutputs) text += "      " + o + out.name + " = vivify_g_" + out.name + ";\n";
+    text += "    }\n";
+  }
+  text += "  }\n  vivify_emit++;\n  vivify_strip++;\n}\n";
+  text += "void vivify_end_primitive() { vivify_strip = 0; }\n";
+  text += "void vivify_geometry() " + gs + "\n";
+
+  // Which kept vertex this corner draws (GeometryExpansion::ResolveCorner).
+  text += "int vivify_resolve(int e, int c) {\n";
+  text += "  int n = min(vivify_emit, " + MAX + ");\n";
+  text += "  if (e < 0 || e >= " + std::to_string(elements) + ") return -1;\n";
+  switch (*output) {
+    case GX::OutputTopology::Points:
+      text += "  return (c == 0 && e < n) ? 0 : -1;\n";
+      break;
+    case GX::OutputTopology::LineStrip:
+      text += "  if (c < 0 || c > 1 || e + 1 >= n || vivify_pos[e + 1] != vivify_pos[e] + 1) return -1;\n";
+      text += "  return c;\n";
+      break;
+    case GX::OutputTopology::TriangleStrip:
+      text += "  if (c < 0 || c > 2 || e + 2 >= n || vivify_pos[e + 2] != vivify_pos[e] + 2) return -1;\n";
+      text += "  bool odd = (vivify_pos[e] & 1) != 0;\n";
+      text += "  if (c == 2) return 2;\n";
+      text += "  if (c == 0) return odd ? 1 : 0;\n";
+      text += "  return odd ? 0 : 1;\n";
+      break;
+  }
+  text += "}\n";
+
+  text += "void main() {\n";
+  text += "  bool vivify_prepared = in_TEXCOORD4.w > 1.5;\n";
+  if (points) {
+    text += "  vivify_vertex();\n  vivify_c_Position[0] = vivify_v_Position;\n";
+    for (auto const& out : vsOutputs) text += "  vivify_c_" + out.name + "[0] = vivify_v_" + out.name + ";\n";
+  } else {
+    for (int c = 0; c < corners; c++) {
+      text += "  vivify_corner_position = vivify_prepared ? in_TEXCOORD" + std::to_string(5 + c) + " : in_POSITION0;\n";
+      text += "  vivify_vertex();\n";
+      text += "  vivify_c_Position[" + std::to_string(c) + "] = vivify_v_Position;\n";
+      for (auto const& out : vsOutputs)
+        text += "  vivify_c_" + out.name + "[" + std::to_string(c) + "] = vivify_v_" + out.name + ";\n";
+    }
+  }
+  std::string const pointSize = *output == GX::OutputTopology::Points ? "  gl_PointSize = 1.0;\n" : "";
+  text += "  if (!vivify_prepared) {\n    gl_Position = vivify_c_Position[0];\n";
+  for (auto const& out : gsOutputs) text += "    " + out.name + " = " + ZeroOf(out.type) + ";\n";
+  text += "  " + pointSize + "    return;\n  }\n";
+  text += "  int vivify_element = int(in_TEXCOORD4.x + 0.5);\n";
+  text += "  int vivify_corner = int(in_TEXCOORD4.y + 0.5);\n";
+  text += "  vivify_primitive_id = int(in_TEXCOORD4.z + 0.5);\n";
+  text += "  vivify_want = vivify_element;\n  vivify_emit = 0;\n  vivify_strip = 0;\n";
+  text += "  for (int vivify_i = 0; vivify_i < " + MAX + "; vivify_i++) vivify_pos[vivify_i] = -1;\n";
+  for (int k = 0; k < candidates; ++k) {
+    std::string const o = "vivify_o" + std::to_string(k) + "_";
+    text += "  " + o + "Position = vec4(0.0);\n";
+    for (auto const& out : gsOutputs) text += "  " + o + out.name + " = " + ZeroOf(out.type) + ";\n";
+  }
+  text += "  vivify_geometry();\n";
+  text += "  int vivify_pick = vivify_resolve(vivify_element, vivify_corner);\n";
+  // An element this run did not draw goes outside the clip volume (x > w),
+  // so no point, segment or triangle of it is rasterized.
+  text += "  gl_Position = vec4(2.0, 2.0, 2.0, 1.0);\n";
+  for (auto const& out : gsOutputs) text += "  " + out.name + " = " + ZeroOf(out.type) + ";\n";
+  for (int k = 0; k < candidates; ++k) {
+    std::string const o = "vivify_o" + std::to_string(k) + "_";
+    text += std::string(k == 0 ? "  if" : "  else if") + " (vivify_pick == " + std::to_string(k) + ") {\n";
+    text += "    gl_Position = " + o + "Position;\n";
+    for (auto const& out : gsOutputs) text += "    " + out.name + " = " + o + out.name + ";\n";
+    text += "  }\n";
+  }
+  text += pointSize;
+  text += "}\n";
+  result.ok = true;
+  result.source = std::move(text);
+  return result;
 }
 
 }  // namespace Vivify::GeometryLowering

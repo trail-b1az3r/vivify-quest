@@ -1558,6 +1558,9 @@ struct LinkedShader {
   int geometryLowered = 0;  // of those, the ones whose geometry work moved into the vertex stage
   int geometryGated = 0;    // of those, flattened ones that keep the stage's camera check
   int geometryOrthographic = 0;  // variants linked single-view: their geometry stage draws only in orthographic cameras
+  int geometryLoweredV4 = 0;     // of the lowered ones, those the V4 lowering did
+  int geometryKept = 0;          // V4: variants that kept a translated stage the lowering refused
+  std::vector<Vivify::GeometryRouting::Decision> geometryRoutes;  // one per variant with a geometry stage
   int variantsSkipped = 0;  // program refs a Quest never selects, left alone
   int programsTranslated = 0;
   bool tessellationUntranslated = false;
@@ -1565,11 +1568,24 @@ struct LinkedShader {
   std::set<std::string> variantReasons;  // why individual variants stayed on DirectX
 };
 
+namespace GR = Vivify::GeometryRouting;
+
+// "s<subShader>.p<pass>.k<keyword indices>": names a variant in the route
+// diagnostics.
+std::string VariantName(SerializedFileParse::ParsedProgramRef const& ref) {
+  std::string name = "s" + std::to_string(ref.subShader) + ".p" + std::to_string(ref.pass) + ".k";
+  for (size_t i = 0; i < ref.keywordIndices.size(); ++i)
+    name += (i ? "-" : "") + std::to_string(ref.keywordIndices[i]);
+  return name;
+}
+
 LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
                                       SerializedFileParse::ShaderObject const& shader,
                                       ShaderConversionOptions const& conversionOptions,
                                       std::set<std::string> const& bundleShaderNames = {}) {
   using SerializedFileParse::ParsedProgramRef;
+  bool const v4 = conversionOptions.geometryPatchVersion >= 4;
+  int const patchVersion = v4 ? 4 : 3;
   LinkedShader out;
 
   auto decoded = SerializedFileParse::DecodeShaderPrograms(nodeData, nodeSize, shader);
@@ -2150,6 +2166,8 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
     if (perspectiveEmpty && !geometries.empty()) {
       auto const source = GeometrySpecialization::NativeEmptyProgram();
       for (auto const* vertex : vertices) {
+        out.geometryRoutes.push_back(GR::Decision{GR::Route::PerspectiveEmpty, patchVersion, VariantName(*vertex),
+                                                  "every geometry variant returns early in perspective cameras"});
         if (place(*vertex, source, 300)) ++out.variantsLinked;
         else ++out.variantsRefused;
       }
@@ -2205,19 +2223,41 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
     // Fragment inputs only the geometry stage wrote read as zero.
     auto linkDroppingGeometry = [&](ParsedProgramRef const& vertex, ParsedProgramRef const* fragment,
                                     ParsedProgramRef const* geometry, std::string& source, int& version,
-                                    bool& dropped) {
+                                    bool& dropped, GR::Decision& decision) {
       dropped = false;
+      decision = GR::Decision{GR::Route::Native, patchVersion, VariantName(vertex), ""};
       bool const always = geometry != nullptr && conversionOptions.dropGeometryStages;
       if (!always && link(vertex, fragment, geometry, source, version)) return true;
-      if (geometry == nullptr || (!always && !conversionOptions.dropUntranslatableGeometry)) return false;
+      decision.route = GR::Route::Refused;
+      if (geometry == nullptr || (!always && !conversionOptions.dropUntranslatableGeometry)) {
+        decision.reason = "a stage did not translate";
+        return false;
+      }
       auto const* vs = translate(vertex);
       auto const* fs = fragment != nullptr ? translate(*fragment) : nullptr;
-      if (vs == nullptr || (fragment != nullptr && fs == nullptr)) return false;
-      // A triangle-in, three-vertex geometry stage (wireframes) is done in the
-      // vertex stage instead, on a mesh the mod prepares (0.15.55,
-      // VivifyGeometryLowering.hpp). Anything else drops the stage as before.
-      if (auto const* gs = translate(*geometry); gs != nullptr && fs != nullptr) {
-        auto lowered = Vivify::GeometryLowering::LowerTriangleGeometry(vs->source, gs->source);
+      if (vs == nullptr || (fragment != nullptr && fs == nullptr)) {
+        decision.reason = "the vertex or fragment stage did not translate";
+        return false;
+      }
+      auto const* gs = translate(*geometry);
+      std::string why = gs == nullptr ? "the geometry stage did not translate" : "no fragment stage";
+      // The geometry stage's work is done in the vertex stage instead, on a
+      // mesh the mod prepares (VivifyGeometryLowering.hpp). V3 (0.15.55):
+      // triangle-in, three-vertex stages. V4: points, lines and triangles,
+      // any number of emissions and primitive boundaries.
+      if (gs != nullptr && fs != nullptr) {
+        Vivify::GeometryLowering::Result lowered;
+        std::string signature;
+        if (v4) {
+          auto v4Lowered = Vivify::GeometryLowering::LowerGeometryV4(vs->source, gs->source);
+          lowered.ok = v4Lowered.ok;
+          lowered.source = std::move(v4Lowered.source);
+          lowered.reason = std::move(v4Lowered.reason);
+          signature = std::move(v4Lowered.signature);
+        } else {
+          lowered = Vivify::GeometryLowering::LowerTriangleGeometry(vs->source, gs->source);
+          signature = "in=triangles out=triangle_strip max=3";
+        }
         if (lowered.ok) {
           Vivify::Dxbc::GlslResult loweredVertex = *vs;
           loweredVertex.source = std::move(lowered.source);
@@ -2227,38 +2267,56 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
           source = LinkStages(loweredVertex, &renamedFragment, nullptr, version, nullptr, true);
           dropped = true;
           ++out.geometryLowered;
+          if (v4) ++out.geometryLoweredV4;
+          decision.route = v4 ? GR::Route::CpuV4 : GR::Route::CpuV3;
+          decision.reason = signature;
           return true;
         }
+        why = std::string(v4 ? "V4" : "V3") + " lowering refused: " + lowered.reason;
       }
-      // V4: a program outside the CPU-lowering subset is not automatically
-      // flattened if its complete geometry stage translated successfully.
-      // Keep that stage intact so the runtime can use native geometry routing
-      // or the map's automatically prepared Separate-Eye donor. This is the
-      // partial-arbitrary-GS path: shader control flow and EmitVertex /
-      // EndPrimitive behavior remain GPU-owned instead of being approximated
-      // by a static CPU mesh. Only fall back to flat output when translation
-      // itself is unavailable.
-      if (always) {
-        if (auto const* gs = translate(*geometry); gs != nullptr) {
-          source = LinkStages(*vs, fs, gs, version);
-          dropped = false;
-          return true;
-        }
+      // V4: a stage outside the lowering's subset that translated is kept,
+      // so the runtime can draw it natively (left eye only on a Quest) or
+      // through the map's Separate-Eye donor, rather than approximating its
+      // control flow on the CPU. V3 flattens it, as before.
+      if (v4 && always && gs != nullptr) {
+        source = LinkStages(*vs, fs, gs, version);
+        ++out.geometryKept;
+        decision.route = GR::Route::Kept;
+        decision.reason = why;
+        return true;
       }
       Vivify::Dxbc::GlslResult projected = *vs;
-      if (!WithProjectedPosition(projected.source)) return false;
+      if (!WithProjectedPosition(projected.source)) {
+        decision.reason = why + "; the vertex stage could not be flattened";
+        return false;
+      }
+      decision.route = GR::Route::Flat;
+      decision.reason = why;
       // A stage that draws nothing outside some cameras (AreaLit's light
       // meshes, only in its orthographic light camera) keeps that check
       // (0.16.4, VivifyGeometryLowering.hpp).
-      if (auto const* gs = translate(*geometry); gs != nullptr) {
+      if (gs != nullptr) {
         if (auto gate = Vivify::GeometryLowering::OpeningUniformReturn(gs->source);
             gate && Vivify::GeometryLowering::WithGate(projected.source, *gate)) {
           ++out.geometryGated;
+          decision.route = GR::Route::FlatGated;
         }
       }
       source = LinkStages(projected, fs, nullptr, version, nullptr, true);
       dropped = true;
       return true;
+    };
+    // Every linked program with a geometry stage says which route it took
+    // and why, as a comment after the program (GeometryRouting::Tag). The
+    // tag leaves out the variant so variants that link the same program
+    // still share one entry.
+    auto noteRoute = [&](GR::Decision const& decision, std::string* source) {
+      out.geometryRoutes.push_back(decision);
+      if (source != nullptr) {
+        GR::Decision tag = decision;
+        tag.variant.clear();
+        *source += GR::Tag(tag);
+      }
     };
     for (auto const* vertex : vertices) {
       std::string source;
@@ -2268,8 +2326,13 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
       auto const* geometry = BestMatch(geometries, *vertex);
       bool const single = orthographicOnly(geometry) && linkSingleView(*vertex, fragment, *geometry, source, version);
       if (single) ++out.geometryOrthographic;
-      if ((!single && !linkDroppingGeometry(*vertex, fragment, geometry, source, version, dropped)) ||
-          !place(*vertex, source, version)) {
+      GR::Decision decision{GR::Route::SingleView, patchVersion, VariantName(*vertex),
+                            "the geometry stage draws only in orthographic cameras"};
+      bool const linked = single || linkDroppingGeometry(*vertex, fragment, geometry, source, version, dropped, decision);
+      if (geometry != nullptr) noteRoute(linked ? decision : GR::Decision{GR::Route::Refused, patchVersion,
+                                                                          decision.variant, decision.reason},
+                                         linked ? &source : nullptr);
+      if (!linked || !place(*vertex, source, version)) {
         out.variantsRefused++;
         continue;
       }
@@ -2292,15 +2355,34 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
           // that dropped it is left on DirectX, so Unity skips the stage.
           if (!conversionOptions.dropGeometryStages && vertex != nullptr &&
               link(*vertex, BestMatch(fragments, *ref), ref, source, version)) {
+            GR::Decision decision{GR::Route::Native, patchVersion, "", ""};
+            source += GR::Tag(decision);
             place(*ref, source, version);
+          } else if (v4 && vertex != nullptr) {
+            // V4 keeps a translated stage the lowering refused: its geometry
+            // entry needs the same program, or Unity skips the stage.
+            GR::Decision decision;
+            if (linkDroppingGeometry(*vertex, BestMatch(fragments, *ref), ref, source, version, dropped, decision) &&
+                decision.route == GR::Route::Kept) {
+              decision.variant.clear();
+              source += GR::Tag(decision);
+              place(*ref, source, version);
+            }
           }
           continue;
         }
         ParsedProgramRef const* geometry = BestMatch(geometries, *ref);
         bool const single = vertex != nullptr && orthographicOnly(geometry) &&
                             linkSingleView(*vertex, ref, *geometry, source, version);
-        if (vertex == nullptr || (!single && !linkDroppingGeometry(*vertex, ref, geometry, source, version, dropped)) ||
-            !place(*ref, source, version)) {
+        GR::Decision decision{GR::Route::SingleView, patchVersion, "",
+                              "the geometry stage draws only in orthographic cameras"};
+        bool const linked =
+            vertex != nullptr && (single || linkDroppingGeometry(*vertex, ref, geometry, source, version, dropped, decision));
+        if (linked && geometry != nullptr) {
+          decision.variant.clear();
+          source += GR::Tag(decision);
+        }
+        if (!linked || !place(*ref, source, version)) {
           out.variantsRefused++;
         }
       }
@@ -2593,6 +2675,10 @@ ShaderConversion ConvertShadersToGles(std::string const& sourcePath,
         conversion.geometryStagesLowered += linked.geometryLowered;
         conversion.geometryStagesGated += linked.geometryGated;
         conversion.geometryOrthographicSingleView += linked.geometryOrthographic;
+        conversion.geometryStagesLoweredV4 += linked.geometryLoweredV4;
+        conversion.geometryStagesKept += linked.geometryKept;
+        for (auto& decision : linked.geometryRoutes)
+          conversion.geometryRoutes.push_back({shader.name, std::move(decision)});
         conversion.variantsSkipped += linked.variantsSkipped;
         conversion.tessellationShadersUntranslated += linked.tessellationUntranslated ? 1 : 0;
         for (auto const& reason : linked.variantReasons) {
@@ -3133,6 +3219,30 @@ ShaderScan ScanShaders(std::string const& bundlePath) {
             scan.loweredGeometryShaderNames.push_back(shader.name);
             break;
           }
+        }
+        // V4 (docs/GEOMETRY_CPU_PATCH_V4.md): the marker carries the layout
+        // the runtime expands each primitive to. One layout per shader; a
+        // shader whose variants disagree is left unprepared.
+        static constexpr std::string_view kLoweredV4 = "// vivify:lowered-geometry-v4 ";
+        std::set<size_t> routedPrograms;  // a linked program sits in each of its stages' entries: count it once
+        for (auto const& program : decoded.programs) {
+          if (program.raw || !SerializedFileParse::GpuProgramIsGlslSource(program.programType)) continue;
+          std::string_view const text(reinterpret_cast<char const*>(program.code.data()), program.code.size());
+          size_t const at = text.find(kLoweredV4);
+          if (at != std::string_view::npos) {
+            size_t const end = text.find('\n', at);
+            std::string signature(text.substr(at + kLoweredV4.size(),
+                                              end == std::string_view::npos ? std::string_view::npos
+                                                                            : end - at - kLoweredV4.size()));
+            if (!signature.empty() && signature.back() == '\r') signature.pop_back();
+            auto [it, added] = scan.loweredGeometryV4Layouts.emplace(shader.name, signature);
+            if (!added && it->second != signature) it->second = "conflict";
+          }
+          if (text.find(Vivify::GeometryRouting::kTagPrefix) == std::string_view::npos ||
+              !routedPrograms.insert(std::hash<std::string_view>{}(text)).second)
+            continue;
+          for (auto& decision : Vivify::GeometryRouting::ParseTags(text))
+            scan.geometryRoutes[shader.name].push_back(std::move(decision));
         }
       }
       // Uniforms the GLSL declares as int (0.15.9): a material stores such a

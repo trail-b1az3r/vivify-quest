@@ -29,6 +29,18 @@ int main(int argc, char** argv) {
     std::cout << vertex;
     return 0;
   }
+  // --v4 <vertex> <geometry>: the Geometry CPU Patch V4 lowering; prints
+  // the program, and the layout signature on stderr.
+  if (argc == 4 && std::string(argv[1]) == "--v4") {
+    auto result = Vivify::GeometryLowering::LowerGeometryV4(Slurp(argv[2]), Slurp(argv[3]));
+    if (!result.ok) {
+      std::cerr << "refused: " << result.reason << "\n";
+      return 1;
+    }
+    std::cerr << result.signature << " emits=" << result.emitCalls << "\n";
+    std::cout << result.source;
+    return 0;
+  }
   if (argc != 3) return 2;
   auto result = Vivify::GeometryLowering::LowerTriangleGeometry(Slurp(argv[1]), Slurp(argv[2]));
   if (!result.ok) {

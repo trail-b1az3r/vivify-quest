@@ -1,5 +1,6 @@
 #include "VivifyRuntimeInternal.hpp"
 #include "VivifyLoweredGeometry.hpp"
+#include "VivifyGeometryRouting.hpp"
 #include "UnityEngine/Rendering/GlobalKeyword.hpp"
 #include <regex>
 #include "VivifySeparateEye.hpp"
@@ -250,8 +251,9 @@ int ConversionSplitMode() {
   // +8: geometry-shader effects drawn without their geometry stage (setting).
   // +16: every geometry stage left out, so those effects draw in both eyes.
   // +32: geometry stages copy their output into the right eye.
+  // +64: the Geometry CPU Patch V4 lowering (V3 otherwise).
   int const geometry = (GetDrawGeometryShaderEffects() ? 8 : 0) + (GetGeometryEffectsBothEyes() ? 16 : 0) +
-                       (GetGeometryRightEyeCopy() ? 32 : 0);
+                       (GetGeometryRightEyeCopy() ? 32 : 0) + (GetGeometryPatchVersion() >= 4 ? 64 : 0);
   if (ReplayVariantWanted()) return 4 + geometry;
   return (SplitStereoVariants() ? 1 : 0) + geometry;
 }
@@ -464,6 +466,7 @@ BundleConversionOutcome RunBundleConversionUnclaimed(std::string const& source, 
   options.dropUntranslatableGeometry = GetDrawGeometryShaderEffects();
   options.dropGeometryStages = GetGeometryEffectsBothEyes();
   options.geometryRightEyeCopy = GetGeometryRightEyeCopy();
+  options.geometryPatchVersion = GetGeometryPatchVersion();
   // See version 17 above. Converted maps only: a donor build for a Quest
   // map's empty shaders keeps everything, since Quest materials keep their
   // instancing.
@@ -2765,9 +2768,27 @@ void Runtime::ScanBundleForSceneDepth(std::string const& bundlePath) {
         PaperLogger.info("Vivify lowered geometry: '{}' has wireframe-style geometry stages done in the vertex "
                          "stage: {}", bundlePath, names);
       }
+      if (!scan.loweredGeometryV4Layouts.empty()) {
+        LoweredGeometry::NoteV4Shaders(scan.loweredGeometryV4Layouts);
+        std::string names;
+        for (auto const& [name, layout] : scan.loweredGeometryV4Layouts)
+          names += (names.empty() ? "" : ", ") + name + " (" + layout + ")";
+        PaperLogger.info("Vivify lowered geometry V4: '{}' has geometry stages done in the vertex stage: {}",
+                         bundlePath, names);
+      }
+      // Routing diagnostics (docs/GEOMETRY_CPU_PATCH_V4.md): why each
+      // geometry shader draws natively, on the CPU path, Separate-Eye or flat.
+      if (!scan.geometryRoutes.empty()) {
+        PaperLogger.info("Vivify geometry routes for '{}':\n{}", levelPath,
+                         Vivify::GeometryRouting::Describe(scan.geometryRoutes, GetExperimentalSeparateEye(),
+                                                           /*nativeMultiviewGeometry=*/false));
+      }
       if (!scan.geometryShaderNames.empty()) {
         auto geometryNames = scan.geometryShaderNames;
         for (auto const& name : scan.loweredGeometryShaderNames)
+          if (std::find(geometryNames.begin(), geometryNames.end(), name) == geometryNames.end())
+            geometryNames.push_back(name);
+        for (auto const& [name, layout] : scan.loweredGeometryV4Layouts)
           if (std::find(geometryNames.begin(), geometryNames.end(), name) == geometryNames.end())
             geometryNames.push_back(name);
         {
@@ -2776,12 +2797,14 @@ void Runtime::ScanBundleForSceneDepth(std::string const& bundlePath) {
         }
         LoweredGeometry::NoteGeometryShaders(levelPath, geometryNames);
         BSML::MainThreadScheduler::Schedule([levelPath]() { NoteMapNeedsGeometrySeparateEyeInMenu(levelPath); });
-      } else if (!scan.loweredGeometryShaderNames.empty()) {
+      } else if (!scan.loweredGeometryShaderNames.empty() || !scan.loweredGeometryV4Layouts.empty()) {
+        auto loweredNames = scan.loweredGeometryShaderNames;
+        for (auto const& [name, layout] : scan.loweredGeometryV4Layouts) loweredNames.push_back(name);
         {
           std::lock_guard lock(_depthScanMutex);
-          _geometryBundles[key] = scan.loweredGeometryShaderNames;
+          _geometryBundles[key] = loweredNames;
         }
-        LoweredGeometry::NoteGeometryShaders(levelPath, scan.loweredGeometryShaderNames);
+        LoweredGeometry::NoteGeometryShaders(levelPath, loweredNames);
       }
       if (!scan.grabTextureNames.empty()) {
         std::string grabs;

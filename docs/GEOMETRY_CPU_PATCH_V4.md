@@ -169,14 +169,90 @@ This is **partial arbitrary-GS support**, not universal geometry shader
 emulation: it is bounded by the DXBC translator's supported instruction and
 resource subset, and by the Quest runtime's native/per-eye geometry support.
 
+## V4 lowering (`LowerGeometryV4`)
+
+V4 is a separate lowerer; the V3 triangle lowerer is unchanged and remains the
+fallback. V4 accepts `points`, `lines` and `triangles` input and `points`,
+`line_strip` and `triangle_strip` output, up to 16 output vertices, any number
+of `EmitVertex`/`EndPrimitive` calls, and structured branches. Canonical
+integer `for` loops with constant bounds are unrolled (innermost first, up to
+32 iterations per loop and 256 in total); dynamic loops, `break`/`continue`
+and writes to the counter are refused.
+
+The lowered vertex stage runs the original vertex stage once per input corner,
+then runs the geometry program once per drawn vertex, keeping an emission
+record (each emitted vertex's position in its strip; `EndPrimitive` starts a
+new strip). Each mesh vertex carries a selector `(element, corner, primitive,
+2)` in UV4 and the corner positions in UV5 onward. An element the program did
+not emit is moved outside the clip volume. Point output writes
+`gl_PointSize = 1.0`. `gl_PrimitiveIDIn` becomes the selector's primitive id.
+
+Refused: instancing (`invocations`), multiple streams, adjacency input, array
+outputs, `gl_Layer`/`gl_ViewportIndex`, image stores, atomics, barriers,
+vertex inputs other than position on line and triangle input (corners can only
+carry positions), and vertex stages that read UV4-UV7 or `gl_VertexID`.
+Refused programs fall through to the kept translated stage (when the effect
+option asks for it), then the flat fallback.
+
+## V4 mesh expansion (runtime)
+
+`VivifyGeometryExpansion` turns each source submesh into one draw element per
+output primitive slot: triangles, quads (two triangles), lines, line strips
+and points. Output strips are converted to lists (`StripToList`) with GL
+winding (even `e, e+1, e+2`; odd `e+1, e, e+2`). The expanded mesh uses
+32-bit indices and widened bounds.
+
+Budgets: 1,048,576 vertices, 3,145,728 indices and 64 MiB per expanded mesh,
+and 256 MiB of expanded meshes per level. Sizes use checked 64-bit
+arithmetic. A mesh over budget is not expanded, the renderer keeps its plain
+mesh, and the lowered program draws nothing for it. Expanded meshes are
+destroyed when their source mesh dies or the level changes.
+
+## Routing diagnostics
+
+Every linked program ends with a comment such as
+`// vivify:geometry-route route=cpu-v4 patch=v4 variant=- reason=...`.
+Routes: `native`, `cpu-v3`, `cpu-v4`, `kept`, `single-view`,
+`perspective-empty`, `flat`, `flat-gated`, `refused`. The converter reports
+each decision with its variant (`s<subshader>.p<pass>.k<keywords>`), the
+bundle scan reads the tags back, and the log prints one line per shader with
+the runtime result (for example, `kept` becomes Separate-Eye when that option
+is on). The host tool prints them:
+
+    VIVIFY_GEOMETRY_PATCH=4 VIVIFY_DROP_ALL_GEOMETRY=1 bundleconvert in out
+    bundleconvert --scan out
+
+## V3/V4 comparison
+
+`tools/geometry-compare/compare.py` converts every bundle in a folder (or a
+list of files) under V3 and V4, reads back the routes and lowered layouts,
+and writes a per-shader verdict (better, same, changed, worse) as Markdown or
+JSON. It exits 1 when V4 does worse than V3 on any shader.
+
+    python3 tools/geometry-compare/compare.py --converter build/bundleconvert maps/
+
+## Migration
+
+- Config: `geometryCpuPatchVersion` (3 or 4) and
+  `geometryCpuPatchVersionSource` (`default`, `user`, `watchdog`).
+- Build default: V3. Building with `-DVIVIFY_GEOMETRY_V4_DEFAULT` makes V4
+  the default for users who have not chosen. A user choice is kept either way.
+- The "Geometry Patch V4 (exp.)" toggle sits under the CPU patch toggle.
+- The crash watchdog moves a V4 user back to V3 (source `watchdog`) before it
+  turns geometry settings off.
+- V4 conversions use their own cache entries (split mode +64), and the
+  conversion version is 40.
+
+### Removing V3
+
+Remove V3 only when all of these hold: V4 is the shipped default for at least
+one release; the comparison tool shows no `worse` shader across the map
+collection; the validation list above passes, including the headset matrix;
+and no watchdog fallbacks from V4 are reported.
+
 ## Not yet implemented
 
-- Generalized primitive/topology analyzer and CPU GLSL lowering for output
-  counts other than three, other input topologies, structured branches, and
-  multiple output primitives.
-- Per-primitive V4 mesh expansion and strip-index generation.
-- A dedicated route-selection report/counter for native, CPU-lowered,
-  separate-eye, and flat paths.
-- V4 mesh memory budgets and a V4-specific settings migration.
-- Host and headset validation of the new preserved-geometry route and
-  deterministic varying initialization.
+- GLSL compile checks for the V4 fixtures (the host tests skip compiling when
+  glslangValidator is missing).
+- Corner attributes other than position for line and triangle input.
+- Headset validation (Quest 2, Quest 3/3S, both eyes, frame time, memory).

@@ -13,6 +13,18 @@ conversion cache version, and cached conversions are redone automatically.
 
 ### Changed
 
+- **CPU Geometry Shader Patch V4 (experimental, off by default).** A new
+  lowerer handles points, lines and triangles, point/line/triangle strip
+  output, several emissions and primitive boundaries, branches and bounded
+  loops. The runtime builds per-primitive meshes with strip-to-list
+  conversion and memory budgets. Turn it on with "Geometry Patch V4 (exp.)";
+  V3 stays the default and the crash watchdog falls back to it.
+- **Geometry route diagnostics.** Each converted shader is tagged with the
+  route it takes (native, CPU V3/V4, kept, single-view, flat, refused) and
+  why, and the log lists them per level.
+- **V3/V4 comparison tool** in `tools/geometry-compare`.
+- Conversion cache version 40.
+
 - **Bounded geometry-loop lowering.** The CPU triangle lowerer now expands canonical integer `for` loops with compile-time bounds of one to three iterations, then validates the expanded program still emits exactly three vertices. Dynamic loops, nested loops, early loop exits, other topologies, and different emission counts remain on the preserved GPU geometry route or deterministic flat fallback.
 - **CPU Geometry Shader Patch V4 (experimental, partial).** When the CPU
   triangle lowerer cannot handle a geometry program but the DXBC translator

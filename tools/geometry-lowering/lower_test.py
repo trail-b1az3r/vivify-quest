@@ -8,6 +8,7 @@ lowered vertex program compiles and links with the fragment program. Shapes
 the lowering must refuse are checked too.
 """
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -119,12 +120,85 @@ REFUSED = {
 }
 
 
+GLSLANG = shutil.which("glslangValidator")
+
+
+def glslang(*paths):
+    """Compiles and links with glslangValidator; None when it is not installed."""
+    if not GLSLANG:
+        return None
+    return subprocess.run([GLSLANG, "-l", *paths], capture_output=True, text=True)
+
+
+# Geometry CPU Patch V4 fixtures: (label, vertex, geometry, fragment, signature).
+VS_POINTS = VS.replace("in vec4 in_POSITION0;\n", "in vec4 in_POSITION0;\nin vec4 in_COLOR0;\n").replace(
+    "vs_TEXCOORD1 = world;", "vs_TEXCOORD1 = world * in_COLOR0.x;")
+
+
+def gs_with(layout_in, layout_out, body):
+    head = GS_HEAD.replace("layout(triangles) in;", f"layout({layout_in}) in;").replace(
+        "layout(triangle_strip, max_vertices = 3) out;", layout_out)
+    return head + """void main() {
+  int vivify_EyeCopy = VIVIFY_EYE_COPY != 0 ? gl_InvocationID : 0;
+  mat4 vivify_LeftToRight = mat4(vivify_cb_UnityStereoGlobals[28], vivify_cb_UnityStereoGlobals[29], vivify_cb_UnityStereoGlobals[30], vivify_cb_UnityStereoGlobals[31]);
+""" + body + "  return;\n}\n"
+
+
+def put(pos, tex1, tex2="vec4(0.0)"):
+    return (f"  gl_Position = {pos};\n  gs_TEXCOORD1 = {tex1};\n  vs_TEXCOORD2 = {tex2};\n" + EYE_COPY +
+            "  EmitVertex();\n")
+
+
+V4_CASES = [
+    ("v4 wireframe", VS, GS_WIREFRAME, "in=triangles out=triangle_strip max=3"),
+    ("v4 exploding triangles", VS, GS_EXPLODE, "in=triangles out=triangle_strip max=3"),
+    ("v4 bounded loop", VS, GS_LOOP, "in=triangles out=triangle_strip max=3"),
+    ("v4 point sprites", VS_POINTS, gs_with("points", "layout(triangle_strip, max_vertices = 4) out;", "".join(
+        put(f"gl_in[0].gl_Position + vec4({x}, {y}, 0.0, 0.0) * _WireThickness", f"vec4({u}, {v}, 0.0, 1.0)",
+            "vs_TEXCOORD1[0]")
+        for x, y, u, v in ((-1, -1, 0, 0), (1, -1, 1, 0), (-1, 1, 0, 1), (1, 1, 1, 1)))),
+     "in=points out=triangle_strip max=4"),
+    ("v4 line extrusion", VS, gs_with("lines", "layout(triangle_strip, max_vertices = 4) out;", "".join(
+        put(f"gl_in[{i}].gl_Position + vec4(0.0, {d}, 0.0, 0.0) * _WireThickness", f"vec4(float({i}), {d}, 0.0, 1.0)")
+        for i, d in ((0, -1.0), (0, 1.0), (1, -1.0), (1, 1.0)))),
+     "in=lines out=triangle_strip max=4"),
+    ("v4 lines to line strip", VS, gs_with("lines", "layout(line_strip, max_vertices = 2) out;", "".join(
+        put(f"gl_in[{i}].gl_Position", "vec4(1.0)") for i in range(2))), "in=lines out=line_strip max=2"),
+    ("v4 triangle to points", VS, gs_with("triangles", "layout(points, max_vertices = 3) out;",
+                                          "  for (int i = 0; i < 3; i++) {\n" + put("gl_in[i].gl_Position", "vec4(1.0)") +
+                                          "    EndPrimitive();\n  }\n"), "in=triangles out=points max=3"),
+    ("v4 two primitives", VS, gs_with("triangles", "layout(triangle_strip, max_vertices = 6) out;",
+                                      "".join(put(f"gl_in[{i}].gl_Position", "vec4(1.0)") for i in range(3)) +
+                                      "  EndPrimitive();\n" +
+                                      "".join(put(f"gl_in[{i}].gl_Position * 0.5", "vec4(0.5)") for i in (2, 1, 0)) +
+                                      "  EndPrimitive();\n"), "in=triangles out=triangle_strip max=6"),
+    ("v4 conditional emission", VS, gs_with("triangles", "layout(triangle_strip, max_vertices = 6) out;",
+                                            "  if (vs_TEXCOORD1[0].w > 0.0) {\n" +
+                                            "".join(put(f"gl_in[{i}].gl_Position", "vec4(1.0)") for i in range(3)) +
+                                            "  }\n  EndPrimitive();\n" +
+                                            "  for (int j = 0; j < 2; j++) {\n    for (int i = 0; i <= 1; ++i) {\n" +
+                                            put("gl_in[i + j].gl_Position", "vec4(float(i))") + "    }\n  }\n"),
+     "in=triangles out=triangle_strip max=6"),
+]
+
+V4_REFUSED = {
+    "more than 16 vertices": GS_WIREFRAME.replace("max_vertices = 3", "max_vertices = 32"),
+    "a dynamic loop": GS_WIREFRAME.replace("  return;\n}\n", "  while (true) {}\n  return;\n}\n"),
+    "a loop over its limit": GS_LOOP.replace("i < 3", "i < 40"),
+    "a loop that changes its counter": GS_LOOP.replace("EmitVertex();\n  }", "EmitVertex();\n    i += 1;\n  }"),
+    "an early loop exit": GS_LOOP.replace("EmitVertex();\n  }", "EmitVertex();\n    if (i == 1) break;\n  }"),
+    "no emission": GS_WIREFRAME.replace("EmitVertex();", "/* none */"),
+    "adjacency input": GS_WIREFRAME.replace("layout(triangles) in;", "layout(triangles_adjacency) in;"),
+}
+
+
 def main():
     work = tempfile.mkdtemp(prefix="vivify-lower-")
     tool = os.path.join(work, "lower")
     subprocess.run([os.environ.get("CXX", "g++"), "-std=c++20", "-Wall", "-Wextra", "-Werror",
                     "-fsanitize=address,undefined", "-I", os.path.join(ROOT, "include"), "-o", tool,
-                    os.path.join(HERE, "lower_main.cpp"), os.path.join(ROOT, "src", "VivifyGeometryLowering.cpp")],
+                    os.path.join(HERE, "lower_main.cpp"), os.path.join(ROOT, "src", "VivifyGeometryLowering.cpp"),
+                    os.path.join(ROOT, "src", "VivifyGeometryExpansion.cpp")],
                    check=True)
 
     def write(name, text):
@@ -149,12 +223,12 @@ def main():
             print(f"FAIL {label}: lowered source is missing the marker or kept geometry-only builtins")
             failures += 1
             continue
-        check = subprocess.run(["glslangValidator", "-l", lowered, frag], capture_output=True, text=True)
-        if check.returncode != 0:
+        check = glslang(lowered, frag)
+        if check is not None and check.returncode != 0:
             print(f"FAIL {label}: glslangValidator\n{check.stdout}{check.stderr}")
             failures += 1
             continue
-        print(f"ok   {label}: lowered, compiles and links")
+        print(f"ok   {label}: lowered" + (", compiles and links" if check else " (not compiled)"))
     for label, gs_text in REFUSED.items():
         gs = write("refuse.geom.txt", gs_text)
         run = subprocess.run([tool, vs, gs], capture_output=True, text=True)
@@ -185,8 +259,8 @@ def main():
         failures += 1
     else:
         gated = write("gated.vert", run.stdout)
-        check = subprocess.run(["glslangValidator", "-l", gated, plain_fs], capture_output=True, text=True)
-        if check.returncode != 0:
+        check = glslang(gated, plain_fs)
+        if check is not None and check.returncode != 0:
             print(f"FAIL gate: glslangValidator\n{check.stdout}{check.stderr}")
             failures += 1
         else:
@@ -199,7 +273,68 @@ def main():
         failures += 1
     else:
         print("ok   no gate for a varying-based check")
+    failures += check_v4(tool, write, frag)
+    if not GLSLANG:
+        print("note: glslangValidator not installed; lowered programs were not compiled")
     return 1 if failures else 0
+
+
+def check_v4(tool, write, frag):
+    failures = 0
+    for label, vs_text, gs_text, signature in V4_CASES:
+        vs = write("v4.vert.txt", vs_text)
+        gs = write("v4.geom.txt", gs_text)
+        run = subprocess.run([tool, "--v4", vs, gs], capture_output=True, text=True)
+        if run.returncode != 0:
+            print(f"FAIL {label}: {run.stderr.strip()}")
+            failures += 1
+            continue
+        out = run.stdout
+        problems = []
+        if f"// vivify:lowered-geometry-v4 {signature}\n" not in out:
+            problems.append("marker or signature " + run.stderr.strip())
+        for word in ("gl_Layer", "gl_InvocationID", "EmitVertex", "EndPrimitive", "gl_in", "VIVIFY_EYE_COPY",
+                     "vivify_EyeCopy", "#ifdef", "layout(triangle", "layout(points", "layout(line"):
+            if word in out:
+                problems.append("kept " + word)
+        if "for (int i = 0; i < 3" in out or "for (int j" in out:
+            problems.append("kept a source loop")
+        if out.count("void main()") != 1 or "in vec4 in_TEXCOORD4;" not in out:
+            problems.append("program shape")
+        if "points" not in signature.split()[0] and "in vec4 in_TEXCOORD5;" not in out:
+            problems.append("no corner channel")
+        if "out=points" in signature and "gl_PointSize = 1.0;" not in out:
+            problems.append("no point size")
+        if problems:
+            print(f"FAIL {label}: " + ", ".join(problems))
+            failures += 1
+            continue
+        lowered = write(label.replace(" ", "_") + ".vert", out)
+        check = glslang(lowered, frag)
+        if check is not None and check.returncode != 0:
+            print(f"FAIL {label}: glslangValidator\n{check.stdout}{check.stderr}")
+            failures += 1
+            continue
+        print(f"ok   {label}: {run.stderr.strip()}" + ("" if check else " (not compiled)"))
+    for label, gs_text in V4_REFUSED.items():
+        vs = write("v4.vert.txt", VS)
+        gs = write("v4.refuse.geom.txt", gs_text)
+        run = subprocess.run([tool, "--v4", vs, gs], capture_output=True, text=True)
+        if run.returncode == 0:
+            print(f"FAIL v4 refuse {label}: was lowered")
+            failures += 1
+        else:
+            print(f"ok   v4 refuses {label}: {run.stderr.strip()}")
+    # Triangles in: the vertex stage may read only the position.
+    vs = write("v4.vert.txt", VS_POINTS)
+    gs = write("v4.geom.txt", GS_WIREFRAME)
+    run = subprocess.run([tool, "--v4", vs, gs], capture_output=True, text=True)
+    if run.returncode == 0:
+        print("FAIL v4 refuse a colour stream on triangles: was lowered")
+        failures += 1
+    else:
+        print(f"ok   v4 refuses a colour stream on triangles: {run.stderr.strip()}")
+    return failures
 
 
 if __name__ == "__main__":

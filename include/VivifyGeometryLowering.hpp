@@ -37,7 +37,52 @@ struct Result {
 // with its own #version line). Lowers only a geometry program that takes
 // triangles, emits exactly three vertices, has no loops, and a vertex program
 // whose only input is in_POSITION0 and that writes gl_Position.
+//
+// This is the V3 lowerer. It stays exactly as it was while V3 is the
+// compatibility fallback (docs/GEOMETRY_CPU_PATCH_V4.md, "Removing V3").
 Result LowerTriangleGeometry(std::string const& vertex, std::string const& geometry);
+
+// Geometry CPU Patch V4: generalized CPU lowering.
+//
+// Takes points, lines or triangles in; points, line strips or triangle
+// strips out; any number of EmitVertex and EndPrimitive calls, in branches
+// too, up to a static max_vertices of at most options.maxOutputVertices.
+// Canonical constant-bounded for-loops (nested too) are unrolled; any other
+// loop is refused. The marker line carries the layout signature
+// (GeometryExpansion::Signature) the runtime prepares meshes for:
+//
+//   // vivify:lowered-geometry-v4 in=triangles out=triangle_strip max=4
+//
+// How the program draws: see VivifyGeometryExpansion.hpp. On a mesh that is
+// not V4-prepared (UV4.w < 1.5) it draws the plain mesh with the geometry
+// stage's outputs zero, as a V3 program does.
+//
+// Refused, each by a named reason, so the variant goes on to the kept-stage
+// route or the flat fallback: adjacency inputs, instanced stages
+// (invocations), streams, gl_Layer / gl_ViewportIndex / gl_PrimitiveID
+// writes, gl_PointSize, image/atomic/barrier side effects, gl_in beyond
+// gl_Position, dynamic loops, a stage that never emits, and -- for lines and
+// triangles in, where every input corner comes from UV channels 5..7 -- a
+// vertex program that reads anything but in_POSITION0. A points-in program
+// may read any vertex input but in_TEXCOORD4..7, and none may use
+// gl_VertexID (the expanded mesh renumbers vertices).
+inline constexpr char const* kMarkerV4 = "// vivify:lowered-geometry-v4";
+
+struct V4Options {
+  int maxOutputVertices = 16;  // GeometryExpansion::kDefaultMaxOutputVertices
+  int maxLoopTrip = 32;        // iterations of one unrolled loop
+  int maxUnrolledIterations = 256;
+};
+
+struct V4Result {
+  bool ok = false;
+  std::string source;
+  std::string reason;
+  std::string signature;  // GeometryExpansion::Signature of the layout, when ok
+  int emitCalls = 0;      // EmitVertex calls in the program after unrolling
+};
+
+V4Result LowerGeometryV4(std::string const& vertex, std::string const& geometry, V4Options const& options = {});
 
 // A geometry stage that draws nothing in most cameras (0.16.4). AreaLit's
 // light-mesh pass starts with

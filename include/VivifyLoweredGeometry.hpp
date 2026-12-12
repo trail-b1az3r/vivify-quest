@@ -3,6 +3,7 @@
 // Run-time half of geometry-stage lowering (0.15.55); see
 // VivifyGeometryLowering.hpp for the converter's half.
 
+#include <map>
 #include <string>
 #include <vector>
 
@@ -14,6 +15,12 @@ namespace Vivify::LoweredGeometry {
 
 // Shader names a bundle scan found lowered (any thread).
 void NoteShaders(std::vector<std::string> const& names);
+
+// Geometry CPU Patch V4 (any thread): shader name -> the layout signature its
+// lowered programs carry, or "conflict" (GeometryExpansion::Signature).
+// Their renderers get meshes expanded per primitive by that layout, within
+// the per-mesh and per-level budgets (GeometryExpansion::Budget).
+void NoteV4Shaders(std::map<std::string, std::string> const& layouts);
 
 // Active map geometry inventory for the low-FPS guard. The background bundle
 // scan may finish after the player has selected another song, so each update

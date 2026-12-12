@@ -1,4 +1,4 @@
-import os, re, shutil, sys, subprocess, itertools, struct, tempfile
+import json, os, re, shutil, sys, subprocess, itertools, struct, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mkbundle import build, read_converted, target_of
 
@@ -23,6 +23,8 @@ def _build_default_binary() -> str:
         os.path.join(root, "src", "VivifyDxbc.cpp"),
         os.path.join(root, "src", "VivifyTriangleTessellation.cpp"),
         os.path.join(root, "src", "VivifyGeometryLowering.cpp"),
+        os.path.join(root, "src", "VivifyGeometryExpansion.cpp"),
+        os.path.join(root, "src", "VivifyGeometryRouting.cpp"),
     ]
     subprocess.run(cmd, check=True)
     return out
@@ -1015,6 +1017,73 @@ os.environ["VIVIFY_DROP_ALL_GEOMETRY"] = "1"
 pc_shader_case("upstream flat geometry option drops a translatable stage",
                gs_pass_body, expect_geometry_dropped)
 del os.environ["VIVIFY_DROP_ALL_GEOMETRY"]
+
+# Geometry CPU Patch V4 (docs/GEOMETRY_CPU_PATCH_V4.md): the same stage under
+# V4 is lowered into the vertex stage, and every linked program says which
+# route it took (routing diagnostics). V3 stays the default.
+def route_lines(proc):
+    return [line[len("geometryRoute="):].split("|") for line in proc.stdout.splitlines()
+            if line.startswith("geometryRoute=")]
+
+
+def expect_route(route, patch, dropped):
+    def check(proc, fields, refusals, dst):
+        if fields.get("linked") != "1" or fields.get("variantsRefused") != "0":
+            return f"linked={fields.get('linked')} variantsRefused={fields.get('variantsRefused')} {refusals}"
+        if fields.get("geometryPatch") != f"v{patch}":
+            return f"geometryPatch={fields.get('geometryPatch')}"
+        if fields.get("geometryDropped") != dropped:
+            return f"geometryDropped={fields.get('geometryDropped')}"
+        routes = route_lines(proc)
+        if not routes or any(r[1] != route for r in routes):
+            return f"routes {routes}, wanted {route}"
+        _, refs, entries = inspect_converted(dst)
+        by_stage = {r["stage"]: r for r in refs}
+        code = entries[int(by_stage["0"]["blob"])]["code"]
+        tag = f"// vivify:geometry-route route={route} patch=v{patch} "
+        if tag not in code:
+            return f"the linked program has no '{tag.strip()}' tag"
+        if route == "cpu-v4" and "// vivify:lowered-geometry-v4 in=triangles out=triangle_strip max=3" not in code:
+            return "the V4 marker and layout are missing"
+        return None
+    return check
+
+
+os.environ["VIVIFY_DROP_ALL_GEOMETRY"] = "1"
+os.environ["VIVIFY_GEOMETRY_PATCH"] = "4"
+pc_shader_case("V4 lowers a translatable stage into the vertex stage, tagged cpu-v4",
+               gs_pass_body, expect_route("cpu-v4", 4, "1"))
+os.environ["VIVIFY_GEOMETRY_PATCH"] = "3"
+pc_shader_case("V3 still flattens a stage outside its subset, tagged flat",
+               gs_pass_body, expect_route("flat", 3, "1"))
+del os.environ["VIVIFY_GEOMETRY_PATCH"]
+pc_shader_case("V3 is the default patch", gs_pass_body, expect_route("flat", 3, "1"))
+del os.environ["VIVIFY_DROP_ALL_GEOMETRY"]
+os.environ["VIVIFY_GEOMETRY_PATCH"] = "4"
+pc_shader_case("V4 leaves a stage that can run natively alone, tagged native",
+               gs_pass_body, expect_route("native", 4, "0"))
+del os.environ["VIVIFY_GEOMETRY_PATCH"]
+
+
+def expect_compare(proc, fields, refusals, dst):
+    # The V3/V4 comparison tool on the same source bundle.
+    src = os.path.join(TMP, "pc_src.vivify")
+    report_path = os.path.join(TMP, "compare.json")
+    run = subprocess.run([sys.executable, os.path.join(os.path.dirname(HERE), "geometry-compare", "compare.py"),
+                          src, "--json", report_path], capture_output=True, text=True,
+                         env=dict(os.environ, VIVIFY_CONV=CONV))
+    if run.returncode != 0:
+        return f"compare.py exited {run.returncode}\n{run.stdout}{run.stderr}"
+    with open(report_path) as handle:
+        report = json.load(handle)
+    rows = report["bundles"][0]["shaders"]
+    if len(rows) != 1 or rows[0]["v3"] != {"flat": 1} or rows[0]["v4"] != {"cpu-v4": 1} or \
+            rows[0]["verdict"] != "better" or not report["bundles"][0]["v4Layouts"]:
+        return f"unexpected comparison {rows} {report['bundles'][0]['v4Layouts']}"
+    return None
+
+
+pc_shader_case("V3/V4 comparison reports the lowered stage as better", gs_pass_body, expect_compare)
 for donor_mode in ("--shaders-eye-left-isolated", "--shaders-eye-right-isolated", "--shaders-mono-isolated"):
     pc_shader_case("full geometry survives in donor " + donor_mode,
                    gs_pass_body, expect_passthrough_linked, mode=donor_mode)

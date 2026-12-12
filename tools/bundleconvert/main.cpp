@@ -89,6 +89,14 @@ int main(int argc, char** argv) {
     for (auto const& [shader, names] : scan.intUniformNames)
       for (auto const& name : names) std::printf("intUniform=%s:%s\n", line_text(shader).c_str(), line_text(name).c_str());
     for (auto const& [name, mask] : scan.stereoBindingMasks) std::printf("stereoBindings=%s:%u\n", line_text(name).c_str(), unsigned(mask));
+    for (auto const& name : scan.loweredGeometryShaderNames) std::printf("loweredGeometryShader=%s\n", line_text(name).c_str());
+    for (auto const& [name, layout] : scan.loweredGeometryV4Layouts)
+      std::printf("loweredGeometryV4=%s|%s\n", line_text(name).c_str(), layout.c_str());
+    for (auto const& [name, decisions] : scan.geometryRoutes)
+      for (auto const& d : decisions)
+        std::printf("geometryRouteTag=%s|%s|v%d|%s\n", line_text(name).c_str(),
+                    std::string(Vivify::GeometryRouting::Name(d.route)).c_str(), d.patchVersion,
+                    line_text(d.reason).c_str());
     return scan.parsed ? 0 : 1;
   }
   // --merge <quest> <converted-pc> <dst> <name>... puts the named shaders of
@@ -154,6 +162,8 @@ int main(int argc, char** argv) {
     options.dropGeometryStages = std::getenv("VIVIFY_DROP_ALL_GEOMETRY") != nullptr;
     options.geometryRightEyeCopy = std::getenv("VIVIFY_GEOMETRY_EYE_COPY") != nullptr;
     options.skipQuestUnusedVariants = std::getenv("VIVIFY_SKIP_UNUSED") != nullptr;
+    // VIVIFY_GEOMETRY_PATCH=4: the Geometry CPU Patch V4 lowering (3 by default).
+    if (char const* patch = std::getenv("VIVIFY_GEOMETRY_PATCH")) options.geometryPatchVersion = std::atoi(patch) >= 4 ? 4 : 3;
     // Explicit caller attestation: map event data has no material writers.
     // The converter independently verifies bundle/material/animation inputs.
     options.specializeImmutableMaterialFeatures = std::getenv("VIVIFY_IMMUTABLE_MATERIAL_FEATURES") != nullptr;
@@ -175,6 +185,13 @@ int main(int argc, char** argv) {
                 c.stereoVariantsRemapped, c.stereoVariantsSplit, c.geometryStagesDropped, c.geometryStagesLowered, c.variantsSkipped);
     for (auto const& refusal : c.refusals) std::printf("refusal=%s\n", refusal.c_str());
     for (auto const& refusal : c.variantRefusals) std::printf("variantRefusal=%s\n", refusal.c_str());
+    std::printf("geometryPatch=v%d geometryLoweredV4=%d geometryKept=%d geometryGated=%d geometryOrthographic=%d\n",
+                options.geometryPatchVersion >= 4 ? 4 : 3, c.geometryStagesLoweredV4, c.geometryStagesKept,
+                c.geometryStagesGated, c.geometryOrthographicSingleView);
+    for (auto const& record : c.geometryRoutes)
+      std::printf("geometryRoute=%s|%s|%s|%s\n", line_text(record.shader).c_str(),
+                  std::string(Vivify::GeometryRouting::Name(record.decision.route)).c_str(),
+                  line_text(record.decision.variant).c_str(), line_text(record.decision.reason).c_str());
     return c.ok() ? 0 : 1;
   }
 
