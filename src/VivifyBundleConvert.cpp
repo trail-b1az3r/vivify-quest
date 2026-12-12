@@ -1302,7 +1302,8 @@ void RenameIdentifier(std::string& text, std::string const& from, std::string co
 
 std::string LinkStages(Vivify::Dxbc::GlslResult const& vertex, Vivify::Dxbc::GlslResult const* fragment,
                        Vivify::Dxbc::GlslResult const* geometry, int& version,
-                       Vivify::Dxbc::TriangleTessellationResult const* tessellation = nullptr) {
+                       Vivify::Dxbc::TriangleTessellationResult const* tessellation = nullptr,
+                       bool zeroMissingVertexInputs = false) {
   version = vertex.version;
   if (fragment != nullptr) version = std::max(version, fragment->version);
   if (geometry != nullptr) version = std::max(version, geometry->version);
@@ -1322,10 +1323,12 @@ std::string LinkStages(Vivify::Dxbc::GlslResult const& vertex, Vivify::Dxbc::Gls
     auto const reads = DeclaredVaryings(fs, "in");
     auto const writes = DeclaredVaryings(feeder, "out");
     std::string missing;
+    std::vector<std::string> missingVertexOutputs;
     for (auto const& [name, qualifiers] : reads) {
       auto it = writes.find(name);
       if (it == writes.end()) {
         missing += qualifiers + "out vec4 " + name + ";\n";
+        if (zeroMissingVertexInputs && geometry == nullptr) missingVertexOutputs.push_back(name);
         continue;
       }
       if (it->second == qualifiers) continue;
@@ -1335,6 +1338,31 @@ std::string LinkStages(Vivify::Dxbc::GlslResult const& vertex, Vivify::Dxbc::Gls
       if (at != std::string::npos) feeder.replace(at, from.size(), to);
     }
     feeder = InsertDeclarations(feeder, missing);
+    // When a geometry stage is intentionally removed, the fragment shader may
+    // still read varyings that only the old geometry stage wrote. An output
+    // declaration alone leaves those values undefined on GLES. V4's flat path
+    // makes that fallback deterministic by explicitly writing zero after the
+    // original vertex main has completed. Do not apply this to native geometry
+    // pipelines: their geometry stage owns those varyings.
+    if (!missingVertexOutputs.empty()) {
+      size_t const mainAt = feeder.find("void main()");
+      size_t const open = mainAt == std::string::npos ? std::string::npos : feeder.find('{', mainAt);
+      if (open != std::string::npos) {
+        int depth = 0;
+        size_t close = std::string::npos;
+        for (size_t i = open; i < feeder.size(); ++i) {
+          if (feeder[i] == '{') ++depth;
+          else if (feeder[i] == '}' && --depth == 0) { close = i; break; }
+        }
+        if (close != std::string::npos) {
+          feeder.replace(mainAt, std::string("void main()").size(), "void vivify_flat_fallback_main()");
+          std::string wrapper = "\nvoid main() {\n  vivify_flat_fallback_main();\n";
+          for (auto const& name : missingVertexOutputs) wrapper += "  " + name + " = vec4(0.0);\n";
+          wrapper += "}\n";
+          feeder.insert(close + 1, wrapper);
+        }
+      }
+    }
   }
 
   std::string linked = "#ifdef VERTEX\n" + vs + "#endif\n";
@@ -2193,7 +2221,7 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
           loweredVertex.version = std::max(vs->version, gs->version);
           Vivify::Dxbc::GlslResult renamedFragment = *fs;
           for (auto const& [from, to] : gs->renamedVaryings) RenameIdentifier(renamedFragment.source, from, to);
-          source = LinkStages(loweredVertex, &renamedFragment, nullptr, version);
+          source = LinkStages(loweredVertex, &renamedFragment, nullptr, version, nullptr, true);
           dropped = true;
           ++out.geometryLowered;
           return true;
@@ -2210,7 +2238,7 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
           ++out.geometryGated;
         }
       }
-      source = LinkStages(projected, fs, nullptr, version);
+      source = LinkStages(projected, fs, nullptr, version, nullptr, true);
       dropped = true;
       return true;
     };
