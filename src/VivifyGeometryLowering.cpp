@@ -106,6 +106,38 @@ void RemoveEyeCopyBlocks(std::string& body) {
   }
 }
 
+bool UnrollBoundedForLoops(std::string& source) {
+  // Only unroll canonical integer loops with a compile-time bound. The
+  // emitted geometry remains subject to the three-output contract below.
+  static std::regex const loop(
+      R"(for\s*\(\s*int\s+([A-Za-z_]\w*)\s*=\s*0\s*;\s*\1\s*<\s*([1-3])\s*;\s*(?:\1\+\+|\+\+\1|\1\s*\+=\s*1)\s*\)\s*\{)");
+  for (unsigned pass = 0; pass < 16; ++pass) {
+    std::smatch match;
+    if (!std::regex_search(source, match, loop)) return true;
+    size_t const start = static_cast<size_t>(match.position());
+    size_t const open = start + static_cast<size_t>(match.length()) - 1;
+    int depth = 1;
+    size_t close = open + 1;
+    for (; close < source.size() && depth > 0; ++close) {
+      if (source[close] == '{') ++depth;
+      else if (source[close] == '}') --depth;
+    }
+    if (depth != 0) return false;
+    size_t const bodyEnd = close - 1;
+    std::string body = source.substr(open + 1, bodyEnd - open - 1);
+    static std::regex const nested(R"(\b(for|while|do)\b|\b(break|continue)\s*;)");
+    if (std::regex_search(body, nested)) return false;
+    std::string expanded;
+    int const count = std::stoi(match[2].str());
+    for (int i = 0; i < count; ++i) {
+      std::string iteration = body;
+      Rename(iteration, match[1].str(), std::to_string(i));
+      expanded += "{\n" + iteration + "\n}\n";
+    }
+    source.replace(start, close - start, expanded);
+  }
+  return !std::regex_search(source, loop);
+}
 }  // namespace
 
 Result LowerTriangleGeometry(std::string const& vertex, std::string const& geometry) {
@@ -116,14 +148,18 @@ Result LowerTriangleGeometry(std::string const& vertex, std::string const& geome
   };
   if (geometry.find("layout(triangles) in;") == std::string::npos) return refuse("the geometry stage does not take triangles");
   if (geometry.find("max_vertices = 3)") == std::string::npos) return refuse("the geometry stage emits more than 3 vertices");
-  if (Count(geometry, "EmitVertex();") != 3) return refuse("the geometry stage does not emit exactly 3 vertices");
-  for (auto const* loop : {"for (", "while (", "do {", "for(", "while("})
-    if (geometry.find(loop) != std::string::npos) return refuse("the geometry stage loops");
+  std::string expandedGeometry = geometry;
+  if (!UnrollBoundedForLoops(expandedGeometry))
+    return refuse("the geometry stage has a loop that is not a small, canonical, statically bounded for-loop");
+  if (Count(expandedGeometry, "EmitVertex();") != 3)
+    return refuse("the geometry stage does not emit exactly 3 vertices after bounded-loop expansion");
+  if (std::regex_search(expandedGeometry, std::regex(R"(\b(for|while|do)\b)")))
+    return refuse("the geometry stage contains a loop that cannot be safely unrolled");
   if (vertex.find("gl_Position") == std::string::npos) return refuse("the vertex stage does not write gl_Position");
   if (vertex.find(kMarker) != std::string::npos) return refuse("already lowered");
 
   std::string vsHeader, vsBody, gsHeader, gsBody;
-  if (!SplitMain(vertex, vsHeader, vsBody) || !SplitMain(geometry, gsHeader, gsBody))
+  if (!SplitMain(vertex, vsHeader, vsBody) || !SplitMain(expandedGeometry, gsHeader, gsBody))
     return refuse("no main() to lower");
 
   // The vertex program's header: inputs (only in_POSITION0) and outputs

@@ -125,6 +125,8 @@ constexpr std::string_view kFlatScreenGuardConfigKey = "flatScreenGuard";
 // as on, and it may be what froze converted maps in the menu.
 constexpr std::string_view kPrepareShadersConfigKey = "prepareShadersInMenu";
 constexpr std::string_view kGeometryEffectsConfigKey = "drawGeometryShaderEffects";
+// Keep the V3 key so existing installs retain their saved preference; V4
+// extends the route taken when the CPU lowerer refuses a translated GS.
 constexpr std::string_view kGeometryBothEyesConfigKey = "geometryCpuPatchV3";
 // Geometry-shader effects drawn a second time for the right eye (0.15.12).
 constexpr std::string_view kGeometryEyeCopyConfigKey = "geometryRightEyeCopy";
@@ -866,11 +868,11 @@ char const* SettingHint(std::u16string_view label) {
        "Grass, sparkles and wireframes of PC maps are drawn by a shader stage the Quest only runs for the left "
        "eye. On: each is drawn again for the right eye. Turn off if those effects look doubled. Changing it "
        "reconverts the map."},
-      {u"CPU Geometry Shader Patch (exp.)",
-       "Forces geometry stages through Vivify's CPU mesh patch and vertex-stage lowering. Supported triangle "
-       "wireframe-style stages can work; other geometry programs fall back to plain meshes and may lose their "
-       "effect. Mesh copies use extra memory. Off leaves geometry stages on the normal conversion path. "
-       "Changing this reconverts the map."},
+      {u"CPU Geometry Shader Patch V4 (exp.)",
+       "Uses CPU mesh expansion for supported triangle wireframe stages. If a geometry shader is outside that "
+       "subset but translates successfully, V4 keeps the full geometry stage for native or automatic separate-eye "
+       "rendering instead of flattening it. Unsupported translation still uses the flat-mesh fallback. Mesh copies "
+       "use extra memory; the geometry low-FPS watchdog remains active. Changing this reconverts the map."},
       {u"Triangle Tessellation (heavy, exp.)",
        "Turns the Separate-Eye Renderer on too: it only works inside it. "
        "Optional dense geometry for supported uniform triangle patterns, using the Separate-Eye Renderer. "
@@ -1727,7 +1729,7 @@ void RegisterModSettings() {
         advanced(toggle(u"Geometry Effects In Right Eye", gGeometryEyeCopy, [](bool value) {
           SetBoolConfigValue(kGeometryEyeCopyConfigKey, value, gGeometryEyeCopy);
         }));
-        advanced(toggle(u"CPU Geometry Shader Patch (exp.)", gGeometryBothEyes, [](bool value) {
+        advanced(toggle(u"CPU Geometry Shader Patch V4 (exp.)", gGeometryBothEyes, [](bool value) {
           SetBoolConfigValue(kGeometryBothEyesConfigKey, value, gGeometryBothEyes);
           if (!gSettingsMenuBuilding) Vivify::ReselectSelectedMap();
         }));

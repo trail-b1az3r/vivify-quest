@@ -13,6 +13,28 @@ conversion cache version, and cached conversions are redone automatically.
 
 ### Changed
 
+- **Bounded geometry-loop lowering.** The CPU triangle lowerer now expands canonical integer `for` loops with compile-time bounds of one to three iterations, then validates the expanded program still emits exactly three vertices. Dynamic loops, nested loops, early loop exits, other topologies, and different emission counts remain on the preserved GPU geometry route or deterministic flat fallback.
+- **CPU Geometry Shader Patch V4 (experimental, partial).** When the CPU
+  triangle lowerer cannot handle a geometry program but the DXBC translator
+  can, the converter now retains the translated geometry stage instead of
+  immediately dropping it. The runtime can use its native geometry path or
+  the existing automatic Separate-Eye donor path, preserving GPU-side
+  control flow and emission behavior. This is limited to the DXBC translator's
+  supported subset; it is not arbitrary-GS emulation. The existing V3 CPU
+  lowering path remains in place for supported triangle wireframe programs.
+
+### Fixed
+
+- **Deterministic flat geometry fallback (V4 groundwork).** When a geometry
+  stage is dropped, fragment inputs that were written only by that stage are
+  explicitly initialized to zero by the vertex stage instead of being left
+  as undefined GLES varyings. Native geometry pipelines are unchanged. See
+  [Geometry CPU Patch V4](docs/GEOMETRY_CPU_PATCH_V4.md) for the V4 routing
+  design and validation requirements.
+
+
+### Changed
+
 - **CPU Geometry Shader Patch (experimental)** is the settings name for the
   existing forced geometry-stage fallback. The CPU mesh patch and vertex-stage
   lowering support triangle-in, exactly-three-vertex wireframe-style geometry

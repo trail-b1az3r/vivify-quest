@@ -87,6 +87,20 @@ GS_EXPLODE = GS_HEAD + """void main() {
     f"  gs_TEXCOORD1 = vs_TEXCOORD1[{i}];\n  vs_TEXCOORD2 = centre;\n" + EYE_COPY + "  EmitVertex();\n"
     for i in range(3)) + "  EndPrimitive();\n  return;\n}\n"
 
+GS_LOOP = GS_HEAD + """void main() {
+  int vivify_EyeCopy = VIVIFY_EYE_COPY != 0 ? gl_InvocationID : 0;
+  mat4 vivify_LeftToRight = mat4(vivify_cb_UnityStereoGlobals[28], vivify_cb_UnityStereoGlobals[29], vivify_cb_UnityStereoGlobals[30], vivify_cb_UnityStereoGlobals[31]);
+  for (int i = 0; i < 3; i++) {
+    gl_Position = gl_in[i].gl_Position;
+    gs_TEXCOORD1 = vec4(float(i == 0), float(i == 1), float(i == 2), 1.0 / gl_in[i].gl_Position.w);
+    vs_TEXCOORD2 = vs_TEXCOORD1[i] * _WireThickness;
+    EmitVertex();
+  }
+  EndPrimitive();
+  return;
+}
+"""
+
 FS = """#version 320 es
 precision highp float;
 precision highp int;
@@ -100,7 +114,7 @@ void main() {
 
 REFUSED = {
     "four vertices": GS_WIREFRAME.replace("max_vertices = 3", "max_vertices = 4"),
-    "a loop": GS_WIREFRAME.replace("  return;\n}\n", "  for (int i = 0; i < 1; i++) {}\n  return;\n}\n"),
+    "a dynamic loop": GS_WIREFRAME.replace("  return;\n}\n", "  while (true) {}\n  return;\n}\n"),
     "points in": GS_WIREFRAME.replace("layout(triangles) in;", "layout(points) in;"),
 }
 
@@ -122,7 +136,7 @@ def main():
     vs = write("in.vert.txt", VS)
     frag = write("in.frag", FS)
     failures = 0
-    for label, gs_text in (("wireframe", GS_WIREFRAME), ("exploding triangles", GS_EXPLODE)):
+    for label, gs_text in (("wireframe", GS_WIREFRAME), ("exploding triangles", GS_EXPLODE), ("bounded loop", GS_LOOP)):
         gs = write(label.replace(" ", "_") + ".geom.txt", gs_text)
         run = subprocess.run([tool, vs, gs], capture_output=True, text=True)
         if run.returncode != 0:
