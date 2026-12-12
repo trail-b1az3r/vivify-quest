@@ -1355,7 +1355,10 @@ std::string LinkStages(Vivify::Dxbc::GlslResult const& vertex, Vivify::Dxbc::Gls
           else if (feeder[i] == '}' && --depth == 0) { close = i; break; }
         }
         if (close != std::string::npos) {
-          feeder.replace(mainAt, std::string("void main()").size(), "void vivify_flat_fallback_main()");
+          std::string const oldMain = "void main()";
+          std::string const replacement = "void vivify_flat_fallback_main()";
+          feeder.replace(mainAt, oldMain.size(), replacement);
+          close += replacement.size() - oldMain.size();
           std::string wrapper = "\nvoid main() {\n  vivify_flat_fallback_main();\n";
           for (auto const& name : missingVertexOutputs) wrapper += "  " + name + " = vec4(0.0);\n";
           wrapper += "}\n";
