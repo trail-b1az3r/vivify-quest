@@ -109,7 +109,7 @@ bool UnrollBoundedForLoops(std::string& source) {
   // Only unroll canonical integer loops with a compile-time bound. The
   // emitted geometry remains subject to the three-output contract below.
   static std::regex const loop(
-      R"(for\\s*\\(\\s*int\\s+([A-Za-z_]\\w*)\\s*=\\s*0\\s*;\\s*\\1\\s*<\\s*([1-3])\\s*;\\s*(?:\\1\\+\\+|\\+\\+\\1|\\1\\s*\\+=\\s*1)\\s*\\)\\s*\\{)");
+      R"(for\s*\(\s*int\s+([A-Za-z_]\w*)\s*=\s*0\s*;\s*\1\s*<\s*([1-3])\s*;\s*(?:\1\+\+|\+\+\1|\1\s*\+=\s*1)\s*\)\s*\{)");
   for (unsigned pass = 0; pass < 16; ++pass) {
     std::smatch match;
     if (!std::regex_search(source, match, loop)) return true;
@@ -124,22 +124,19 @@ bool UnrollBoundedForLoops(std::string& source) {
     if (depth != 0) return false;
     size_t const bodyEnd = close - 1;
     std::string body = source.substr(open + 1, bodyEnd - open - 1);
-    static std::regex const nested(R"(\\b(for|while|do)\\b|\\b(break|continue)\\s*;)");
+    static std::regex const nested(R"(\b(for|while|do)\b|\b(break|continue)\s*;)");
     if (std::regex_search(body, nested)) return false;
     std::string expanded;
     int const count = std::stoi(match[2].str());
     for (int i = 0; i < count; ++i) {
       std::string iteration = body;
       Rename(iteration, match[1].str(), std::to_string(i));
-      expanded += "{\\n" + iteration + "\\n}\\n";
+      expanded += "{\n" + iteration + "\n}\n";
     }
     source.replace(start, close - start, expanded);
   }
-  // Too many loops to expand safely.
   return !std::regex_search(source, loop);
 }
-}
-
 }  // namespace
 
 Result LowerTriangleGeometry(std::string const& vertex, std::string const& geometry) {
@@ -155,7 +152,7 @@ Result LowerTriangleGeometry(std::string const& vertex, std::string const& geome
     return refuse("the geometry stage has a loop that is not a small, canonical, statically bounded for-loop");
   if (Count(expandedGeometry, "EmitVertex();") != 3)
     return refuse("the geometry stage does not emit exactly 3 vertices after bounded-loop expansion");
-  if (std::regex_search(expandedGeometry, std::regex(R"(\\b(for|while|do)\\s*\\(?\\b)")))
+  if (std::regex_search(expandedGeometry, std::regex(R"(\b(for|while|do)\s*\(?\b)")))
     return refuse("the geometry stage contains a loop that cannot be safely unrolled");
   if (vertex.find("gl_Position") == std::string::npos) return refuse("the vertex stage does not write gl_Position");
   if (vertex.find(kMarker) != std::string::npos) return refuse("already lowered");
