@@ -153,7 +153,7 @@ Result LowerTriangleGeometry(std::string const& vertex, std::string const& geome
     return refuse("the geometry stage has a loop that is not a small, canonical, statically bounded for-loop");
   if (Count(expandedGeometry, "EmitVertex();") != 3)
     return refuse("the geometry stage does not emit exactly 3 vertices after bounded-loop expansion");
-  if (std::regex_search(expandedGeometry, std::regex(R"(\b(for|while|do)\s*\(?\b)")))
+  if (std::regex_search(expandedGeometry, std::regex(R"(\b(for|while|do)\b)")))
     return refuse("the geometry stage contains a loop that cannot be safely unrolled");
   if (vertex.find("gl_Position") == std::string::npos) return refuse("the vertex stage does not write gl_Position");
   if (vertex.find(kMarker) != std::string::npos) return refuse("already lowered");
