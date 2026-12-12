@@ -143,6 +143,16 @@ remove or conflate it with the geometry fallback.
 
 ## Work completed in this branch
 
+- The CPU triangle lowerer now safely unrolls canonical integer `for` loops
+  starting at zero with a compile-time bound of one to three and a unit
+  increment. It accepts the result only when the fully expanded source still
+  contains exactly three `EmitVertex` operations. The host fixture includes a
+  three-iteration loop that is lowered and linked with glslang.
+- Dynamic/data-dependent loops, nested loops, `break`/`continue`, output
+  counts other than three, and other input/output topologies are still refused
+  by the CPU lowerer. They must use the retained GPU geometry path or flat
+  fallback.
+
 - Added deterministic zero initialization for fragment varyings that become
   unprovided when the geometry stage is dropped. This removes undefined
   flat-fallback output without changing native geometry pipelines.
@@ -161,8 +171,9 @@ resource subset, and by the Quest runtime's native/per-eye geometry support.
 
 ## Not yet implemented
 
-- Generalized primitive/topology analyzer and V4 CPU GLSL lowering beyond the
-  existing triangle-in / exactly-three-emits subset.
+- Generalized primitive/topology analyzer and CPU GLSL lowering for output
+  counts other than three, other input topologies, structured branches, and
+  multiple output primitives.
 - Per-primitive V4 mesh expansion and strip-index generation.
 - A dedicated route-selection report/counter for native, CPU-lowered,
   separate-eye, and flat paths.
