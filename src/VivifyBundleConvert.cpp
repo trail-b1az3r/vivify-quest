@@ -2230,6 +2230,21 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
           return true;
         }
       }
+      // V4: a program outside the CPU-lowering subset is not automatically
+      // flattened if its complete geometry stage translated successfully.
+      // Keep that stage intact so the runtime can use native geometry routing
+      // or the map's automatically prepared Separate-Eye donor. This is the
+      // partial-arbitrary-GS path: shader control flow and EmitVertex /
+      // EndPrimitive behavior remain GPU-owned instead of being approximated
+      // by a static CPU mesh. Only fall back to flat output when translation
+      // itself is unavailable.
+      if (always) {
+        if (auto const* gs = translate(*geometry); gs != nullptr) {
+          source = LinkStages(*vs, fs, gs, version);
+          dropped = false;
+          return true;
+        }
+      }
       Vivify::Dxbc::GlslResult projected = *vs;
       if (!WithProjectedPosition(projected.source)) return false;
       // A stage that draws nothing outside some cameras (AreaLit's light
