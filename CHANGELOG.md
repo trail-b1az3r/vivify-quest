@@ -11,6 +11,16 @@ conversion cache version, and cached conversions are redone automatically.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Deterministic flat geometry fallback (V4 groundwork).** When a geometry
+  stage is dropped, fragment inputs that were written only by that stage are
+  explicitly initialized to zero by the vertex stage instead of being left
+  as undefined GLES varyings. Native geometry pipelines are unchanged. See
+  [Geometry CPU Patch V4](docs/GEOMETRY_CPU_PATCH_V4.md) for the V4 routing
+  design and validation requirements.
+
+
 ### Changed
 
 - **CPU Geometry Shader Patch (experimental)** is the settings name for the
