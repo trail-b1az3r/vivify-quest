@@ -146,10 +146,26 @@ remove or conflate it with the geometry fallback.
 - Added deterministic zero initialization for fragment varyings that become
   unprovided when the geometry stage is dropped. This removes undefined
   flat-fallback output without changing native geometry pipelines.
+- When the CPU patch is forced but a geometry program is outside the current
+  CPU-lowering subset, Vivify now keeps the complete translated geometry stage
+  if the DXBC-to-GLSL translator supports it. The runtime can then use the
+  existing native geometry routing or automatically prepared Separate-Eye
+  donor. This preserves the shader's GPU-side control flow and emission
+  behavior instead of immediately flattening it.
+- If the geometry stage itself cannot be translated, the deterministic flat
+  fallback remains the final compatibility path.
+
+This is **partial arbitrary-GS support**, not universal geometry shader
+emulation: it is bounded by the DXBC translator's supported instruction and
+resource subset, and by the Quest runtime's native/per-eye geometry support.
 
 ## Not yet implemented
 
-- Generalized primitive/topology analyzer and V4 GLSL lowering.
+- Generalized primitive/topology analyzer and V4 CPU GLSL lowering beyond the
+  existing triangle-in / exactly-three-emits subset.
 - Per-primitive V4 mesh expansion and strip-index generation.
-- Automatic routing from a V4 rejection to the per-eye donor path.
-- V4 mesh memory budgets and the V4 settings migration.
+- A dedicated route-selection report/counter for native, CPU-lowered,
+  separate-eye, and flat paths.
+- V4 mesh memory budgets and a V4-specific settings migration.
+- Host and headset validation of the new preserved-geometry route and
+  deterministic varying initialization.
