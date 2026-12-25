@@ -1,0 +1,117 @@
+=== Vivify 0.17.0 native crash at 1798228080 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27f900004000
+thread 16425 'UnityMain'
+pc 0x7a5750c9d8  lr 0x7a5750c9a8  sp 0x792a63c3b0  fp 0x792a63c450
+backtrace:
+  #00 pc 0x7a5750c9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7a5750c9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x78d9b44c64  libmetacore.so +0xcdc64
+  #03 fp 0x78a9a62114  libil2cpp.so +0x2226114 (_ZSt14get_unexpectedv +0x0)
+  #04 fp 0x78a9a62264  libil2cpp.so +0x2226264
+  #05 fp 0x7936383d48  libsl2.so +0x4fad48
+  #06 fp 0x7936383ce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x775115eb04  libtracks.so +0x14cb04
+  #08 fp 0x770c2c3098  libchroma.so +0x2a4098 (_ZN42Hook_BeatmapObjectCallbackController_Start42hook_BeatmapObjectCallbackController_StartEPN15GlobalNamespace26BeatmapCallbacksControllerEf +0x38)
+  #09 fp 0x770c2c2c30  libchroma.so +0x2a3c30
+  #10 fp 0x770c307f9c  libchroma.so +0x2e8f9c (_ZN44Hook_BeatmapCallbacksController_ManualUpdate44hook_BeatmapCallbacksController_ManualUpdateEPN15GlobalNamespace26BeatmapCallbacksControllerEf +0x2bc)
+  #11 fp 0x770c3078b0  libchroma.so +0x2e88b0
+  #12 fp 0x78ab3e1dd4  libil2cpp.so +0x3ba5dd4
+  #13 fp 0x78a99f678c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)/bundleAndroid2021.vivify' ok (SHA-256 882ea6c4fe2ada3a, 8 ms)
+  Vivify fixed material: chart proof declined '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)/EasyStandard.dat' at condition 794
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)/bundleAndroid2021.vivify'
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' androidBundle=yes, Windows bundle chosen for this map android2021=0 pcBundle='/sdcard/ModData/com.beatgames.be
+  Vivify: play button blocked by Vivify ("Converting PC assets...")
+  Vivify converting PC asset bundle on device: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)/bundleAndroid2021.vivify' -> '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundle
+  Vivify shader conversion: 0 of 16 shader(s) linked for multiview GLES, 0 keyword variant(s) linked and 0 left on DirectX (one of their stages did not translate), 0 variant(s) given their single-pass stereo twin's per-eye code, 0 stereo var
+  Vivify source bundle shaders: unity=2021.3.16f1 serializedFiles=1 shaders=16 runnableOnQuest=16 platforms=[OpenGL ES 2.0(5), OpenGL ES 3.x(9)] programs=128 glslSource=52 binary=76 shadersWithTessellation=0 programTypes=[unknown, GLES 3.0, 
+  Vivify bundle conversion succeeded: already targets Android and has no DirectX shaders to translate
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)/bundleAndroid2021.vivify'
+  Vivify material: context=bundle-load asset=assets/materials/camerawarm.mat material='camerawarm' shader='nasafrasa/Post Processing/Warm' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/nurturesabertrail.mat material='nurturesabertrail' shader='nasafrasa/Unlit Nurture Saber Trail' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/pianobase.mat material='pianobase' shader='LifeLikeQuest/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/pianokeys.mat material='pianokeys' shader='LifeLikeQuest/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/pianopedal.mat material='pianopedal' shader='LifeLikeQuest/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scribble.mat material='scribble' shader='nasafrasa/Unlit' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/white.mat material='white' shader='nasafrasa/White' supported=true internalError=false
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)/bundleAndroid2021.vivify' -> not needed
+  Vivify: the Replay mod's button is clickable again now that the map is ready
+  Vivify replay recorder: recording this level
+  Vivify saber chain modelNode(smc): BasicSaberModel(Clone)[w=(0.20,0.29,0.13) l=(0.00,0.00,0.00)] <- RightSaber[w=(0.20,0.29,0.13) l=(0.00,0.09,0.13)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0
+  Vivify saber chain saberNode: RightSaber[w=(0.20,0.29,0.13) l=(0.00,0.09,0.13)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- Origin[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- Lo
+  Vivify saber chain initParent: RightSaber[w=(0.20,0.29,0.13) l=(0.00,0.09,0.13)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- Origin[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- L
+  Vivify saber chain modelNode(smc): BasicSaberModel(Clone)[w=(-0.20,0.29,0.13) l=(0.00,0.00,0.00)] <- LeftSaber[w=(-0.20,0.29,0.13) l=(-0.00,0.09,0.13)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l
+  Vivify saber chain saberNode: LeftSaber[w=(-0.20,0.29,0.13) l=(-0.00,0.09,0.13)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- Origin[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- 
+  Vivify saber chain initParent: LeftSaber[w=(-0.20,0.29,0.13) l=(-0.00,0.09,0.13)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- Origin[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <-
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.62,-0.17) fwd=(-0.18,-0.17,0.97)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=36
+  Vivify PrepareBeatmap: v2=false customEvents=86 triggerTime=0 beatmapAD=true
+  Vivify bundle preloaded, rebuilding asset caches: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)/bundleAndroid2021.vivify'
+  Vivify material: context=bundle-load asset=assets/materials/camerawarm.mat material='camerawarm' shader='nasafrasa/Post Processing/Warm' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/nurturesabertrail.mat material='nurturesabertrail' shader='nasafrasa/Unlit Nurture Saber Trail' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/pianobase.mat material='pianobase' shader='LifeLikeQuest/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/pianokeys.mat material='pianokeys' shader='LifeLikeQuest/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/pianopedal.mat material='pianopedal' shader='LifeLikeQuest/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scribble.mat material='scribble' shader='nasafrasa/Unlit' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/white.mat material='white' shader='nasafrasa/White' supported=true internalError=false
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798228095 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x79cbc02278
+thread 20700 'UnityMain'
+pc 0x7a575056fc  lr 0x776176399c  sp 0x78cd5f8b20  fp 0x78cd5f8ee0
+backtrace:
+  #00 pc 0x7a575056fc  libc.so +0xc76fc
+  #01 lr 0x776176399c  libtracks.so +0x15799c
+  #02 fp 0x7761751d00  libtracks.so +0x145d00 (_Z24InstallBaseProviderHooksv +0x13c)
+  #03 fp 0x7761761514  libtracks.so +0x155514 (late_load +0x134)
+  #04 fp 0x7938ffcb9c  libsl2.so +0x543b9c
+  #05 fp 0x78ce4f3fb4  libunity.so +0xab1fb4
+  #06 fp 0x7a417fa6c3
+last Vivify log lines (oldest first):
+  Vivify crash report:   Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)/bundleAndroid2021.vivify' ok (SHA-256 882ea6c4fe2ada3a, 8 ms)
+  Vivify crash report:   Vivify fixed material: chart proof declined '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)/EasyStandard.dat' at condition 794
+  Vivify crash report:   Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)/bundleAndroid2021.vivify'
+  Vivify crash report:   Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' androidBundle=yes, Windows bundle chosen for this map android2021=0 pcBundle='/sdcard/M
+  Vivify crash report:   Vivify: play button blocked by Vivify ("Converting PC assets...")
+  Vivify crash report:   Vivify converting PC asset bundle on device: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)/bundleAndroid2021.vivify' -> '/sdcard/ModData/com.beatgames.beatsaber/Mods
+  Vivify crash report:   Vivify shader conversion: 0 of 16 shader(s) linked for multiview GLES, 0 keyword variant(s) linked and 0 left on DirectX (one of their stages did not translate), 0 variant(s) given their single-pass stereo twin's per
+  Vivify crash report:   Vivify source bundle shaders: unity=2021.3.16f1 serializedFiles=1 shaders=16 runnableOnQuest=16 platforms=[OpenGL ES 2.0(5), OpenGL ES 3.x(9)] programs=128 glslSource=52 binary=76 shadersWithTessellation=0 programTyp
+  Vivify crash report:   Vivify bundle conversion succeeded: already targets Android and has no DirectX shaders to translate
+  Vivify crash report:   Vivify: play button is enabled (no mod is blocking it)
+  Vivify crash report:   Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)/bundleAndroid2021.vivify'
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/camerawarm.mat material='camerawarm' shader='nasafrasa/Post Processing/Warm' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/nurturesabertrail.mat material='nurturesabertrail' shader='nasafrasa/Unlit Nurture Saber Trail' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/pianobase.mat material='pianobase' shader='LifeLikeQuest/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/pianokeys.mat material='pianokeys' shader='LifeLikeQuest/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/pianopedal.mat material='pianopedal' shader='LifeLikeQuest/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/scribble.mat material='scribble' shader='nasafrasa/Unlit' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/white.mat material='white' shader='nasafrasa/White' supported=true internalError=false
+  Vivify crash report:   Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)/bundleAndroid2021.vivify' -> not needed
+  Vivify crash report:   Vivify: the Replay mod's button is clickable again now that the map is ready
+  Vivify crash report:   Vivify replay recorder: recording this level
+  Vivify crash report:   Vivify saber chain modelNode(smc): BasicSaberModel(Clone)[w=(0.20,0.29,0.13) l=(0.00,0.00,0.00)] <- RightSaber[w=(0.20,0.29,0.13) l=(0.00,0.09,0.13)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- VRGameCore[
+  Vivify crash report:   Vivify saber chain saberNode: RightSaber[w=(0.20,0.29,0.13) l=(0.00,0.09,0.13)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- Origin[w=(0.00,0.00,0.00) l=
+  Vivify crash report:   Vivify saber chain initParent: RightSaber[w=(0.20,0.29,0.13) l=(0.00,0.09,0.13)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- Origin[w=(0.00,0.00,0.00) l
+  Vivify crash report:   Vivify saber chain modelNode(smc): BasicSaberModel(Clone)[w=(-0.20,0.29,0.13) l=(0.00,0.00,0.00)] <- LeftSaber[w=(-0.20,0.29,0.13) l=(-0.00,0.09,0.13)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- VRGameCo
+  Vivify crash report:   Vivify saber chain saberNode: LeftSaber[w=(-0.20,0.29,0.13) l=(-0.00,0.09,0.13)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- Origin[w=(0.00,0.00,0.00) 
+  Vivify crash report:   Vivify saber chain initParent: LeftSaber[w=(-0.20,0.29,0.13) l=(-0.00,0.09,0.13)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- Origin[w=(0.00,0.00,0.00)
+  Vivify crash report:   Vivify main camera: name='MainCamera' cullingMask=0x3d3bff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.62,-0.17) fwd=(-0.18,-0.17,0.97)
+  Vivify crash report:   Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=36
+  Vivify crash report:   Vivify PrepareBeatmap: v2=false customEvents=86 triggerTime=0 beatmapAD=true
+  Vivify crash report:   Vivify bundle preloaded, rebuilding asset caches: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)/bundleAndroid2021.vivify'
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/camerawarm.mat material='camerawarm' shader='nasafrasa/Post Processing/Warm' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/nurturesabertrail.mat material='nurturesabertrail' shader='nasafrasa/Unlit Nurture Saber Trail' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/pianobase.mat material='pianobase' shader='LifeLikeQuest/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/pianokeys.mat material='pianokeys' shader='LifeLikeQuest/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/pianopedal.mat material='pianopedal' shader='LifeLikeQuest/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/scribble.mat material='scribble' shader='nasafrasa/Unlit' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/white.mat material='white' shader='nasafrasa/White' supported=true internalError=false
+  Vivify crash report: === end ===
+  Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+=== end ===
+
