@@ -1,0 +1,62 @@
+=== Vivify 0.16.12 native crash at 1798240135 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27bb000048ed
+thread 18721 'UnityMain'
+pc 0x7a521259d8  lr 0x7a521259a8  sp 0x792245d020  fp 0x792245d0c0
+backtrace:
+  #00 pc 0x7a521259d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7a521259a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x78d151ec64  libmetacore.so +0xcdc64
+  #03 fp 0x793397f55c  libsl2.so +0x4fb55c
+  #04 fp 0x793397ee74  libsl2.so +0x4fae74
+  #05 fp 0x793397ed48  libsl2.so +0x4fad48
+  #06 fp 0x793397ece8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x76f13a2cd4  libhitscorevisualizer.so +0x182cd4
+  #08 fp 0x789a607fe0  libil2cpp.so +0x26b2fe0
+  #09 fp 0x76f92bddc8  libbl.so +0x699dc8 (_ZN14ReplayRecorder24Hook_ProcessNewSwingData24hook_ProcessNewSwingDataEPN15GlobalNamespace23SaberSwingRatingCounterENS1_24BladeMovementDataElementES4_b +0x7c)
+  #10 fp 0x76f92d1788  libbl.so +0x6ad788
+  #11 fp 0x76f009ffec  libnoodleextensions.so +0x295fec (_ZN43Hook_SaberSwingRatingCounter_ProcessNewData43hook_SaberSwingRatingCounter_ProcessNewDataEPN15GlobalNamespace23SaberSwingRatingCounterENS0_24BladeMovementDataElementES3_b +0x214)
+  #12 fp 0x76f009f9a8  libnoodleextensions.so +0x2959a8
+  #13 fp 0x789a6068dc  libil2cpp.so +0x26b18dc
+last Vivify log lines (oldest first):
+  Vivify custom event: type='SetAnimatorProperty' time=19.186047 songTime=19.18692
+  Vivify custom event: type='SetGlobalProperty' time=19.534883 songTime=19.537567
+  Vivify custom event: type='DestroyObject' time=22.32558 songTime=22.337448
+  Vivify DestroyObject: destroying live prefab id='spot_a'
+  Vivify custom event: type='SetAnimatorProperty' time=22.32558 songTime=22.337448
+  Vivify custom event: type='SetAnimatorProperty' time=22.32558 songTime=22.337448
+  Vivify custom event: type='SetAnimatorProperty' time=22.32558 songTime=22.337448
+  Vivify notes: a note dissolved to cutout 1.00 was on its plain material; gave it the dissolving one (fully dissolved notes stay hidden)
+  Vivify custom event: type='SetAnimatorProperty' time=24.76744 songTime=24.776108
+  Vivify custom event: type='SetAnimatorProperty' time=27.55814 songTime=27.565048
+  Vivify visual check at 30s: 5 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify visual check at 30s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check: mirror 'Mirror' isEnabled=true scale=(1.00,1.00,1.00) renderer: 'Mirror' enabled=true active=true layer=4 material='PlayersPlaceMirror' shader='Custom/Mirror' supported=true queue=2005 block: _Cutout=0.00 _Color=(0.00,
+  Vivify visual check: mirror 'TrackMirror' isEnabled=true scale=(1.00,1.00,1.00) renderer: 'TrackMirror' enabled=true active=true layer=4 material='TrackMirror' shader='Custom/Mirror' supported=true queue=2007 block: _Cutout=0.00 _Color=(0.
+  Vivify visual check: cameras that may render the mirror: 'MainCamera' stereo=true eye=3 target=screen mask=0x3819fd37
+  Vivify visual check at 30s: 992 active renderer(s), 0 with no runnable shader; most drawn: Custom/SimpleLit x340, JoinUs/Unlit x335, Custom/Parametric3SliceSprite x168, Custom/CustomParticles x65, Custom/ParametricBoxFakeGlow x13, Custom/O
+  Vivify grab texture '_GrabTexture1' at 30s: nothing bound
+  Vivify grab texture '_SceneColor' at 30s: nothing bound
+  Vivify custom event: type='SetAnimatorProperty' time=30.348837 songTime=30.353958
+  Vivify pause menu opened: syncedObjects=0 secondaryCameras=0
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.20,1.93,-0.00) fwd=(0.02,-0.09,1.00)
+  Vivify main camera cullingMask is now 0x3818ff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify level end: level ended (quit or finished)
+  Vivify ResetRuntime: livePrefabs=5 preloaded=30 synced=0 secondaryCameras=0 declaredTextures=0 assets=10
+  Vivify level end: camera effects removed
+  Vivify level end: note and saber visuals restored
+  Vivify level end: camera restored
+  Vivify level end: map prefabs destroyed
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+  Vivify Send Logs: uploaded 3 file part(s), 43 KB (logs/2026-12-25/230834_0.16.12_79656d0dce30f3d8 c560331; stored 3, deduplicated 0; 116960571 bytes saved cumulatively
+  )
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/36341 (California Gurls - harbgy)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.12,1.94,0.03) fwd=(0.13,0.02,0.99)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-quit-Join Us for a Bite-ExpertPlus-Standard-28CB53C11BB2295D3E95FDF8F8EEF0C3A267DB0A-1798240079.bsor (2893 frames, 107 notes, 0 walls, 0 paus
+=== end ===
+
