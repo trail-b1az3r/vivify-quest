@@ -1,0 +1,56 @@
+=== Vivify 0.17.0 native crash at 1798164713 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x80
+thread 27317 'UnityMain'
+pc 0x74a2f58270  lr 0x74a2f58270  sp 0x76163e57c0  fp 0x76163e57d0
+backtrace:
+  #00 pc 0x74a2f58270  libBetterSongSearch.so +0x356270
+  #01 lr 0x74a2f58270  libBetterSongSearch.so +0x356270
+  #02 fp 0x74a2f580ec  libBetterSongSearch.so +0x3560ec (_ZN16BetterSongSearch2UI15ViewControllers18SongListController9OnDestroyEv +0x46c)
+  #03 fp 0x74a2e129a0  libBetterSongSearch.so +0x2109a0
+  #04 fp 0x76185a7840  libil2cpp.so +0x21ba840
+  #05 fp 0x76185a778c  libil2cpp.so +0x21ba78c
+  #06 fp 0x777896a6c3
+  #07 fp 0x76163e6860
+last Vivify log lines (oldest first):
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: using local Android bundle '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a1f (you - Swifter)/bundleAndroid2021.vivify'
+  Vivify shader conversion: 0 of 41 shader(s) linked for multiview GLES, 0 keyword variant(s) linked and 0 left on DirectX (one of their stages did not translate), 0 variant(s) given their single-pass stereo twin's per-eye code, 0 stereo var
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a1f (you - Swifter)/bundleAndroid2021.vivify'
+  Vivify material: context=bundle-load asset=assets/fonts/pala sdf - outro text.mat material='pala SDF - Outro Text' shader='You/OutroText' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/dropveins.mat material='DropVeins' shader='You/DropVeins' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/ambientflare.mat material='AmbientFlare' shader='You/AmbientFlare' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/ambientparticles.mat material='AmbientParticles' shader='You/AmbientParticles' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/builduppanel.mat material='BuildupPanel' shader='You/BuildupPanel' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/buildupwisps.mat material='BuildupWisps' shader='You/BuildupWisp' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/dropwisps.mat material='DropWisps' shader='You/DropWisp' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/explosion.mat material='Explosion' shader='You/Explosion' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/implosion.mat material='Implosion' shader='You/Implosion' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/outline.mat material='Outline' shader='You/CircleOutline' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/shaft.mat material='Shaft' shader='You/Shaft' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/veinbacklight.mat material='VeinBacklight' shader='You/VeinBacklight' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/endingveins.mat material='EndingVeins' shader='You/EndingVeins' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/flowertiddle.mat material='FlowerTiddle' shader='You/SimpleColor' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/dropnote.mat material='DropNote' shader='You/PortalNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/dropnote_debris.mat material='DropNote_Debris' shader='You/PortalNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/dropnotearrow.mat material='DropNoteArrow' shader='You/FlickeringArrow' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/glassarrow.mat material='GlassArrow' shader='You/GlassNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/glassnote.mat material='GlassNote' shader='You/GlassNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/glassnote_debris.mat material='GlassNote_Debris' shader='You/GlassNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/reflectivearrow.mat material='ReflectiveArrow' shader='You/ReflectiveNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/reflectivenote.mat material='ReflectiveNote' shader='You/ReflectiveNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/reflectivenote_debris.mat material='ReflectiveNote_Debris' shader='You/ReflectiveNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/pedal.mat material='Pedal' shader='You/Leaf' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/post processing/buildupeffects.mat material='BuildupEffects' shader='You/EdgeHighlights' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/post processing/dropeffects.mat material='DropEffects' shader='You/DropEffects' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/ribbon.mat material='Ribbon' shader='You/Ribbon' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/saber/saberguide.mat material='SaberGuide' shader='You/SaberGuide' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/saber/sabertrail.mat material='SaberTrail' shader='You/SaberTrail' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/skybox/ambientskybox.mat material='AmbientSkybox' shader='You/AmbientSkybox' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/skybox/dropskybox.mat material='DropSkybox' shader='You/DropSkybox' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/skybox/endingskybox.mat material='EndingSkybox' shader='You/EndingSkybox' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/skybox/introskybox.mat material='IntroSkybox' shader='You/IntroSkybox' supported=true internalError=false
+  Vivify source bundle shaders: unity=2021.3.16f1 serializedFiles=1 shaders=41 runnableOnQuest=41 platforms=[OpenGL ES 3.x(9), Vulkan(18)] programs=1246 glslSource=352 binary=894 shadersWithTessellation=0 programTypes=[unknown, GLES 3.0, SPI
+  Vivify bundle conversion succeeded: already targets Android and has no DirectX shaders to translate
+=== end ===
+
