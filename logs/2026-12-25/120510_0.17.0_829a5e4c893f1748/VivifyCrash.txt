@@ -1,0 +1,217 @@
+=== Vivify 0.17.0 native crash at 1798199593 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x78023c
+thread 24592 'Thread-3'
+pc 0x773fc517b4  lr 0x773fc51768  sp 0x76547eb480  fp 0x76547eb7b0
+backtrace:
+  #00 pc 0x773fc517b4  libunity.so +0x13ee7b4
+  #01 lr 0x773fc51768  libunity.so +0x13ee768
+  #02 fp 0x773fe379f4  libunity.so +0x15d49f4
+  #03 fp 0x78b9cd8334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.01,1.03,0.02) fwd=(0.02,-0.09,1.00)
+  Vivify graphics: api=OpenGLES3 (11) shaderLevel=50 (SM5.0) geometryShaderStagePossible=true gpu='Adreno (TM) 740'
+  Vivify Projector interface: managedType=false nativeGetMaterial=true nativeSetMaterial=true
+  Vivify texture decode: scanned 122 material(s), replaced 0 unsupported texture reference(s) in 2ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify material 'StarNova': '_GridSize' is an int in shader 'Swifter/AftershockParticle'; set as integer 4
+  Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  VRCenterAdjust.OnEnable skipped: missing _settingsManager=true _settingsApplicator=true
+  Vivify: watching cameras (reflection probes, the map's HUD)
+  Vivify HUD: 18 object(s) of 'assets/player/ui/outerwildsui.prefab' on layer 17 drawn at 70% of their distance
+  Vivify prefab 'assets/player/ui/outerwildsui.prefab' has objects on headset-only layer(s) 0x00020000; the main camera will draw them, as the PC headset camera does
+  Vivify: this map has its own saber, so 'CustomSaberAPI(Clone)' (CustomModels::CustomSaberAPI) from another saber mod is off for this level; 'Auto Off CustomModels' off in settings keeps it
+  Vivify: this map has its own saber, so 'CustomModelsTrail1' (CustomModels::CustomSaberTrail) from another saber mod is off for this level; 'Auto Off CustomModels' off in settings keeps it
+  Vivify saber trail: 1 map trail(s) created (following the saber)
+  Vivify saber trail: 1 map trail(s) created (following the saber)
+  VRCenterAdjust.Start skipped: missing _settingsManager=true _settingsApplicator=true
+  Vivify desktop HUD: showing 'DesktopUITex' from 'Aeroluna/OverlayUITex' on a panel in front of the head
+  Vivify main camera: now draws layer(s) 0x00020000 for this map's headset-only objects
+  Vivify main camera cullingMask is now 0x381bfd37
+  Vivify main camera: no shader in this map reads the scene depth texture; not rendering it
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  VRCenterAdjust.Update skipped: missing _settingsManager=true _settingsApplicator=true
+  Vivify Blit: 'Aeroluna/OverlayUITex' leaves a texture out of its two-eye program; that is its headset path (as on PC VR), so it runs as a two-eye effect
+  Vivify Blit check: effect(s) 'Aeroluna/OverlayUITex', 'Chaim/Blink' -- 3+ colour(s) among 16 blocks going in, 3+ coming out (first rgb=(0,0,0)); screen 1680x1760 slices=2; _ScreenParams before the effects=(1680,1760)
+  Vivify saber trail: drawing (180 vertices, layer 12, started, shader 'Aeroluna/DreamTrail')
+  Vivify saber trail: drawing (180 vertices, layer 12, started, shader 'Aeroluna/DreamTrail')
+  Vivify map cameras: 13 cameras render into textures; the newest 8 draw every frame and the rest take turns, 4 a frame (Quest 2: 4 and 2; others: 8 and 4)
+  Vivify heat: GPU temperature 60 C, Android thermal status 0
+  Vivify map cameras: texture cameras draw at half size (900x600 -> 450x300): more than 16 of them
+  Vivify visual check at 5s: 0 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+  Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check: mirror 'TrackMirror' isEnabled=false scale=(1.00,1.00,1.00) renderer: 'TrackMirror' enabled=true active=true layer=4 material='GridFakeMirror' shader='Custom/SimpleLit' supported=true queue=1970 block: _Cutout=0.00 _Co
+  Vivify visual check: mirror 'Mirror' isEnabled=false scale=(1.00,1.00,1.00) renderer: 'Mirror' enabled=true active=true layer=4 material='PlayersPlaceReflectionProbeBlurry' shader='Custom/SimpleLit' supported=true queue=2007 block: _Cutout
+  Vivify visual check: cameras that may render the mirror: 'CameraRight' stereo=false eye=0 target=texture mask=0xfffffb37; 'Camera' stereo=false eye=0 target=texture mask=0xfffffb37; 'MainCamera' stereo=true eye=3 target=screen mask=0x381bf
+  Vivify visual check at 5s: 367 active renderer(s), 0 with no runnable shader; most drawn: Custom/Parametric3SliceSprite x106, Custom/OpaqueNeonLight x78, Custom/SimpleLit x54, Custom/TransparentNeonLight x28, Swifter/SimpleMaterialPointLig
+  Vivify grab texture '_GrabTexture2' at 5s: render texture dimension=2 layers=1 450x300 msaa=1
+  Vivify visual check: main camera cullingMask=0x381bfd37 depthTextureMode=0 clearFlags=2
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798199666 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x37ac
+thread 25401 'Thread-3'
+pc 0x774805b7b4  lr 0x774805b768  sp 0x765a4fd480  fp 0x765a4fd7b0
+backtrace:
+  #00 pc 0x774805b7b4  libunity.so +0x13ee7b4
+  #01 lr 0x774805b768  libunity.so +0x13ee768
+  #02 fp 0x77482419f4  libunity.so +0x15d49f4
+  #03 fp 0x78b9cd8334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify graphics: api=OpenGLES3 (11) shaderLevel=50 (SM5.0) geometryShaderStagePossible=true gpu='Adreno (TM) 740'
+  Vivify Projector interface: managedType=false nativeGetMaterial=true nativeSetMaterial=true
+  Vivify texture decode: scanned 122 material(s), replaced 0 unsupported texture reference(s) in 3ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify material 'StarNova': '_GridSize' is an int in shader 'Swifter/AftershockParticle'; set as integer 4
+  Vivify crash recovery: this map did not end cleanly last time, so it plays in recovery mode: unused assets unloaded, textures at half resolution, effects at 50% or less. 'Forget Crash Recovery' in the advanced settings turns it off for eve
+  Vivify visual check: Crash recovery mode: textures at half resolution
+  Vivify: realtime reflection probes off for this level (crash recovery mode; the game had them off)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  VRCenterAdjust.OnEnable skipped: missing _settingsManager=true _settingsApplicator=true
+  Vivify: watching cameras (reflection probes, the map's HUD)
+  Vivify HUD: 18 object(s) of 'assets/player/ui/outerwildsui.prefab' on layer 17 drawn at 70% of their distance
+  Vivify prefab 'assets/player/ui/outerwildsui.prefab' has objects on headset-only layer(s) 0x00020000; the main camera will draw them, as the PC headset camera does
+  Vivify: this map has its own saber, so 'CustomSaberAPI(Clone)' (CustomModels::CustomSaberAPI) from another saber mod is off for this level; 'Auto Off CustomModels' off in settings keeps it
+  Vivify: this map has its own saber, so 'CustomModelsTrail1' (CustomModels::CustomSaberTrail) from another saber mod is off for this level; 'Auto Off CustomModels' off in settings keeps it
+  Vivify saber trail: 1 map trail(s) created (following the saber)
+  Vivify saber trail: 1 map trail(s) created (following the saber)
+  VRCenterAdjust.Start skipped: missing _settingsManager=true _settingsApplicator=true
+  Vivify desktop HUD: showing 'DesktopUITex' from 'Aeroluna/OverlayUITex' on a panel in front of the head
+  Vivify main camera: now draws layer(s) 0x00020000 for this map's headset-only objects
+  Vivify main camera cullingMask is now 0x381bfd37
+  Vivify main camera: no shader in this map reads the scene depth texture; not rendering it
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  VRCenterAdjust.Update skipped: missing _settingsManager=true _settingsApplicator=true
+  Vivify Blit: 'Aeroluna/OverlayUITex' leaves a texture out of its two-eye program; that is its headset path (as on PC VR), so it runs as a two-eye effect
+  Vivify Blit check: effect(s) 'Aeroluna/OverlayUITex', 'Chaim/Blink' -- 3+ colour(s) among 16 blocks going in, 3+ coming out (first rgb=(0,0,0)); screen 1680x1760 slices=2; _ScreenParams before the effects=(1680,1760)
+  Vivify saber trail: drawing (180 vertices, layer 12, started, shader 'Aeroluna/DreamTrail')
+  Vivify saber trail: drawing (180 vertices, layer 12, started, shader 'Aeroluna/DreamTrail')
+  Vivify map cameras: 13 cameras render into textures; the newest 8 draw every frame and the rest take turns, 4 a frame (Quest 2: 4 and 2; others: 8 and 4)
+  Vivify heat: GPU temperature 59 C, Android thermal status 0
+  Vivify map cameras: texture cameras draw at half size (900x600 -> 450x300): more than 16 of them
+  Vivify visual check at 5s: 0 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+  Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check: mirror 'TrackMirror' isEnabled=false scale=(1.00,1.00,1.00) renderer: 'TrackMirror' enabled=true active=true layer=4 material='GridFakeMirror' shader='Custom/SimpleLit' supported=true queue=1970 block: _Cutout=0.00 _Co
+  Vivify visual check: mirror 'Mirror' isEnabled=false scale=(1.00,1.00,1.00) renderer: 'Mirror' enabled=true active=true layer=4 material='PlayersPlaceReflectionProbeBlurry' shader='Custom/SimpleLit' supported=true queue=2007 block: _Cutout
+  Vivify visual check: cameras that may render the mirror: 'CameraRight' stereo=false eye=0 target=texture mask=0xfffffb37; 'Camera' stereo=false eye=0 target=texture mask=0xfffffb37; 'Camera' stereo=false eye=0 target=texture mask=0x20000; 
+  Vivify visual check at 5s: 367 active renderer(s), 0 with no runnable shader; most drawn: Custom/Parametric3SliceSprite x106, Custom/OpaqueNeonLight x78, Custom/SimpleLit x54, Custom/TransparentNeonLight x28, Swifter/SimpleMaterialPointLig
+  Vivify grab texture '_GrabTexture2' at 5s: render texture dimension=5 layers=2 1680x1760 msaa=1
+  Vivify visual check: main camera cullingMask=0x381bfd37 depthTextureMode=0 clearFlags=2
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798199679 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7845782708
+thread 26093 'UnityMain'
+pc 0x78b9ccf6fc  lr 0x75d8da099c  sp 0x77521f8b20  fp 0x77521f8ee0
+backtrace:
+  #00 pc 0x78b9ccf6fc  libc.so +0xc76fc
+  #01 lr 0x75d8da099c  libtracks.so +0x15799c
+  #02 fp 0x75d8d947ac  libtracks.so +0x14b7ac (_Z43InstallBeatmapObjectCallbackControllerHooksv +0x140)
+  #03 fp 0x75d8d9e514  libtracks.so +0x155514 (late_load +0x134)
+  #04 fp 0x77a63d7b9c  libsl2.so +0x543b9c
+  #05 fp 0x774a721fb4  libunity.so +0xab1fb4
+  #06 fp 0x78c4bbe6c3
+  #07 fp 0x77521f9f40
+last Vivify log lines (oldest first):
+  Vivify crash report:   Vivify texture decode: scanned 122 material(s), replaced 0 unsupported texture reference(s) in 3ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify crash report:   Vivify material 'StarNova': '_GridSize' is an int in shader 'Swifter/AftershockParticle'; set as integer 4
+  Vivify crash report:   Vivify crash recovery: this map did not end cleanly last time, so it plays in recovery mode: unused assets unloaded, textures at half resolution, effects at 50% or less. 'Forget Crash Recovery' in the advanced settin
+  Vivify crash report:   Vivify visual check: Crash recovery mode: textures at half resolution
+  Vivify crash report:   Vivify: realtime reflection probes off for this level (crash recovery mode; the game had them off)
+  Vivify crash report:   Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify crash report:   VRCenterAdjust.OnEnable skipped: missing _settingsManager=true _settingsApplicator=true
+  Vivify crash report:   Vivify: watching cameras (reflection probes, the map's HUD)
+  Vivify crash report:   Vivify HUD: 18 object(s) of 'assets/player/ui/outerwildsui.prefab' on layer 17 drawn at 70% of their distance
+  Vivify crash report:   Vivify prefab 'assets/player/ui/outerwildsui.prefab' has objects on headset-only layer(s) 0x00020000; the main camera will draw them, as the PC headset camera does
+  Vivify crash report:   Vivify: this map has its own saber, so 'CustomSaberAPI(Clone)' (CustomModels::CustomSaberAPI) from another saber mod is off for this level; 'Auto Off CustomModels' off in settings keeps it
+  Vivify crash report:   Vivify: this map has its own saber, so 'CustomModelsTrail1' (CustomModels::CustomSaberTrail) from another saber mod is off for this level; 'Auto Off CustomModels' off in settings keeps it
+  Vivify crash report:   Vivify saber trail: 1 map trail(s) created (following the saber)
+  Vivify crash report:   Vivify saber trail: 1 map trail(s) created (following the saber)
+  Vivify crash report:   VRCenterAdjust.Start skipped: missing _settingsManager=true _settingsApplicator=true
+  Vivify crash report:   Vivify desktop HUD: showing 'DesktopUITex' from 'Aeroluna/OverlayUITex' on a panel in front of the head
+  Vivify crash report:   Vivify main camera: now draws layer(s) 0x00020000 for this map's headset-only objects
+  Vivify crash report:   Vivify main camera cullingMask is now 0x381bfd37
+  Vivify crash report:   Vivify main camera: no shader in this map reads the scene depth texture; not rendering it
+  Vivify crash report:   Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify crash report:   Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify crash report:   VRCenterAdjust.Update skipped: missing _settingsManager=true _settingsApplicator=true
+  Vivify crash report:   Vivify Blit: 'Aeroluna/OverlayUITex' leaves a texture out of its two-eye program; that is its headset path (as on PC VR), so it runs as a two-eye effect
+  Vivify crash report:   Vivify Blit check: effect(s) 'Aeroluna/OverlayUITex', 'Chaim/Blink' -- 3+ colour(s) among 16 blocks going in, 3+ coming out (first rgb=(0,0,0)); screen 1680x1760 slices=2; _ScreenParams before the effects=(1680,1760)
+  Vivify crash report:   Vivify saber trail: drawing (180 vertices, layer 12, started, shader 'Aeroluna/DreamTrail')
+  Vivify crash report:   Vivify saber trail: drawing (180 vertices, layer 12, started, shader 'Aeroluna/DreamTrail')
+  Vivify crash report:   Vivify map cameras: 13 cameras render into textures; the newest 8 draw every frame and the rest take turns, 4 a frame (Quest 2: 4 and 2; others: 8 and 4)
+  Vivify crash report:   Vivify heat: GPU temperature 59 C, Android thermal status 0
+  Vivify crash report:   Vivify map cameras: texture cameras draw at half size (900x600 -> 450x300): more than 16 of them
+  Vivify crash report:   Vivify visual check at 5s: 0 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify crash report:   Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+  Vivify crash report:   Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify crash report:   Vivify visual check: mirror 'TrackMirror' isEnabled=false scale=(1.00,1.00,1.00) renderer: 'TrackMirror' enabled=true active=true layer=4 material='GridFakeMirror' shader='Custom/SimpleLit' supported=true queue=1970 
+  Vivify crash report:   Vivify visual check: mirror 'Mirror' isEnabled=false scale=(1.00,1.00,1.00) renderer: 'Mirror' enabled=true active=true layer=4 material='PlayersPlaceReflectionProbeBlurry' shader='Custom/SimpleLit' supported=true qu
+  Vivify crash report:   Vivify visual check: cameras that may render the mirror: 'CameraRight' stereo=false eye=0 target=texture mask=0xfffffb37; 'Camera' stereo=false eye=0 target=texture mask=0xfffffb37; 'Camera' stereo=false eye=0 target
+  Vivify crash report:   Vivify visual check at 5s: 367 active renderer(s), 0 with no runnable shader; most drawn: Custom/Parametric3SliceSprite x106, Custom/OpaqueNeonLight x78, Custom/SimpleLit x54, Custom/TransparentNeonLight x28, Swifter
+  Vivify crash report:   Vivify grab texture '_GrabTexture2' at 5s: render texture dimension=5 layers=2 1680x1760 msaa=1
+  Vivify crash report:   Vivify visual check: main camera cullingMask=0x381bfd37 depthTextureMode=0 clearFlags=2
+  Vivify crash report: === end ===
+  Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798199691 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x782b8daf44
+thread 26314 'UnityMain'
+pc 0x78b9ccf6fc  lr 0x7588ece614  sp 0x77487f89e0  fp 0x77487f8da0
+backtrace:
+  #00 pc 0x78b9ccf6fc  libc.so +0xc76fc
+  #01 lr 0x7588ece614  libnoodleextensions.so +0x2a5614
+  #02 fp 0x7588dfa53c  libnoodleextensions.so +0x1d153c (_Z42InstallBeatmapObjectSpawnMovementDataHooksv +0xfc)
+  #03 fp 0x7588ec81ec  libnoodleextensions.so +0x29f1ec (_Z21InstallAndRegisterAllv +0x1b8)
+  #04 fp 0x7588ecde34  libnoodleextensions.so +0x2a4e34 (late_load +0x98)
+  #05 fp 0x77a4bf7b9c  libsl2.so +0x543b9c
+  #06 fp 0x7744ef3fb4  libunity.so +0xab1fb4
+  #07 fp 0x78c4bbe6c3
+  #08 fp 0x77487f9f40
+last Vivify log lines (oldest first):
+  Installing hook: GameNoteController_Init to offset: 0x772b9751d0
+  Installing hook: BombNoteController_Init to offset: 0x772b9722d4
+  Installing hook: BurstSliderGameNoteController_Init to offset: 0x772b973668
+  Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x772ba15bb8
+  Installing hook: NoteDebris_Init to offset: 0x772b9782e8
+  Installing hook: CutoutEffect_SetCutout to offset: 0x772ba0c144
+  Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x772bf0c968
+  Installing hook: ImageEffectController_OnRenderImage to offset: 0x772b86a018
+  Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x772bf0fe78
+  Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x772bf0f9f0
+  Installing hook: MirrorRendererSO_RenderMirror to offset: 0x772bf10bb8
+  Installing hook: MirrorRendererSO_OnDisable to offset: 0x772bf10f2c
+  Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x772bf107f4
+  Installing hook: VRCenterAdjust_Start to offset: 0x772b9bf37c
+  Installing hook: VRCenterAdjust_OnEnable to offset: 0x772b9bf58c
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x772b9bf658
+  Installing hook: VRCenterAdjust_Update to offset: 0x772b9bf560
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x772b9bf3e0
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x772b9bf4a4
+  Installing hook: PauseController_Pause to offset: 0x772ba317ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x772ba3bc54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x772ba3c734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x772ba3c094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x772ba3bd88
+  Installing hook: GamePause_Resume to offset: 0x772ba37178
+  Installing hook: Recorder_InstallBindings to offset: 0x772ba80294
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x772ba748b8
+  Installing hook: Recorder_SpawnNote to offset: 0x772b96b928
+  Installing hook: Recorder_SpawnObstacle to offset: 0x772b96adec
+  Installing hook: Recorder_NoteWasCut to offset: 0x772b96cde4
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x772ba7a44c
+  Installing hook: Recorder_ScoreStart to offset: 0x772ba7a038
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x772a53ddb4
+  Installing hook: Recorder_ProcessSwing to offset: 0x772a53e690
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x772b96dae0
+  Installing hook: Recorder_ShowPause to offset: 0x772ba3bc54
+  Installing hook: Recorder_Resume to offset: 0x772ba3c76c
+  Installing hook: Recorder_Finish to offset: 0x772b9cb1dc
+  Vivify: loaded mods (39): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .1.13, MetaCore 1.6.3, Hollywood 1.2.2, Lapiz 0.2.23, tricksaberlite 0.1.1, SongCore 1.1.26, CustomJSONData 0.24.5, Tracks 2.5.4, Vivify 0.17.0, PlaylistCore 1.5.5, BetterSongList 1.0.8, ChatPlexSDK-BS 6.4.5, Chroma 2.10.3, CustomModels 1.
+=== end ===
+
