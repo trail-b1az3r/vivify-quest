@@ -1,0 +1,56 @@
+=== Vivify 0.15.53 native crash at 1798217568 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x100000011
+thread 5019 'UnityMain'
+pc 0x7bfb5457dc  lr 0x7bfb5457c8  sp 0x7c64287fe0  fp 0x7c64288040
+backtrace:
+  #00 pc 0x7bfb5457dc  libunity.so +0x6cd7dc
+  #01 lr 0x7bfb5457c8  libunity.so +0x6cd7c8
+  #02 fp 0x7bf64b378c  libil2cpp.so +0x21ba78c
+  #03 fp 0x7c0f1b0f08  libgraphicstweaks.so +0x14af08
+  #04 fp 0x7c0f214028  libgraphicstweaks.so +0x1ae028
+  #05 fp 0x7c1e99d9c4  libcustom-types.so +0x2d49c4
+  #06 fp 0x7bf8ba34a8  libil2cpp.so +0x48aa4a8
+  #07 fp 0x7bf64b378c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Installing hook: VRCenterAdjust_Start to offset: 0x7bf7e2c37c
+  Installing hook: VRCenterAdjust_OnEnable to offset: 0x7bf7e2c58c
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x7bf7e2c658
+  Installing hook: VRCenterAdjust_Update to offset: 0x7bf7e2c560
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x7bf7e2c3e0
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x7bf7e2c4a4
+  Installing hook: PauseController_Pause to offset: 0x7bf7e9e7ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x7bf7ea8c54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x7bf7ea9734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x7bf7ea9094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x7bf7ea8d88
+  Installing hook: GamePause_Resume to offset: 0x7bf7ea4178
+  Installing hook: Recorder_InstallBindings to offset: 0x7bf7eed294
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x7bf7ee18b8
+  Installing hook: Recorder_SpawnNote to offset: 0x7bf7dd8928
+  Installing hook: Recorder_SpawnObstacle to offset: 0x7bf7dd7dec
+  Installing hook: Recorder_NoteWasCut to offset: 0x7bf7dd9de4
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x7bf7ee744c
+  Installing hook: Recorder_ScoreStart to offset: 0x7bf7ee7038
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x7bf69aadb4
+  Installing hook: Recorder_ProcessSwing to offset: 0x7bf69ab690
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x7bf7ddaae0
+  Installing hook: Recorder_ShowPause to offset: 0x7bf7ea8c54
+  Installing hook: Recorder_Resume to offset: 0x7bf7ea976c
+  Installing hook: Recorder_Finish to offset: 0x7bf7e381dc
+  Vivify: loaded mods (70): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  pLoader.so 0.0.0, FakeId 0.1.9, BSML 0.4.55, FasterScroll 1.17.0, MetaCore 1.6.3, SqoreToggler 0.7.0, christmas 1.0.1, datakeeper 0.2.5, graphicstweaks 0.1.13, Hollywood 1.2.2, imagecoverexpander 0.2.4, JDFixer 3.4.0, Lapiz 0.2.23, smoothe
+  Multiplayer 6.4.5, QBeatSaberPlus-NoteTweaker 6.4.5, QustomMenu 1.0.3, Replay 0.5.2, scorepercentage 3.3.4, slicedetails 2.1.3, SnipeFeed 3.4.0, songchartvisualizer 1.1.3, SongDownloader 0.8.8, unicode 0.1.7
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify Send Logs: uploaded 3 file part(s), 40 KB (logs/2026-12-25/165231_0.15.53_4721ccdd39102a38 7a1dba4; stored 3, deduplicated 0; 116960569 bytes saved cumulatively
+  )
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.05,1.67,0.38) fwd=(-0.36,0.21,-0.91)
+  Vivify main camera cullingMask is now 0x3818ff37
+  Vivify main camera cullingMask is now 0x3d3aff37
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.11,1.67,-0.17) fwd=(0.99,0.08,-0.12)
+  Vivify main camera cullingMask is now 0x3818ff37
+  Vivify main camera cullingMask is now 0x3d3aff37
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.04,1.61,-0.03) fwd=(0.97,-0.23,0.11)
+  Vivify main camera cullingMask is now 0x3818ff37
+  Vivify main camera cullingMask is now 0x3d3aff37
+=== end ===
+
