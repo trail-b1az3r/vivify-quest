@@ -1,0 +1,560 @@
+=== Vivify 0.17.0 native crash at 1798160443 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 22518 'UnityMain'
+pc 0x7a00c64d90  lr 0x7a00c68794  sp 0x7c320d7e90  fp 0x7c320d7eb0
+backtrace:
+  #00 pc 0x7a00c64d90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x7a00c68794  libnoodleextensions.so +0x141794
+  #02 fp 0x7a00c67744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x7a00d19f7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x7a00d1a584  libnoodleextensions.so +0x1f3584
+  #05 fp 0x7b2e188b10  libil2cpp.so +0x5d21b10
+  #06 fp 0x7b2e178398  libil2cpp.so +0x5d11398
+  #07 fp 0x7b2b93aa68  libil2cpp.so +0x34d3a68
+  #08 fp 0x7a2018b11c  libcustom-json-data.so +0x17911c
+  #09 fp 0x7a2018a1b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x7a20199444  libcustom-json-data.so +0x187444
+  #11 fp 0x79fc98e2ac  libtracks.so +0x1602ac
+  #12 fp 0x7a02049b30  libchroma.so +0x227b30
+  #13 fp 0x7a02082afc  libchroma.so +0x260afc
+  #14 fp 0x7a00c916e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x7b2b93aaf4  libil2cpp.so +0x34d3af4
+  #16 fp 0x7b2b93aa68  libil2cpp.so +0x34d3a68
+  #17 fp 0x7c2029f69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x7c2029f748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x7c202a7920  libgame.so +0x21920
+  #20 fp 0x7ce1fc9970  libc.so +0x13d970
+  #21 fp 0x7ce1f5d774  libc.so +0xd1774
+last Vivify log lines (oldest first):
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x7b2e27407c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x7b2e274ddc
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x7b2e1cdf1c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (34): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libflamingo.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook
+  0.6, MetaCoreBS 1.0.2, mod-list 0.2.11, SongCore 1.3.5, BetterSongSearch 2.3.2, ModifiersCoreQuest 0.1.0, Vivify 0.17.0, PlaylistCore 1.7.3, bl 0.9.666, Chroma 2.10.2, CustomJSONData 0.24.6, NoodleExtensions 1.6.2, SongDownloader 0.9.1, Tr
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.26,0.02) fwd=(0.09,-0.10,0.99)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.06,1.28,0.02) fwd=(-0.17,0.06,0.98)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.04,1.26,0.01) fwd=(0.07,-0.18,0.98)
+  Vivify: the game uses STEREO_MULTIVIEW_ON (137 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify' recorded (SHA-256 aec7484b1ac3fdff, 139 ms)
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify'
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify progress bar: shown on the floor ahead (Checking shaders)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=false
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify' -> not needed
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(-0.09,1.27,0.08) fwd=(0.02,0.04,1.00)
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798160569 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 605 'UnityMain'
+pc 0x79efc9ed90  lr 0x79efca2794  sp 0x7b799f9e90  fp 0x7b799f9eb0
+backtrace:
+  #00 pc 0x79efc9ed90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x79efca2794  libnoodleextensions.so +0x141794
+  #02 fp 0x79efca1744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x79efd53f7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x79efd54584  libnoodleextensions.so +0x1f3584
+  #05 fp 0x7b1ca3cb10  libil2cpp.so +0x5d21b10
+  #06 fp 0x7b1ca2c398  libil2cpp.so +0x5d11398
+  #07 fp 0x7b1a1eea68  libil2cpp.so +0x34d3a68
+  #08 fp 0x79f377e11c  libcustom-json-data.so +0x17911c
+  #09 fp 0x79f377d1b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x79f378c444  libcustom-json-data.so +0x187444
+  #11 fp 0x79edbc12ac  libtracks.so +0x1602ac
+  #12 fp 0x79f44eab30  libchroma.so +0x227b30
+  #13 fp 0x79f4523afc  libchroma.so +0x260afc
+  #14 fp 0x79efccb6e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x7b1a1eeaf4  libil2cpp.so +0x34d3af4
+  #16 fp 0x7b1a1eea68  libil2cpp.so +0x34d3a68
+  #17 fp 0x7c205a469c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x7c205a4748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x7c205ac920  libgame.so +0x21920
+  #20 fp 0x7ce1fc9970  libc.so +0x13d970
+  #21 fp 0x7ce1f5d774  libc.so +0xd1774
+last Vivify log lines (oldest first):
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x7b1cb68b38
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x7b1cb686b0
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x7b1a6d3b3c
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x7b1a6d4460
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x7b1ca34e84
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x7b1cb2807c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x7b1cb28ddc
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x7b1ca81f1c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (34): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libflamingo.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook
+  0.6, MetaCoreBS 1.0.2, mod-list 0.2.11, SongCore 1.3.5, BetterSongSearch 2.3.2, ModifiersCoreQuest 0.1.0, Vivify 0.17.0, PlaylistCore 1.7.3, bl 0.9.666, Chroma 2.10.2, CustomJSONData 0.24.6, NoodleExtensions 1.6.2, SongDownloader 0.9.1, Tr
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.07,1.27,0.05) fwd=(0.06,0.02,1.00)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.07,1.26,0.06) fwd=(0.01,0.03,1.00)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.07,1.26,0.05) fwd=(0.00,0.02,1.00)
+  Vivify: the game uses STEREO_MULTIVIEW_ON (137 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/52983 (Hiasobi (Play With Fire) - snoww, Kudneus)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/52983 (Hiasobi (Play With Fire) - snoww, Kudneus)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify' ok (SHA-256 aec7484b1ac3fdff, 83 ms)
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify'
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify progress bar: shown on the floor ahead (Checking shaders)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=false
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify' -> not needed
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(-0.05,1.26,0.05) fwd=(0.15,-0.05,0.99)
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798160921 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 6948 'UnityMain'
+pc 0x7148387d90  lr 0x714838b794  sp 0x72ce3f9e90  fp 0x72ce3f9eb0
+backtrace:
+  #00 pc 0x7148387d90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x714838b794  libnoodleextensions.so +0x141794
+  #02 fp 0x714838a744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x714843cf7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x714843d584  libnoodleextensions.so +0x1f3584
+  #05 fp 0x727e937b10  libil2cpp.so +0x5d21b10
+  #06 fp 0x727e927398  libil2cpp.so +0x5d11398
+  #07 fp 0x727c0e9a68  libil2cpp.so +0x34d3a68
+  #08 fp 0x714b18611c  libcustom-json-data.so +0x17911c
+  #09 fp 0x714b1851b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x714b194444  libcustom-json-data.so +0x187444
+  #11 fp 0x7145bac2ac  libtracks.so +0x1602ac
+  #12 fp 0x714b8fcb30  libchroma.so +0x227b30
+  #13 fp 0x714b935afc  libchroma.so +0x260afc
+  #14 fp 0x71483b46e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x727c0e9af4  libil2cpp.so +0x34d3af4
+  #16 fp 0x727c0e9a68  libil2cpp.so +0x34d3a68
+  #17 fp 0x732d06369c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x732d063748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x732d06b920  libgame.so +0x21920
+  #20 fp 0x742b745970  libc.so +0x13d970
+  #21 fp 0x742b6d9774  libc.so +0xd1774
+last Vivify log lines (oldest first):
+  Installing hook: Recorder_NoteWasCut to offset: 0x727e92f1a8
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x727ea63b38
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x727ea636b0
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x727c5ceb3c
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x727c5cf460
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x727e92fe84
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x727ea2307c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x727ea23ddc
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x727e97cf1c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (34): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libflamingo.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook
+  0.6, MetaCoreBS 1.0.2, mod-list 0.2.11, SongCore 1.3.5, BetterSongSearch 2.3.2, ModifiersCoreQuest 0.1.0, Vivify 0.17.0, PlaylistCore 1.7.3, bl 0.9.666, Chroma 2.10.2, CustomJSONData 0.24.6, NoodleExtensions 1.6.2, SongDownloader 0.9.1, Tr
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.27,-0.05) fwd=(-0.09,0.03,1.00)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.28,-0.05) fwd=(-0.09,0.04,1.00)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.27,-0.05) fwd=(-0.10,0.02,1.00)
+  Vivify: not loaded: custom-json-data. Vivify maps need them; for Beat Saber 1.45.3 install the ports from the Vivify Quest release (custom-json-data.qmod, Tracks.qmod, NoodleExtensions.qmod)
+  Vivify: the game uses STEREO_MULTIVIEW_ON (137 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify' ok (SHA-256 aec7484b1ac3fdff, 76 ms)
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify'
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=false
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify' -> not needed
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(-0.02,1.26,-0.03) fwd=(-0.08,-0.03,1.00)
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798161038 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 16057 'UnityMain'
+pc 0x71585aed90  lr 0x71585b2794  sp 0x72c612fe90  fp 0x72c612feb0
+backtrace:
+  #00 pc 0x71585aed90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x71585b2794  libnoodleextensions.so +0x141794
+  #02 fp 0x71585b1744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x7158663f7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x7158664584  libnoodleextensions.so +0x1f3584
+  #05 fp 0x727a866b10  libil2cpp.so +0x5d21b10
+  #06 fp 0x727a856398  libil2cpp.so +0x5d11398
+  #07 fp 0x7278018a68  libil2cpp.so +0x34d3a68
+  #08 fp 0x715a98d11c  libcustom-json-data.so +0x17911c
+  #09 fp 0x715a98c1b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x715a99b444  libcustom-json-data.so +0x187444
+  #11 fp 0x71553d12ac  libtracks.so +0x1602ac
+  #12 fp 0x715ac28b30  libchroma.so +0x227b30
+  #13 fp 0x715ac61afc  libchroma.so +0x260afc
+  #14 fp 0x71585db6e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x7278018af4  libil2cpp.so +0x34d3af4
+  #16 fp 0x7278018a68  libil2cpp.so +0x34d3a68
+  #17 fp 0x732d05f69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x732d05f748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x732d067920  libgame.so +0x21920
+  #20 fp 0x742b745970  libc.so +0x13d970
+  #21 fp 0x742b6d9774  libc.so +0xd1774
+last Vivify log lines (oldest first):
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x727a9926b0
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72784fdb3c
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72784fe460
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x727a85ee84
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x727a95207c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x727a952ddc
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x727a8abf1c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (34): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libflamingo.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook
+  0.6, MetaCoreBS 1.0.2, mod-list 0.2.11, SongCore 1.3.5, BetterSongSearch 2.3.2, ModifiersCoreQuest 0.1.0, Vivify 0.17.0, PlaylistCore 1.7.3, bl 0.9.666, Chroma 2.10.2, CustomJSONData 0.24.6, NoodleExtensions 1.6.2, SongDownloader 0.9.1, Tr
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.04,1.27,-0.00) fwd=(-0.08,0.05,1.00)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.04,1.27,0.01) fwd=(-0.06,0.04,1.00)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.04,1.26,0.00) fwd=(-0.07,0.04,1.00)
+  Vivify: not loaded: custom-json-data. Vivify maps need them; for Beat Saber 1.45.3 install the ports from the Vivify Quest release (custom-json-data.qmod, Tracks.qmod, NoodleExtensions.qmod)
+  Vivify: the game uses STEREO_MULTIVIEW_ON (137 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify' ok (SHA-256 aec7484b1ac3fdff, 199 ms)
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify'
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=false
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify' -> not needed
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(-0.03,1.27,0.00) fwd=(-0.11,0.02,0.99)
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798161983 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 7046 'UnityMain'
+pc 0x73b5b78d90  lr 0x73b5b7c794  sp 0x759230de90  fp 0x759230deb0
+backtrace:
+  #00 pc 0x73b5b78d90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x73b5b7c794  libnoodleextensions.so +0x141794
+  #02 fp 0x73b5b7b744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x73b5c2df7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x73b5c2e584  libnoodleextensions.so +0x1f3584
+  #05 fp 0x74ed565b10  libil2cpp.so +0x5d21b10
+  #06 fp 0x74ed555398  libil2cpp.so +0x5d11398
+  #07 fp 0x74ead17a68  libil2cpp.so +0x34d3a68
+  #08 fp 0x73b637f11c  libcustom-json-data.so +0x17911c
+  #09 fp 0x73b637e1b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x73b638d444  libcustom-json-data.so +0x187444
+  #11 fp 0x73b2d6d2ac  libtracks.so +0x1602ac
+  #12 fp 0x73b88cdb30  libchroma.so +0x227b30
+  #13 fp 0x73b8906afc  libchroma.so +0x260afc
+  #14 fp 0x73b5ba56e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x74ead17af4  libil2cpp.so +0x34d3af4
+  #16 fp 0x74ead17a68  libil2cpp.so +0x34d3a68
+  #17 fp 0x75ec39f69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x75ec39f748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x75ec3a7920  libgame.so +0x21920
+  #20 fp 0x76a1b3f970  libc.so +0x13d970
+  #21 fp 0x76a1ad3774  libc.so +0xd1774
+last Vivify log lines (oldest first):
+  Installing hook: Recorder_NoteWasCut to offset: 0x74ed55d1a8
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x74ed691b38
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x74ed6916b0
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x74eb1fcb3c
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x74eb1fd460
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x74ed55de84
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x74ed65107c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x74ed651ddc
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x74ed5aaf1c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (34): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libflamingo.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook
+  0.6, MetaCoreBS 1.0.2, mod-list 0.2.11, SongCore 1.3.5, BetterSongSearch 2.3.2, ModifiersCoreQuest 0.1.0, Vivify 0.17.0, PlaylistCore 1.7.3, bl 0.9.666, Chroma 2.10.2, CustomJSONData 0.24.6, NoodleExtensions 1.6.2, SongDownloader 0.9.1, Tr
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.02,1.24,-0.02) fwd=(-0.14,-0.25,0.96)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.25,-0.02) fwd=(-0.10,-0.20,0.98)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.25,-0.02) fwd=(-0.09,-0.19,0.98)
+  Vivify: not loaded: custom-json-data. Vivify maps need them; for Beat Saber 1.45.3 install the ports from the Vivify Quest release (custom-json-data.qmod, Tracks.qmod, NoodleExtensions.qmod)
+  Vivify: the game uses STEREO_MULTIVIEW_ON (137 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify' ok (SHA-256 aec7484b1ac3fdff, 68 ms)
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify'
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=false
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify' -> not needed
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(-0.02,1.27,-0.03) fwd=(-0.07,0.00,1.00)
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798162177 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 15558 'UnityMain'
+pc 0x73c26c8d90  lr 0x73c26cc794  sp 0x753e8f9e90  fp 0x753e8f9eb0
+backtrace:
+  #00 pc 0x73c26c8d90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x73c26cc794  libnoodleextensions.so +0x141794
+  #02 fp 0x73c26cb744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x73c277df7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x73c277e584  libnoodleextensions.so +0x1f3584
+  #05 fp 0x74f2470b10  libil2cpp.so +0x5d21b10
+  #06 fp 0x74f2460398  libil2cpp.so +0x5d11398
+  #07 fp 0x74efc22a68  libil2cpp.so +0x34d3a68
+  #08 fp 0x73c578811c  libcustom-json-data.so +0x17911c
+  #09 fp 0x73c57871b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x73c5796444  libcustom-json-data.so +0x187444
+  #11 fp 0x73c09b62ac  libtracks.so +0x1602ac
+  #12 fp 0x73c8c72b30  libchroma.so +0x227b30
+  #13 fp 0x73c8cabafc  libchroma.so +0x260afc
+  #14 fp 0x73c26f56e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x74efc22af4  libil2cpp.so +0x34d3af4
+  #16 fp 0x74efc22a68  libil2cpp.so +0x34d3a68
+  #17 fp 0x7594e6769c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x7594e67748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x7594e6f920  libgame.so +0x21920
+  #20 fp 0x76a1b3f970  libc.so +0x13d970
+  #21 fp 0x76a1ad3774  libc.so +0xd1774
+last Vivify log lines (oldest first):
+  Installing hook: Recorder_NoteWasCut to offset: 0x74f24681a8
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x74f259cb38
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x74f259c6b0
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x74f0107b3c
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x74f0108460
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x74f2468e84
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x74f255c07c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x74f255cddc
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x74f24b5f1c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (34): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libflamingo.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook
+  0.6, MetaCoreBS 1.0.2, mod-list 0.2.11, SongCore 1.3.5, BetterSongSearch 2.3.2, ModifiersCoreQuest 0.1.0, Vivify 0.17.0, PlaylistCore 1.7.3, bl 0.9.666, Chroma 2.10.2, CustomJSONData 0.24.6, NoodleExtensions 1.6.2, SongDownloader 0.9.1, Tr
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.25,-0.04) fwd=(-0.04,-0.13,0.99)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.25,-0.04) fwd=(-0.05,-0.15,0.99)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.02,1.25,-0.04) fwd=(-0.03,-0.15,0.99)
+  Vivify: not loaded: custom-json-data. Vivify maps need them; for Beat Saber 1.45.3 install the ports from the Vivify Quest release (custom-json-data.qmod, Tracks.qmod, NoodleExtensions.qmod)
+  Vivify: the game uses STEREO_MULTIVIEW_ON (137 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify' ok (SHA-256 aec7484b1ac3fdff, 78 ms)
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify'
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=false
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify' -> not needed
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(-0.01,1.26,-0.05) fwd=(-0.02,-0.04,1.00)
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798162868 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 13548 'UnityMain'
+pc 0x73b3ad0d90  lr 0x73b3ad4794  sp 0x7590248e90  fp 0x7590248eb0
+backtrace:
+  #00 pc 0x73b3ad0d90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x73b3ad4794  libnoodleextensions.so +0x141794
+  #02 fp 0x73b3ad3744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x73b3b85f7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x73b3b86584  libnoodleextensions.so +0x1f3584
+  #05 fp 0x74e798eb10  libil2cpp.so +0x5d21b10
+  #06 fp 0x74e797e398  libil2cpp.so +0x5d11398
+  #07 fp 0x74e5140a68  libil2cpp.so +0x34d3a68
+  #08 fp 0x73b418611c  libcustom-json-data.so +0x17911c
+  #09 fp 0x73b41851b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x73b4194444  libcustom-json-data.so +0x187444
+  #11 fp 0x73b17602ac  libtracks.so +0x1602ac
+  #12 fp 0x73b46fcb30  libchroma.so +0x227b30
+  #13 fp 0x73b4735afc  libchroma.so +0x260afc
+  #14 fp 0x73b3afd6e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x74e5140af4  libil2cpp.so +0x34d3af4
+  #16 fp 0x74e5140a68  libil2cpp.so +0x34d3a68
+  #17 fp 0x7593d9b69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x7593d9b748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x7593da3920  libgame.so +0x21920
+  #20 fp 0x76a1b3f970  libc.so +0x13d970
+  #21 fp 0x76a1ad3774  libc.so +0xd1774
+last Vivify log lines (oldest first):
+  Installing hook: Recorder_NoteWasCut to offset: 0x74e79861a8
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x74e7abab38
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x74e7aba6b0
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x74e5625b3c
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x74e5626460
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x74e7986e84
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x74e7a7a07c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x74e7a7addc
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x74e79d3f1c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (33): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libflamingo.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook
+  0.2, mod-list 0.2.11, SongCore 1.3.5, BetterSongSearch 2.3.2, ModifiersCoreQuest 0.1.0, Vivify 0.17.0, PlaylistCore 1.7.3, bl 0.9.666, Chroma 2.10.2, CustomJSONData 0.24.6, NoodleExtensions 1.6.2, SongDownloader 0.9.1, Tracks 2.5.5, Unicod
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(0.01,1.21,0.02) fwd=(0.12,0.06,0.99)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(0.01,1.21,0.02) fwd=(0.10,0.06,0.99)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(0.01,1.21,0.02) fwd=(0.11,0.06,0.99)
+  Vivify: not loaded: custom-json-data. Vivify maps need them; for Beat Saber 1.45.3 install the ports from the Vivify Quest release (custom-json-data.qmod, Tracks.qmod, NoodleExtensions.qmod)
+  Vivify: the game uses STEREO_MULTIVIEW_ON (137 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify' ok (SHA-256 aec7484b1ac3fdff, 175 ms)
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify'
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=false
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify' -> not needed
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(0.00,1.22,-0.00) fwd=(0.13,0.07,0.99)
+=== end ===
+
+=== Vivify 0.15.53 native crash at 1798163269 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 23197 'UnityMain'
+pc 0x73ba3bad90  lr 0x73ba3be794  sp 0x75367f9e90  fp 0x75367f9eb0
+backtrace:
+  #00 pc 0x73ba3bad90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x73ba3be794  libnoodleextensions.so +0x141794
+  #02 fp 0x73ba3bd744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x73ba46ff7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x73ba470584  libnoodleextensions.so +0x1f3584
+  #05 fp 0x74e9b6ab10  libil2cpp.so +0x5d21b10
+  #06 fp 0x74e9b5a398  libil2cpp.so +0x5d11398
+  #07 fp 0x74e731ca68  libil2cpp.so +0x34d3a68
+  #08 fp 0x73bad8911c  libcustom-json-data.so +0x17911c
+  #09 fp 0x73bad881b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x73bad97444  libcustom-json-data.so +0x187444
+  #11 fp 0x73b53aa2ac  libtracks.so +0x1602ac
+  #12 fp 0x73bed0fb30  libchroma.so +0x227b30
+  #13 fp 0x73bed48afc  libchroma.so +0x260afc
+  #14 fp 0x73ba3e76e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x74e731caf4  libil2cpp.so +0x34d3af4
+  #16 fp 0x74e731ca68  libil2cpp.so +0x34d3a68
+  #17 fp 0x7594e9e69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x7594e9e748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x7594ea6920  libgame.so +0x21920
+  #20 fp 0x76a1b3f970  libc.so +0x13d970
+  #21 fp 0x76a1ad3774  libc.so +0xd1774
+last Vivify log lines (oldest first):
+  Installing hook: Recorder_NoteWasCut to offset: 0x74e9b621a8
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x74e9c96b38
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x74e9c966b0
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x74e7801b3c
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x74e7802460
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x74e9b62e84
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x74e9c5607c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x74e9c56ddc
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x74e9baff1c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (32): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libflamingo.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook
+  .2.11, SongCore 1.3.5, BetterSongSearch 2.3.2, ModifiersCoreQuest 0.1.0, Vivify 0.15.53, PlaylistCore 1.7.3, bl 0.9.666, Chroma 2.10.2, CustomJSONData 0.24.6, NoodleExtensions 1.6.2, SongDownloader 0.9.1, Tracks 2.5.5, Unicode 0.1.8
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(0.02,1.23,-0.08) fwd=(-0.12,0.40,0.91)
+  Vivify main camera cullingMask is now 0x381aff37
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(0.00,1.18,-0.03) fwd=(0.02,-0.15,0.99)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(0.00,1.18,-0.03) fwd=(0.01,-0.18,0.98)
+  Vivify: the game uses STEREO_MULTIVIEW_ON (137 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify'
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=false
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a2b3 (Turret Orchestra - MadChase, RateGyro, Xentha_)/bundleAndroid2021.vivify' -> not needed
+  Vivify replay recorder: not recording this level (the Replay mod is not installed)
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(-0.08,1.21,-0.03) fwd=(0.07,-0.01,1.00)
+  Vivify main camera cullingMask is now 0x381bfd37
+=== end ===
+
