@@ -1,0 +1,61 @@
+=== Vivify 0.17.0 native crash at 1798169530 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x290600002e8e
+thread 11949 'UnityMain'
+pc 0x7a65f519d8  lr 0x7a65f519a8  sp 0x78f4224530  fp 0x78f42245d0
+backtrace:
+  #00 pc 0x7a65f519d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7a65f519a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x78f9755c64  libmetacore.so +0xcdc64
+  #03 fp 0x7956fd455c  libsl2.so +0x4fb55c
+  #04 fp 0x7956fd3e74  libsl2.so +0x4fae74
+  #05 fp 0x7956fd3d48  libsl2.so +0x4fad48
+  #06 fp 0x7956fd3ce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x772a1919e4  libbl.so +0x7719e4
+  #08 fp 0x78daaa6874  libil2cpp.so +0x3b47874
+  #09 fp 0x78d91e66d8  libil2cpp.so +0x22876d8
+  #10 fp 0x78daaae138  libil2cpp.so +0x3b4f138
+  #11 fp 0x78d91f9df0  libil2cpp.so +0x229adf0
+  #12 fp 0x78d911978c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(0.01,1.48,-0.41) fwd=(0.04,-0.18,0.98)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.01,1.49,-0.39) fwd=(-0.13,0.00,0.99)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/51464 (Elephant Cage - Wingull)' isCustom=true hasDetails=true
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(0.02,1.48,-0.40) fwd=(0.02,-0.12,0.99)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.01,1.48,-0.37) fwd=(-0.27,-0.04,0.96)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/47aa6 (Obama Prism - 5Green)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify fixed material: chart proof declined '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/47aa6 (Obama Prism - 5Green)/ExpertPlusStandard.dat' at condition 794
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/47aa6 (Obama Prism - 5Green)/bundleWindows2021.vivify'
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/47aa6 (Obama Prism - 5Green)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/47
+  Vivify: play button blocked by Vivify ("Converting PC assets...")
+  Vivify converting PC asset bundle on device: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/47aa6 (Obama Prism - 5Green)/bundleWindows2021.vivify' -> '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundle
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/47aa6 (Obama Prism - 5Green)/bundleWindows2021.vivify' ok (SHA-256 54a44b6675f6bdad, 4 ms)
+  Vivify could not record the SHA-256 of '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/47aa6__Obama_Prism_-_5Green_/47aa6__Obama_Prism_-_5Green__a6000a1c61b6530f.vivify'; it is recorded the next time it loads
+  Vivify shader conversion: 2 of 2 shader(s) linked for multiview GLES, 92 keyword variant(s) linked and 0 left on DirectX (one of their stages did not translate), 92 variant(s) given their single-pass stereo twin's per-eye code, 0 stereo va
+  Vivify conversion marked 1 of 1 block-compressed texture(s) readable (1 keep their pixels in a companion stream). A texture that is not readable loses its pixels at load, and decoding it then produces solid black.
+  Vivify source bundle shaders: unity=2019.4.28f1 serializedFiles=1 shaders=2 runnableOnQuest=0 platforms=[Direct3D 11(4)] programs=176 glslSource=0 binary=176 shadersWithTessellation=0 programTypes=[D3D11 vertex sm5.0, D3D11 pixel sm5.0]
+  Vivify bundle conversion succeeded: translated 2 of 2 shader(s) (88 program(s)) across 1 serialized file(s); 0 already ran here, 0 left as they were; 1 of 1 block-compressed texture(s) marked readable (1 streamed)
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/47aa6__Obama_Prism_-_5Green_/47aa6__Obama_Prism_-_5Green__a6000a1c61b6530f.vivify' re-recorded (SHA-256 9170938bd4b9c3bd, 78 ms)
+  Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/47aa6__Obama_Prism_-_5Green_/47aa6__Obama_Prism_-_5Green__a6000a1c61b6530f.vivify'
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=true
+  Vivify material: context=bundle-load asset=assets/materials/obamna.mat material='obamna' shader='Hidden/Locked/.poiyomi/Poiyomi Toon World/e9ddfb7187b7e7f4399e7177183e5ded' supported=true internalError=false
+  Vivify: the Replay mod's button is clickable again now that the map is ready
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=3
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/50f16 (Cursed - harper)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/277b7 (een auto - WalkingKat)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/2fc95 (een auto - Ootkovarma)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/277b7 (een auto - WalkingKat)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(0.02,1.49,-0.41) fwd=(0.02,0.03,1.00)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.04,1.46,-0.37) fwd=(0.00,-0.36,0.93)
+  Vivify main camera: name='MainCamera' cullingMask=0x3809ff37 stereoMode=3 multipassSetting=false pos=(0.01,1.47,-0.37) fwd=(0.00,-0.11,0.99)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.00,1.47,-0.38) fwd=(0.01,-0.23,0.97)
+=== end ===
+
