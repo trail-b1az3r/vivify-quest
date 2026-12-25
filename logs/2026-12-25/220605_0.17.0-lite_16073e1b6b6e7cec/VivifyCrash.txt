@@ -1,0 +1,70 @@
+=== Vivify 0.17.0 native crash at 1798235041 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 13526 'UnityMain'
+pc 0x7930d61d90  lr 0x7930d65794  sp 0x7abe2fbe90  fp 0x7abe2fbeb0
+backtrace:
+  #00 pc 0x7930d61d90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x7930d65794  libnoodleextensions.so +0x141794
+  #02 fp 0x7930d64744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x7930e16f7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x7930e17584  libnoodleextensions.so +0x1f3584
+  #05 fp 0x7a60b3ab10  libil2cpp.so +0x5d21b10
+  #06 fp 0x7a60b2a398  libil2cpp.so +0x5d11398
+  #07 fp 0x7a5e2eca68  libil2cpp.so +0x34d3a68
+  #08 fp 0x7931b7a11c  libcustom-json-data.so +0x17911c
+  #09 fp 0x7931b791b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x7931b88444  libcustom-json-data.so +0x187444
+  #11 fp 0x792c1d3844  libtracks.so +0x15f844
+  #12 fp 0x7931e2fb30  libchroma.so +0x227b30
+  #13 fp 0x7931e68afc  libchroma.so +0x260afc
+  #14 fp 0x7930d8e6e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x7a5e2ecaf4  libil2cpp.so +0x34d3af4
+  #16 fp 0x7a5e2eca68  libil2cpp.so +0x34d3a68
+  #17 fp 0x7b69ea669c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x7b69ea6748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x7b69eae920  libgame.so +0x21920
+  #20 fp 0x7c2b9bd470  libc.so +0x138470
+  #21 fp 0x7c2b955334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify material: context=bundle-load asset=assets/fonts/pala sdf - outro text.mat material='pala SDF - Outro Text' shader='You/OutroText' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/dropveins.mat material='DropVeins' shader='You/DropVeins' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/ambientflare.mat material='AmbientFlare' shader='You/AmbientFlare' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/ambientparticles.mat material='AmbientParticles' shader='You/AmbientParticles' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/builduppanel.mat material='BuildupPanel' shader='You/BuildupPanel' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/buildupwisps.mat material='BuildupWisps' shader='You/BuildupWisp' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/dropwisps.mat material='DropWisps' shader='You/DropWisp' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/explosion.mat material='Explosion' shader='You/Explosion' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/implosion.mat material='Implosion' shader='You/Implosion' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/outline.mat material='Outline' shader='You/CircleOutline' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/shaft.mat material='Shaft' shader='You/Shaft' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/effects/veinbacklight.mat material='VeinBacklight' shader='You/VeinBacklight' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/endingveins.mat material='EndingVeins' shader='You/EndingVeins' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/flowertiddle.mat material='FlowerTiddle' shader='You/SimpleColor' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/dropnote.mat material='DropNote' shader='You/PortalNote' supported=false internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/dropnote_debris.mat material='DropNote_Debris' shader='You/PortalNote' supported=false internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/dropnotearrow.mat material='DropNoteArrow' shader='You/FlickeringArrow' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/glassarrow.mat material='GlassArrow' shader='You/GlassNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/glassnote.mat material='GlassNote' shader='You/GlassNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/glassnote_debris.mat material='GlassNote_Debris' shader='You/GlassNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/reflectivearrow.mat material='ReflectiveArrow' shader='You/ReflectiveNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/reflectivenote.mat material='ReflectiveNote' shader='You/ReflectiveNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/reflectivenote_debris.mat material='ReflectiveNote_Debris' shader='You/ReflectiveNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/pedal.mat material='Pedal' shader='You/Leaf' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/post processing/buildupeffects.mat material='BuildupEffects' shader='You/EdgeHighlights' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/post processing/dropeffects.mat material='DropEffects' shader='You/DropEffects' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/ribbon.mat material='Ribbon' shader='You/Ribbon' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/saber/saberguide.mat material='SaberGuide' shader='You/SaberGuide' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/saber/sabertrail.mat material='SaberTrail' shader='You/SaberTrail' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/skybox/ambientskybox.mat material='AmbientSkybox' shader='You/AmbientSkybox' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/skybox/dropskybox.mat material='DropSkybox' shader='You/DropSkybox' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/skybox/endingskybox.mat material='EndingSkybox' shader='You/EndingSkybox' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/skybox/introskybox.mat material='IntroSkybox' shader='You/IntroSkybox' supported=true internalError=false
+  Vivify saber chain modelNode(smc): RightBasicSaberModel[w=(0.21,0.16,0.10) l=(0.00,0.00,0.00)] <- RightSaber[w=(0.21,0.16,0.10) l=(0.01,-0.05,0.10)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.
+  Vivify saber chain saberNode: RightSaber[w=(0.21,0.16,0.10) l=(0.01,-0.05,0.10)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.0
+  Vivify saber chain initParent: RightSaber[w=(0.21,0.16,0.10) l=(0.01,-0.05,0.10)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.
+  Vivify saber chain modelNode(smc): LeftBasicSaberModel[w=(-0.21,0.16,0.10) l=(0.00,0.00,0.00)] <- LeftSaber[w=(-0.21,0.16,0.10) l=(-0.01,-0.05,0.10)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0
+  Vivify saber chain saberNode: LeftSaber[w=(-0.21,0.16,0.10) l=(-0.01,-0.05,0.10)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.
+  Vivify saber chain initParent: LeftSaber[w=(-0.21,0.16,0.10) l=(-0.01,-0.05,0.10)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0
+  Vivify main camera: name='MainCamera' cullingMask=0x381bff37 stereoMode=3 multipassSetting=false pos=(-0.15,1.34,0.01) fwd=(0.24,-0.16,0.96)
+=== end ===
+
