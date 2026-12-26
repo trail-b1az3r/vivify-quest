@@ -1,0 +1,75 @@
+=== Vivify 0.17.0 native crash at 1798225721 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27b10000777e
+thread 30616 'UnityMain'
+pc 0x79b17509d8  lr 0x79b17509a8  sp 0x7896647f20  fp 0x7896647fc0
+backtrace:
+  #00 pc 0x79b17509d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x79b17509a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x784d942c64  libmetacore.so +0xcdc64
+  #03 fp 0x76d34ed710  libtracks.so +0xc2710
+  #04 fp 0x76d34cd574  libtracks.so +0xa2574
+  #05 fp 0x76d34ee148  libtracks.so +0xc3148
+  #06 fp 0x76d34c6388  libtracks.so +0x9b388
+  #07 fp 0x76d34cd5b8  libtracks.so +0xa25b8
+  #08 fp 0x76d34ccf64  libtracks.so +0xa1f64
+  #09 fp 0x76d34edcf8  libtracks.so +0xc2cf8
+  #10 fp 0x76d34edc88  libtracks.so +0xc2c88
+  #11 fp 0x76d34ee168  libtracks.so +0xc3168
+  #12 fp 0x76d34b8874  libtracks.so +0x8d874
+  #13 fp 0x76d34ba3a8  libtracks.so +0x8f3a8
+  #14 fp 0x76d34ba394  libtracks.so +0x8f394
+  #15 fp 0x76d34f80d0  libtracks.so +0xcd0d0
+  #16 fp 0x76d350bbd0  libtracks.so +0xe0bd0 (tracks_make_base_point_definition +0x9c)
+  #17 fp 0x76d355c99c  libtracks.so +0x13199c
+  #18 fp 0x76d355bf30  libtracks.so +0x130f30 (_ZN9Animation14ParsePointDataERN8TracksAD21BeatmapAssociatedDataERKN9rapidjson12GenericValueINS3_4UTF8IcEENS3_19MemoryPoolAllocatorINS3_12CrtAllocatorEEEEENSt6__ndk117basic_string_viewIcNSD_11char_traitsIcEEEEN6Tracks3ffi17WrapBaseValueTypeE +0x2e4)
+  #19 fp 0x76d356ca44  libtracks.so +0x141a44 (_ZN8TracksAD16makeAnimateEventEfRKNS_25CustomEventAssociatedDataERNS_21BeatmapAssociatedDataE6TrackWRKN9rapidjson12GenericValueINS6_4UTF8IcEENS6_19MemoryPoolAllocatorINS6_12CrtAllocatorEEEEE +0x1c4)
+  #20 fp 0x76d356d448  libtracks.so +0x142448 (_ZN8TracksAD14LoadTrackEventEPN14CustomJSONData15CustomEventDataERNS_21BeatmapAssociatedDataEb +0x6e4)
+  #21 fp 0x76d3570224  libtracks.so +0x145224 (_ZN8TracksAD17readBeatmapDataADEPN14CustomJSONData17CustomBeatmapDataE +0xe70)
+  #22 fp 0x768a0dc304  libchroma.so +0x2a3304 (_ZN60Hook_BeatmapDataTransformHelper_CreateTransformedBeatmapData60hook_BeatmapDataTransformHelper_CreateTransformedBeatmapDataEPN15GlobalNamespace20IReadonlyBeatmapDataEPNS0_12BeatmapLevelEPNS0_17GameplayModifiersEbNS0_30EnvironmentEffectsFilterPresetEPNS0_36EnvironmentIntensityReductionOptionsE5ByRefIN9BeatSaber8Settings8SettingsEE +0xd8)
+  #23 fp 0x768a0dbdfc  libchroma.so +0x2a2dfc
+  #24 fp 0x768568a858  libnoodleextensions.so +0x1bc858 (_ZN60Hook_BeatmapDataTransformHelper_CreateTransformedBeatmapData60hook_BeatmapDataTransformHelper_CreateTransformedBeatmapDataEPN15GlobalNamespace20IReadonlyBeatmapDataEPNS0_12BeatmapLevelEPNS0_17GameplayModifiersEbNS0_30EnvironmentEffectsFilterPresetEPNS0_36EnvironmentIntensityReductionOptionsE5ByRefIN9BeatSaber8Settings8SettingsEE +0x24)
+  #25 fp 0x768568a404  libnoodleextensions.so +0x1bc404
+  #26 fp 0x782b53ed54  libil2cpp.so +0x3b3ad54
+last Vivify log lines (oldest first):
+  Vivify pause menu opened: syncedObjects=0 secondaryCameras=0
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(-0.24,1.54,0.02) fwd=(-0.07,0.16,0.99)
+  Vivify main camera cullingMask is now 0x3d3aff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify frame took 137.0ms, over the 50ms budget
+  Vivify level end: level ended (quit or finished)
+  Vivify ResetRuntime: livePrefabs=4 preloaded=14 synced=0 secondaryCameras=0 declaredTextures=0 assets=37
+  Vivify level end: camera effects removed
+  Vivify level end: note and saber visuals restored
+  Vivify level end: camera restored
+  Vivify level end: map prefabs destroyed
+  Vivify vertigo: refresh rate back to 90 Hz
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a6ab (Bylas Dla Mnie Wszystkim - Makrel02)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/563cb (Im Poppy  - Rytia_Bucam)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify fixed material: chart proof declined '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/563cb (Im Poppy  - Rytia_Bucam)/ExpertPlusStandard.dat' at condition 794
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/563cb (Im Poppy  - Rytia_Bucam)/bundleWindows2021.vivify'
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/563cb (Im Poppy  - Rytia_Bucam)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels
+  Vivify: play button blocked by Vivify ("Converting PC assets...")
+  Vivify converting PC asset bundle on device: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/563cb (Im Poppy  - Rytia_Bucam)/bundleWindows2021.vivify' -> '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBun
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/563cb (Im Poppy  - Rytia_Bucam)/bundleWindows2021.vivify' ok (SHA-256 ce26bfc73758c964, 14 ms)
+  Vivify could not record the SHA-256 of '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/563cb__Im_Poppy__-_Rytia_Bucam_/563cb__Im_Poppy__-_Rytia_Bucam__89a8c6990cbd180a.vivify'; it is recorded the next time it loads
+  Vivify shader conversion: 3 of 3 shader(s) linked for multiview GLES, 6 keyword variant(s) linked and 0 left on DirectX (one of their stages did not translate), 0 variant(s) given their single-pass stereo twin's per-eye code, 0 stereo vari
+  Vivify conversion marked 3 of 3 block-compressed texture(s) readable (3 keep their pixels in a companion stream). A texture that is not readable loses its pixels at load, and decoding it then produces solid black.
+  Vivify Send Logs: uploaded 3 file part(s), 135 KB (logs/2026-12-25/190834_0.17.0-lite_5534fb41029b6280 9ea6d7e; stored 3, deduplicated 0; 116960569 bytes saved cumulatively
+  )
+  Vivify source bundle shaders: unity=2021.3.16f1 serializedFiles=1 shaders=3 runnableOnQuest=0 platforms=[Direct3D 11(4)] programs=21 glslSource=0 binary=21 shadersWithTessellation=0 programTypes=[unknown, D3D11 vertex sm4.0, D3D11 pixel sm
+  Vivify bundle conversion succeeded: translated 3 of 3 shader(s) (12 program(s)) across 1 serialized file(s); 0 already ran here, 0 left as they were; 3 of 3 block-compressed texture(s) marked readable (3 streamed)
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/563cb__Im_Poppy__-_Rytia_Bucam_/563cb__Im_Poppy__-_Rytia_Bucam__89a8c6990cbd180a.vivify' ok (SHA-256 88f09688ae06b068, 335 ms)
+  Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/563cb__Im_Poppy__-_Rytia_Bucam_/563cb__Im_Poppy__-_Rytia_Bucam__89a8c6990cbd180a.vivify'
+  Vivify material: context=bundle-load asset=poppy/skybox material='PoppySkybox' shader='Poppy/Soft Sky' supported=true internalError=false
+  Vivify material: context=bundle-load asset=poppy/tv_vhs material='TV_VHS' shader='Poppy/TV VHS' supported=true internalError=false
+=== end ===
+
