@@ -1,0 +1,54 @@
+=== Vivify 0.17.0 native crash at 1798309689 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7b7c7603c4
+thread 2212 'UnityMain'
+pc 0x7bf7d596e4  lr 0x78c85ae238  sp 0x7a97461af0  fp 0x7a97461eb0
+backtrace:
+  #00 pc 0x7bf7d596e4  libc.so +0xc76e4
+  #01 lr 0x78c85ae238  libqbeatsaberplus-gametweaker.so +0x135238
+  #02 fp 0x78c85ae63c  libqbeatsaberplus-gametweaker.so +0x13563c
+  #03 fp 0x78c85783d0  libqbeatsaberplus-gametweaker.so +0xff3d0
+  #04 fp 0x78d313e610  libchatplex-sdk-bs.so +0x6ad610 (_ZN6CP_SDK5Utils5Hooks12InstallHooksEv +0x40)
+  #05 fp 0x78d3216888  libchatplex-sdk-bs.so +0x785888 (late_load +0x58)
+  #06 fp 0x7af275bb9c  libsl2.so +0x543b9c
+  #07 fp 0x7a97f1afb4  libunity.so +0xab1fb4
+  #08 fp 0x7bf83ec6c3
+last Vivify log lines (oldest first):
+  Vivify log files: session -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+  Vivify log files: global -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/vivify_global-p2.txt
+  Vivify log files: report -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifyReport.txt
+  Vivify startup compatibility: custom-types legacy liveness debug checks bypassed for 1.40.8; original Unity traversal remains active
+  Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+  Installing hook: SaberModelController_Init to offset: 0x7a7c821928
+  Installing hook: Thermal_ResultsDidActivate to offset: 0x7a7c7a48b8
+  Installing hook: RelayWarning_MainMenuDidActivate to offset: 0x7a7c7a0aa0
+  Installing hook: RelayWarning_LevelSelectionDidActivate to offset: 0x7a7c79fc4c
+  Installing hook: RelayWarning_ResultsDidActivate to offset: 0x7a7c7a48b8
+  Installing hook: GameNoteController_Init to offset: 0x7a7c71f1d0
+  Installing hook: BombNoteController_Init to offset: 0x7a7c71c2d4
+  Installing hook: BurstSliderGameNoteController_Init to offset: 0x7a7c71d668
+  Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x7a7c7bfbb8
+  Installing hook: NoteDebris_Init to offset: 0x7a7c7222e8
+  Installing hook: CutoutEffect_SetCutout to offset: 0x7a7c7b6144
+  Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x7a7ccb6968
+  Installing hook: ImageEffectController_OnRenderImage to offset: 0x7a7c614018
+  Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x7a7ccb9e78
+  Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x7a7ccb99f0
+  Installing hook: MirrorRendererSO_RenderMirror to offset: 0x7a7ccbabb8
+  Installing hook: MirrorRendererSO_OnDisable to offset: 0x7a7ccbaf2c
+  Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x7a7ccba7f4
+  Installing hook: VRCenterAdjust_Start to offset: 0x7a7c76937c
+  Installing hook: VRCenterAdjust_OnEnable to offset: 0x7a7c76958c
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x7a7c769658
+  Installing hook: VRCenterAdjust_Update to offset: 0x7a7c769560
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x7a7c7693e0
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x7a7c7694a4
+  Installing hook: PauseController_Pause to offset: 0x7a7c7db7ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x7a7c7e5c54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x7a7c7e6734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x7a7c7e6094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x7a7c7e5d88
+  Installing hook: GamePause_Resume to offset: 0x7a7c7e1178
+  Vivify: loaded mods (52): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .1.13, MetaCore 1.6.3, Hollywood 1.2.2, Lapiz 0.2.23,  , SongCore 1.1.26, MultiplayerCore 1.6.7, BeatTogether 2.2.5, BetterSongSearch 2.2.13, ClockMod 1.15.0-Dev, ModifiersCoreQuest 0.1.0, RecentlyPlayed 1.0.0, CustomJSONData 0.24.5, Track
+=== end ===
+
