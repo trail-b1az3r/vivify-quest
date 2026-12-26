@@ -1,0 +1,62 @@
+=== Vivify 0.17.0 native crash at 1798312005 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27cb00002464
+thread 9364 'UnityMain'
+pc 0x74719439d8  lr 0x74719439a8  sp 0x73007f6ee0  fp 0x73007f6f80
+backtrace:
+  #00 pc 0x74719439d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x74719439a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x748c32850c
+  #03 fp 0x734a3aa55c  libsl2.so +0x4fb55c
+  #04 fp 0x734a3a9e74  libsl2.so +0x4fae74
+  #05 fp 0x72faa976c8  libjdfixer.so +0xe96c8
+  #06 fp 0x72faa97668  libjdfixer.so +0xe9668 (_ZSt9terminatev +0x3c)
+  #07 fp 0x72fab57734  libjdfixer.so +0x1a9734
+  #08 fp 0x71475f4744  libbl.so +0x7ed744 (_ZN11ModifiersUI23Hook_RefreshMultipliers23hook_RefreshMultipliersEPN15GlobalNamespace32GameplayModifiersPanelControllerE +0x38)
+  #09 fp 0x71475f8a84  libbl.so +0x7f1a84
+  #10 fp 0x72dbc283ac  libil2cpp.so +0x3c193ac
+  #11 fp 0x7192781a00  libBetterSongSearch.so +0x377a00
+  #12 fp 0x72da2940c8  libil2cpp.so +0x22850c8
+  #13 fp 0x72da1c978c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=3 hideOriginal=true hiddenOriginals=6
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=3 hideOriginal=true hiddenOriginals=6
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=3 hideOriginal=true hiddenOriginals=7
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=3 hideOriginal=true hiddenOriginals=7
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=3 hideOriginal=true hiddenOriginals=7
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=3 hideOriginal=true hiddenOriginals=7
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=3 hideOriginal=true hiddenOriginals=7
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=3 hideOriginal=true hiddenOriginals=7
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=3 hideOriginal=true hiddenOriginals=7
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=3 hideOriginal=true hiddenOriginals=7
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=3 hideOriginal=true hiddenOriginals=7
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=3 hideOriginal=true hiddenOriginals=7
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=3 hideOriginal=true hiddenOriginals=7
+  Vivify pause menu opened: syncedObjects=0 secondaryCameras=0
+  Vivify field of view: 40554 eye view(s) widened, 13520 submitted view(s) given their real angles, 0 narrowed back by the factor (angles the game changed)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.20,1.38,-0.17) fwd=(0.05,-0.07,1.00)
+  Vivify field of view: 150% for this map
+  Vivify main camera cullingMask is now 0x3818ff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify level end: level ended (quit or finished)
+  Vivify ResetRuntime: livePrefabs=2 preloaded=788 synced=0 secondaryCameras=0 declaredTextures=0 assets=222
+  Vivify level end: camera effects removed
+  Vivify level end: note and saber visuals restored
+  Vivify field of view: 10 eye view(s) widened, 2 submitted view(s) given their real angles, 0 narrowed back by the factor (angles the game changed)
+  Vivify level end: camera restored
+  Vivify level end: map prefabs destroyed
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+  Vivify Send Logs: uploaded 3 file part(s), 542 KB (logs/2026-12-26/190623_0.17.0_9ffd1daf8ca5a1ac 563a632; stored 3, deduplicated 0; 116979933 bytes saved cumulatively
+  )
+  Vivify saber chain modelNode(smc): BasicSaberModelHologram(Clone)[w=(0.11,13.46,178.00) l=(0.00,0.00,0.00)] <- RightSaberBase[w=(0.11,13.46,178.00) l=(1.20,3.36,34.00)] <- AvatarAndSabers[w=(-4.69,0.00,42.00) l=(0.00,0.00,34.00)] <- Multip
+  Vivify saber chain saberNode: RightSaberBase[w=(0.11,13.46,178.00) l=(1.20,3.36,34.00)] <- AvatarAndSabers[w=(-4.69,0.00,42.00) l=(0.00,0.00,34.00)] <- MultiplayerGameBigAvatar[w=(-4.69,0.00,8.00) l=(-4.69,0.00,0.00)] <- ShaderWarmup[w=(0.
+  Vivify saber chain initParent: RightSaberBase[w=(0.11,13.46,178.00) l=(1.20,3.36,34.00)] <- AvatarAndSabers[w=(-4.69,0.00,42.00) l=(0.00,0.00,34.00)] <- MultiplayerGameBigAvatar[w=(-4.69,0.00,8.00) l=(-4.69,0.00,0.00)] <- ShaderWarmup[w=(0
+  Vivify saber chain modelNode(smc): BasicSaberModelHologram(Clone)[w=(-9.49,13.46,178.00) l=(0.00,0.00,0.00)] <- LeftSaberBase[w=(-9.49,13.46,178.00) l=(-1.20,3.36,34.00)] <- AvatarAndSabers[w=(-4.69,0.00,42.00) l=(0.00,0.00,34.00)] <- Mult
+  Vivify saber chain saberNode: LeftSaberBase[w=(-9.49,13.46,178.00) l=(-1.20,3.36,34.00)] <- AvatarAndSabers[w=(-4.69,0.00,42.00) l=(0.00,0.00,34.00)] <- MultiplayerGameBigAvatar[w=(-4.69,0.00,8.00) l=(-4.69,0.00,0.00)] <- ShaderWarmup[w=(0
+  Vivify saber chain initParent: LeftSaberBase[w=(-9.49,13.46,178.00) l=(-1.20,3.36,34.00)] <- AvatarAndSabers[w=(-4.69,0.00,42.00) l=(0.00,0.00,34.00)] <- MultiplayerGameBigAvatar[w=(-4.69,0.00,8.00) l=(-4.69,0.00,0.00)] <- ShaderWarmup[w=(
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.05,1.16,-0.07) fwd=(-0.39,-0.21,0.90)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.02,1.14,-0.06) fwd=(0.09,-0.42,0.90)
+=== end ===
+
