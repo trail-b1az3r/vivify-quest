@@ -1,0 +1,53 @@
+=== Vivify 0.17.0 native crash at 1798251356 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x10
+thread 28557 'UnityMain'
+pc 0x78ab808970  lr 0x78ab8088fc  sp 0x7b45e805a0  fp 0x7b45e81810
+backtrace:
+  #00 pc 0x78ab808970  libmpex.so +0x1eb970 (_ZN21MultiplayerExtensions8Patchers18EnvironmentPatcher19LightInjectionFixesEPN15GlobalNamespace21GameplayCoreInstallerE +0x1678)
+  #01 lr 0x78ab8088fc  libmpex.so +0x1eb8fc (_ZN21MultiplayerExtensions8Patchers18EnvironmentPatcher19LightInjectionFixesEPN15GlobalNamespace21GameplayCoreInstallerE +0x1604)
+  #02 fp 0x78ab7b503c  libmpex.so +0x19803c
+  #03 fp 0x78aaf064a4  libnoodleextensions.so +0x2464a4
+  #04 fp 0x7a5d6e7074  libil2cpp.so +0x4b24074
+last Vivify log lines (oldest first):
+  Vivify stereo screen effects: explicit-eye image processing; reusing the native multiview scene
+  Vivify saber trail: drawing (180 vertices, layer 12, started, shader 'Swifter/SaberTrail')
+  Vivify saber trail: drawing (180 vertices, layer 12, started, shader 'Swifter/SaberTrail')
+  Vivify visual check at 5s: 3 live note(s), 3 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify visual check: a live note has 6 renderer(s) (map prefab):
+  Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteHD' shader='Custom/NoteHD' supported=true queue=2004 block: _Cutout=0.00 _Color=(0.94,0.61,1.00,1.00)
+  Vivify visual check:   'NoteArrow' enabled=false active=true layer=8 material='NoteArrowHD' shader='Custom/GlowingInstancedHD' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'NoteArrowGlow' enabled=false active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.94,0.61,1.00,1.00)
+  Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.94,0.61,1.00,1.00)
+  Vivify visual check:   'Base' enabled=true active=true layer=8 material='Terrain Note' shader='Swifter/SimpleTerrainFog' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.94,0.61,1.00,1.00)
+  Vivify visual check:   'Arrow' enabled=true active=true layer=8 material='White Arrow' shader='Swifter/CustomNoteArrow' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.94,0.61,1.00,1.00)
+  Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+  Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check at 5s: 409 active renderer(s), 0 with no runnable shader; most drawn: Swifter/SimpleTerrainFog x371, Custom/CustomParticles x11, Swifter/Gemstone x8, Swifter/CustomNoteArrow x3, Swifter/VFX/StarFlare x3, Swifter/SimpleC
+  Vivify grab texture '_GrabTexture1' at 5s: render texture dimension=2 layers=1 1680x1760 msaa=1
+  Vivify grab texture '_GrabTexture2' at 5s: render texture dimension=2 layers=1 1680x1760 msaa=1
+  Vivify grab texture '_MPSGrab' at 5s: render texture dimension=2 layers=1 1680x1760 msaa=1
+  Vivify visual check: main camera cullingMask=0x3819ff37 depthTextureMode=1 clearFlags=2
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-quit-743+Aether_ . _ 111} + , .-Expert-Standard-CC66335F2B8BF50FE49591DD925860B2E596018E-1798251270.bsor (1086 frames, 21 notes, 0 walls, 0 p
+  Vivify visual check at 30s: 13 live note(s), 13 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify visual check at 30s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check at 30s: 385 active renderer(s), 0 with no runnable shader; most drawn: Swifter/SimpleTerrainFog x327, Swifter/CustomNoteArrow x13, Custom/CustomParticles x12, Swifter/Gemstone x8, Swifter/Ribbon x4, Swifter/VFX/StarFlar
+  Vivify grab texture '_GrabTexture1' at 30s: render texture dimension=5 layers=2 1680x1760 msaa=1
+  Vivify grab texture '_GrabTexture2' at 30s: render texture dimension=2 layers=1 1680x1760 msaa=1
+  Vivify grab texture '_MPSGrab' at 30s: render texture dimension=2 layers=1 1680x1760 msaa=1
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.01,1.70,0.07) fwd=(0.05,-0.21,0.98)
+  Vivify main camera cullingMask is now 0x3818ff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify main camera: game main effect (bloom) is on; rendering it between the map's effects
+  Vivify level end: level ended (quit or finished)
+  Vivify level end: camera effects removed
+  Vivify level end: note and saber visuals restored
+  Vivify level end: camera restored
+  Vivify level end: map prefabs destroyed
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-fail-743+Aether_ . _ 111} + , .-ExpertPlus-Lawless-CC66335F2B8BF50FE49591DD925860B2E596018E-1798251293.bsor (1063 frames, 128 notes, 0 walls,
+  Vivify replay recorder: recording this level
+=== end ===
+
