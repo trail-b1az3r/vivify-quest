@@ -1,0 +1,70 @@
+=== Vivify 0.16.12 native crash at 1798256445 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 22259 'UnityMain'
+pc 0x7217548d90  lr 0x721754c794  sp 0x73a15f9e90  fp 0x73a15f9eb0
+backtrace:
+  #00 pc 0x7217548d90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x721754c794  libnoodleextensions.so +0x141794
+  #02 fp 0x721754b744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x72175fdf7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x72175fe584  libnoodleextensions.so +0x1f3584
+  #05 fp 0x734e24db10  libil2cpp.so +0x5d21b10
+  #06 fp 0x734e23d398  libil2cpp.so +0x5d11398
+  #07 fp 0x734b9ffa68  libil2cpp.so +0x34d3a68
+  #08 fp 0x721857b11c  libcustom-json-data.so +0x17911c
+  #09 fp 0x721857a1b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x7218589444  libcustom-json-data.so +0x187444
+  #11 fp 0x7214dbf844  libtracks.so +0x15f844
+  #12 fp 0x72198c9b30  libchroma.so +0x227b30
+  #13 fp 0x7219902afc  libchroma.so +0x260afc
+  #14 fp 0x72175756e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x734b9ffaf4  libil2cpp.so +0x34d3af4
+  #16 fp 0x734b9ffa68  libil2cpp.so +0x34d3a68
+  #17 fp 0x7453aa369c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x7453aa3748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x7453aab920  libgame.so +0x21920
+  #20 fp 0x750376d470  libc.so +0x138470
+  #21 fp 0x7503705334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.17,1.42,0.33) fwd=(-0.37,-0.00,0.93)
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x381bff37 stereoMode=3 multipassSetting=false pos=(-0.17,1.41,0.31) fwd=(0.17,0.07,0.98)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.44,0.38) fwd=(-0.20,0.08,0.98)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56368 (Bustin - Professor Calculus, Grizlor, Steeak, Spartplat, BombardToo, TheGeriatricJedi)' isCustom=true hasDetails=true
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x381bff37 stereoMode=3 multipassSetting=false pos=(-0.06,1.42,0.36) fwd=(-0.06,0.02,1.00)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.20,1.42,0.36) fwd=(-0.55,0.09,0.83)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/562b2 (Ghouliday - 0JP1 omega-JP)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)/bundleAndroid2021.vivify' ok (SHA-256 317fa324dfb86be0, 32 ms)
+  Vivify bundle selection: using local Android bundle '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)/bundleAndroid2021.vivify'
+  Vivify fixed material: chart proof declined '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)/HardStandard.dat' at condition 760
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)/bundleAndroid2021.vivify'
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)/bundleAndroid2021.vivify'
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=false
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)/bundleAndroid2021.vivify' -> needed by BeatSaber/newParticle Alpha Blended
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=2
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: using local Android bundle '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)/bundleAndroid2021.vivify'
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify bundle already preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)/bundleAndroid2021.vivify'
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify saber chain modelNode(smc): RightBasicSaberModel[w=(0.21,0.16,0.40) l=(0.00,0.00,0.00)] <- RightSaber[w=(0.21,0.16,0.40) l=(0.01,-0.05,0.10)] <- RightHand[w=(0.20,0.20,0.30) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.
+  Vivify saber chain saberNode: RightSaber[w=(0.21,0.16,0.40) l=(0.01,-0.05,0.10)] <- RightHand[w=(0.20,0.20,0.30) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.00,0.30) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.30) l=(0.0
+  Vivify saber chain initParent: RightSaber[w=(0.21,0.16,0.40) l=(0.01,-0.05,0.10)] <- RightHand[w=(0.20,0.20,0.30) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.00,0.30) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.30) l=(0.
+  Vivify saber chain modelNode(smc): LeftBasicSaberModel[w=(-0.20,0.20,0.30) l=(0.00,0.00,0.00)] <- LeftSaber[w=(-0.20,0.20,0.30) l=(0.00,0.00,0.00)] <- LeftHand[w=(-0.20,0.20,0.30) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0.0
+  Vivify saber chain saberNode: LeftSaber[w=(-0.20,0.20,0.30) l=(0.00,0.00,0.00)] <- LeftHand[w=(-0.20,0.20,0.30) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0.00,0.30) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.30) l=(0.00
+  Vivify saber chain initParent: LeftSaber[w=(-0.20,0.20,0.30) l=(0.00,0.00,0.00)] <- LeftHand[w=(-0.20,0.20,0.30) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0.00,0.30) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.30) l=(0.0
+  Vivify main camera: name='MainCamera' cullingMask=0x381bff37 stereoMode=3 multipassSetting=false pos=(0.20,0.98,0.11) fwd=(-0.11,0.13,0.99)
+=== end ===
+
