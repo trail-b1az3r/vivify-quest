@@ -1,0 +1,59 @@
+=== Vivify 0.17.0 native crash at 1798271337 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27c3000046f2
+thread 18201 'UnityMain'
+pc 0x7efcb599d8  lr 0x7efcb599a8  sp 0x7d8c569ef0  fp 0x7d8c569f90
+backtrace:
+  #00 pc 0x7efcb599d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7efcb599a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7d9714fc64  libmetacore.so +0xcdc64
+  #03 fp 0x7deeaff55c  libsl2.so +0x4fb55c
+  #04 fp 0x7deeafee74  libsl2.so +0x4fae74
+  #05 fp 0x7deeafed48  libsl2.so +0x4fad48
+  #06 fp 0x7deeafece8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x7d837925a8  libseasonalthemes.so +0x16a5a8
+  #08 fp 0x7d6b6314f4  libil2cpp.so +0x3b5f4f4
+  #09 fp 0x7c14d69c88  libBSNightcoreQuest.so +0x119c88
+  #10 fp 0x7d6b630bcc  libil2cpp.so +0x3b5ebcc
+last Vivify log lines (oldest first):
+  Vivify InstantiatePrefab: asset='assets/prefabs/predrop.prefab' id='predrop' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='predrop' asset='assets/prefabs/predrop.prefab' tracks=0 animators=1 offscreenCulled=0
+  Vivify custom event: type='SetMaterialProperty' time=117.844315 songTime=117.851685
+  Vivify custom event: type='Blit' time=117.844315 songTime=117.851685
+  Vivify material: context=Blit asset=assets/materials/blit/vhs.mat material='vhs' shader='BeatSaber/VHS' supported=true internalError=false
+  Vivify Blit event: time=117.844315 asset='assets/materials/blit/vhs.mat' source='_Main' targets=1 priority=0 pass=-1 order=7 durationBeats=128
+  Vivify custom event: type='DestroyObject' time=117.844315 songTime=117.851685
+  Vivify DestroyObject: destroying live prefab id='drop'
+  Vivify custom event: type='DestroyObject' time=117.844315 songTime=117.851685
+  Vivify DestroyObject: destroying live prefab id='cubes'
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=7
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=7
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=7
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=7
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=6
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=6
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=6
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=7
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=6
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=6
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=6
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=6
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=6
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=6
+  Vivify pause menu opened: syncedObjects=0 secondaryCameras=0
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(-0.07,1.55,-0.02) fwd=(-0.26,-0.08,0.96)
+  Vivify main camera cullingMask is now 0x3d3aff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify level end: level ended (quit or finished)
+  Vivify ResetRuntime: livePrefabs=3 preloaded=6 synced=0 secondaryCameras=0 declaredTextures=0 assets=36
+  Vivify level end: camera effects removed
+  Vivify level end: note and saber visuals restored
+  Vivify level end: camera restored
+  Vivify level end: map prefabs destroyed
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+  Vivify Send Logs: uploaded 3 file part(s), 128 KB (logs/2026-12-26/074735_0.17.0-lite_447036cf83aba0df 0025ec8; stored 3, deduplicated 0; 116962374 bytes saved cumulatively
+  )
+=== end ===
+
