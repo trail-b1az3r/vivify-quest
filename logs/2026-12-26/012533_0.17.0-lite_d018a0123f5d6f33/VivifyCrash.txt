@@ -1,0 +1,70 @@
+=== Vivify 0.17.0 native crash at 1798248326 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 19010 'UnityMain'
+pc 0x755eb79d90  lr 0x755eb7d794  sp 0x76e7bf9e90  fp 0x76e7bf9eb0
+backtrace:
+  #00 pc 0x755eb79d90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x755eb7d794  libnoodleextensions.so +0x141794
+  #02 fp 0x755eb7c744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x755ec2ef7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x755ec2f584  libnoodleextensions.so +0x1f3584
+  #05 fp 0x768e213b10  libil2cpp.so +0x5d21b10
+  #06 fp 0x768e203398  libil2cpp.so +0x5d11398
+  #07 fp 0x768b9c5a68  libil2cpp.so +0x34d3a68
+  #08 fp 0x7562b8311c  libcustom-json-data.so +0x17911c
+  #09 fp 0x7562b821b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x7562b91444  libcustom-json-data.so +0x187444
+  #11 fp 0x755cd6c2ac  libtracks.so +0x1602ac
+  #12 fp 0x7562e52b30  libchroma.so +0x227b30
+  #13 fp 0x7562e8bafc  libchroma.so +0x260afc
+  #14 fp 0x755eba66e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x768b9c5af4  libil2cpp.so +0x34d3af4
+  #16 fp 0x768b9c5a68  libil2cpp.so +0x34d3a68
+  #17 fp 0x77438a469c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x77438a4748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x77438ac920  libgame.so +0x21920
+  #20 fp 0x784634c470  libc.so +0x138470
+  #21 fp 0x78462e4334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  )
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.02,1.63,-0.00) fwd=(-0.02,-0.39,0.92)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.04,1.64,-0.00) fwd=(-0.13,-0.30,0.95)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.63,-0.00) fwd=(-0.18,-0.35,0.92)
+  Vivify: not loaded: custom-json-data. Vivify maps need them; for Beat Saber 1.45.3 install the ports from the Vivify Quest release (custom-json-data.qmod, Tracks.qmod, NoodleExtensions.qmod)
+  Vivify: the game uses STEREO_MULTIVIEW_ON (137 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a4a (3 BIG SHOTS FROM [KITCHEN GUN] - Droobix)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a4a (3 BIG SHOTS FROM [KITCHEN GUN] - Droobix)/bundleAndroid2021.vivify' ok (SHA-256 08b73d30c73d6cb8, 91 ms)
+  Vivify bundle selection: using local Android bundle '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a4a (3 BIG SHOTS FROM [KITCHEN GUN] - Droobix)/bundleAndroid2021.vivify'
+  Vivify fixed material: chart proof declined '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a4a (3 BIG SHOTS FROM [KITCHEN GUN] - Droobix)/ExpertPlusStandard.dat' at condition 794
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a4a (3 BIG SHOTS FROM [KITCHEN GUN] - Droobix)/bundleAndroid2021.vivify'
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a4a (3 BIG SHOTS FROM [KITCHEN GUN] - Droobix)/bundleAndroid2021.vivify'
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=false
+  Vivify material: context=bundle-load asset=assets/prefabs/screenmat1.mat material='screenmat1' shader='BeatSaber/VideoTransparentBlack' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/prefabs/screenmat2.mat material='screenmat2' shader='BeatSaber/VideoTransparentBlack' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/prefabs/screenmat3.mat material='screenmat3' shader='BeatSaber/VideoTransparentBlack' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/prefabs/screenmat4.mat material='screenmat4' shader='BeatSaber/VideoTransparentBlack' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/shader/crouch.mat material='crouch' shader='Test/Crouch' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/shader/crunch.mat material='crunch' shader='Hidden/Crunch' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/shader/new.mat material='new' shader='Hidden/Tube' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/shader/notewigmat.mat material='notewigmat' shader='Hidden/NoteWiggle' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/shader/oldmat.mat material='oldmat' shader='Hidden/Old' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/shader/shotmat.mat material='shotmat' shader='BeatSaber/Shot' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/shader/skiptv.mat material='skiptv' shader='Hidden/Tube' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/shader/tube.mat material='tube' shader='Hidden/Tube' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/shader/tv.mat material='tv' shader='BeatSaber/TV' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/shader/vhsmat.mat material='vhsmat' shader='BeatSaber/VHS' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/shader/vidscreen.mat material='vidscreen' shader='Test/Screen On Screen' supported=true internalError=false
+  Vivify saber chain modelNode(smc): RightBasicSaberModel[w=(0.21,0.12,0.19) l=(0.00,0.00,0.00)] <- RightSaber[w=(0.21,0.12,0.19) l=(0.01,-0.08,0.19)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.
+  Vivify saber chain saberNode: RightSaber[w=(0.21,0.12,0.19) l=(0.01,-0.08,0.19)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.0
+  Vivify saber chain initParent: RightSaber[w=(0.21,0.12,0.19) l=(0.01,-0.08,0.19)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.
+  Vivify saber chain modelNode(smc): LeftBasicSaberModel[w=(-0.21,0.12,0.19) l=(0.00,0.00,0.00)] <- LeftSaber[w=(-0.21,0.12,0.19) l=(-0.01,-0.08,0.19)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0
+  Vivify saber chain saberNode: LeftSaber[w=(-0.21,0.12,0.19) l=(-0.01,-0.08,0.19)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.
+  Vivify saber chain initParent: LeftSaber[w=(-0.21,0.12,0.19) l=(-0.01,-0.08,0.19)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0
+  Vivify main camera: name='MainCamera' cullingMask=0x381bff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.64,-0.00) fwd=(0.04,-0.27,0.96)
+=== end ===
+
