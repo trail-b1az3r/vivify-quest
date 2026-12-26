@@ -1,0 +1,52 @@
+=== Vivify 0.17.0 native crash at 1798306078 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x78014c
+thread 28724 'Thread-3'
+pc 0x7389a547b4  lr 0x7389a54768  sp 0x729d50c480  fp 0x729d50c7b0
+backtrace:
+  #00 pc 0x7389a547b4  libunity.so +0x13ee7b4
+  #01 lr 0x7389a54768  libunity.so +0x13ee768
+  #02 fp 0x7389c3a9f4  libunity.so +0x15d49f4
+  #03 fp 0x74e5cea334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify text check +1s: prefab='assets/lyrics.prefab' text='Lyric (01)' active=false enabled=true chars=27 shown=0 lossyScale=(1,1,1) font='OPTITimes-Roman SDF' dynamic=true sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0) renderer=
+  Vivify text check +1s: prefab='assets/animations2.prefab' text='g' active=false enabled=true chars=1 shown=0 lossyScale=(1,1,1) font='OPTITimes-Roman SDF' dynamic=true sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0) renderer=on ma
+  Vivify text check +1s: prefab='assets/animations2.prefab' text='y' active=false enabled=true chars=1 shown=0 lossyScale=(1,1,1) font='OPTITimes-Roman SDF' dynamic=true sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0) renderer=on ma
+  Vivify text check +1s: prefab='assets/animations2.prefab' text='w' active=false enabled=true chars=1 shown=0 lossyScale=(1,1,1) font='OPTITimes-Roman SDF' dynamic=true sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0) renderer=on ma
+  Vivify saber trail: drawing (180 vertices, layer 12, started, shader 'nasafrasa/Unlit Nurture Saber Trail')
+  Vivify saber trail: drawing (180 vertices, layer 12, started, shader 'nasafrasa/Unlit Nurture Saber Trail')
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=35
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=35
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=35
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=35
+  Vivify visual check at 5s: 4 live note(s), 4 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify visual check: a live note has 38 renderer(s) (map prefab):
+  Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteHD' shader='Custom/NoteHD' supported=true queue=2004 block: _Cutout=1.00 _Color=(1.00,1.00,1.00,1.00)
+  Vivify visual check:   'NoteArrow' enabled=false active=false layer=8 material='NoteArrowHD' shader='Custom/GlowingInstancedHD' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'NoteArrowGlow' enabled=false active=false layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(1.00,1.00,1.00,1.00)
+  Vivify visual check:   'NoteCircleGlow' enabled=false active=false layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(1.00,1.00,1.00,1.00)
+  Vivify visual check:   'Arrow' enabled=false active=false layer=8 material='ArrowMat (Instance) (Instance)' shader='BeatSaber P/Complete (Fog)' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'Bomb' enabled=false active=false layer=8 material='Material.001 (Instance) (Instance)' shader='Standard' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'Cube' enabled=false active=false layer=8 material='BlockMat (Instance) (Instance)' shader='BeatSaber P/Complete (Fog)' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'Dot' enabled=false active=false layer=8 material='ArrowMat (Instance) (Instance)' shader='BeatSaber P/Complete (Fog)' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'HalfArrow' enabled=false active=false layer=8 material='No Name (Instance) (Instance)' shader='Standard' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'HalfCube' enabled=false active=false layer=8 material='Material (Instance) (Instance)' shader='Standard' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'SliceCube' enabled=false active=false layer=8 material='No Name (Instance) (Instance)' shader='Standard' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'SliceDot' enabled=false active=false layer=8 material='No Name (Instance) (Instance)' shader='Standard' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'Arrow' enabled=false active=true layer=8 material='ArrowMat (Instance) (Instance)' shader='BeatSaber P/Complete (Fog)' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'Bomb' enabled=false active=false layer=8 material='Material.001 (Instance) (Instance)' shader='Standard' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'Cube' enabled=false active=true layer=8 material='BlockMat (Instance) (Instance)' shader='BeatSaber P/Complete (Fog)' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'Dot' enabled=false active=false layer=8 material='ArrowMat (Instance) (Instance)' shader='BeatSaber P/Complete (Fog)' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+  Vivify visual check at 5s: 1 reflection probe(s) on: 'Reflection Probe(Clone)' mode=1 refresh=2 resolution=128 importance=1 box=false pos=(0.0,-1.3,0.0) texture='Reflection Probe(Clone)'; environment reflection mode=0 custom='<none>' inten
+  Vivify visual check at 5s: 42 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x11, QuestCompat/PlayerPlatformCompass x9, nasafrasa/Unlit White x8, nasafrasa/Unlit Outline Black x4, nasafrasa/Unlit Black x3
+  Vivify grab texture '_GYWCensorGrab' at 5s: nothing bound
+  Vivify grab texture '_GrabTexture' at 5s: nothing bound
+  Vivify grab texture '_GrabTexture1' at 5s: nothing bound
+  Vivify visual check: main camera cullingMask=0x3d3bfd37 depthTextureMode=1 clearFlags=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=35
+  Vivify: Reduce Debris player option = true (custom debris disabled)
+  Vivify custom event: type='InstantiatePrefab' time=5.052632 songTime=5.1213374
+  Vivify InstantiatePrefab: asset='assets/sky1.prefab' id='Sky1' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='Sky1' asset='assets/sky1.prefab' tracks=0 animators=0 offscreenCulled=0
+=== end ===
+
