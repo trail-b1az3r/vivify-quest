@@ -1,0 +1,70 @@
+=== Vivify 0.17.0 native crash at 1798246015 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 19188 'UnityMain'
+pc 0x6ee0440d90  lr 0x6ee0444794  sp 0x70785f9e90  fp 0x70785f9eb0
+backtrace:
+  #00 pc 0x6ee0440d90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x6ee0444794  libnoodleextensions.so +0x141794
+  #02 fp 0x6ee0443744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x6ee04f5f7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x6ee04f6584  libnoodleextensions.so +0x1f3584
+  #05 fp 0x701d931b10  libil2cpp.so +0x5d21b10
+  #06 fp 0x701d921398  libil2cpp.so +0x5d11398
+  #07 fp 0x701b0e3a68  libil2cpp.so +0x34d3a68
+  #08 fp 0x6ee457e11c  libcustom-json-data.so +0x17911c
+  #09 fp 0x6ee457d1b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x6ee458c444  libcustom-json-data.so +0x187444
+  #11 fp 0x6ede5c62ac  libtracks.so +0x1602ac
+  #12 fp 0x6ee76deb30  libchroma.so +0x227b30
+  #13 fp 0x6ee7717afc  libchroma.so +0x260afc
+  #14 fp 0x6ee046d6e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x701b0e3af4  libil2cpp.so +0x34d3af4
+  #16 fp 0x701b0e3a68  libil2cpp.so +0x34d3a68
+  #17 fp 0x712712069c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x7127120748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x7127128920  libgame.so +0x21920
+  #20 fp 0x71c9174470  libc.so +0x138470
+  #21 fp 0x71c910c334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/522b9 (Local Forecast But There_s an Accident - CatsaCode)/bundleAndroid2021.vivify' recorded (SHA-256 b95f90efe3f01aef, 24 ms)
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/522b9 (Local Forecast But There_s an Accident - CatsaCode)/bundleAndroid2021.vivify'
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(0.08,1.42,-0.07) fwd=(-0.21,0.30,0.93)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(0.03,1.42,-0.05) fwd=(-0.11,0.06,0.99)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5115f (The One Whos Running The Show - OnyxxCat)' isCustom=true hasDetails=true
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(-0.04,1.38,-0.06) fwd=(0.01,-0.04,1.00)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.40,-0.14) fwd=(-0.07,0.13,0.99)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3a5a0 (Caramelldansen - Emilia)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/522b9 (Local Forecast But There_s an Accident - CatsaCode)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1740b (fur elise - fluffy)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1740b (fur elise - fluffy)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/300 (Caramelldansen  - Caramell)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/2c55c (Cure For Me - Auguxts)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4ee2d (Dying - Cartendo)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4aaf4 (Driving In My Car! - Galaxyy)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3f70 (George Michael ___ Careless Whisper - RamBIG)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1066a (Macarena - _reilaos)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4944b (My Ordinary Life (MAY BE BRIGHT) - ETBS)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/34f1c (Cannibal - WizardlyGoat)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3a5a0 (Caramelldansen - Emilia)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/34ca (I Will Survive - Llamarino)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3f558 (Locked Out Of Heaven - watr)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/366dd (TLT Join Us for a Bite - SpcG)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/502f0 (Cats - Cartendo)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5511e (Join Us for a Bite - JunkGenji)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5511e (Join Us for a Bite - JunkGenji)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/Custo
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5511e (Join Us for a Bite - JunkGenji)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5511e (Join Us for a Bite - JunkGenji)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5511e (Join Us for a Bite - JunkGenji)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/Custo
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(0.04,1.38,0.10) fwd=(-0.07,-0.04,1.00)
+=== end ===
+
