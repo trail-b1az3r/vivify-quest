@@ -1,0 +1,61 @@
+=== Vivify 0.17.0 native crash at 1798391555 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27c3000019da
+thread 6672 'UnityMain'
+pc 0x7d878f59d8  lr 0x7d878f59a8  sp 0x7bfd3f89e0  fp 0x7bfd3f8a80
+backtrace:
+  #00 pc 0x7d878f59d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7d878f59a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7c0cd52c64  libmetacore.so +0xcdc64
+  #03 fp 0x7c64b3955c  libsl2.so +0x4fb55c
+  #04 fp 0x7c64b38e74  libsl2.so +0x4fae74
+  #05 fp 0x7c64b38d48  libsl2.so +0x4fad48
+  #06 fp 0x7c64b38ce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x7bf5b7a5a8  libseasonalthemes.so +0x16a5a8
+  #08 fp 0x7bda116234  libil2cpp.so +0x2285234
+  #09 fp 0x7bda04b78c  libil2cpp.so +0x21ba78c
+  #10 fp 0x7bdb9e4958  libil2cpp.so +0x3b53958
+  #11 fp 0x7bda12bdf0  libil2cpp.so +0x229adf0
+  #12 fp 0x7bda04b78c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x7bdba41094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x7bdba40d88
+  Installing hook: GamePause_Resume to offset: 0x7bdba3c178
+  Vivify: loaded mods (100): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, 
+  s.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/early_mods/libBSMapLoader.so 0.0.0, BSML 0.4.55, CongXinJian 0.1.0, DlcSorter 0.1.13, EasyOffsetQuest 0.1.7, FakeI
+  aylistCore 1.5.5, BeatSync 0.1.2, bl 0.9.666, bomb-qolorer 0.2.1, CameraUtils 1.1.11, ChatPlexSDK-BS 6.4.5, Chroma 2.10.3, CustomModels 1.2.1, cyrillic-fix 1.0.0, DiscordRichPresence 0.3.8, Qounters++ 1.1.5, expcounter 0.2.0, sq 1.0.3, Map
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify Send Logs: uploaded 4 file part(s), 37 KB (logs/2026-12-27/171018_0.17.0-lite_1ad5fdfcbd0ee6f5 17f4130; stored 4, deduplicated 0; 119103842 bytes saved cumulatively
+  )
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.04,1.53,-0.00) fwd=(0.11,-0.43,0.89)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.05,1.53,0.01) fwd=(0.08,-0.41,0.91)
+  Vivify: not loaded: custom-json-data. Vivify maps need them; install them from your mod manager
+  Vivify: the game uses STEREO_MULTIVIEW_ON (61 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/Liminal Signal Dreamcore Quest Vivify' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=true
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/Liminal Signal Dreamcore Quest Vivify/bundleAndroid2021.vivify' ok (SHA-256 85c7759a51b9ef7b, 22 ms)
+  Vivify bundle selection: using local Android bundle '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/Liminal Signal Dreamcore Quest Vivify/bundleAndroid2021.vivify'
+  Vivify fixed material: chart proof declined '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/Liminal Signal Dreamcore Quest Vivify/NormalStandard.dat' at condition 794
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/Liminal Signal Dreamcore Quest Vivify/bundleAndroid2021.vivify'
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify: 3 shader(s) in this map's Quest bundle have no two-eye program; a screen effect using one runs once per eye
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/Liminal Signal Dreamcore Quest Vivify/bundleAndroid2021.vivify'
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=true
+  Vivify material: context=bundle-load asset=assets/droneprotocol/generated/materials/mdp_black.mat material='mdp_black' shader='Unlit/Color' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/droneprotocol/generated/materials/mdp_cyan_neon.mat material='mdp_cyan_neon' shader='Unlit/Color' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/droneprotocol/generated/materials/mdp_floor.mat material='mdp_floor' shader='Unlit/Color' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/droneprotocol/generated/materials/mdp_magenta.mat material='mdp_magenta' shader='Unlit/Color' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/droneprotocol/generated/materials/mdp_panel.mat material='mdp_panel' shader='Unlit/Color' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/droneprotocol/generated/materials/mdp_particle.mat material='mdp_particle' shader='Particles/Standard Unlit' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/droneprotocol/generated/materials/mdp_smoke_glass.mat material='mdp_smoke_glass' shader='Unlit/Transparent' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/droneprotocol/generated/materials/mdp_steel.mat material='mdp_steel' shader='Unlit/Color' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/droneprotocol/generated/materials/mdp_wall.mat material='mdp_wall' shader='Unlit/Color' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/droneprotocol/generated/materials/mdp_warning_yellow.mat material='mdp_warning_yellow' shader='Unlit/Color' supported=true internalError=false
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=53
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/2c2f4 (Up & Down - SuperMemer417 & TheGoodBoi)' isCustom=true hasDetails=true
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(0.00,1.52,-0.02) fwd=(0.04,-0.46,0.89)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.02,1.58,-0.00) fwd=(-0.02,-0.04,1.00)
+=== end ===
+
