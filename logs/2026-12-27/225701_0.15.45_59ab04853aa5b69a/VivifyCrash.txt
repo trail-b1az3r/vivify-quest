@@ -1,0 +1,53 @@
+=== Vivify 0.15.45 native crash at 1798412207 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x6600000051
+thread 10720 'UnityMain'
+pc 0x742231fa94  lr 0x742231fab8  sp 0x7496187e20  fp 0x7496187f00
+backtrace:
+  #00 pc 0x742231fa94  libunity.so +0x6e7a94
+  #01 lr 0x742231fab8  libunity.so +0x6e7ab8
+  #02 fp 0x740b5df78c  libil2cpp.so +0x21ba78c
+  #03 fp 0x72c1676aa8  libmorebuttons.so +0x34aa8
+  #04 fp 0x740dce5000  libil2cpp.so +0x48c0000
+last Vivify log lines (oldest first):
+  Vivify custom event: type='InstantiatePrefab' time=80.4 songTime=80.41412
+  Vivify InstantiatePrefab: asset='assets/vivifytemplate/prefabs/seizure.prefab' id='prefab_seizure_1' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='prefab_seizure_1' asset='assets/vivifytemplate/prefabs/seizure.prefab' tracks=1 animators=0 offscreenCulled=0
+  Vivify custom event: type='InstantiatePrefab' time=80.4 songTime=80.41412
+  Vivify InstantiatePrefab: asset='assets/vivifytemplate/prefabs/cube.prefab' id='prefab_cube_4' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='prefab_cube_4' asset='assets/vivifytemplate/prefabs/cube.prefab' tracks=1 animators=0 offscreenCulled=0
+  Vivify custom event: type='InstantiatePrefab' time=81.200005 songTime=81.20636
+  Vivify InstantiatePrefab: asset='assets/vivifytemplate/prefabs/eastin.prefab' id='prefab_eastin_2' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='prefab_eastin_2' asset='assets/vivifytemplate/prefabs/eastin.prefab' tracks=1 animators=0 offscreenCulled=0
+  Vivify visual check at 90s: 3 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify grab texture '_BloodGrab' at 90s: nothing bound
+  Vivify grab texture '_GrabTexture' at 90s: nothing bound
+  Vivify grab texture '_GrabTexture1' at 90s: nothing bound
+  Vivify grab texture '_MPSGrab' at 90s: nothing bound
+  Vivify pause menu opened: syncedObjects=0 secondaryCameras=0
+  VRCenterAdjust.OnDisable skipped: missing _settingsManager=true _settingsApplicator=true
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.10,1.51,-0.03) fwd=(-0.66,0.41,0.62)
+  Vivify main camera cullingMask is now 0x3818ff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify level end: level ended (quit or finished)
+  Vivify ResetRuntime: livePrefabs=3 preloaded=31 synced=0 secondaryCameras=0 declaredTextures=0 assets=30
+  Vivify level end: camera effects removed
+  Vivify level end: note and saber visuals restored
+  Vivify level end: camera restored
+  Vivify level end: map prefabs destroyed
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+  Vivify Send Logs: uploaded 3 file part(s), 80 KB (logs/2026-12-27/225438_0.15.45_d14987db9468c6ae 5c534df; stored 3, deduplicated 0; 119141377 bytes saved cumulatively
+  )
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4bf14 (You Spin Me Round (Like a Record) - Zana vs. Fvrwvrd)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4bf14 (You Spin Me Round (Like a Record) - Zana vs. Fvrwvrd)' isCustom=true hasDetails=true
+  Vivify replay recorder: not recording this level (BeatLeader is installed and records its own (Record With BeatLeader is off))
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.04,1.50,-0.00) fwd=(0.05,0.25,0.97)
+  Vivify main camera cullingMask is now 0x3819fd37
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.09,1.53,0.12) fwd=(-0.13,0.32,0.94)
+  Vivify main camera cullingMask is now 0x3818ff37
+=== end ===
+
