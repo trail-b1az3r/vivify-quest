@@ -1,0 +1,62 @@
+=== Vivify 0.16.9 native crash at 1798320535 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27c000004fbc
+thread 20451 'UnityMain'
+pc 0x7bf82e2e14  lr 0x7bf82e2de8  sp 0x7a91bf7010  fp 0x7a91bf70b0
+backtrace:
+  #00 pc 0x7bf82e2e14  libc.so +0xcfe14 (abort +0xa4)
+  #01 lr 0x7bf82e2de8  libc.so +0xcfde8 (abort +0x78)
+  #02 fp 0x7a82324c64  libmetacore.so +0xcdc64
+  #03 fp 0x7aef79755c  libsl2.so +0x4fb55c
+  #04 fp 0x7aef796e74  libsl2.so +0x4fae74
+  #05 fp 0x7aef796d48  libsl2.so +0x4fad48
+  #06 fp 0x7aef796ce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x78a81a7cd4  libhitscorevisualizer.so +0x182cd4
+  #08 fp 0x7a744e8fe0  libil2cpp.so +0x26b2fe0
+  #09 fp 0x78b5ea4dc8  libbl.so +0x699dc8 (_ZN14ReplayRecorder24Hook_ProcessNewSwingData24hook_ProcessNewSwingDataEPN15GlobalNamespace23SaberSwingRatingCounterENS1_24BladeMovementDataElementES4_b +0x7c)
+  #10 fp 0x78b5eb8788  libbl.so +0x6ad788
+  #11 fp 0x78a3d28fec  libnoodleextensions.so +0x295fec (_ZN43Hook_SaberSwingRatingCounter_ProcessNewData43hook_SaberSwingRatingCounter_ProcessNewDataEPN15GlobalNamespace23SaberSwingRatingCounterENS0_24BladeMovementDataElementES3_b +0x214)
+  #12 fp 0x78a3d289a8  libnoodleextensions.so +0x2959a8
+  #13 fp 0x7a744e78dc  libil2cpp.so +0x26b18dc
+last Vivify log lines (oldest first):
+  Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/522b9__Local_Forecast_But_There_s_an_Accident_-_/522b9__Local_Forecast_But_There_s_an_Accident_-__6c8037dab03d1274.vivify'
+  Vivify material: context=bundle-load asset=assets/materials/car.mat material='Car' shader='CatsaCode/SimpleLitTexture' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/lights.mat material='Lights' shader='CatsaCode/UnlitTexture' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/screentint.mat material='ScreenTint' shader='CatsaCode/ScreenTint' supported=true internalError=false
+  Vivify: '522b9 (Local Forecast But There_s an Accident - CatsaCode)' reads a screen grab; the Separate-Eye Renderer gives each eye its own copy
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=5
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5097d (Looping The Hound Dog - XiryuriKalo)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55189 (dog sucker pubches dude in the face - idk x)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=40% sceneDepth=true prepareShaders=false geometryEffects=false
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55189 (dog sucker pubches dude in the face - idk x)' androidBundle=no android2021=0 pcBundle='<none>' convertedCache='<none>' cached=false
+  Vivify: Windows bundle chosen for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55189 (dog sucker pubches dude in the face - idk x)', but it has none in its folder or Info.dat; using its Quest bundle
+  Vivify: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55189 (dog sucker pubches dude in the face - idk x)' has no Android bundle, no PC bundle to convert, and no bundle checksum in Info.dat to download one by
+  Vivify: play button blocked by Vivify ("No Vivify assets found for this map.")
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56061 (Golden Hour - Rytia_Bucam)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=40% sceneDepth=true prepareShaders=false geometryEffects=false
+  Vivify fixed material: chart proof declined '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56061 (Golden Hour - Rytia_Bucam)/ExpertPlusStandard.dat' at condition 705
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56061 (Golden Hour - Rytia_Bucam)/bundleWindows2019.vivify'
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56061 (Golden Hour - Rytia_Bucam)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLeve
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/56061__Golden_Hour_-_Rytia_Bucam_/56061__Golden_Hour_-_Rytia_Bucam__73d47299dffb2441.vivify'
+  Vivify material: context=bundle-load asset=assets/golden/eveningsky/lens.mat material='Lens' shader='Golden/Sun Lens Flare' supported=true internalError=false
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/56061__Golden_Hour_-_Rytia_Bucam_/56061__Golden_Hour_-_Rytia_Bucam__73d47299dffb2441.vivify' -> not needed
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=2
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1fa21 (Chakra - Jabob)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/557c6 (Banana Man - Shuriken255)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3711d (How to Be a Heartbreaker - CoolingCloset)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3d8f6 (Magnetic - Cush)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3f742 (Symptom Of Life - JRE_McNuggies & OriginTT)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/52933 (DABADABADABADABA - BestAdminEver)' isCustom=true hasDetails=true
+  Vivify replay recorder: not recording this level (BeatLeader is installed and records its own (Record With BeatLeader is off))
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.16,1.84,0.03) fwd=(-0.01,-0.06,1.00)
+=== end ===
+
