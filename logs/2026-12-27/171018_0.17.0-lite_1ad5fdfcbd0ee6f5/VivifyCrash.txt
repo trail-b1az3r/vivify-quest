@@ -1,0 +1,58 @@
+=== Vivify 0.17.0 native crash at 1798281579 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27c3000035a7
+thread 13768 'UnityMain'
+pc 0x7efcb599d8  lr 0x7efcb599a8  sp 0x7d7540c340  fp 0x7d7540c3e0
+backtrace:
+  #00 pc 0x7efcb599d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7efcb599a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7d90757c64  libmetacore.so +0xcdc64
+  #03 fp 0x7dec71855c  libsl2.so +0x4fb55c
+  #04 fp 0x7dec717e74  libsl2.so +0x4fae74
+  #05 fp 0x7dec717d48  libsl2.so +0x4fad48
+  #06 fp 0x7dec717ce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x7d79c045a8  libseasonalthemes.so +0x16a5a8
+  #08 fp 0x7d5dbfe218  libil2cpp.so +0x3ad5218
+  #09 fp 0x7d5c2e378c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=true
+  Vivify material: context=bundle-load asset=assets/customshaders/2/custom_standard.mat material='Custom_Standard' shader='Custom/Standard' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/customshaders/test/scripts/blittest.mat material='BlitTest' shader='Custom/BlitTest1' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/dbg/fight/sprites 1.mat material='Sprites 1' shader='BeatSaber/Uber' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/dbg/notes/bomb.mat material='Bomb' shader='BeatSaber/Uber' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/dbg/notes/note.mat material='Note' shader='DBG/Notes' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/dbg/notes/notedebris.mat material='NoteDebris' shader='DBG/Notes' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/dbg/sprites.mat material='Sprites' shader='BeatSaber/Uber' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/dbg/trans/purp-red.mat material='Purp-Red' shader='BeatSaber/Uber' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/test/invertcolor.mat material='InvertColor' shader='Vivify/Post Processing/InverseColors' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/test/new material 3.mat material='New Material 3' shader='Custom/Blit' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/test/new material 4.mat material='New Material 4' shader='Custom/blits' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/test/shadertoy.mat material='ShaderToy' shader='Custom/ShaderToyTranslateTest' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/test/texturetest 1.mat material='TextureTest 1' shader='Converted/Template' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/test/texturetest.mat material='TextureTest' shader='Custom/BlitTest1' supported=true internalError=false
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=60
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5306a (Gensokyo;Restoration - ViSi)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/44750 (Celeste First Steps - Pixy)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=true
+  Vivify fixed material: chart proof declined '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/44750 (Celeste First Steps - Pixy)/ExpertPlusLawless.dat' at condition 794
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/44750 (Celeste First Steps - Pixy)/bundleWindows2021.vivify'
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/44750 (Celeste First Steps - Pixy)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLev
+  Vivify: play button blocked by Vivify ("Converting PC assets...")
+  Vivify converting PC asset bundle on device: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/44750 (Celeste First Steps - Pixy)/bundleWindows2021.vivify' -> '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/Converted
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/44750 (Celeste First Steps - Pixy)/bundleWindows2021.vivify' recorded (SHA-256 c741fc08d8998193, 69 ms)
+  Vivify could not record the SHA-256 of '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/44750__Celeste_First_Steps_-_Pixy_/44750__Celeste_First_Steps_-_Pixy__0423b1000575e9c9.vivify'; it is recorded the next time it lo
+  Vivify shader conversion: 7 of 7 shader(s) linked for multiview GLES, 258 keyword variant(s) linked and 0 left on DirectX (one of their stages did not translate), 226 variant(s) given their single-pass stereo twin's per-eye code, 0 stereo 
+  Vivify conversion marked 4 of 4 block-compressed texture(s) readable (4 keep their pixels in a companion stream). A texture that is not readable loses its pixels at load, and decoding it then produces solid black.
+  Vivify source bundle shaders: unity=2019.4.28f1 serializedFiles=1 shaders=7 runnableOnQuest=0 platforms=[Direct3D 11(4)] programs=372 glslSource=0 binary=372 shadersWithTessellation=0 programTypes=[D3D11 vertex sm4.0, D3D11 vertex sm5.0, D
+  Vivify bundle conversion succeeded: translated 7 of 7 shader(s) (186 program(s)) across 1 serialized file(s); 0 already ran here, 0 left as they were; 4 of 4 block-compressed texture(s) marked readable (4 streamed)
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/44750__Celeste_First_Steps_-_Pixy_/44750__Celeste_First_Steps_-_Pixy__0423b1000575e9c9.vivify' recorded (SHA-256 ff5f2f0a496fc305, 30 ms)
+  Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/44750__Celeste_First_Steps_-_Pixy_/44750__Celeste_First_Steps_-_Pixy__0423b1000575e9c9.vivify'
+  Vivify: the Replay mod's button is clickable again now that the map is ready
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=6
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/decf (Try This - Aeroluna)' isCustom=true hasDetails=true
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(0.21,1.51,-0.00) fwd=(-0.08,-0.37,0.92)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(-0.14,1.55,-0.04) fwd=(-0.28,-0.04,0.96)
+=== end ===
+
