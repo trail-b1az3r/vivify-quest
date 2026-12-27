@@ -1,0 +1,60 @@
+=== Vivify 0.17.0 native crash at 1798391630 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x20000002a
+thread 10568 'IL2CPP Threadpo'
+pc 0x7bc9185610  lr 0x7a0a06643c  sp 0x78c9897cb0  fp 0x78c9898d30
+backtrace:
+  #00 pc 0x7bc9185610  libil2cpp.so +0x21ce610 (il2cpp_class_is_valuetype +0x0)
+  #01 lr 0x7a0a06643c  libnoodleextensions.so +0x1e843c
+  #02 fp 0x7a0a064928  libnoodleextensions.so +0x1e6928 (_ZN14CustomJSONData16BpmTimeProcessorC2EfNSt6__ndk14spanIKPN23BeatmapSaveDataVersion318BpmChangeEventDataELm18446744073709551615EEE +0x174)
+  #03 fp 0x7a0a0614ec  libnoodleextensions.so +0x1e34ec (_ZN52Hook_V3_BeatmapDataLoader_GetBeatmapDataFromSaveData52hook_V3_BeatmapDataLoader_GetBeatmapDataFromSaveDataEPN23BeatmapSaveDataVersion315BeatmapSaveDataEPN23BeatmapSaveDataVersion417LightshowSaveDataEN15GlobalNamespace17BeatmapDifficultyEfbPNS6_19EnvironmentKeywordsEPNS6_23IEnvironmentLightGroupsEPNS6_22PlayerSpecificSettingsEPNS6_27IBeatmapLightEventConverterEPN6System11Diagnostics9StopwatchE +0xec)
+  #04 fp 0x7a0a060fd0  libnoodleextensions.so +0x1e2fd0
+  #05 fp 0x7bc8f940c0  libil2cpp.so +0x1fdd0c0
+  #06 fp 0x7bc917178c  libil2cpp.so +0x21ba78c
+  #07 fp 0x7a6a364040  libcustom-json-data.so +0x1ce040
+  #08 fp 0x7a6a363e18  libcustom-json-data.so +0x1cde18 (_ZN56Hook_BeatmapDataLoader_GetBeatmapDataFromSaveDataJson_v356hook_BeatmapDataLoader_GetBeatmapDataFromSaveDataJson_v3E13StringWrapperIPN6System6StringEES4_N15GlobalNamespace17BeatmapDifficultyEfbPNS5_16IEnvironmentInfoENS5_23BeatmapLevelDataVersionEPNS5_22PlayerSpecificSettingsEPNS5_27IBeatmapLightEventConverterE +0x438)
+  #09 fp 0x7a6a3800ac  libcustom-json-data.so +0x1ea0ac
+  #10 fp 0x7bc96cbf48  libil2cpp.so +0x2714f48
+  #11 fp 0x7bc9124d08  libil2cpp.so +0x216dd08
+last Vivify log lines (oldest first):
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/scaredThin TMP/bundleAndroid2021.vivify'
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=true
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/arrow.mat material='Arrow' shader='Urki/ColorFogNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/cloud0.mat material='Cloud0' shader='Urki/ColorFog' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/cloud1.mat material='Cloud1' shader='Urki/ColorFog' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/floor.mat material='Floor' shader='Urki/ColorFog' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/flyguy.mat material='Flyguy' shader='Urki/ColorFog' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/grass.mat material='Grass' shader='Urki/ColorFogNoise' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/lights.mat material='Lights' shader='Urki/Sprite' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/matte.mat material='Matte' shader='Urki/ColorFog' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/matteheightfog.mat material='MatteHeightFog' shader='Urki/ColorFog' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/note.mat material='Note' shader='Urki/ColorFogNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/notearrowglow.mat material='NoteArrowGlow' shader='Urki/Sprite' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/notedebris.mat material='NoteDebris' shader='Urki/ColorFogNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/post.mat material='Post' shader='Urki/Post/DitherPassRewrite' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/postanalog.mat material='PostAnalog' shader='Urki/Post/AV' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/saber/bladecore.mat material='BladeCore' shader='Urki/SimpleGrabPassPSX' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/saber/handle.mat material='Handle' shader='Urki/SimpleGrabPassPSX' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/saber/trail.mat material='trail' shader='Urki/Amplify/FunnyTrailRemake' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/shimmer.mat material='Shimmer' shader='Urki/Sprite' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/skybox.mat material='Skybox' shader='Urki/ColorFog' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/smoke.mat material='Smoke' shader='UrkiParticle/FresnelBugfix' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/speakbg.mat material='SpeakBG' shader='Urki/Sprite' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/speaksprite.mat material='SpeakSprite' shader='Urki/Sprite' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/standguy.mat material='StandGuy' shader='Urki/ColorFog' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/tris.mat material='Tris' shader='Urki/ColorFogNoise' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/valley/floor.mat material='floor' shader='Urki/ColorFogNoise' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/valley/material.004.mat material='Material.004' shader='Urki/ColorFog' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/valley/material.mat material='Material' shader='Urki/ColorFog' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/valley/sun.mat material='Sun' shader='Urki/ColorFog' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/valley/water.mat material='Water' shader='Urki/ScreenDisplacementGB' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scaredthin/white.mat material='White' shader='Urki/ColorFog' supported=true internalError=false
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=53
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/530a2 (This is what forever feels like - Kinz)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/39736 (BEAT SABER SUPER HYPER ULTIMATE YESTERYEAR RECOLLECTiVE MEGAMIX 2023 - Cube Community Team)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/39736 (BEAT SABER SUPER HYPER ULTIMATE YESTERYEAR RECOLLECTiVE MEGAMIX 2023 - Cube Community Team)' isCustom=true hasDetails=true
+=== end ===
+
