@@ -1,0 +1,72 @@
+=== Vivify 0.17.0 native crash at 1798380160 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27ec00002f63
+thread 12232 'UnityMain'
+pc 0x79cdb36e14  lr 0x79cdb36de8  sp 0x792e674240  fp 0x792e6742e0
+backtrace:
+  #00 pc 0x79cdb36e14  libc.so +0xcfe14 (abort +0xa4)
+  #01 lr 0x79cdb36de8  libc.so +0xcfde8 (abort +0x78)
+  #02 fp 0x786d30ec64  libmetacore.so +0xcdc64
+  #03 fp 0x76d6116710  libtracks.so +0xc2710
+  #04 fp 0x76d60f6574  libtracks.so +0xa2574
+  #05 fp 0x76d6117148  libtracks.so +0xc3148
+  #06 fp 0x76d60ef388  libtracks.so +0x9b388
+  #07 fp 0x76d60f65b8  libtracks.so +0xa25b8
+  #08 fp 0x76d60f5f64  libtracks.so +0xa1f64
+  #09 fp 0x76d6116cf8  libtracks.so +0xc2cf8
+  #10 fp 0x76d6116c88  libtracks.so +0xc2c88
+  #11 fp 0x76d6117168  libtracks.so +0xc3168
+  #12 fp 0x76d60e1874  libtracks.so +0x8d874
+  #13 fp 0x76d60e33a8  libtracks.so +0x8f3a8
+  #14 fp 0x76d60e3394  libtracks.so +0x8f394
+  #15 fp 0x76d61210d0  libtracks.so +0xcd0d0
+  #16 fp 0x76d6134bd0  libtracks.so +0xe0bd0 (tracks_make_base_point_definition +0x9c)
+  #17 fp 0x76d618599c  libtracks.so +0x13199c
+  #18 fp 0x76d6184f30  libtracks.so +0x130f30 (_ZN9Animation14ParsePointDataERN8TracksAD21BeatmapAssociatedDataERKN9rapidjson12GenericValueINS3_4UTF8IcEENS3_19MemoryPoolAllocatorINS3_12CrtAllocatorEEEEENSt6__ndk117basic_string_viewIcNSD_11char_traitsIcEEEEN6Tracks3ffi17WrapBaseValueTypeE +0x2e4)
+  #19 fp 0x7680bf2178  libnoodleextensions.so +0x1b4178 (_ZN19AnimationObjectDataC2ERN8TracksAD21BeatmapAssociatedDataERKN9rapidjson12GenericValueINS3_4UTF8IcEENS3_19MemoryPoolAllocatorINS3_12CrtAllocatorEEEEEb +0x6a4)
+  #20 fp 0x7680bfb130  libnoodleextensions.so +0x1bd130 (_Z17LoadNoodleObjectsPN14CustomJSONData17CustomBeatmapDataE +0x6f8)
+  #21 fp 0x7680bfa8a0  libnoodleextensions.so +0x1bc8a0 (_ZN60Hook_BeatmapDataTransformHelper_CreateTransformedBeatmapData60hook_BeatmapDataTransformHelper_CreateTransformedBeatmapDataEPN15GlobalNamespace20IReadonlyBeatmapDataEPNS0_12BeatmapLevelEPNS0_17GameplayModifiersEbNS0_30EnvironmentEffectsFilterPresetEPNS0_36EnvironmentIntensityReductionOptionsE5ByRefIN9BeatSaber8Settings8SettingsEE +0x6c)
+  #22 fp 0x7680bfa404  libnoodleextensions.so +0x1bc404
+  #23 fp 0x783c845d54  libil2cpp.so +0x3b3ad54
+last Vivify log lines (oldest first):
+  Vivify replay recorder: quit at 3.7 s; not kept
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.08,1.55,0.13) fwd=(-0.43,-0.31,0.85)
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bff37 stereoMode=3 multipassSetting=false pos=(0.14,1.57,0.13) fwd=(-0.09,-0.07,0.99)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-practice-fail-Gdzie mj dom_-ExpertPlus-Standard-F8A7C924F22908D15CBEF11E5AC2AC9E27AD88D9-1798379705.bsor (1006 frames, 96 notes, 0 walls, 0 p
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.11,1.58,0.18) fwd=(-0.04,0.02,1.00)
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bff37 stereoMode=3 multipassSetting=false pos=(0.10,1.57,0.13) fwd=(0.07,0.03,1.00)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-practice-quit-Gdzie mj dom_-ExpertPlus-Standard-F8A7C924F22908D15CBEF11E5AC2AC9E27AD88D9-1798379734.bsor (2507 frames, 147 notes, 0 walls, 0 
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.01,1.51,0.22) fwd=(-0.47,-0.58,0.67)
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bff37 stereoMode=3 multipassSetting=false pos=(0.17,1.56,0.23) fwd=(-0.26,-0.10,0.96)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-quit-Metronome-Normal-Standard-Metronome-1798379847.bsor (757 frames, 24 notes, 0 walls, 0 pauses)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.10,1.58,0.15) fwd=(-0.19,0.13,0.97)
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bff37 stereoMode=3 multipassSetting=false pos=(0.07,1.56,0.11) fwd=(-0.06,-0.17,0.98)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-Performance Test-ExpertPlus-Standard-PerformanceTest-1798379866.bsor (1318 frames, 304 notes, 0 walls, 0 pauses)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.05,1.53,0.08) fwd=(-0.13,-0.43,0.89)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4d7b0 (DADADADA Of The Bumblebee - eXiStInGbReAd)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bff37 stereoMode=3 multipassSetting=false pos=(0.09,1.56,0.12) fwd=(-0.06,-0.02,1.00)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-fail-DADADADA Of The Bumblebee-Normal-Standard-FD721D1A9386E56E6A4D32EF0B59E609B5053713-1798379943.bsor (2936 frames, 704 notes, 0 walls, 1 p
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(-0.00,1.46,0.30) fwd=(0.12,-0.87,0.48)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/183a3 (DADADADA  Of the Bumblebee - Ceries)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/183a3 (DADADADA  Of the Bumblebee - Ceries)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bff37 stereoMode=3 multipassSetting=false pos=(-0.10,1.57,0.32) fwd=(0.00,-0.09,1.00)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-fail-DADADADA Of the Bumblebee-ExpertPlus-Standard-CC4D21D877EE6E986B4003728854F0345CACC714-1798380078.bsor (1086 frames, 25 notes, 0 walls, 
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(-0.04,1.50,0.22) fwd=(-0.04,-0.51,0.86)
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bff37 stereoMode=3 multipassSetting=false pos=(-0.06,1.52,0.31) fwd=(0.06,-0.24,0.97)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-practice-fail-DADADADA Of the Bumblebee-ExpertPlus-Standard-CC4D21D877EE6E986B4003728854F0345CACC714-1798380108.bsor (2378 frames, 39 notes, 
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(-0.08,1.52,0.25) fwd=(0.55,-0.55,0.63)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4e396 (DADADADA Of The Bumblebee - bread_on_the_counter)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4e396 (DADADADA Of The Bumblebee - bread_on_the_counter)' isCustom=true hasDetails=true
+=== end ===
+
