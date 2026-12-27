@@ -1,0 +1,70 @@
+=== Vivify 0.17.0 native crash at 1798403636 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 19527 'UnityMain'
+pc 0x755f6bed90  lr 0x755f6c2794  sp 0x7740119e90  fp 0x7740119eb0
+backtrace:
+  #00 pc 0x755f6bed90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x755f6c2794  libnoodleextensions.so +0x141794
+  #02 fp 0x755f6c1744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x755f773f7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x755f774584  libnoodleextensions.so +0x1f3584
+  #05 fp 0x769b20bb10  libil2cpp.so +0x5d21b10
+  #06 fp 0x769b1fb398  libil2cpp.so +0x5d11398
+  #07 fp 0x76989bda68  libil2cpp.so +0x34d3a68
+  #08 fp 0x756097b11c  libcustom-json-data.so +0x17911c
+  #09 fp 0x756097a1b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x7560989444  libcustom-json-data.so +0x187444
+  #11 fp 0x755c5cb2ac  libtracks.so +0x1602ac
+  #12 fp 0x75636d4b30  libchroma.so +0x227b30
+  #13 fp 0x756370dafc  libchroma.so +0x260afc
+  #14 fp 0x755f6eb6e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x76989bdaf4  libil2cpp.so +0x34d3af4
+  #16 fp 0x76989bda68  libil2cpp.so +0x34d3a68
+  #17 fp 0x77450a269c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x77450a2748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x77450aa920  libgame.so +0x21920
+  #20 fp 0x784634c470  libc.so +0x138470
+  #21 fp 0x78462e4334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify material: context=bundle-load asset=assets/yoi okashi/assets/t7.mat material='t7' shader='BeatSaber/UberFogNT' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/yoi okashi/assets/t8.mat material='t8' shader='BeatSaber/UberFogNT' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/yoi okashi/assets/textam.mat material='textam' shader='Unlit/BasicParticleBlending' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/yoi okashi/assets/textbm.mat material='textbm' shader='Unlit/BasicParticleBlending' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/yoi okashi/assets/textcm.mat material='textcm' shader='Unlit/BasicParticleBlending' supported=true internalError=false
+  Vivify shaders: bundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/43a4b__Yoi_Okashi_to_Warui_Okashi_-_Elecast_/43a4b__Yoi_Okashi_to_Warui_Okashi_-_Elecast__a3c0b1d7714851cc.vivify' converted=true total=24 runnabl
+  Vivify: play button blocked by VivifyRenderer ("Preparing map effects...")
+  Vivify geometry routes for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a4b (Yoi Okashi to Warui Okashi - Elecast)':
+    'Roystan/Grass': flat -> flat, 2 variant(s), patch v3; V3 lowering refused: the vertex stage reads in_NORMAL0
+  Vivify grab passes: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/43a4b__Yoi_Okashi_to_Warui_Okashi_-_Elecast_/43a4b__Yoi_Okashi_to_Warui_Okashi_-_Elecast__a3c0b1d7714851cc.vivify' grabs _SceneColor, _GrabTexture1
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/43a4b__Yoi_Okashi_to_Warui_Okashi_-_Elecast_/43a4b__Yoi_Okashi_to_Warui_Okashi_-_Elecast__a3c0b1d7714851cc.vivify' -> not needed
+  Vivify separate-eye prototype: keeping normal frame: the game's post-processing pass is not running (bloom/post-processing off)
+  Vivify optional triangle tessellation: 1 source shader(s) covered in both scene eyes; map-camera and blit stages remain separate
+  Vivify mono donor: tessellation translated for map cameras and rendered replays
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=222
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a4b (Yoi Okashi to Warui Okashi - Elecast)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a4b (Yoi Okashi to Warui Okashi - Elecast)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore
+  Vivify bundle already preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/43a4b__Yoi_Okashi_to_Warui_Okashi_-_Elecast_/43a4b__Yoi_Okashi_to_Warui_Okashi_-_Elecast__a3c0b1d7714851cc.vivify'
+  Vivify separate-eye prototype: keeping normal frame: the game's post-processing pass is not running (bloom/post-processing off)
+  Vivify renderer coverage: 'Roystan/Grass' has paired triangle tessellation scene-eye donors; authored-camera/blit tessellation is still untranslated
+  Vivify separate-eye classification: complete=true, 1 geometry/tessellation shader(s)
+  Vivify Projector interface: managedType=false nativeGetMaterial=false nativeSetMaterial=false
+  Vivify separate-eye donor 0 ready: 24 shader object(s), 171 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 1 ready: 24 shader object(s), 171 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 2 ready: 24 shader object(s), 171 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 3 ready: 24 shader object(s), 171 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 4 ready: 24 shader object(s), 171 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 5 ready: 0 shader object(s), 0 asset bindings, 0 ambiguous display name(s)
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify renderer preflight complete: 1 source tessellation shader(s), 1 paired scene-eye shader(s), 0 untranslated in scene eyes; authored-camera/blit tessellation and PC parity remain separate
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify saber chain modelNode(smc): RightBasicSaberModel[w=(0.21,0.12,0.19) l=(0.00,0.00,0.00)] <- RightSaber[w=(0.21,0.12,0.19) l=(0.01,-0.08,0.19)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.
+  Vivify saber chain saberNode: RightSaber[w=(0.21,0.12,0.19) l=(0.01,-0.08,0.19)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.0
+  Vivify saber chain initParent: RightSaber[w=(0.21,0.12,0.19) l=(0.01,-0.08,0.19)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.
+  Vivify saber chain modelNode(smc): LeftBasicSaberModel[w=(-0.21,0.12,0.19) l=(0.00,0.00,0.00)] <- LeftSaber[w=(-0.21,0.12,0.19) l=(-0.01,-0.08,0.19)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0
+  Vivify saber chain saberNode: LeftSaber[w=(-0.21,0.12,0.19) l=(-0.01,-0.08,0.19)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.
+  Vivify saber chain initParent: LeftSaber[w=(-0.21,0.12,0.19) l=(-0.01,-0.08,0.19)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(-0.04,1.65,-0.01) fwd=(-0.09,-0.31,0.95)
+=== end ===
+
