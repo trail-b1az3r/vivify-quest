@@ -1,0 +1,660 @@
+=== Vivify 0.17.0 for Beat Saber 1.40.8 session started 2026-12-28 13:20:28 ===
+2026-12-28 13:20:28 [INFO] Vivify log files: session -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 13:20:28 [INFO] Vivify log files: global -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/vivify_global.txt
+2026-12-28 13:20:28 [INFO] Vivify log files: report -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifyReport.txt
+2026-12-28 13:20:28 [INFO] Vivify startup compatibility: custom-types legacy liveness debug checks bypassed for 1.40.8; original Unity traversal remains active
+2026-12-28 13:20:28 [INFO] Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 13:20:28 [INFO] Installing hook: SaberModelController_Init to offset: 0x72ddcc8928
+2026-12-28 13:20:28 [INFO] Installing hook: Thermal_ResultsDidActivate to offset: 0x72ddc4b8b8
+2026-12-28 13:20:28 [INFO] Installing hook: RelayWarning_MainMenuDidActivate to offset: 0x72ddc47aa0
+2026-12-28 13:20:28 [INFO] Installing hook: RelayWarning_LevelSelectionDidActivate to offset: 0x72ddc46c4c
+2026-12-28 13:20:28 [INFO] Installing hook: RelayWarning_ResultsDidActivate to offset: 0x72ddc4b8b8
+2026-12-28 13:20:28 [INFO] Installing hook: GameNoteController_Init to offset: 0x72ddbc61d0
+2026-12-28 13:20:28 [INFO] Installing hook: BombNoteController_Init to offset: 0x72ddbc32d4
+2026-12-28 13:20:28 [INFO] Installing hook: BurstSliderGameNoteController_Init to offset: 0x72ddbc4668
+2026-12-28 13:20:28 [INFO] Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x72ddc66bb8
+2026-12-28 13:20:28 [INFO] Installing hook: NoteDebris_Init to offset: 0x72ddbc92e8
+2026-12-28 13:20:28 [INFO] Installing hook: CutoutEffect_SetCutout to offset: 0x72ddc5d144
+2026-12-28 13:20:28 [INFO] Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x72de15d968
+2026-12-28 13:20:28 [INFO] Installing hook: ImageEffectController_OnRenderImage to offset: 0x72ddabb018
+2026-12-28 13:20:28 [INFO] Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x72de160e78
+2026-12-28 13:20:28 [INFO] Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x72de1609f0
+2026-12-28 13:20:28 [INFO] Installing hook: MirrorRendererSO_RenderMirror to offset: 0x72de161bb8
+2026-12-28 13:20:28 [INFO] Installing hook: MirrorRendererSO_OnDisable to offset: 0x72de161f2c
+2026-12-28 13:20:28 [INFO] Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x72de1617f4
+2026-12-28 13:20:28 [INFO] Installing hook: VRCenterAdjust_Start to offset: 0x72ddc1037c
+2026-12-28 13:20:28 [INFO] Installing hook: VRCenterAdjust_OnEnable to offset: 0x72ddc1058c
+2026-12-28 13:20:28 [INFO] Installing hook: VRCenterAdjust_OnDisable to offset: 0x72ddc10658
+2026-12-28 13:20:28 [INFO] Installing hook: VRCenterAdjust_Update to offset: 0x72ddc10560
+2026-12-28 13:20:28 [INFO] Installing hook: VRCenterAdjust_ResetRoom to offset: 0x72ddc103e0
+2026-12-28 13:20:28 [INFO] Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x72ddc104a4
+2026-12-28 13:20:28 [INFO] Installing hook: PauseController_Pause to offset: 0x72ddc827ec
+2026-12-28 13:20:28 [INFO] Installing hook: PauseMenuManager_ShowMenu to offset: 0x72ddc8cc54
+2026-12-28 13:20:28 [INFO] Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72ddc8d734
+2026-12-28 13:20:28 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72ddc8d094
+2026-12-28 13:20:28 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72ddc8cd88
+2026-12-28 13:20:28 [INFO] Installing hook: GamePause_Resume to offset: 0x72ddc88178
+2026-12-28 13:20:28 [INFO] Installing hook: Recorder_InstallBindings to offset: 0x72ddcd1294
+2026-12-28 13:20:28 [INFO] Installing hook: Recorder_HeightLateUpdate to offset: 0x72ddcc58b8
+2026-12-28 13:20:28 [INFO] Installing hook: Recorder_SpawnNote to offset: 0x72ddbbc928
+2026-12-28 13:20:28 [INFO] Installing hook: Recorder_SpawnObstacle to offset: 0x72ddbbbdec
+2026-12-28 13:20:28 [INFO] Installing hook: Recorder_NoteWasCut to offset: 0x72ddbbdde4
+2026-12-28 13:20:28 [INFO] Installing hook: Recorder_ScoreLateUpdate to offset: 0x72ddccb44c
+2026-12-28 13:20:28 [INFO] Installing hook: Recorder_ScoreStart to offset: 0x72ddccb038
+2026-12-28 13:20:28 [INFO] Installing hook: Recorder_ComputeSwingRating to offset: 0x72dc78edb4
+2026-12-28 13:20:28 [INFO] Installing hook: Recorder_ProcessSwing to offset: 0x72dc78f690
+2026-12-28 13:20:28 [INFO] Installing hook: Recorder_SpawnControllerStart to offset: 0x72ddbbeae0
+2026-12-28 13:20:28 [INFO] Installing hook: Recorder_ShowPause to offset: 0x72ddc8cc54
+2026-12-28 13:20:28 [INFO] Installing hook: Recorder_Resume to offset: 0x72ddc8d76c
+2026-12-28 13:20:28 [INFO] Installing hook: Recorder_Finish to offset: 0x72ddc1c1dc
+2026-12-28 13:20:28 [INFO] Vivify: loaded mods (43): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libzip.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libweb-utils.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaverplusplus.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libcustom-types.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, FakeId 0.1.9, BSML 0.4.55, FasterScroll 1.17.0, datakeeper 0.2.5, graphicstweaks 0.1.13, imagecoverexpander 0.2.4, Lapiz 0.2.23, MetaCore 1.6.3, mod-list 0.2.7,  , tricksaberlite 0.1.1, BetterHaptics 0.2.2, SongCore 1.1.26, BetterSongSearch 2.2.13, CategoryTabs 0.1.2, ClockMod 1.15.0-Dev, HidePacks 0.1.1, QuestSounds 1.5.4, RecentlyPlayed 1.0.0, CustomJSONData 0.24.5, Tracks 2.5.4, Vivify 0.17.0, PlaylistCore
+2026-12-28 13:20:28 [INFO]  1.5.5, BetterSongList 1.0.8, Chroma 2.10.3, CustomModels 1.2.1, HitScoreVisualizer 3.0.1, sq 1.0.3, Qounters++ 1.1.5, QustomMenu 1.0.3, SimpleSabers 0.1.3, SongDownloader 0.8.8, spotify-search 1.2.1, Transitions 1.2.3, unicode 0.1.7
+2026-12-28 13:20:30 [INFO] Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+2026-12-28 13:20:34 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.02,0.98,-0.00) fwd=(-0.15,0.04,0.99)
+2026-12-28 13:20:36 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.00,0.97,0.01) fwd=(-0.02,0.03,1.00)
+2026-12-28 13:21:46 [WARN] Vivify: not loaded: NoodleExtensions. Vivify maps need them; install them from your mod manager
+2026-12-28 13:21:46 [INFO] Vivify: the game uses STEREO_MULTIVIEW_ON (62 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+2026-12-28 13:21:46 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/16726 (24K Magic - ETAN)' isCustom=true hasDetails=true
+2026-12-28 13:21:47 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/52939 (Babydoll - R!SK)' isCustom=true hasDetails=true
+2026-12-28 13:21:48 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/283ae (Cooler Than Me (2022 Remap) - Joetastic & Z-ANESaber)' isCustom=true hasDetails=true
+2026-12-28 13:21:49 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/52939 (Babydoll - R!SK)' isCustom=true hasDetails=true
+2026-12-28 13:21:50 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/52167 (Believer - EMPOWERLab, )' isCustom=true hasDetails=true
+2026-12-28 13:21:51 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/283ae (Cooler Than Me (2022 Remap) - Joetastic & Z-ANESaber)' isCustom=true hasDetails=true
+2026-12-28 13:21:59 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/49518 (Double Life - Scorefam & ThatMexicanLighter)' isCustom=true hasDetails=true
+2026-12-28 13:22:00 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/53005 (Drowning - Mr_shitler)' isCustom=true hasDetails=true
+2026-12-28 13:22:06 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4f918 (Imagine Dragons Giants - )' isCustom=true hasDetails=true
+2026-12-28 13:22:10 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4541a (Without Me - DesperateWoman)' isCustom=true hasDetails=true
+2026-12-28 13:22:10 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/16ee4 (Wonderwall - Bitz)' isCustom=true hasDetails=true
+2026-12-28 13:22:10 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56bdd (Wrapped Up - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:22:11 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55b14 (rush e - )' isCustom=true hasDetails=true
+2026-12-28 13:22:12 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56bdd (Wrapped Up - Tonkie)' isCustom=true hasDetails=true
+=== Vivify 0.17.0 (lite) for Beat Saber 1.40.8 session started 2026-12-28 13:26:53 ===
+2026-12-28 13:26:53 [INFO] Vivify log files: session -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 13:26:53 [INFO] Vivify log files: global -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/vivify_global.txt
+2026-12-28 13:26:53 [INFO] Vivify log files: report -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifyReport.txt
+2026-12-28 13:26:53 [INFO] Vivify startup compatibility: custom-types legacy liveness debug checks bypassed for 1.40.8; original Unity traversal remains active
+2026-12-28 13:26:53 [INFO] Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 13:26:54 [INFO] Installing hook: SaberModelController_Init to offset: 0x72f42b3928
+2026-12-28 13:26:54 [INFO] Installing hook: Thermal_ResultsDidActivate to offset: 0x72f42368b8
+2026-12-28 13:26:54 [INFO] Installing hook: RelayWarning_MainMenuDidActivate to offset: 0x72f4232aa0
+2026-12-28 13:26:54 [INFO] Installing hook: RelayWarning_LevelSelectionDidActivate to offset: 0x72f4231c4c
+2026-12-28 13:26:54 [INFO] Installing hook: RelayWarning_ResultsDidActivate to offset: 0x72f42368b8
+2026-12-28 13:26:54 [INFO] Installing hook: GameNoteController_Init to offset: 0x72f41b11d0
+2026-12-28 13:26:54 [INFO] Installing hook: BombNoteController_Init to offset: 0x72f41ae2d4
+2026-12-28 13:26:54 [INFO] Installing hook: BurstSliderGameNoteController_Init to offset: 0x72f41af668
+2026-12-28 13:26:54 [INFO] Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x72f4251bb8
+2026-12-28 13:26:54 [INFO] Installing hook: NoteDebris_Init to offset: 0x72f41b42e8
+2026-12-28 13:26:54 [INFO] Installing hook: CutoutEffect_SetCutout to offset: 0x72f4248144
+2026-12-28 13:26:54 [INFO] Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x72f4748968
+2026-12-28 13:26:54 [INFO] Installing hook: ImageEffectController_OnRenderImage to offset: 0x72f40a6018
+2026-12-28 13:26:54 [INFO] Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x72f474be78
+2026-12-28 13:26:54 [INFO] Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x72f474b9f0
+2026-12-28 13:26:54 [INFO] Installing hook: MirrorRendererSO_RenderMirror to offset: 0x72f474cbb8
+2026-12-28 13:26:54 [INFO] Installing hook: MirrorRendererSO_OnDisable to offset: 0x72f474cf2c
+2026-12-28 13:26:54 [INFO] Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x72f474c7f4
+2026-12-28 13:26:54 [INFO] Installing hook: VRCenterAdjust_Start to offset: 0x72f41fb37c
+2026-12-28 13:26:54 [INFO] Installing hook: VRCenterAdjust_OnEnable to offset: 0x72f41fb58c
+2026-12-28 13:26:54 [INFO] Installing hook: VRCenterAdjust_OnDisable to offset: 0x72f41fb658
+2026-12-28 13:26:54 [INFO] Installing hook: VRCenterAdjust_Update to offset: 0x72f41fb560
+2026-12-28 13:26:54 [INFO] Installing hook: VRCenterAdjust_ResetRoom to offset: 0x72f41fb3e0
+2026-12-28 13:26:54 [INFO] Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x72f41fb4a4
+2026-12-28 13:26:54 [INFO] Installing hook: PauseController_Pause to offset: 0x72f426d7ec
+2026-12-28 13:26:54 [INFO] Installing hook: PauseMenuManager_ShowMenu to offset: 0x72f4277c54
+2026-12-28 13:26:54 [INFO] Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72f4278734
+2026-12-28 13:26:54 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72f4278094
+2026-12-28 13:26:54 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72f4277d88
+2026-12-28 13:26:54 [INFO] Installing hook: GamePause_Resume to offset: 0x72f4273178
+2026-12-28 13:26:54 [INFO] Vivify: loaded mods (43): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libzip.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libweb-utils.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaverplusplus.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libcustom-types.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, FakeId 0.1.9, BSML 0.4.55, FasterScroll 1.17.0, datakeeper 0.2.5, graphicstweaks 0.1.13, imagecoverexpander 0.2.4, Lapiz 0.2.23, MetaCore 1.6.3, mod-list 0.2.7,  , tricksaberlite 0.1.1, BetterHaptics 0.2.2, SongCore 1.1.26, BetterSongSearch 2.2.13, CategoryTabs 0.1.2, ClockMod 1.15.0-Dev, HidePacks 0.1.1, QuestSounds 1.5.4, RecentlyPlayed 1.0.0, CustomJSONData 0.24.5, Tracks 2.5.4, Vivify 0.17.0, PlaylistCore
+2026-12-28 13:26:54 [INFO]  1.5.5, BetterSongList 1.0.8, Chroma 2.10.3, CustomModels 1.2.1, HitScoreVisualizer 3.0.1, sq 1.0.3, Qounters++ 1.1.5, QustomMenu 1.0.3, SimpleSabers 0.1.3, SongDownloader 0.8.8, spotify-search 1.2.1, Transitions 1.2.3, unicode 0.1.7
+2026-12-28 13:26:56 [INFO] Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+2026-12-28 13:27:00 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.04,0.96,0.05) fwd=(0.18,-0.03,0.98)
+2026-12-28 13:27:02 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.05,0.97,0.02) fwd=(0.08,0.03,1.00)
+2026-12-28 13:27:13 [INFO] Vivify Send Logs: relay health check succeeded
+2026-12-28 13:27:17 [INFO] Vivify Send Logs: uploaded 3 file part(s), 19 KB (logs/2026-12-28/132713_0.17.0-lite_4f743563cd33a353 db5f4b2; stored 3, deduplicated 0; 123893018 bytes saved cumulatively
+2026-12-28 13:27:17 [INFO] )
+2026-12-28 13:27:46 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.09,0.98,-0.03) fwd=(-0.56,0.11,0.82)
+2026-12-28 13:27:47 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.09,0.98,-0.03) fwd=(-0.56,0.12,0.82)
+2026-12-28 13:28:03 [WARN] Vivify: not loaded: NoodleExtensions. Vivify maps need them; install them from your mod manager
+2026-12-28 13:28:03 [INFO] Vivify: the game uses STEREO_MULTIVIEW_ON (64 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+2026-12-28 13:28:03 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56bdd (Wrapped Up - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:28:20 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.01,0.04) fwd=(-0.33,0.24,0.91)
+2026-12-28 13:28:29 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.03,1.01,0.03) fwd=(-0.01,0.13,0.99)
+2026-12-28 13:28:32 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.01,0.98,0.01) fwd=(0.02,0.04,1.00)
+2026-12-28 13:28:34 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.01,0.98,0.01) fwd=(0.05,0.04,1.00)
+2026-12-28 13:28:39 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.06,1.01,-0.03) fwd=(-0.84,0.22,0.50)
+2026-12-28 13:28:47 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.04,1.01,0.05) fwd=(0.16,0.03,0.99)
+2026-12-28 13:29:12 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4541a (Without Me - DesperateWoman)' isCustom=true hasDetails=true
+2026-12-28 13:29:16 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/52939 (Babydoll - R!SK)' isCustom=true hasDetails=true
+2026-12-28 13:29:19 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.21,1.57,-0.16) fwd=(-0.20,0.03,0.98)
+2026-12-28 13:29:31 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.05,1.55,-0.02) fwd=(0.32,-0.17,0.93)
+2026-12-28 13:29:34 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/52167 (Believer - EMPOWERLab, )' isCustom=true hasDetails=true
+2026-12-28 13:29:34 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/16726 (24K Magic - ETAN)' isCustom=true hasDetails=true
+2026-12-28 13:29:36 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/16726 (24K Magic - ETAN)' isCustom=true hasDetails=true
+2026-12-28 13:29:38 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.21,1.56,-0.06) fwd=(0.20,0.06,0.98)
+2026-12-28 13:32:50 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.14,1.44,-0.05) fwd=(0.16,-0.71,0.69)
+2026-12-28 13:32:52 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/52167 (Believer - EMPOWERLab, )' isCustom=true hasDetails=true
+2026-12-28 13:32:52 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/52939 (Babydoll - R!SK)' isCustom=true hasDetails=true
+2026-12-28 13:32:54 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/49518 (Double Life - Scorefam & ThatMexicanLighter)' isCustom=true hasDetails=true
+2026-12-28 13:32:54 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/50af1 (Earrings - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:32:57 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/30b5 (Promises ( Calvin Harris feat. Sam Smith  - Unclesam)' isCustom=true hasDetails=true
+2026-12-28 13:33:00 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.02,1.55,-0.14) fwd=(0.20,0.02,0.98)
+2026-12-28 13:33:03 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.04,1.53,-0.14) fwd=(-0.03,-0.11,0.99)
+2026-12-28 13:33:05 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.02,1.55,-0.16) fwd=(-0.19,0.07,0.98)
+2026-12-28 13:33:58 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.09,1.58,0.02) fwd=(-0.07,0.11,0.99)
+2026-12-28 13:34:00 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55fa6 (This Is What You Came For - August)' isCustom=true hasDetails=true
+2026-12-28 13:34:01 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.03,1.54,-0.11) fwd=(-0.42,-0.08,0.90)
+2026-12-28 13:35:09 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.02,1.52,0.05) fwd=(0.19,-0.30,0.93)
+2026-12-28 13:35:11 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.18,1.53,0.07) fwd=(0.29,-0.30,0.91)
+2026-12-28 13:35:31 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.17,1.55,0.06) fwd=(0.13,-0.11,0.98)
+2026-12-28 13:35:34 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56bdd (Wrapped Up - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:35:38 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.16,1.55,-0.12) fwd=(-0.15,0.03,0.99)
+2026-12-28 13:38:02 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.14,1.56,-0.01) fwd=(-0.82,0.10,0.56)
+2026-12-28 13:38:53 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56bdd (Wrapped Up - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:38:55 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.04,1.00,-0.03) fwd=(-0.33,0.28,0.90)
+2026-12-28 13:39:09 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.05,0.98,0.05) fwd=(-0.01,0.10,0.99)
+2026-12-28 13:39:21 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56bdd (Wrapped Up - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:39:23 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.03,0.99,0.07) fwd=(-0.23,0.25,0.94)
+2026-12-28 13:39:36 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.01,0.98,0.12) fwd=(0.14,0.14,0.98)
+2026-12-28 13:39:42 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56bdd (Wrapped Up - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:39:44 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.03,0.98,0.12) fwd=(-0.10,0.15,0.98)
+2026-12-28 13:40:01 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.05,0.97,0.17) fwd=(-0.14,0.07,0.99)
+2026-12-28 13:40:09 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56bdd (Wrapped Up - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:40:11 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.07,0.98,0.14) fwd=(-0.36,0.21,0.91)
+2026-12-28 13:40:17 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.01,0.98,0.14) fwd=(-0.05,0.20,0.98)
+2026-12-28 13:40:18 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56bdd (Wrapped Up - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:40:25 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56bdd (Wrapped Up - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:40:27 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.05,0.99,0.12) fwd=(-0.21,0.28,0.94)
+2026-12-28 13:40:35 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.05,1.00,0.06) fwd=(0.18,0.25,0.95)
+2026-12-28 13:41:08 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56bdd (Wrapped Up - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:41:10 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.09,0.96,0.13) fwd=(-0.33,0.16,0.93)
+2026-12-28 13:41:22 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.03,1.01,0.08) fwd=(-0.09,0.18,0.98)
+2026-12-28 13:41:27 [INFO] Vivify Send Logs: relay health check succeeded
+2026-12-28 13:41:27 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 13:41:28 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 13:41:28 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 13:41:28 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 13:41:29 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 13:41:29 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 13:41:29 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 13:41:29 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 13:41:30 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 13:41:30 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 13:41:30 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 13:41:31 [INFO] Vivify Send Logs: uploaded 3 file part(s), 38 KB (logs/2026-12-28/134127_0.17.0-lite_e2efdd5547ceb435 49e06b3; stored 2, deduplicated 1; 123893451 bytes saved cumulatively
+2026-12-28 13:41:31 [INFO] )
+2026-12-28 13:41:33 [INFO] Vivify Send Logs: relay health check succeeded
+2026-12-28 13:41:37 [INFO] Vivify Send Logs: uploaded 3 file part(s), 40 KB (logs/2026-12-28/134132_0.17.0-lite_ae99f5f672e965e4 376d33d; stored 2, deduplicated 1; 123893884 bytes saved cumulatively
+2026-12-28 13:41:37 [INFO] )
+2026-12-28 13:42:26 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56bdd (Wrapped Up - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:42:28 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.10,0.93,0.17) fwd=(-0.67,-0.01,0.74)
+2026-12-28 13:42:37 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.03,0.94,0.22) fwd=(0.02,0.04,1.00)
+2026-12-28 13:44:43 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56bdd (Wrapped Up - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:44:46 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.07,0.96,0.13) fwd=(-0.36,0.11,0.93)
+2026-12-28 13:45:27 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.01,1.59,0.42) fwd=(-0.04,0.33,0.94)
+2026-12-28 13:45:56 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56bdd (Wrapped Up - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:45:57 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.07,1.49,0.26) fwd=(-0.20,0.29,0.94)
+2026-12-28 13:46:23 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.16,1.56,0.39) fwd=(-0.03,-0.00,1.00)
+2026-12-28 13:46:25 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/16ee4 (Wonderwall - Bitz)' isCustom=true hasDetails=true
+2026-12-28 13:46:26 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55b14 (rush e - )' isCustom=true hasDetails=true
+2026-12-28 13:46:26 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55fa6 (This Is What You Came For - August)' isCustom=true hasDetails=true
+2026-12-28 13:46:26 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1672a (Shape of You - Halcyon12)' isCustom=true hasDetails=true
+2026-12-28 13:46:27 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56a52 (Real Gone - VDT)' isCustom=true hasDetails=true
+2026-12-28 13:46:28 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3abf8 (Rap God - Loloppe)' isCustom=true hasDetails=true
+2026-12-28 13:46:29 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/30b5 (Promises ( Calvin Harris feat. Sam Smith  - Unclesam)' isCustom=true hasDetails=true
+2026-12-28 13:46:29 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5202d (Obsessica - BanditByTheStreet)' isCustom=true hasDetails=true
+2026-12-28 13:46:30 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/23eba (Natural - JRE_McNuggies)' isCustom=true hasDetails=true
+2026-12-28 13:46:31 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4830e (Lush Life - VoltageO)' isCustom=true hasDetails=true
+2026-12-28 13:46:32 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4960d (Love Me Not - Alyssa8000)' isCustom=true hasDetails=true
+2026-12-28 13:46:33 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3ed9 (Happy - Ryger)' isCustom=true hasDetails=true
+2026-12-28 13:46:34 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/19481 (Feel so Close - Canaan Watts)' isCustom=true hasDetails=true
+2026-12-28 13:46:34 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/50af1 (Earrings - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:46:35 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/49518 (Double Life - Scorefam & ThatMexicanLighter)' isCustom=true hasDetails=true
+2026-12-28 13:46:36 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/52167 (Believer - EMPOWERLab, )' isCustom=true hasDetails=true
+2026-12-28 13:46:36 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/52939 (Babydoll - R!SK)' isCustom=true hasDetails=true
+2026-12-28 13:46:38 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/16726 (24K Magic - ETAN)' isCustom=true hasDetails=true
+2026-12-28 13:46:40 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/16726 (24K Magic - ETAN)' isCustom=true hasDetails=true
+2026-12-28 13:46:42 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.29,1.54,0.51) fwd=(0.34,-0.04,0.94)
+2026-12-28 13:46:51 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.19,1.56,0.39) fwd=(-0.15,0.26,0.95)
+2026-12-28 13:46:56 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/16726 (24K Magic - ETAN)' isCustom=true hasDetails=true
+2026-12-28 13:46:58 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.01,1.57,0.36) fwd=(-0.33,0.28,0.90)
+2026-12-28 13:48:07 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.23,1.42,0.50) fwd=(-0.03,-0.78,0.62)
+2026-12-28 13:48:13 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/16726 (24K Magic - ETAN)' isCustom=true hasDetails=true
+2026-12-28 13:48:15 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.10,1.55,-0.14) fwd=(-0.71,0.14,0.69)
+2026-12-28 13:48:38 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.15,1.53,-0.10) fwd=(0.12,-0.12,0.99)
+2026-12-28 13:48:40 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/52939 (Babydoll - R!SK)' isCustom=true hasDetails=true
+2026-12-28 13:48:41 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/283ae (Cooler Than Me (2022 Remap) - Joetastic & Z-ANESaber)' isCustom=true hasDetails=true
+2026-12-28 13:48:43 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.15,1.57,-0.16) fwd=(-0.32,0.05,0.95)
+2026-12-28 13:49:56 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.22,1.42,-0.03) fwd=(0.37,-0.76,0.54)
+2026-12-28 13:51:21 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/54b8c (Flashing Lights - Cyvek)' isCustom=true hasDetails=true
+2026-12-28 13:51:21 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/54b8c (Flashing Lights - Cyvek)' isCustom=true hasDetails=true
+2026-12-28 13:51:23 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.14,0.99,-0.65) fwd=(0.19,0.07,0.98)
+2026-12-28 13:51:47 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.16,1.55,-0.08) fwd=(-0.02,-0.11,0.99)
+2026-12-28 13:51:52 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.02,1.50,-0.13) fwd=(0.18,-0.35,0.92)
+2026-12-28 13:52:16 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.01,1.51,-0.29) fwd=(-0.12,-0.18,0.97)
+2026-12-28 13:52:33 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/2bdfc (Flashing Lights - Lilly)' isCustom=true hasDetails=true
+2026-12-28 13:52:36 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.05,1.54,-0.33) fwd=(-0.36,-0.04,0.93)
+2026-12-28 13:53:10 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.22,1.51,-0.31) fwd=(-0.05,-0.34,0.94)
+2026-12-28 13:53:25 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3ed9 (Happy - Ryger)' isCustom=true hasDetails=true
+2026-12-28 13:53:25 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/53924 (I_m Happy - epicgamer_9009)' isCustom=true hasDetails=true
+2026-12-28 13:53:27 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3ed9 (Happy - Ryger)' isCustom=true hasDetails=true
+2026-12-28 13:53:33 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.09,1.55,-0.32) fwd=(-0.21,-0.07,0.98)
+2026-12-28 13:53:46 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.56,-0.29) fwd=(-0.12,0.00,0.99)
+2026-12-28 13:53:49 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.17,1.49,-0.34) fwd=(0.14,-0.49,0.86)
+2026-12-28 13:53:56 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.08,1.56,-0.31) fwd=(-0.13,0.00,0.99)
+2026-12-28 13:53:58 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.13,1.42,-0.23) fwd=(-0.12,-0.62,0.78)
+2026-12-28 13:54:35 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.04,1.55,-0.38) fwd=(-0.01,-0.04,1.00)
+2026-12-28 13:54:37 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4f918 (Imagine Dragons Giants - )' isCustom=true hasDetails=true
+2026-12-28 13:54:38 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3ed9 (Happy - Ryger)' isCustom=true hasDetails=true
+2026-12-28 13:54:39 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/50af1 (Earrings - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:54:39 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/19481 (Feel so Close - Canaan Watts)' isCustom=true hasDetails=true
+2026-12-28 13:54:41 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.18,1.55,-0.35) fwd=(0.02,0.05,1.00)
+2026-12-28 13:54:52 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.24,1.53,-0.38) fwd=(-0.00,-0.07,1.00)
+2026-12-28 13:55:16 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/528de (California Gurls - _themeltingpot)' isCustom=true hasDetails=true
+2026-12-28 13:55:16 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/528de (California Gurls - _themeltingpot)' isCustom=true hasDetails=true
+2026-12-28 13:55:19 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.07,1.55,-0.52) fwd=(0.27,-0.14,0.95)
+2026-12-28 13:55:27 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.00,1.48,-0.00) fwd=(-0.01,-0.57,0.82)
+2026-12-28 13:55:29 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.12,1.54,-0.09) fwd=(0.41,-0.13,0.90)
+2026-12-28 13:55:43 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.01,1.53,-0.05) fwd=(0.11,-0.05,0.99)
+2026-12-28 13:55:46 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/283ae (Cooler Than Me (2022 Remap) - Joetastic & Z-ANESaber)' isCustom=true hasDetails=true
+2026-12-28 13:55:46 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/49518 (Double Life - Scorefam & ThatMexicanLighter)' isCustom=true hasDetails=true
+2026-12-28 13:55:49 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/16ee4 (Wonderwall - Bitz)' isCustom=true hasDetails=true
+2026-12-28 13:55:49 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55fa6 (This Is What You Came For - August)' isCustom=true hasDetails=true
+2026-12-28 13:55:49 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56bdd (Wrapped Up - Tonkie)' isCustom=true hasDetails=true
+2026-12-28 13:55:50 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/16ee4 (Wonderwall - Bitz)' isCustom=true hasDetails=true
+2026-12-28 13:55:50 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55fa6 (This Is What You Came For - August)' isCustom=true hasDetails=true
+2026-12-28 13:55:52 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1672a (Shape of You - Halcyon12)' isCustom=true hasDetails=true
+2026-12-28 13:55:54 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.19,1.52,-0.19) fwd=(-0.41,0.06,0.91)
+2026-12-28 13:59:52 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.02,1.50,0.23) fwd=(0.67,-0.29,-0.68)
+2026-12-28 14:00:00 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55fa6 (This Is What You Came For - August)' isCustom=true hasDetails=true
+2026-12-28 14:00:01 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1672a (Shape of You - Halcyon12)' isCustom=true hasDetails=true
+2026-12-28 14:00:01 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55fa6 (This Is What You Came For - August)' isCustom=true hasDetails=true
+2026-12-28 14:00:03 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/30b5 (Promises ( Calvin Harris feat. Sam Smith  - Unclesam)' isCustom=true hasDetails=true
+2026-12-28 14:00:04 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5202d (Obsessica - BanditByTheStreet)' isCustom=true hasDetails=true
+2026-12-28 14:00:06 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.54,-0.02) fwd=(-0.37,0.10,0.92)
+2026-12-28 14:01:04 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.13,1.56,-0.09) fwd=(-0.26,-0.01,0.97)
+=== Vivify 0.17.0 (lite) for Beat Saber 1.40.8 session started 2026-12-28 15:45:45 ===
+2026-12-28 15:45:45 [INFO] Vivify log files: session -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 15:45:45 [INFO] Vivify log files: global -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/vivify_global.txt
+2026-12-28 15:45:45 [INFO] Vivify log files: report -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifyReport.txt
+2026-12-28 15:45:45 [INFO] Vivify startup compatibility: custom-types legacy liveness debug checks bypassed for 1.40.8; original Unity traversal remains active
+2026-12-28 15:45:45 [INFO] Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 15:45:45 [INFO] Installing hook: SaberModelController_Init to offset: 0x7ddaf6a928
+2026-12-28 15:45:45 [INFO] Installing hook: Thermal_ResultsDidActivate to offset: 0x7ddaeed8b8
+2026-12-28 15:45:45 [INFO] Installing hook: RelayWarning_MainMenuDidActivate to offset: 0x7ddaee9aa0
+2026-12-28 15:45:45 [INFO] Installing hook: RelayWarning_LevelSelectionDidActivate to offset: 0x7ddaee8c4c
+2026-12-28 15:45:45 [INFO] Installing hook: RelayWarning_ResultsDidActivate to offset: 0x7ddaeed8b8
+2026-12-28 15:45:45 [INFO] Installing hook: GameNoteController_Init to offset: 0x7ddae681d0
+2026-12-28 15:45:45 [INFO] Installing hook: BombNoteController_Init to offset: 0x7ddae652d4
+2026-12-28 15:45:45 [INFO] Installing hook: BurstSliderGameNoteController_Init to offset: 0x7ddae66668
+2026-12-28 15:45:45 [INFO] Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x7ddaf08bb8
+2026-12-28 15:45:45 [INFO] Installing hook: NoteDebris_Init to offset: 0x7ddae6b2e8
+2026-12-28 15:45:45 [INFO] Installing hook: CutoutEffect_SetCutout to offset: 0x7ddaeff144
+2026-12-28 15:45:45 [INFO] Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x7ddb3ff968
+2026-12-28 15:45:45 [INFO] Installing hook: ImageEffectController_OnRenderImage to offset: 0x7ddad5d018
+2026-12-28 15:45:45 [INFO] Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x7ddb402e78
+2026-12-28 15:45:45 [INFO] Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x7ddb4029f0
+2026-12-28 15:45:45 [INFO] Installing hook: MirrorRendererSO_RenderMirror to offset: 0x7ddb403bb8
+2026-12-28 15:45:45 [INFO] Installing hook: MirrorRendererSO_OnDisable to offset: 0x7ddb403f2c
+2026-12-28 15:45:45 [INFO] Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x7ddb4037f4
+2026-12-28 15:45:45 [INFO] Installing hook: VRCenterAdjust_Start to offset: 0x7ddaeb237c
+2026-12-28 15:45:45 [INFO] Installing hook: VRCenterAdjust_OnEnable to offset: 0x7ddaeb258c
+2026-12-28 15:45:45 [INFO] Installing hook: VRCenterAdjust_OnDisable to offset: 0x7ddaeb2658
+2026-12-28 15:45:45 [INFO] Installing hook: VRCenterAdjust_Update to offset: 0x7ddaeb2560
+2026-12-28 15:45:45 [INFO] Installing hook: VRCenterAdjust_ResetRoom to offset: 0x7ddaeb23e0
+2026-12-28 15:45:45 [INFO] Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x7ddaeb24a4
+2026-12-28 15:45:45 [INFO] Installing hook: PauseController_Pause to offset: 0x7ddaf247ec
+2026-12-28 15:45:45 [INFO] Installing hook: PauseMenuManager_ShowMenu to offset: 0x7ddaf2ec54
+2026-12-28 15:45:45 [INFO] Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x7ddaf2f734
+2026-12-28 15:45:45 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x7ddaf2f094
+2026-12-28 15:45:45 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x7ddaf2ed88
+2026-12-28 15:45:45 [INFO] Installing hook: GamePause_Resume to offset: 0x7ddaf2a178
+2026-12-28 15:45:45 [INFO] Vivify: loaded mods (43): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libzip.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libweb-utils.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaverplusplus.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libcustom-types.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, FakeId 0.1.9, BSML 0.4.55, FasterScroll 1.17.0, datakeeper 0.2.5, graphicstweaks 0.1.13, imagecoverexpander 0.2.4, Lapiz 0.2.23, MetaCore 1.6.3, mod-list 0.2.7,  , tricksaberlite 0.1.1, BetterHaptics 0.2.2, SongCore 1.1.26, BetterSongSearch 2.2.13, CategoryTabs 0.1.2, ClockMod 1.15.0-Dev, HidePacks 0.1.1, QuestSounds 1.5.4, RecentlyPlayed 1.0.0, CustomJSONData 0.24.5, Tracks 2.5.4, Vivify 0.17.0, PlaylistCore
+2026-12-28 15:45:45 [INFO]  1.5.5, BetterSongList 1.0.8, Chroma 2.10.3, CustomModels 1.2.1, HitScoreVisualizer 3.0.1, sq 1.0.3, Qounters++ 1.1.5, QustomMenu 1.0.3, SimpleSabers 0.1.3, SongDownloader 0.8.8, spotify-search 1.2.1, Transitions 1.2.3, unicode 0.1.7
+2026-12-28 15:45:47 [INFO] Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+2026-12-28 15:45:50 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.03,0.98,0.03) fwd=(-0.02,-0.40,0.92)
+2026-12-28 15:45:52 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.00,0.01) fwd=(0.02,-0.29,0.96)
+2026-12-28 15:48:03 [WARN] Vivify: not loaded: NoodleExtensions. Vivify maps need them; install them from your mod manager
+2026-12-28 15:48:03 [INFO] Vivify: the game uses STEREO_MULTIVIEW_ON (62 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+2026-12-28 15:48:03 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5202d (Obsessica - BanditByTheStreet)' isCustom=true hasDetails=true
+2026-12-28 15:48:09 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4dc39 (HEAVENLY JUMPSTYLE - JacksonK, ChrisGamesVR)' isCustom=true hasDetails=true
+2026-12-28 15:48:22 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.05,1.03,-0.15) fwd=(0.22,0.11,0.97)
+2026-12-28 15:49:18 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.10,1.53,-0.07) fwd=(-0.00,-0.24,0.97)
+2026-12-28 15:49:21 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.00,1.54,0.02) fwd=(0.35,-0.24,0.91)
+2026-12-28 15:50:02 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.30,1.41,0.02) fwd=(0.39,-0.81,0.43)
+2026-12-28 15:50:28 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4dc39 (HEAVENLY JUMPSTYLE - JacksonK, ChrisGamesVR)' isCustom=true hasDetails=true
+2026-12-28 15:50:30 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.12,1.57,-0.18) fwd=(-0.38,0.13,0.91)
+2026-12-28 15:50:49 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.23,1.52,-0.04) fwd=(-0.24,-0.08,0.97)
+2026-12-28 15:50:53 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56a52 (Real Gone - VDT)' isCustom=true hasDetails=true
+2026-12-28 15:50:53 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1672a (Shape of You - Halcyon12)' isCustom=true hasDetails=true
+2026-12-28 15:50:53 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3abf8 (Rap God - Loloppe)' isCustom=true hasDetails=true
+2026-12-28 15:50:54 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/30b5 (Promises ( Calvin Harris feat. Sam Smith  - Unclesam)' isCustom=true hasDetails=true
+2026-12-28 15:50:54 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/23eba (Natural - JRE_McNuggies)' isCustom=true hasDetails=true
+2026-12-28 15:50:55 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5202d (Obsessica - BanditByTheStreet)' isCustom=true hasDetails=true
+2026-12-28 15:50:56 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/30b5 (Promises ( Calvin Harris feat. Sam Smith  - Unclesam)' isCustom=true hasDetails=true
+2026-12-28 15:50:56 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4960d (Love Me Not - Alyssa8000)' isCustom=true hasDetails=true
+2026-12-28 15:50:57 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4f918 (Imagine Dragons Giants - )' isCustom=true hasDetails=true
+2026-12-28 15:50:58 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/53924 (I_m Happy - epicgamer_9009)' isCustom=true hasDetails=true
+2026-12-28 15:50:59 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3ed9 (Happy - Ryger)' isCustom=true hasDetails=true
+2026-12-28 15:50:59 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4f918 (Imagine Dragons Giants - )' isCustom=true hasDetails=true
+2026-12-28 15:51:01 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.18,1.54,-0.07) fwd=(-0.16,0.09,0.98)
+2026-12-28 15:51:37 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.00,1.57,-0.07) fwd=(-0.08,0.05,1.00)
+2026-12-28 15:51:43 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 15:51:43 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 15:51:43 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 15:51:43 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 15:51:44 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 15:51:44 [INFO] Vivify Send Logs: relay health check succeeded
+2026-12-28 15:51:44 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 15:51:44 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 15:51:44 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 15:51:45 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 15:51:45 [INFO] Vivify Send Logs: queued behind the current upload
+2026-12-28 15:51:46 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4f918 (Imagine Dragons Giants - )' isCustom=true hasDetails=true
+2026-12-28 15:51:47 [INFO] Vivify Send Logs: uploaded 3 file part(s), 61 KB (logs/2026-12-28/155142_0.17.0-lite_3b82cc4f594cb46b a55e101; stored 3, deduplicated 0; 123939998 bytes saved cumulatively
+2026-12-28 15:51:47 [INFO] )
+2026-12-28 15:51:49 [INFO] Vivify Send Logs: relay health check succeeded
+2026-12-28 15:51:53 [INFO] Vivify Send Logs: uploaded 3 file part(s), 62 KB (logs/2026-12-28/155148_0.17.0-lite_5f6a5cf248775450 a4b4273; stored 2, deduplicated 1; 123940651 bytes saved cumulatively
+=== Vivify 0.17.0 (lite) for Beat Saber 1.40.8 session started 2026-12-28 15:53:16 ===
+=== Vivify 0.17.0 (lite) for Beat Saber 1.40.8 session started 2026-12-28 15:53:33 ===
+2026-12-28 15:53:33 [INFO] Vivify log files: session -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 15:53:33 [INFO] Vivify log files: global -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/vivify_global.txt
+2026-12-28 15:53:33 [INFO] Vivify log files: report -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifyReport.txt
+2026-12-28 15:53:33 [INFO] Vivify startup compatibility: custom-types legacy liveness debug checks bypassed for 1.40.8; original Unity traversal remains active
+2026-12-28 15:53:33 [WARN] Vivify: the game crashed last time; the report (also in VivifyCrash.txt) follows
+2026-12-28 15:53:33 [WARN] Vivify crash report: === Vivify 0.17.0 native crash at 1798473196 (seconds since 1970) ===
+2026-12-28 15:53:33 [WARN] Vivify crash report: SIGSEGV (bad memory access), code 2, fault address 0x7ebca91ab4
+2026-12-28 15:53:33 [WARN] Vivify crash report: thread 10303 'UnityMain'
+2026-12-28 15:53:33 [WARN] Vivify crash report: pc 0x7f409146fc  lr 0x7dd67124ac  sp 0x7de8ff8a50  fp 0x7de8ff8e10
+2026-12-28 15:53:33 [WARN] Vivify crash report: backtrace:
+2026-12-28 15:53:33 [WARN] Vivify crash report:   #00 pc 0x7f409146fc  libc.so +0xc76fc
+2026-12-28 15:53:33 [WARN] Vivify crash report:   #01 lr 0x7dd67124ac  libtricksaberlite.so +0x1014ac
+2026-12-28 15:53:33 [WARN] Vivify crash report:   #02 fp 0x7dd6708d0c  libtricksaberlite.so +0xf7d0c (late_load +0x78c)
+2026-12-28 15:53:33 [WARN] Vivify crash report:   #03 fp 0x7e3b7fc7a8  libsl2.so +0x5437a8
+2026-12-28 15:53:33 [WARN] Vivify crash report:   #04 fp 0x7dd1edcfb4  libunity.so +0xab1fb4
+2026-12-28 15:53:33 [WARN] Vivify crash report:   #05 fp 0x7f512396c3
+2026-12-28 15:53:33 [WARN] Vivify crash report:   #06 fp 0x7de8ff9f40
+2026-12-28 15:53:33 [WARN] Vivify crash report: last Vivify log lines (oldest first):
+2026-12-28 15:53:33 [WARN] Vivify crash report:   Vivify log files: session -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 15:53:33 [WARN] Vivify crash report:   Vivify log files: global -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/vivify_global.txt
+2026-12-28 15:53:33 [WARN] Vivify crash report:   Vivify log files: report -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifyReport.txt
+2026-12-28 15:53:33 [WARN] Vivify crash report:   Vivify startup compatibility: custom-types legacy liveness debug checks bypassed for 1.40.8; original Unity traversal remains active
+2026-12-28 15:53:33 [WARN] Vivify crash report:   Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 15:53:33 [WARN] Vivify crash report: === end ===
+2026-12-28 15:53:33 [INFO] Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 15:53:33 [INFO] Installing hook: SaberModelController_Init to offset: 0x7dda779928
+2026-12-28 15:53:33 [INFO] Installing hook: Thermal_ResultsDidActivate to offset: 0x7dda6fc8b8
+2026-12-28 15:53:33 [INFO] Installing hook: RelayWarning_MainMenuDidActivate to offset: 0x7dda6f8aa0
+2026-12-28 15:53:33 [INFO] Installing hook: RelayWarning_LevelSelectionDidActivate to offset: 0x7dda6f7c4c
+2026-12-28 15:53:33 [INFO] Installing hook: RelayWarning_ResultsDidActivate to offset: 0x7dda6fc8b8
+2026-12-28 15:53:33 [INFO] Installing hook: GameNoteController_Init to offset: 0x7dda6771d0
+2026-12-28 15:53:33 [INFO] Installing hook: BombNoteController_Init to offset: 0x7dda6742d4
+2026-12-28 15:53:33 [INFO] Installing hook: BurstSliderGameNoteController_Init to offset: 0x7dda675668
+2026-12-28 15:53:33 [INFO] Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x7dda717bb8
+2026-12-28 15:53:33 [INFO] Installing hook: NoteDebris_Init to offset: 0x7dda67a2e8
+2026-12-28 15:53:33 [INFO] Installing hook: CutoutEffect_SetCutout to offset: 0x7dda70e144
+2026-12-28 15:53:33 [INFO] Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x7ddac0e968
+2026-12-28 15:53:33 [INFO] Installing hook: ImageEffectController_OnRenderImage to offset: 0x7dda56c018
+2026-12-28 15:53:33 [INFO] Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x7ddac11e78
+2026-12-28 15:53:33 [INFO] Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x7ddac119f0
+2026-12-28 15:53:33 [INFO] Installing hook: MirrorRendererSO_RenderMirror to offset: 0x7ddac12bb8
+2026-12-28 15:53:33 [INFO] Installing hook: MirrorRendererSO_OnDisable to offset: 0x7ddac12f2c
+2026-12-28 15:53:33 [INFO] Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x7ddac127f4
+2026-12-28 15:53:33 [INFO] Installing hook: VRCenterAdjust_Start to offset: 0x7dda6c137c
+2026-12-28 15:53:33 [INFO] Installing hook: VRCenterAdjust_OnEnable to offset: 0x7dda6c158c
+2026-12-28 15:53:33 [INFO] Installing hook: VRCenterAdjust_OnDisable to offset: 0x7dda6c1658
+2026-12-28 15:53:33 [INFO] Installing hook: VRCenterAdjust_Update to offset: 0x7dda6c1560
+2026-12-28 15:53:33 [INFO] Installing hook: VRCenterAdjust_ResetRoom to offset: 0x7dda6c13e0
+2026-12-28 15:53:33 [INFO] Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x7dda6c14a4
+2026-12-28 15:53:33 [INFO] Installing hook: PauseController_Pause to offset: 0x7dda7337ec
+2026-12-28 15:53:33 [INFO] Installing hook: PauseMenuManager_ShowMenu to offset: 0x7dda73dc54
+2026-12-28 15:53:33 [INFO] Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x7dda73e734
+2026-12-28 15:53:33 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x7dda73e094
+2026-12-28 15:53:33 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x7dda73dd88
+2026-12-28 15:53:33 [INFO] Installing hook: GamePause_Resume to offset: 0x7dda739178
+2026-12-28 15:53:33 [INFO] Vivify: loaded mods (43): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libzip.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libweb-utils.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaverplusplus.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libcustom-types.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, FakeId 0.1.9, BSML 0.4.55, FasterScroll 1.17.0, datakeeper 0.2.5, graphicstweaks 0.1.13, imagecoverexpander 0.2.4, Lapiz 0.2.23, MetaCore 1.6.3, mod-list 0.2.7,  , tricksaberlite 0.1.1, BetterHaptics 0.2.2, SongCore 1.1.26, BetterSongSearch 2.2.13, CategoryTabs 0.1.2, ClockMod 1.15.0-Dev, HidePacks 0.1.1, QuestSounds 1.5.4, RecentlyPlayed 1.0.0, CustomJSONData 0.24.5, Tracks 2.5.4, Vivify 0.17.0, PlaylistCore
+2026-12-28 15:53:33 [INFO]  1.5.5, BetterSongList 1.0.8, Chroma 2.10.3, CustomModels 1.2.1, HitScoreVisualizer 3.0.1, sq 1.0.3, Qounters++ 1.1.5, QustomMenu 1.0.3, SimpleSabers 0.1.3, SongDownloader 0.8.8, spotify-search 1.2.1, Transitions 1.2.3, unicode 0.1.7
+2026-12-28 15:53:35 [INFO] Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+2026-12-28 15:53:38 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.12,0.97,-0.07) fwd=(-0.32,0.06,0.95)
+2026-12-28 15:53:39 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.03,0.97,0.01) fwd=(0.22,-0.02,0.97)
+2026-12-28 15:53:42 [WARN] Vivify: not loaded: NoodleExtensions. Vivify maps need them; install them from your mod manager
+2026-12-28 15:53:42 [INFO] Vivify: the game uses STEREO_MULTIVIEW_ON (62 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+2026-12-28 15:53:42 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4f918 (Imagine Dragons Giants - )' isCustom=true hasDetails=true
+2026-12-28 15:54:03 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.04,0.98,-0.01) fwd=(0.27,0.10,0.96)
+2026-12-28 15:54:04 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.07,1.00,0.09) fwd=(0.35,-0.14,0.93)
+=== Vivify 0.17.0 (lite) for Beat Saber 1.40.8 session started 2026-12-28 15:54:17 ===
+2026-12-28 15:54:17 [INFO] Vivify log files: session -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 15:54:17 [INFO] Vivify log files: global -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/vivify_global.txt
+2026-12-28 15:54:17 [INFO] Vivify log files: report -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifyReport.txt
+2026-12-28 15:54:17 [INFO] Vivify startup compatibility: custom-types legacy liveness debug checks bypassed for 1.40.8; original Unity traversal remains active
+2026-12-28 15:54:17 [WARN] Vivify: the game crashed last time; the report (also in VivifyCrash.txt) follows
+2026-12-28 15:54:17 [WARN] Vivify crash report: === Vivify 0.17.0 native crash at 1798473249 (seconds since 1970) ===
+2026-12-28 15:54:17 [WARN] Vivify crash report: SIGABRT (abort), code -1, fault address 0x27d000002950
+2026-12-28 15:54:17 [WARN] Vivify crash report: thread 10605 'UnityMain'
+2026-12-28 15:54:17 [WARN] Vivify crash report: pc 0x7f4091b9d8  lr 0x7f4091b9a8  sp 0x7dd6b81a70  fp 0x7dd6b81b10
+2026-12-28 15:54:17 [WARN] Vivify crash report: backtrace:
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #00 pc 0x7f4091b9d8  libc.so +0xce9d8 (abort +0xa8)
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #01 lr 0x7f4091b9a8  libc.so +0xce9a8 (abort +0x78)
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #02 fp 0x7de754fc64  libmetacore.so +0xcdc64
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #03 fp 0x7dd8db4114  libil2cpp.so +0x2226114 (_ZSt14get_unexpectedv +0x0)
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #04 fp 0x7dd8db4264  libil2cpp.so +0x2226264
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #05 fp 0x7e3a1cad48  libsl2.so +0x4fad48
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #06 fp 0x7e3a1cace8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #07 fp 0x7c68b64e54  libHidePacks.so +0x9de54
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #08 fp 0x7c1a651a38  libbsl.so +0x16ea38
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #09 fp 0x7c64d15ee4  libRecentlyPlayed.so +0xcbee4
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #10 fp 0x7c64d83918  libRecentlyPlayed.so +0x139918
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #11 fp 0x7c6ee32e54  libsongcore.so +0x3cde54
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #12 fp 0x7c6c154c6c  libCategoryTabs.so +0x7dc6c
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #13 fp 0x7c1a6520fc  libbsl.so +0x16f0fc
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #14 fp 0x7dda6ef514  libil2cpp.so +0x3b61514
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #15 fp 0x7c64d83918  libRecentlyPlayed.so +0x139918
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #16 fp 0x7c6ee32e54  libsongcore.so +0x3cde54
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #17 fp 0x7c6c154c6c  libCategoryTabs.so +0x7dc6c
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #18 fp 0x7c1a6520fc  libbsl.so +0x16f0fc
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #19 fp 0x7dda6f3958  libil2cpp.so +0x3b65958
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #20 fp 0x7ddac18cf4  libil2cpp.so +0x408acf4
+2026-12-28 15:54:17 [WARN] Vivify crash report:   #21 fp 0x7dd8a3ea0c  libil2cpp.so +0x1eb0a0c
+2026-12-28 15:54:17 [WARN] Vivify crash report: last Vivify log lines (oldest first):
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: SaberModelController_Init to offset: 0x7dda779928
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: Thermal_ResultsDidActivate to offset: 0x7dda6fc8b8
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: RelayWarning_MainMenuDidActivate to offset: 0x7dda6f8aa0
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: RelayWarning_LevelSelectionDidActivate to offset: 0x7dda6f7c4c
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: RelayWarning_ResultsDidActivate to offset: 0x7dda6fc8b8
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: GameNoteController_Init to offset: 0x7dda6771d0
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: BombNoteController_Init to offset: 0x7dda6742d4
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: BurstSliderGameNoteController_Init to offset: 0x7dda675668
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x7dda717bb8
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: NoteDebris_Init to offset: 0x7dda67a2e8
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: CutoutEffect_SetCutout to offset: 0x7dda70e144
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x7ddac0e968
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: ImageEffectController_OnRenderImage to offset: 0x7dda56c018
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x7ddac11e78
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x7ddac119f0
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: MirrorRendererSO_RenderMirror to offset: 0x7ddac12bb8
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: MirrorRendererSO_OnDisable to offset: 0x7ddac12f2c
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x7ddac127f4
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: VRCenterAdjust_Start to offset: 0x7dda6c137c
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: VRCenterAdjust_OnEnable to offset: 0x7dda6c158c
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: VRCenterAdjust_OnDisable to offset: 0x7dda6c1658
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: VRCenterAdjust_Update to offset: 0x7dda6c1560
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: VRCenterAdjust_ResetRoom to offset: 0x7dda6c13e0
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x7dda6c14a4
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: PauseController_Pause to offset: 0x7dda7337ec
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: PauseMenuManager_ShowMenu to offset: 0x7dda73dc54
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x7dda73e734
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x7dda73e094
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x7dda73dd88
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Installing hook: GamePause_Resume to offset: 0x7dda739178
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Vivify: loaded mods (43): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libzip.so 0
+2026-12-28 15:54:17 [WARN] Vivify crash report:    1.5.5, BetterSongList 1.0.8, Chroma 2.10.3, CustomModels 1.2.1, HitScoreVisualizer 3.0.1, sq 1.0.3, Qounters++ 1.1.5, QustomMenu 1.0.3, SimpleSabers 0.1.3, SongDownloader 0.8.8, spotify-search 1.2.1, Transitions 1.2.3, unicode 0.1.7
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.12,0.97,-0.07) fwd=(-0.32,0.06,0.95)
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.03,0.97,0.01) fwd=(0.22,-0.02,0.97)
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Vivify: not loaded: NoodleExtensions. Vivify maps need them; install them from your mod manager
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Vivify: the game uses STEREO_MULTIVIEW_ON (62 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4f918 (Imagine Dragons Giants - )' isCustom=true hasDetails=true
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.04,0.98,-0.01) fwd=(0.27,0.10,0.96)
+2026-12-28 15:54:17 [WARN] Vivify crash report:   Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.07,1.00,0.09) fwd=(0.35,-0.14,0.93)
+2026-12-28 15:54:17 [WARN] Vivify crash report: === end ===
+2026-12-28 15:54:17 [INFO] Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 15:54:18 [INFO] Installing hook: SaberModelController_Init to offset: 0x7ddb6bd928
+2026-12-28 15:54:18 [INFO] Installing hook: Thermal_ResultsDidActivate to offset: 0x7ddb6408b8
+2026-12-28 15:54:18 [INFO] Installing hook: RelayWarning_MainMenuDidActivate to offset: 0x7ddb63caa0
+2026-12-28 15:54:18 [INFO] Installing hook: RelayWarning_LevelSelectionDidActivate to offset: 0x7ddb63bc4c
+2026-12-28 15:54:18 [INFO] Installing hook: RelayWarning_ResultsDidActivate to offset: 0x7ddb6408b8
+2026-12-28 15:54:18 [INFO] Installing hook: GameNoteController_Init to offset: 0x7ddb5bb1d0
+2026-12-28 15:54:18 [INFO] Installing hook: BombNoteController_Init to offset: 0x7ddb5b82d4
+2026-12-28 15:54:18 [INFO] Installing hook: BurstSliderGameNoteController_Init to offset: 0x7ddb5b9668
+2026-12-28 15:54:18 [INFO] Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x7ddb65bbb8
+2026-12-28 15:54:18 [INFO] Installing hook: NoteDebris_Init to offset: 0x7ddb5be2e8
+2026-12-28 15:54:18 [INFO] Installing hook: CutoutEffect_SetCutout to offset: 0x7ddb652144
+2026-12-28 15:54:18 [INFO] Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x7ddbb52968
+2026-12-28 15:54:18 [INFO] Installing hook: ImageEffectController_OnRenderImage to offset: 0x7ddb4b0018
+2026-12-28 15:54:18 [INFO] Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x7ddbb55e78
+2026-12-28 15:54:18 [INFO] Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x7ddbb559f0
+2026-12-28 15:54:18 [INFO] Installing hook: MirrorRendererSO_RenderMirror to offset: 0x7ddbb56bb8
+2026-12-28 15:54:18 [INFO] Installing hook: MirrorRendererSO_OnDisable to offset: 0x7ddbb56f2c
+2026-12-28 15:54:18 [INFO] Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x7ddbb567f4
+2026-12-28 15:54:18 [INFO] Installing hook: VRCenterAdjust_Start to offset: 0x7ddb60537c
+2026-12-28 15:54:18 [INFO] Installing hook: VRCenterAdjust_OnEnable to offset: 0x7ddb60558c
+2026-12-28 15:54:18 [INFO] Installing hook: VRCenterAdjust_OnDisable to offset: 0x7ddb605658
+2026-12-28 15:54:18 [INFO] Installing hook: VRCenterAdjust_Update to offset: 0x7ddb605560
+2026-12-28 15:54:18 [INFO] Installing hook: VRCenterAdjust_ResetRoom to offset: 0x7ddb6053e0
+2026-12-28 15:54:18 [INFO] Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x7ddb6054a4
+2026-12-28 15:54:18 [INFO] Installing hook: PauseController_Pause to offset: 0x7ddb6777ec
+2026-12-28 15:54:18 [INFO] Installing hook: PauseMenuManager_ShowMenu to offset: 0x7ddb681c54
+2026-12-28 15:54:18 [INFO] Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x7ddb682734
+2026-12-28 15:54:18 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x7ddb682094
+2026-12-28 15:54:18 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x7ddb681d88
+2026-12-28 15:54:18 [INFO] Installing hook: GamePause_Resume to offset: 0x7ddb67d178
+2026-12-28 15:54:18 [INFO] Vivify: loaded mods (43): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libzip.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libweb-utils.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaverplusplus.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libcustom-types.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, FakeId 0.1.9, BSML 0.4.55, FasterScroll 1.17.0, datakeeper 0.2.5, graphicstweaks 0.1.13, imagecoverexpander 0.2.4, Lapiz 0.2.23, MetaCore 1.6.3, mod-list 0.2.7,  , tricksaberlite 0.1.1, BetterHaptics 0.2.2, SongCore 1.1.26, BetterSongSearch 2.2.13, CategoryTabs 0.1.2, ClockMod 1.15.0-Dev, HidePacks 0.1.1, QuestSounds 1.5.4, RecentlyPlayed 1.0.0, Custo=== Vivify 0.17.0 (lite) for Beat Saber 1.40.8 session started 2026-12-28 15:54:54 ===
+2026-12-28 15:54:54 [INFO] Vivify log files: session -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 15:54:54 [INFO] Vivify log files: global -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/vivify_global.txt
+2026-12-28 15:54:54 [INFO] Vivify log files: report -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifyReport.txt
+2026-12-28 15:54:54 [INFO] Vivify startup compatibility: custom-types legacy liveness debug checks bypassed for 1.40.8; original Unity traversal remains active
+2026-12-28 15:54:54 [INFO] Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 15:54:54 [INFO] Installing hook: SaberModelController_Init to offset: 0x7dd7c68928
+2026-12-28 15:54:54 [INFO] Installing hook: Thermal_ResultsDidActivate to offset: 0x7dd7beb8b8
+2026-12-28 15:54:54 [INFO] Installing hook: RelayWarning_MainMenuDidActivate to offset: 0x7dd7be7aa0
+2026-12-28 15:54:54 [INFO] Installing hook: RelayWarning_LevelSelectionDidActivate to offset: 0x7dd7be6c4c
+2026-12-28 15:54:54 [INFO] Installing hook: RelayWarning_ResultsDidActivate to offset: 0x7dd7beb8b8
+2026-12-28 15:54:54 [INFO] Installing hook: GameNoteController_Init to offset: 0x7dd7b661d0
+2026-12-28 15:54:54 [INFO] Installing hook: BombNoteController_Init to offset: 0x7dd7b632d4
+2026-12-28 15:54:54 [INFO] Installing hook: BurstSliderGameNoteController_Init to offset: 0x7dd7b64668
+2026-12-28 15:54:54 [INFO] Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x7dd7c06bb8
+2026-12-28 15:54:54 [INFO] Installing hook: NoteDebris_Init to offset: 0x7dd7b692e8
+2026-12-28 15:54:54 [INFO] Installing hook: CutoutEffect_SetCutout to offset: 0x7dd7bfd144
+2026-12-28 15:54:54 [INFO] Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x7dd80fd968
+2026-12-28 15:54:54 [INFO] Installing hook: ImageEffectController_OnRenderImage to offset: 0x7dd7a5b018
+2026-12-28 15:54:54 [INFO] Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x7dd8100e78
+2026-12-28 15:54:54 [INFO] Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x7dd81009f0
+2026-12-28 15:54:54 [INFO] Installing hook: MirrorRendererSO_RenderMirror to offset: 0x7dd8101bb8
+2026-12-28 15:54:54 [INFO] Installing hook: MirrorRendererSO_OnDisable to offset: 0x7dd8101f2c
+2026-12-28 15:54:54 [INFO] Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x7dd81017f4
+2026-12-28 15:54:54 [INFO] Installing hook: VRCenterAdjust_Start to offset: 0x7dd7bb037c
+2026-12-28 15:54:54 [INFO] Installing hook: VRCenterAdjust_OnEnable to offset: 0x7dd7bb058c
+2026-12-28 15:54:54 [INFO] Installing hook: VRCenterAdjust_OnDisable to offset: 0x7dd7bb0658
+2026-12-28 15:54:54 [INFO] Installing hook: VRCenterAdjust_Update to offset: 0x7dd7bb0560
+2026-12-28 15:54:54 [INFO] Installing hook: VRCenterAdjust_ResetRoom to offset: 0x7dd7bb03e0
+2026-12-28 15:54:54 [INFO] Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x7dd7bb04a4
+2026-12-28 15:54:54 [INFO] Installing hook: PauseController_Pause to offset: 0x7dd7c227ec
+2026-12-28 15:54:54 [INFO] Installing hook: PauseMenuManager_ShowMenu to offset: 0x7dd7c2cc54
+2026-12-28 15:54:54 [INFO] Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x7dd7c2d734
+2026-12-28 15:54:54 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x7dd7c2d094
+2026-12-28 15:54:54 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x7dd7c2cd88
+2026-12-28 15:54:54 [INFO] Installing hook: GamePause_Resume to offset: 0x7dd7c28178
+2026-12-28 15:54:54 [INFO] Vivify: loaded mods (43): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libzip.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libweb-utils.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaverplusplus.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libcustom-types.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, FakeId 0.1.9, BSML 0.4.55, FasterScroll 1.17.0, datakeeper 0.2.5, graphicstweaks 0.1.13, imagecoverexpander 0.2.4, Lapiz 0.2.23, MetaCore 1.6.3, mod-list 0.2.7,  , tricksaberlite 0.1.1, BetterHaptics 0.2.2, SongCore 1.1.26, BetterSongSearch 2.2.13, CategoryTabs 0.1.2, ClockMod 1.15.0-Dev, HidePacks 0.1.1, QuestSounds 1.5.4, RecentlyPlayed 1.0.0, CustomJSONData 0.24.5, Tracks 2.5.4, Vivify 0.17.0, PlaylistCore
+2026-12-28 15:54:54 [INFO]  1.5.5, BetterSongList 1.0.8, Chroma 2.10.3, CustomModels 1.2.1, HitScoreVisualizer 3.0.1, sq 1.0.3, Qounters++ 1.1.5, QustomMenu 1.0.3, SimpleSabers 0.1.3, SongDownloader 0.8.8, spotify-search 1.2.1, Transitions 1.2.3, unicode 0.1.7
+2026-12-28 15:54:56 [INFO] Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+2026-12-28 15:54:58 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.00,0.95,-0.00) fwd=(-0.00,-0.07,1.00)
+2026-12-28 15:55:00 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.00,0.95,0.00) fwd=(-0.04,-0.06,1.00)
+2026-12-28 15:55:22 [WARN] Vivify: not loaded: NoodleExtensions. Vivify maps need them; install them from your mod manager
+2026-12-28 15:55:22 [INFO] Vivify: the game uses STEREO_MULTIVIEW_ON (62 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+2026-12-28 15:55:22 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56624 (INVISIBLE - RateGyro, Barnotek & MadChase)' isCustom=true hasDetails=true
+2026-12-28 15:55:22 [INFO] Vivify score submission: enabled for this Vivify map
+2026-12-28 15:55:22 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=false farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=false gameMirrors=true mapSabers=true
+2026-12-28 15:55:22 [INFO] Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56624 (INVISIBLE - RateGyro, Barnotek & MadChase)/bundleAndroid2021.vivify' recorded (SHA-256 d77b465517417f00, 41 ms)
+2026-12-28 15:55:22 [INFO] Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56624 (INVISIBLE - RateGyro, Barnotek & MadChase)/bundleAndroid2021.vivify'
+2026-12-28 15:55:22 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2026-12-28 15:55:22 [INFO] Vivify progress bar: shown on the floor ahead (Checking shaders)
+2026-12-28 15:55:22 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56624 (INVISIBLE - RateGyro, Barnotek & MadChase)' isCustom=true hasDetails=true
+2026-12-28 15:55:22 [INFO] Vivify score submission: enabled for this Vivify map
+2026-12-28 15:55:22 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=false farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=false gameMirrors=true mapSabers=true
+2026-12-28 15:55:23 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2026-12-28 15:55:23 [INFO] Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=true
+2026-12-28 15:55:25 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56624 (INVISIBLE - RateGyro, Barnotek & MadChase)' isCustom=true hasDetails=true
+2026-12-28 15:55:27 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56624 (INVISIBLE - RateGyro, Barnotek & MadChase)' isCustom=true hasDetails=true
+2026-12-28 15:55:29 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56624 (INVISIBLE - RateGyro, Barnotek & MadChase)' isCustom=true hasDetails=true
+2026-12-28 15:55:29 [INFO] Vivify score submission: enabled for this Vivify map
+2026-12-28 15:55:29 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=false farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=false gameMirrors=true mapSabers=true
+2026-12-28 15:55:29 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2026-12-28 15:55:29 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2026-12-28 15:55:31 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56624 (INVISIBLE - RateGyro, Barnotek & MadChase)' isCustom=true hasDetails=true
+2026-12-28 15:55:31 [INFO] Vivify score submission: enabled for this Vivify map
+2026-12-28 15:55:31 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=false farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=false gameMirrors=true mapSabers=true
+2026-12-28 15:55:31 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2026-12-28 15:55:31 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2026-12-28 15:55:36 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/53924 (I_m Happy - epicgamer_9009)' isCustom=true hasDetails=true
+2026-12-28 15:55:36 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3ed9 (Happy - Ryger)' isCustom=true hasDetails=true
+2026-12-28 15:55:37 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/53924 (I_m Happy - epicgamer_9009)' isCustom=true hasDetails=true
+2026-12-28 15:55:37 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56624 (INVISIBLE - RateGyro, Barnotek & MadChase)' isCustom=true hasDetails=true
+2026-12-28 15:55:37 [INFO] Vivify score submission: enabled for this Vivify map
+2026-12-28 15:55:37 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=false farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=false gameMirrors=true mapSabers=true
+2026-12-28 15:55:37 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2026-12-28 15:55:38 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2026-12-28 15:56:21 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56624 (INVISIBLE - RateGyro, Barnotek & MadChase)' isCustom=true hasDetails=true
+2026-12-28 15:56:21 [INFO] Vivify score submission: enabled for this Vivify map
+2026-12-28 15:56:21 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=false farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=false gameMirrors=true mapSabers=true
+2026-12-28 15:56:21 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2026-12-28 15:56:21 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56624 (INVISIBLE - RateGyro, Barnotek & MadChase)' isCustom=true hasDetails=true
+2026-12-28 15:56:21 [INFO] Vivify score submission: enabled for this Vivify map
+2026-12-28 15:56:21 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=false farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=false gameMirrors=true mapSabers=true
+2026-12-28 15:56:22 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2026-12-28 15:56:30 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56624 (INVISIBLE - RateGyro, Barnotek & MadChase)' isCustom=true hasDetails=true
+2026-12-28 15:56:31 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56624 (INVISIBLE - RateGyro, Barnotek & MadChase)' isCustom=true hasDetails=true
+2026-12-28 15:56:31 [INFO] Vivify score submission: enabled for this Vivify map
+2026-12-28 15:56:31 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=false farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=false gameMirrors=true mapSabers=true
+2026-12-28 15:56:31 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2026-12-28 15:56:32 [INFO] Vivify: play button is enabled (no mod is blocking it)
+=== Vivify 0.17.0 (lite) for Beat Saber 1.40.8 session started 2026-12-28 16:05:00 ===
+2026-12-28 16:05:00 [INFO] Vivify log files: session -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 16:05:00 [INFO] Vivify log files: global -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/vivify_global.txt
+2026-12-28 16:05:00 [INFO] Vivify log files: report -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifyReport.txt
+2026-12-28 16:05:00 [INFO] Vivify startup compatibility: custom-types legacy liveness debug checks bypassed for 1.40.8; original Unity traversal remains active
+2026-12-28 16:05:00 [INFO] Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2026-12-28 16:05:00 [INFO] Installing hook: SaberModelController_Init to offset: 0x719af34928
+2026-12-28 16:05:00 [INFO] Installing hook: Thermal_ResultsDidActivate to offset: 0x719aeb78b8
+2026-12-28 16:05:00 [INFO] Installing hook: RelayWarning_MainMenuDidActivate to offset: 0x719aeb3aa0
+2026-12-28 16:05:00 [INFO] Installing hook: RelayWarning_LevelSelectionDidActivate to offset: 0x719aeb2c4c
+2026-12-28 16:05:00 [INFO] Installing hook: RelayWarning_ResultsDidActivate to offset: 0x719aeb78b8
+2026-12-28 16:05:00 [INFO] Installing hook: GameNoteController_Init to offset: 0x719ae321d0
+2026-12-28 16:05:00 [INFO] Installing hook: BombNoteController_Init to offset: 0x719ae2f2d4
+2026-12-28 16:05:00 [INFO] Installing hook: BurstSliderGameNoteController_Init to offset: 0x719ae30668
+2026-12-28 16:05:00 [INFO] Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x719aed2bb8
+2026-12-28 16:05:00 [INFO] Installing hook: NoteDebris_Init to offset: 0x719ae352e8
+2026-12-28 16:05:00 [INFO] Installing hook: CutoutEffect_SetCutout to offset: 0x719aec9144
+2026-12-28 16:05:00 [INFO] Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x719b3c9968
+2026-12-28 16:05:00 [INFO] Installing hook: ImageEffectController_OnRenderImage to offset: 0x719ad27018
+2026-12-28 16:05:00 [INFO] Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x719b3cce78
+2026-12-28 16:05:00 [INFO] Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x719b3cc9f0
+2026-12-28 16:05:00 [INFO] Installing hook: MirrorRendererSO_RenderMirror to offset: 0x719b3cdbb8
+2026-12-28 16:05:00 [INFO] Installing hook: MirrorRendererSO_OnDisable to offset: 0x719b3cdf2c
+2026-12-28 16:05:00 [INFO] Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x719b3cd7f4
+2026-12-28 16:05:00 [INFO] Installing hook: VRCenterAdjust_Start to offset: 0x719ae7c37c
+2026-12-28 16:05:00 [INFO] Installing hook: VRCenterAdjust_OnEnable to offset: 0x719ae7c58c
+2026-12-28 16:05:00 [INFO] Installing hook: VRCenterAdjust_OnDisable to offset: 0x719ae7c658
+2026-12-28 16:05:00 [INFO] Installing hook: VRCenterAdjust_Update to offset: 0x719ae7c560
+2026-12-28 16:05:00 [INFO] Installing hook: VRCenterAdjust_ResetRoom to offset: 0x719ae7c3e0
+2026-12-28 16:05:00 [INFO] Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x719ae7c4a4
+2026-12-28 16:05:00 [INFO] Installing hook: PauseController_Pause to offset: 0x719aeee7ec
+2026-12-28 16:05:00 [INFO] Installing hook: PauseMenuManager_ShowMenu to offset: 0x719aef8c54
+2026-12-28 16:05:00 [INFO] Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x719aef9734
+2026-12-28 16:05:00 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x719aef9094
+2026-12-28 16:05:00 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x719aef8d88
+2026-12-28 16:05:00 [INFO] Installing hook: GamePause_Resume to offset: 0x719aef4178
+2026-12-28 16:05:00 [INFO] Vivify: loaded mods (44): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libzip.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libweb-utils.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaverplusplus.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libcustom-types.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, FakeId 0.1.9, BSML 0.4.55, FasterScroll 1.17.0, datakeeper 0.2.5, graphicstweaks 0.1.13, imagecoverexpander 0.2.4, Lapiz 0.2.23, MetaCore 1.6.3, mod-list 0.2.7,  , tricksaberlite 0.1.1, BetterHaptics 0.2.2, SongCore 1.1.26, BetterSongSearch 2.2.13, CategoryTabs 0.1.2, ClockMod 1.15.0-Dev, HidePacks 0.1.1, QuestSounds 1.5.4, RecentlyPlayed 1.0.0, CustomJSONData 0.24.5, Tracks 2.5.4, Vivify 0.17.0, PlaylistCore
+2026-12-28 16:05:00 [INFO]  1.5.5, BetterSongList 1.0.8, Chroma 2.10.3, CustomModels 1.2.1, HitScoreVisualizer 3.0.1, sq 1.0.3, NoodleExtensions 1.6.3, Qounters++ 1.1.5, QustomMenu 1.0.3, SimpleSabers 0.1.3, SongDownloader 0.8.8, spotify-search 1.2.1, Transitions 1.2.3, unicode 0.1.7
+2026-12-28 16:05:02 [INFO] Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+2026-12-28 16:05:05 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.12,0.99,0.12) fwd=(-0.34,-0.15,0.93)
+2026-12-28 16:05:07 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.07,1.01,-0.04) fwd=(-0.10,0.08,0.99)
+2026-12-28 16:05:13 [INFO] Vivify Send Logs: relay health check succeeded
