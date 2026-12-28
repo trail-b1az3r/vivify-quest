@@ -1,0 +1,58 @@
+=== Vivify 0.17.0 native crash at 1798498451 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27fb00002f29
+thread 12178 'UnityMain'
+pc 0x72b4f2c9d8  lr 0x72b4f2c9a8  sp 0x719e63b510  fp 0x719e63b5b0
+backtrace:
+  #00 pc 0x72b4f2c9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x72b4f2c9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x714c2d6c64  libmetacore.so +0xcdc64
+  #03 fp 0x71192da114  libil2cpp.so +0x2226114 (_ZSt14get_unexpectedv +0x0)
+  #04 fp 0x71192da264  libil2cpp.so +0x2226264
+  #05 fp 0x71a9595d48  libsl2.so +0x4fad48
+  #06 fp 0x71a9595ce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x6f69427b9c  libVivify.so +0x424b9c
+  #08 fp 0x711926e840  libil2cpp.so +0x21ba840
+  #09 fp 0x711926e78c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Vivify custom event: type='Blit' time=54.52941 songTime=54.53424
+  Vivify material: context=Blit asset=assets/materials/pp_vhs.mat material='PP_VHS' shader='nasafrasa/PostProcessing/FMS_Cat/VHS' supported=true internalError=false
+  Vivify Blit event: time=54.52941 asset='assets/materials/pp_vhs.mat' source='_Main' targets=1 priority=0 pass=-1 order=7 durationBeats=0.5
+  Vivify custom event: type='SetMaterialProperty' time=54.70588 songTime=54.709167
+  Vivify custom event: type='SetMaterialProperty' time=54.70588 songTime=54.709167
+  Vivify custom event: type='Blit' time=54.70588 songTime=54.709167
+  Vivify material: context=Blit asset=assets/materials/pp_glitch.mat material='PP_Glitch' shader='nasafrasa/PostProcessing/FMS_Cat/Glitch' supported=true internalError=false
+  Vivify Blit event: time=54.70588 asset='assets/materials/pp_glitch.mat' source='_Main' targets=1 priority=0 pass=-1 order=7 durationBeats=0.5
+  Vivify custom event: type='SetMaterialProperty' time=54.88235 songTime=54.888
+  Vivify custom event: type='SetMaterialProperty' time=55.058823 songTime=55.07086
+  Vivify custom event: type='SetMaterialProperty' time=55.058823 songTime=55.07086
+  Vivify custom event: type='Blit' time=55.058823 songTime=55.07086
+  Vivify material: context=Blit asset=assets/materials/pp_glitch.mat material='PP_Glitch' shader='nasafrasa/PostProcessing/FMS_Cat/Glitch' supported=true internalError=false
+  Vivify Blit event: time=55.058823 asset='assets/materials/pp_glitch.mat' source='_Main' targets=1 priority=0 pass=-1 order=7 durationBeats=0.5
+  Vivify pause menu opened: syncedObjects=0 secondaryCameras=0
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.61,0.03) fwd=(-0.03,-0.15,0.99)
+  Vivify main camera cullingMask is now 0x3818ff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify level end: level ended (quit or finished)
+  Vivify ResetRuntime: livePrefabs=1 preloaded=17 synced=0 secondaryCameras=0 declaredTextures=0 assets=31
+  Vivify level end: camera effects removed
+  Vivify level end: note and saber visuals restored
+  Vivify level end: camera restored
+  Vivify level end: map prefabs destroyed
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+  Vivify replay recorder: BeatLeader saved this play (24771636049205741-exit-luminescent-ExpertPlus-Standard-334ADFDC5BDF2436E601760EBF53E04560ED71A6-1798498383.bsor); Vivify's copy is not kept
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43999 (42-flux - Aeroluna)' isCustom=true hasDetails=true
+  Vivify epilepsy warning: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43999 (42-flux - Aeroluna)' has 67 Blit events, up to 11 within 2 s; asking
+  Vivify: play button blocked by Vivify Accessibility ("Photosensitivity warning: choose in the window")
+  Vivify Send Logs: uploaded 3 file part(s), 144 KB (logs/2026-12-28/225402_0.17.0_78b6d9d4e024b4ba d1dae76; stored 3, deduplicated 0; 124030751 bytes saved cumulatively
+  )
+  Vivify settings: 'epilepsyWarningChoice' for map '43999 (42-flux - Aeroluna)' is now 1
+  Vivify epilepsy warning: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43999 (42-flux - Aeroluna)' -> proceed
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.07,1.59,0.04) fwd=(0.25,-0.23,0.94)
+=== end ===
+
