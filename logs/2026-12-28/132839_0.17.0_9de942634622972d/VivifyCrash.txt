@@ -1,0 +1,79 @@
+=== Vivify 0.17.0 native crash at 1798455484 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27ec00003f8c
+thread 16295 'UnityMain'
+pc 0x72a1f0de14  lr 0x72a1f0dde8  sp 0x71328693e0  fp 0x7132869480
+backtrace:
+  #00 pc 0x72a1f0de14  libc.so +0xcfe14 (abort +0xa4)
+  #01 lr 0x72a1f0dde8  libc.so +0xcfde8 (abort +0x78)
+  #02 fp 0x714014dc64  libmetacore.so +0xcdc64
+  #03 fp 0x719d99055c  libsl2.so +0x4fb55c
+  #04 fp 0x719d98fe74  libsl2.so +0x4fae74
+  #05 fp 0x6f56fbc9fc  libcustommodels.so +0x1ab9fc
+  #06 fp 0x6f56fbc99c  libcustommodels.so +0x1ab99c (_ZSt9terminatev +0x3c)
+  #07 fp 0x6f57091cd4  libcustommodels.so +0x280cd4
+  #08 fp 0x6f39c83760  libscoresaber.so +0xc34760
+  #09 fp 0x711ae0ee8c  libil2cpp.so +0x3b89e8c
+  #10 fp 0x6f576fb5dc  libchroma.so +0x2ef5dc (_ZN44Hook_NoteCutEffectSpawner_SpawnNoteCutEffect44hook_NoteCutEffectSpawner_SpawnNoteCutEffectEPN15GlobalNamespace25NoteCutCoreEffectsSpawnerE5ByRefINS0_11NoteCutInfoEEPNS0_14NoteControllerEii +0x1d4)
+  #11 fp 0x6f576fafd8  libchroma.so +0x2eefd8
+  #12 fp 0x711ae0ead8  libil2cpp.so +0x3b89ad8
+  #13 fp 0x711932ed40  libil2cpp.so +0x20a9d40
+  #14 fp 0x6f642c367c  libVivify.so +0x4c267c
+  #15 fp 0x6f5becb278  libbl.so +0x694278 (_ZN14ReplayRecorder35Hook_HandleNoteControllerNoteWasCut35hook_HandleNoteControllerNoteWasCutEPN15GlobalNamespace20BeatmapObjectManagerEPNS1_14NoteControllerE5ByRefINS1_11NoteCutInfoEE +0x28)
+  #16 fp 0x6f5bee5f58  libbl.so +0x6aef58
+  #17 fp 0x6f576e83e8  libchroma.so +0x2dc3e8
+  #18 fp 0x6f4d08162c  libnoodleextensions.so +0x1f462c
+  #19 fp 0x711ad6c15c  libil2cpp.so +0x3ae715c
+  #20 fp 0x6f4d0e50bc  libnoodleextensions.so +0x2580bc
+  #21 fp 0x711ad6edd8  libil2cpp.so +0x3ae9dd8
+  #22 fp 0x6f4d0a2144  libnoodleextensions.so +0x215144
+  #23 fp 0x6f3d5834d8  libreplay4vivify.so +0x32e4d8
+  #24 fp 0x6f39c85c60  libscoresaber.so +0xc36c60
+  #25 fp 0x711ae6f3b4  libil2cpp.so +0x3bea3b4
+  #26 fp 0x7119132ac0  libil2cpp.so +0x1eadac0
+  #27 fp 0x6fabb5c8fc  libTriickSaber.so +0x15c8fc
+  #28 fp 0x6f39c829ec  libscoresaber.so +0xc339ec
+  #29 fp 0x711943f840  libil2cpp.so +0x21ba840
+  #30 fp 0x711943f78c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Vivify material: context=bundle-load asset=assets/__vivify_internal__/render/5357308897249805646 material='particlenone' shader='Particles/Standard Unlit' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/__vivify_internal__/render/5513157025488187260 material='SaberBlue' shader='Hidden/Locked/.poiyomi/Poiyomi Toon/20fe603fab387b743aea69f1380cbf97' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/__vivify_internal__/render/5709689607598827969 material='Nail' shader='Standard' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/__vivify_internal__/render/6339861824140503722 material='TableFoot' shader='Standard' supported=true internalError=false
+  Vivify shader asset: path='assets/__vivify_internal__/render/6571793938915387481' shader='Hidden/Locked/.poiyomi/Poiyomi Toon/55117fc73b3a0df46a5bc48a3e76e7dd' supported=true subshaders=1
+  Vivify shader asset: path='assets/__vivify_internal__/render/7125774788539226010' shader='Hidden/Locked/.poiyomi/Poiyomi Toon/8363dc3a7a38c8548ac4635ec60eb6e7' supported=true subshaders=1
+  Vivify material: context=bundle-load asset=assets/__vivify_internal__/render/7376798294898389767 material='FistBlue' shader='Hidden/Locked/.poiyomi/Poiyomi Toon/f3690f6ac041de0478097c63e0e54fee' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/__vivify_internal__/render/7674055159539124505 material='BasicBrown' shader='Hidden/Locked/.poiyomi/Poiyomi Toon/55117fc73b3a0df46a5bc48a3e76e7dd' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/__vivify_internal__/render/8308402369294867413 material='Default-ParticleSystem' shader='Particles/Standard Unlit' supported=true internalError=false
+  Vivify shader asset: path='assets/__vivify_internal__/render/8597876411747533888' shader='Hidden/Locked/.poiyomi/Poiyomi Toon/3f511a27f52268043886cd85860cbc20' supported=true subshaders=1
+  Vivify material: context=bundle-load asset=assets/__vivify_internal__/render/8643937448873788706 material='Example Skybox' shader='Vivify/ExampleSkybox' supported=true internalError=false
+  Vivify shader asset: path='assets/__vivify_internal__/render/8864888103548131714' shader='Hidden/Locked/.poiyomi/Poiyomi Toon/143054a760c8e834a9c44b0717695215' supported=true subshaders=1
+  Vivify material: context=bundle-load asset=assets/__vivify_internal__/render/983647726979912803 material='SaberRed' shader='Hidden/Locked/.poiyomi/Poiyomi Toon/4b87f37062e0298408280653401bbaca' supported=true internalError=false
+  Vivify shaders: bundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/5622e__Not_a_map__test_for_sehria_-_slabs37_/5622e__Not_a_map__test_for_sehria_-_slabs37__9e134f1152b476c7.vivify' converted=true total=24 runnabl
+  Vivify: play button blocked by VivifyRenderer ("Preparing map effects...")
+  Vivify replay render: preparing the single-view conversion of '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5622e (Not a map! test for sehria - slabs37)/bundleWindows2021.vivify' -> '/sdcard/ModData/com.beatgames.beat
+  Vivify grab passes: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/5622e__Not_a_map__test_for_sehria_-_slabs37_/5622e__Not_a_map__test_for_sehria_-_slabs37__9e134f1152b476c7.vivify' grabs _GrabTexture
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/5622e__Not_a_map__test_for_sehria_-_slabs37_/5622e__Not_a_map__test_for_sehria_-_slabs37__9e134f1152b476c7.vivify' -> not needed
+  Vivify: '5622e (Not a map! test for sehria - slabs37)' reads a screen grab; the Separate-Eye Renderer gives each eye its own copy
+  Vivify shader conversion: 24 of 24 shader(s) linked for multiview GLES, 497 keyword variant(s) linked and 0 left on DirectX (one of their stages did not translate), 0 variant(s) given their single-pass stereo twin's per-eye code, 0 stereo 
+  Vivify replay render: single-view conversion ready: translated 24 of 24 shader(s) (926 program(s)) across 1 serialized file(s); 0 already ran here, 0 left as they were; 0 of 0 block-compressed texture(s) marked readable (0 streamed)
+  Vivify separate-eye classification: complete=true, 0 geometry/tessellation shader(s)
+  Vivify Projector interface: managedType=false nativeGetMaterial=true nativeSetMaterial=true
+  Vivify separate-eye donor 0 ready: 24 shader object(s), 55 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 3 ready: 24 shader object(s), 55 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 5 ready: 0 shader object(s), 0 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 1 ready: 24 shader object(s), 55 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 2 ready: 24 shader object(s), 55 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 4 ready: 24 shader object(s), 55 asset bindings, 0 ambiguous display name(s)
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify renderer preflight complete: map effects ready; GPU image/performance validation is still required
+  Vivify: the Replay mod's button is clickable again now that the map is ready
+  Vivify replay recorder: recording this level
+  Vivify saber chain modelNode(smc): CustomSaberAPI(Clone)[w=(0.30,0.70,0.32) l=(0.00,0.00,0.00)] <- RightSaber[w=(0.30,0.70,0.32) l=(0.00,0.10,0.12)] <- RightHand[w=(0.30,0.60,0.20) l=(0.20,0.20,0.00)] <- VRGameCore[w=(0.10,0.40,0.20) l=(0.
+  Vivify saber chain saberNode: RightSaber[w=(0.30,0.70,0.32) l=(0.00,0.10,0.12)] <- RightHand[w=(0.30,0.60,0.20) l=(0.20,0.20,0.00)] <- VRGameCore[w=(0.10,0.40,0.20) l=(0.00,0.00,0.00)] <- Origin[w=(0.10,0.40,0.20) l=(0.10,0.40,0.20)] <- Lo
+  Vivify saber chain initParent: RightSaber[w=(0.30,0.70,0.32) l=(0.00,0.10,0.12)] <- RightHand[w=(0.30,0.60,0.20) l=(0.20,0.20,0.00)] <- VRGameCore[w=(0.10,0.40,0.20) l=(0.00,0.00,0.00)] <- Origin[w=(0.10,0.40,0.20) l=(0.10,0.40,0.20)] <- L
+  Vivify saber chain modelNode(smc): CustomSaberAPI(Clone)[w=(-0.10,0.70,0.32) l=(0.00,0.00,0.00)] <- LeftSaber[w=(-0.10,0.70,0.32) l=(0.00,0.10,0.12)] <- LeftHand[w=(-0.10,0.60,0.20) l=(-0.20,0.20,0.00)] <- VRGameCore[w=(0.10,0.40,0.20) l=(
+  Vivify saber chain saberNode: LeftSaber[w=(-0.10,0.70,0.32) l=(0.00,0.10,0.12)] <- LeftHand[w=(-0.10,0.60,0.20) l=(-0.20,0.20,0.00)] <- VRGameCore[w=(0.10,0.40,0.20) l=(0.00,0.00,0.00)] <- Origin[w=(0.10,0.40,0.20) l=(0.10,0.40,0.20)] <- L
+  Vivify saber chain initParent: LeftSaber[w=(-0.10,0.70,0.32) l=(0.00,0.10,0.12)] <- LeftHand[w=(-0.10,0.60,0.20) l=(-0.20,0.20,0.00)] <- VRGameCore[w=(0.10,0.40,0.20) l=(0.00,0.00,0.00)] <- Origin[w=(0.10,0.40,0.20) l=(0.10,0.40,0.20)] <- 
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bff37 stereoMode=3 multipassSetting=false pos=(0.09,1.51,0.16) fwd=(-0.19,0.06,0.98)
+=== end ===
+
