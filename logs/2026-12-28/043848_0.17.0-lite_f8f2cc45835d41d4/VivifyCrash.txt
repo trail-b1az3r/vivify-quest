@@ -1,0 +1,70 @@
+=== Vivify 0.17.0 native crash at 1798432720 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 11013 'UnityMain'
+pc 0x6cc9e74d90  lr 0x6cc9e78794  sp 0x6eb4131e90  fp 0x6eb4131eb0
+backtrace:
+  #00 pc 0x6cc9e74d90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x6cc9e78794  libnoodleextensions.so +0x141794
+  #02 fp 0x6cc9e77744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x6cc9f29f7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x6cc9f2a584  libnoodleextensions.so +0x1f3584
+  #05 fp 0x6e095beb10  libil2cpp.so +0x5d21b10
+  #06 fp 0x6e095ae398  libil2cpp.so +0x5d11398
+  #07 fp 0x6e06d70a68  libil2cpp.so +0x34d3a68
+  #08 fp 0x6ccdd8011c  libcustom-json-data.so +0x17911c
+  #09 fp 0x6ccdd7f1b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x6ccdd8e444  libcustom-json-data.so +0x187444
+  #11 fp 0x6cc27b42ac  libtracks.so +0x1602ac
+  #12 fp 0x6cce034b30  libchroma.so +0x227b30
+  #13 fp 0x6cce06dafc  libchroma.so +0x260afc
+  #14 fp 0x6cc9ea16e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x6e06d70af4  libil2cpp.so +0x34d3af4
+  #16 fp 0x6e06d70a68  libil2cpp.so +0x34d3a68
+  #17 fp 0x6ebd8a669c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x6ebd8a6748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x6ebd8ae920  libgame.so +0x21920
+  #20 fp 0x6fc3d8d470  libc.so +0x138470
+  #21 fp 0x6fc3d25334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x6e096aa07c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x6e096aada4
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x6e096aa5b8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x6e096aa3c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x6e096a4c44
+  Hook: GamePause_Resume installed with flamingo!
+  Vivify: loaded mods (42): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libflamingo.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook
+  2.5, Lapiz 0.3.7, MetaCore 2.0.6, MetaCoreBS 1.0.2, seasonalthemes 1.0.0, SongCore 1.3.5, BetterSongSearch 2.3.2, ClockMod 1.15.1-Dev, ModifiersCoreQuest 0.1.0, Nya 1.2.1, RecentlyPlayed 1.0.0, Vivify 0.17.0, PlaylistCore 1.7.3, bl 0.9.666
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify Send Logs: uploaded 3 file part(s), 16 KB (logs/2026-12-28/043709_0.17.0-lite_072d99152fa24c2c cc90949; stored 3, deduplicated 0; 119141377 bytes saved cumulatively
+  )
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.31,1.59,-0.15) fwd=(-0.87,-0.48,0.04)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.06,1.63,-0.13) fwd=(-0.35,-0.26,0.90)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.10,1.64,-0.16) fwd=(-0.50,-0.21,0.84)
+  Vivify: not loaded: custom-json-data. Vivify maps need them; for Beat Saber 1.45.3 install the ports from the Vivify Quest release (custom-json-data.qmod, Tracks.qmod, NoodleExtensions.qmod)
+  Vivify: the game uses STEREO_MULTIVIEW_ON (136 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=true
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)/bundleAndroid2021.vivify' ok (SHA-256 317fa324dfb86be0, 18 ms)
+  Vivify bundle selection: using local Android bundle '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)/bundleAndroid2021.vivify'
+  Vivify fixed material: chart proof declined '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)/HardStandard.dat' at condition 794
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)/bundleAndroid2021.vivify'
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b981 (115 - RateGyro, Bytrius, Zarok)/bundleAndroid2021.vivify'
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=false
+  Vivify saber chain modelNode(smc): RightBasicSaberModel[w=(0.21,0.14,0.13) l=(0.00,0.00,0.00)] <- RightSaber[w=(0.21,0.14,0.13) l=(0.01,-0.06,0.13)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.
+  Vivify saber chain saberNode: RightSaber[w=(0.21,0.14,0.13) l=(0.01,-0.06,0.13)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.0
+  Vivify saber chain initParent: RightSaber[w=(0.21,0.14,0.13) l=(0.01,-0.06,0.13)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.
+  Vivify saber chain modelNode(smc): LeftBasicSaberModel[w=(-0.21,0.14,0.13) l=(0.00,0.00,0.00)] <- LeftSaber[w=(-0.21,0.14,0.13) l=(-0.01,-0.06,0.13)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0
+  Vivify saber chain saberNode: LeftSaber[w=(-0.21,0.14,0.13) l=(-0.01,-0.06,0.13)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.
+  Vivify saber chain initParent: LeftSaber[w=(-0.21,0.14,0.13) l=(-0.01,-0.06,0.13)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfdb7 stereoMode=3 multipassSetting=false pos=(-0.02,1.65,0.07) fwd=(0.02,-0.03,1.00)
+=== end ===
+
