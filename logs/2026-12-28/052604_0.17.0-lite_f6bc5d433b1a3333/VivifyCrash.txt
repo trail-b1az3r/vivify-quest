@@ -1,0 +1,70 @@
+=== Vivify 0.17.0 native crash at 1798432830 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 12946 'UnityMain'
+pc 0x6cdc48fd90  lr 0x6cdc493794  sp 0x6e64df9e90  fp 0x6e64df9eb0
+backtrace:
+  #00 pc 0x6cdc48fd90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x6cdc493794  libnoodleextensions.so +0x141794
+  #02 fp 0x6cdc492744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x6cdc544f7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x6cdc545584  libnoodleextensions.so +0x1f3584
+  #05 fp 0x6e14135b10  libil2cpp.so +0x5d21b10
+  #06 fp 0x6e14125398  libil2cpp.so +0x5d11398
+  #07 fp 0x6e118e7a68  libil2cpp.so +0x34d3a68
+  #08 fp 0x6cdd98411c  libcustom-json-data.so +0x17911c
+  #09 fp 0x6cdd9831b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x6cdd992444  libcustom-json-data.so +0x187444
+  #11 fp 0x6cd25952ac  libtracks.so +0x1602ac
+  #12 fp 0x6ce050db30  libchroma.so +0x227b30
+  #13 fp 0x6ce0546afc  libchroma.so +0x260afc
+  #14 fp 0x6cdc4bc6e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x6e118e7af4  libil2cpp.so +0x34d3af4
+  #16 fp 0x6e118e7a68  libil2cpp.so +0x34d3a68
+  #17 fp 0x6ebca1d69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x6ebca1d748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x6ebca25920  libgame.so +0x21920
+  #20 fp 0x6fc3d8d470  libc.so +0x138470
+  #21 fp 0x6fc3d25334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Hook: CutoutEffect_SetCutout installed with flamingo!
+  Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x6e147acfec
+  Hook: AlwaysVisibleQuad_OnEnable installed with flamingo!
+  Installing hook: VRCenterAdjust_Start to offset: 0x6e1416f544
+  Hook: VRCenterAdjust_Start installed with flamingo!
+  Installing hook: VRCenterAdjust_OnEnable to offset: 0x6e1416f76c
+  Hook: VRCenterAdjust_OnEnable installed with flamingo!
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x6e1416f878
+  Hook: VRCenterAdjust_OnDisable installed with flamingo!
+  Installing hook: VRCenterAdjust_Update to offset: 0x6e1416f718
+  Hook: VRCenterAdjust_Update installed with flamingo!
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x6e1416f5a4
+  Hook: VRCenterAdjust_ResetRoom installed with flamingo!
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x6e1416f670
+  Hook: VRCenterAdjust_SetRoomTransformOffset installed with flamingo!
+  Installing hook: PauseController_Pause to offset: 0x6e14220584
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x6e1422107c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x6e14221da4
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x6e142215b8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x6e142213c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x6e1421bc44
+  Hook: GamePause_Resume installed with flamingo!
+  Vivify: loaded mods (42): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libflamingo.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook
+  2.5, Lapiz 0.3.7, MetaCore 2.0.6, MetaCoreBS 1.0.2, seasonalthemes 1.0.0, SongCore 1.3.5, BetterSongSearch 2.3.2, ClockMod 1.15.1-Dev, ModifiersCoreQuest 0.1.0, Nya 1.2.1, RecentlyPlayed 1.0.0, Vivify 0.17.0, PlaylistCore 1.7.3, bl 0.9.666
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify Send Logs: uploaded 4 file part(s), 35 KB (logs/2026-12-28/043927_0.17.0-lite_97bec69d9b79250d e1cd10f; stored 4, deduplicated 0; 119141377 bytes saved cumulatively
+  )
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(0.01,1.16,-0.04) fwd=(-0.12,-0.04,0.99)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.18,-0.04) fwd=(-0.14,0.15,0.98)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.06,1.17,-0.04) fwd=(-0.59,0.04,0.81)
+  Vivify: not loaded: custom-json-data. Vivify maps need them; for Beat Saber 1.45.3 install the ports from the Vivify Quest release (custom-json-data.qmod, Tracks.qmod, NoodleExtensions.qmod)
+  Vivify: the game uses STEREO_MULTIVIEW_ON (136 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/210e3 (As The World Caves In - Mawntee & Fatalution)' isCustom=true hasDetails=true
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfdb7 stereoMode=3 multipassSetting=false pos=(-0.06,1.64,-0.01) fwd=(0.00,-0.12,0.99)
+=== end ===
+
