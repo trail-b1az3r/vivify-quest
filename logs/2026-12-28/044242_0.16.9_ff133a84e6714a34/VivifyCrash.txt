@@ -1,0 +1,183 @@
+=== Vivify 0.16.9 native crash at 1798432933 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27e20000408f
+thread 16566 'UnityMain'
+pc 0x7bab9279d8  lr 0x7bab9279a8  sp 0x7a24e724e0  fp 0x7a24e72580
+backtrace:
+  #00 pc 0x7bab9279d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7bab9279a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7a2ef4dc64  libmetacore.so +0xcdc64
+  #03 fp 0x7a8afc555c  libsl2.so +0x4fb55c
+  #04 fp 0x7a8afc4e74  libsl2.so +0x4fae74
+  #05 fp 0x7840ff59fc  libcustommodels.so +0x1ab9fc
+  #06 fp 0x7840ff599c  libcustommodels.so +0x1ab99c (_ZSt9terminatev +0x3c)
+  #07 fp 0x78410cacd4  libcustommodels.so +0x280cd4
+  #08 fp 0x7a0c35ae8c  libil2cpp.so +0x3b89e8c
+  #09 fp 0x78437065dc  libchroma.so +0x2ef5dc (_ZN44Hook_NoteCutEffectSpawner_SpawnNoteCutEffect44hook_NoteCutEffectSpawner_SpawnNoteCutEffectEPN15GlobalNamespace25NoteCutCoreEffectsSpawnerE5ByRefINS0_11NoteCutInfoEEPNS0_14NoteControllerEii +0x1d4)
+  #10 fp 0x7843705fd8  libchroma.so +0x2eefd8
+  #11 fp 0x7a0c35ab80  libil2cpp.so +0x3b89b80
+  #12 fp 0x7a0a98b840  libil2cpp.so +0x21ba840
+  #13 fp 0x7a0a98b78c  libil2cpp.so +0x21ba78c
+  #14 fp 0x783ee8762c  libnoodleextensions.so +0x1f462c
+  #15 fp 0x7a0c2b815c  libil2cpp.so +0x3ae715c
+  #16 fp 0x783eeeb0bc  libnoodleextensions.so +0x2580bc
+  #17 fp 0x7a0c2b9594  libil2cpp.so +0x3ae8594
+  #18 fp 0x7a0c3bb304  libil2cpp.so +0x3bea304
+  #19 fp 0x7a0a98b78c  libil2cpp.so +0x21ba78c
+  #20 fp 0x7ba00d26c3
+  #21 fp 0x7a24e77800
+last Vivify log lines (oldest first):
+  Vivify AssignObjectPrefab: objectType='burstSliderElements' kind=2 asset='assets/prefabs/custom chain link debris.prefab' tracks=1 additive=false saberType=-
+  Vivify catch-up event: type='AssignObjectPrefab' time=0
+  Vivify AssignObjectPrefab: objectType='colorNotes' kind=0 asset='assets/prefabs/custom note arrow.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='colorNotes' kind=1 asset='assets/prefabs/custom note dot.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='burstSliders' kind=0 asset='assets/prefabs/custom chain arrow.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='burstSliderElements' kind=0 asset='assets/prefabs/custom chain link arrow.prefab' tracks=1 additive=false saberType=-
+  Vivify catch-up: replayed 8 event(s) up to time=0
+  Vivify PrepareBeatmap done: assets=18 livePrefabs=1 preloadedPrefabs=1
+  Vivify main camera cullingMask is now 0x3819ff37
+  Vivify main camera: no shader in this map reads the scene depth texture; not rendering it
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify main camera: game main effect (bloom) is on; rendering it between the map's effects
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line' active=false enabled=true chars=29 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0)
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line2' active=false enabled=true chars=53 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line3' active=false enabled=true chars=13 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line3 (1)' active=false enabled=true chars=14 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='love u' active=false enabled=true chars=8 shown=-1 lossyScale=(1,1,1) font='Red' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0) renderer=on material='I
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line3 (2)' active=false enabled=true chars=20 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line4' active=false enabled=true chars=49 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line8' active=false enabled=true chars=11 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify: Reduce Debris player option = false (custom debris enabled)
+=== end ===
+
+=== Vivify 0.16.9 native crash at 1798432948 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7b0e2a0708
+thread 19402 'UnityMain'
+pc 0x7bab9206e4  lr 0x789878b99c  sp 0x7a80286b20  fp 0x7a80286ee0
+backtrace:
+  #00 pc 0x7bab9206e4  libc.so +0xc76e4
+  #01 lr 0x789878b99c  libtracks.so +0x15799c
+  #02 fp 0x789877f7ac  libtracks.so +0x14b7ac (_Z43InstallBeatmapObjectCallbackControllerHooksv +0x140)
+  #03 fp 0x7898789514  libtracks.so +0x155514 (late_load +0x134)
+  #04 fp 0x7a8a015b9c  libsl2.so +0x543b9c
+  #05 fp 0x7a222f4fb4  libunity.so +0xab1fb4
+  #06 fp 0x7ba00d26c3
+  #07 fp 0x7a80287f40
+last Vivify log lines (oldest first):
+  Vivify crash report:   Vivify AssignObjectPrefab: objectType='colorNotes' kind=0 asset='assets/prefabs/custom note arrow.prefab' tracks=1 additive=false saberType=-
+  Vivify crash report:   Vivify AssignObjectPrefab: objectType='colorNotes' kind=1 asset='assets/prefabs/custom note dot.prefab' tracks=1 additive=false saberType=-
+  Vivify crash report:   Vivify AssignObjectPrefab: objectType='burstSliders' kind=0 asset='assets/prefabs/custom chain arrow.prefab' tracks=1 additive=false saberType=-
+  Vivify crash report:   Vivify AssignObjectPrefab: objectType='burstSliderElements' kind=0 asset='assets/prefabs/custom chain link arrow.prefab' tracks=1 additive=false saberType=-
+  Vivify crash report:   Vivify catch-up: replayed 8 event(s) up to time=0
+  Vivify crash report:   Vivify PrepareBeatmap done: assets=18 livePrefabs=1 preloadedPrefabs=1
+  Vivify crash report:   Vivify main camera cullingMask is now 0x3819ff37
+  Vivify crash report:   Vivify main camera: no shader in this map reads the scene depth texture; not rendering it
+  Vivify crash report:   Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify crash report:   Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify crash report:   Vivify main camera: game main effect (bloom) is on; rendering it between the map's effects
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line' active=false enabled=true chars=29 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line2' active=false enabled=true chars=53 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line3' active=false enabled=true chars=13 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line3 (1)' active=false enabled=true chars=14 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertic
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='love u' active=false enabled=true chars=8 shown=-1 lossyScale=(1,1,1) font='Red' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0) 
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line3 (2)' active=false enabled=true chars=20 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertic
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line4' active=false enabled=true chars=49 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line8' active=false enabled=true chars=11 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify: Reduce Debris player option = false (custom debris enabled)
+  Vivify crash report: === end ===
+  Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+=== end ===
+
+=== Vivify 0.16.9 native crash at 1798432956 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7b1af091d0
+thread 19623 'UnityMain'
+pc 0x7bab9206e4  lr 0x7844b65614  sp 0x7a7e45d9e0  fp 0x7a7e45dda0
+backtrace:
+  #00 pc 0x7bab9206e4  libc.so +0xc76e4
+  #01 lr 0x7844b65614  libnoodleextensions.so +0x2a5614
+  #02 fp 0x7844ab4230  libnoodleextensions.so +0x1f4230 (_Z32InstallBeatmapObjectManagerHooksv +0x114)
+  #03 fp 0x7844b5f1ec  libnoodleextensions.so +0x29f1ec (_Z21InstallAndRegisterAllv +0x1b8)
+  #04 fp 0x7844b64e34  libnoodleextensions.so +0x2a4e34 (late_load +0x98)
+  #05 fp 0x7a87a15b9c  libsl2.so +0x543b9c
+  #06 fp 0x7a1fb1bfb4  libunity.so +0xab1fb4
+  #07 fp 0x7ba009a6c3
+  #08 fp 0x7a7e45ef40
+last Vivify log lines (oldest first):
+  Installing hook: GameNoteController_Init to offset: 0x7a1af6b1d0
+  Installing hook: BombNoteController_Init to offset: 0x7a1af682d4
+  Installing hook: BurstSliderGameNoteController_Init to offset: 0x7a1af69668
+  Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x7a1b00bbb8
+  Installing hook: NoteDebris_Init to offset: 0x7a1af6e2e8
+  Installing hook: CutoutEffect_SetCutout to offset: 0x7a1b002144
+  Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x7a1b502968
+  Installing hook: ImageEffectController_OnRenderImage to offset: 0x7a1ae60018
+  Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x7a1b505e78
+  Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x7a1b5059f0
+  Installing hook: MirrorRendererSO_RenderMirror to offset: 0x7a1b506bb8
+  Installing hook: MirrorRendererSO_OnDisable to offset: 0x7a1b506f2c
+  Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x7a1b5067f4
+  Installing hook: VRCenterAdjust_Start to offset: 0x7a1afb537c
+  Installing hook: VRCenterAdjust_OnEnable to offset: 0x7a1afb558c
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x7a1afb5658
+  Installing hook: VRCenterAdjust_Update to offset: 0x7a1afb5560
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x7a1afb53e0
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x7a1afb54a4
+  Installing hook: PauseController_Pause to offset: 0x7a1b0277ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x7a1b031c54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x7a1b032734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x7a1b032094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x7a1b031d88
+  Installing hook: GamePause_Resume to offset: 0x7a1b02d178
+  Installing hook: Recorder_InstallBindings to offset: 0x7a1b076294
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x7a1b06a8b8
+  Installing hook: Recorder_SpawnNote to offset: 0x7a1af61928
+  Installing hook: Recorder_SpawnObstacle to offset: 0x7a1af60dec
+  Installing hook: Recorder_NoteWasCut to offset: 0x7a1af62de4
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x7a1b07044c
+  Installing hook: Recorder_ScoreStart to offset: 0x7a1b070038
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x7a19b33db4
+  Installing hook: Recorder_ProcessSwing to offset: 0x7a19b34690
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x7a1af63ae0
+  Installing hook: Recorder_ShowPause to offset: 0x7a1b031c54
+  Installing hook: Recorder_Resume to offset: 0x7a1b03276c
+  Installing hook: Recorder_Finish to offset: 0x7a1afc11dc
+  Vivify: loaded mods (61): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .1.13, MetaCore 1.6.3, Hollywood 1.2.2, imagecoverexpander 0.2.4, imager 0.1.0, Lapiz 0.2.23, transparency 0.1.1, SongCore 1.1.26, MultiplayerCore 1.6.7, BeatTogether 2.2.5, BetterHaptics 0.2.2, BetterSongSearch 2.2.13, ClockMod 1.15.0-Dev
+=== end ===
+
