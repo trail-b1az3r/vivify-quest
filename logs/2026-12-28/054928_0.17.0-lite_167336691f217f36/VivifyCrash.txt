@@ -1,0 +1,70 @@
+=== Vivify 0.17.0 native crash at 1798436954 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27cd00007622
+thread 30267 'UnityMain'
+pc 0x6fc3d239d8  lr 0x6fc3d239a8  sp 0x6e65302cb0  fp 0x6e65302d50
+backtrace:
+  #00 pc 0x6fc3d239d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x6fc3d239a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x6e5bd51c64  libmetacore.so +0xcdc64
+  #03 fp 0x6e3afd3114  libil2cpp.so +0x2226114 (_ZSt14get_unexpectedv +0x0)
+  #04 fp 0x6e3afd3264  libil2cpp.so +0x2226264
+  #05 fp 0x6eb81d2d48  libsl2.so +0x4fad48
+  #06 fp 0x6eb81d2ce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x6cdb3701c8  libRecentlyPlayed.so +0x13b1c8
+  #08 fp 0x6e3c7ab7a0  libil2cpp.so +0x39fe7a0
+  #09 fp 0x6e3af6778c  libil2cpp.so +0x21ba78c
+  #10 fp 0x6e3c7ae7ec  libil2cpp.so +0x3a017ec
+  #11 fp 0x6e3af6778c  libil2cpp.so +0x21ba78c
+  #12 fp 0x6c783203ac  libreesabers.so +0xd0f3ac
+  #13 fp 0x6c7831fe58  libreesabers.so +0xd0ee58 (_ZN9ReeSabers27Cpp_ControllerBindingsModal14InitializeListEv +0x168)
+  #14 fp 0x6c7831fb94  libreesabers.so +0xd0eb94 (_ZN9ReeSabers27Cpp_ControllerBindingsModal12OnInitializeEv +0x30)
+  #15 fp 0x6c7832a618  libreesabers.so +0xd19618
+  #16 fp 0x6c7841bca4  libreesabers.so +0xe0aca4 (_ZN9ReeSabers23Cpp_GlobalSettingsPanel25ControllerBindingsOnClickEv +0x70)
+  #17 fp 0x6c7841efa8  libreesabers.so +0xe0dfa8
+  #18 fp 0x6e3af67840  libil2cpp.so +0x21ba840
+  #19 fp 0x6e3af6778c  libil2cpp.so +0x21ba78c
+  #20 fp 0x6e60297100  libbsml.so +0x25a100
+  #21 fp 0x6e3d66d000  libil2cpp.so +0x48c0000
+last Vivify log lines (oldest first):
+  Vivify custom event: type='SetMaterialProperty' time=142.58879 songTime=142.59283
+  Vivify custom event: type='Blit' time=143.26266 songTime=143.26862
+  Vivify Blit skipped at time 143.26266: Disable All Blits enabled asset='assets/shaders/split.mat'
+  Vivify custom event: type='SetMaterialProperty' time=143.63765 songTime=143.64313
+  Vivify custom event: type='SetMaterialProperty' time=143.86604 songTime=143.86884
+  Vivify custom event: type='SetMaterialProperty' time=144.09477 songTime=144.09784
+  Vivify custom event: type='SetMaterialProperty' time=144.3348 songTime=144.34125
+  Vivify custom event: type='SetMaterialProperty' time=144.56917 songTime=144.57501
+  Vivify custom event: type='SetMaterialProperty' time=144.7979 songTime=144.80219
+  Vivify custom event: type='SetMaterialProperty' time=145.05554 songTime=145.06317
+  Vivify custom event: type='SetMaterialProperty' time=145.26665 songTime=145.26703
+  Vivify custom event: type='SetMaterialProperty' time=145.51865 songTime=145.52167
+  Vivify custom event: type='SetMaterialProperty' time=145.7354 songTime=145.74274
+  Vivify custom event: type='SetMaterialProperty' time=145.96977 songTime=145.97638
+  Vivify custom event: type='SetMaterialProperty' time=146.2098 songTime=146.21027
+  Vivify custom event: type='Blit' time=146.33316 songTime=146.33502
+  Vivify Blit skipped at time 146.33316: Disable All Blits enabled asset='assets/shaders/split.mat'
+  Vivify custom event: type='Blit' time=146.33316 songTime=146.33502
+  Vivify Blit skipped at time 146.33316: Disable All Blits enabled asset='assets/shaders/fried.mat'
+  Vivify custom event: type='SetMaterialProperty' time=146.33316 songTime=146.33502
+  Vivify custom event: type='InstantiatePrefab' time=146.33316 songTime=146.33502
+  Vivify InstantiatePrefab: asset='assets/assetbundles/dogshit.prefab' id='vivify_prefab_457769625792' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='vivify_prefab_457769625792' asset='assets/assetbundles/dogshit.prefab' tracks=0 animators=0 offscreenCulled=0
+  Vivify pause menu opened: syncedObjects=0 secondaryCameras=0
+  Vivify pause menu closed: syncedObjects=0 secondaryCameras=0
+  VRCenterAdjust.OnDisable skipped: missing _settingsManager=true _settingsApplicator=true
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(-0.04,1.59,-0.01) fwd=(0.84,-0.34,0.43)
+  Vivify main camera cullingMask is now 0x3d3aff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify level end: level ended (quit or finished)
+  Vivify ResetRuntime: livePrefabs=3 preloaded=52 synced=0 secondaryCameras=0 declaredTextures=1 assets=55
+  Vivify level end: camera effects removed
+  Vivify level end: note and saber visuals restored
+  Vivify level end: camera restored
+  Vivify level end: map prefabs destroyed
+  Vivify map cameras: level end; 1 texture camera(s) were budgeted, 0 texture(s) halved
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+=== end ===
+
