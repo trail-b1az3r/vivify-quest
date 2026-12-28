@@ -1,0 +1,116 @@
+=== Vivify 0.17.0 native crash at 1798461025 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x282a000040e6
+thread 16674 'UnityMain'
+pc 0x7763f439d8  lr 0x7763f439a8  sp 0x760ab4e4f0  fp 0x760ab4e590
+backtrace:
+  #00 pc 0x7763f439d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7763f439a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x760d553c64  libmetacore.so +0xcdc64
+  #03 fp 0x75ead5b114  libil2cpp.so +0x2226114 (_ZSt14get_unexpectedv +0x0)
+  #04 fp 0x75ead5b264  libil2cpp.so +0x2226264
+  #05 fp 0x766193cd48  libsl2.so +0x4fad48
+  #06 fp 0x766193cce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x7452a31b9c  libVivify.so +0x424b9c
+  #08 fp 0x75eacef840  libil2cpp.so +0x21ba840
+  #09 fp 0x75eacef78c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5330a (Homer Let The Barts Out - SwervyMan)/bundleAndroid2021.vivify' -> not needed
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43062 (Da Mama - Voidless)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.02,1.37,-0.07) fwd=(-0.12,-0.23,0.96)
+  Vivify replay recorder: BeatLeader saved this play (355384-practice-Da Mama-ExpertPlus-Standard-F51213DFB78D670D25299F8C8FEE8447216730A9-1798460850.bsor); Vivify's copy is not kept
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.03,1.38,-0.07) fwd=(-0.22,-0.09,0.97)
+  Vivify replay recorder: BeatLeader saved this play (355384-practice-Da Mama-ExpertPlus-Standard-F51213DFB78D670D25299F8C8FEE8447216730A9-1798460857.bsor); Vivify's copy is not kept
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.01,1.38,-0.05) fwd=(-0.27,-0.06,0.96)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4e493 (im a sandwich - Kimi)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4e493 (im a sandwich - Kimi)/bundleWindows2021.vivify'
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4e493 (im a sandwich - Kimi)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4e
+  Vivify: play button blocked by Vivify ("Converting PC assets...")
+  Vivify converting PC asset bundle on device: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4e493 (im a sandwich - Kimi)/bundleWindows2021.vivify' -> '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundle
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4e493 (im a sandwich - Kimi)/bundleWindows2021.vivify' recorded (SHA-256 fec81622784c6e81, 39 ms)
+  Vivify could not record the SHA-256 of '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4e493__im_a_sandwich_-_Kimi_/4e493__im_a_sandwich_-_Kimi__a4c887b1cb6d33f2.vivify'; it is recorded the next time it loads
+  Vivify shader conversion: 4 of 4 shader(s) linked for multiview GLES, 32 keyword variant(s) linked and 0 left on DirectX (one of their stages did not translate), 60 variant(s) given their single-pass stereo twin's per-eye code, 0 stereo va
+  Vivify conversion marked 3 of 3 block-compressed texture(s) readable (3 keep their pixels in a companion stream). A texture that is not readable loses its pixels at load, and decoding it then produces solid black.
+  Vivify source bundle shaders: unity=2019.4.18f1 serializedFiles=1 shaders=4 runnableOnQuest=0 platforms=[Direct3D 11(4)] programs=118 glslSource=0 binary=118 shadersWithTessellation=0 programTypes=[D3D11 vertex sm4.0, D3D11 vertex sm5.0, D
+  Vivify bundle conversion succeeded: translated 4 of 4 shader(s) (59 program(s)) across 1 serialized file(s); 0 already ran here, 0 left as they were; 3 of 3 block-compressed texture(s) marked readable (3 streamed)
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4e493__im_a_sandwich_-_Kimi_/4e493__im_a_sandwich_-_Kimi__a4c887b1cb6d33f2.vivify' recorded (SHA-256 9d073d3f1644f173, 21 ms)
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4e493__im_a_sandwich_-_Kimi_/4e493__im_a_sandwich_-_Kimi__a4c887b1cb6d33f2.vivify' -> not needed
+  Vivify: the Replay mod's button is clickable again now that the map is ready
+  Vivify replay render: preparing the single-view conversion of '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4e493 (im a sandwich - Kimi)/bundleWindows2021.vivify' -> '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivif
+  Vivify shader conversion: 4 of 4 shader(s) linked for multiview GLES, 32 keyword variant(s) linked and 0 left on DirectX (one of their stages did not translate), 0 variant(s) given their single-pass stereo twin's per-eye code, 0 stereo var
+  Vivify conversion marked 3 of 3 block-compressed texture(s) readable (3 keep their pixels in a companion stream). A texture that is not readable loses its pixels at load, and decoding it then produces solid black.
+  Vivify replay render: single-view conversion ready: translated 4 of 4 shader(s) (59 program(s)) across 1 serialized file(s); 0 already ran here, 0 left as they were; 3 of 3 block-compressed texture(s) marked readable (3 streamed)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b476 (G1ll35 d3 R415 - Salty)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.02,1.35,-0.03) fwd=(-0.27,-0.03,0.96)
+  Vivify replay recorder: quit at 0.4 s; not kept
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.08,1.35,-0.06) fwd=(-0.56,-0.05,0.83)
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.05,1.35,-0.06) fwd=(-0.06,-0.44,0.90)
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.39,-0.01) fwd=(-0.22,-0.01,0.98)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-quit-G1ll35 d3 R415-ExpertPlus-Standard-C11421361740350EA09EE5A8278C61314755B672-1798460877.bsor (2093 frames, 79 notes, 0 walls, 0 pauses)
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798461239 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x282a00004b54
+thread 19323 'UnityMain'
+pc 0x7763f439d8  lr 0x7763f439a8  sp 0x7605238dc0  fp 0x7605238e60
+backtrace:
+  #00 pc 0x7763f439d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7763f439a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x760ad4fc64  libmetacore.so +0xcdc64
+  #03 fp 0x75ec698114  libil2cpp.so +0x2226114 (_ZSt14get_unexpectedv +0x0)
+  #04 fp 0x75ec698264  libil2cpp.so +0x2226264
+  #05 fp 0x766211bd48  libsl2.so +0x4fad48
+  #06 fp 0x766211bce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x7457227b9c  libVivify.so +0x424b9c
+  #08 fp 0x75ec62c840  libil2cpp.so +0x21ba840
+  #09 fp 0x75ec62c78c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Installing hook: VRCenterAdjust_Start to offset: 0x75edfa537c
+  Installing hook: VRCenterAdjust_OnEnable to offset: 0x75edfa558c
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x75edfa5658
+  Installing hook: VRCenterAdjust_Update to offset: 0x75edfa5560
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x75edfa53e0
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x75edfa54a4
+  Installing hook: PauseController_Pause to offset: 0x75ee0177ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x75ee021c54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x75ee022734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x75ee022094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x75ee021d88
+  Installing hook: GamePause_Resume to offset: 0x75ee01d178
+  Installing hook: Recorder_InstallBindings to offset: 0x75ee066294
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x75ee05a8b8
+  Installing hook: Recorder_SpawnNote to offset: 0x75edf51928
+  Installing hook: Recorder_SpawnObstacle to offset: 0x75edf50dec
+  Installing hook: Recorder_NoteWasCut to offset: 0x75edf52de4
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x75ee06044c
+  Installing hook: Recorder_ScoreStart to offset: 0x75ee060038
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x75ecb23db4
+  Installing hook: Recorder_ProcessSwing to offset: 0x75ecb24690
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x75edf53ae0
+  Installing hook: Recorder_ShowPause to offset: 0x75ee021c54
+  Installing hook: Recorder_Resume to offset: 0x75ee02276c
+  Installing hook: Recorder_Finish to offset: 0x75edfb11dc
+  Vivify: loaded mods (45): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  graphicstweaks 0.1.13, MetaCore 1.6.3, Hollywood 1.2.2, Lapiz 0.2.23, LiteralFix 0.1.1, BetterHaptics 0.2.2, SongCore 1.1.26, BetterSongSearch 2.2.13, IntroSkip 1.2.2, ModifiersCoreQuest 0.1.0, RecentlyPlayed 1.0.0, CustomJSONData 0.24.5, 
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.24,1.38,-0.15) fwd=(0.48,-0.07,0.87)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.14,1.37,-0.12) fwd=(0.10,-0.12,0.99)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.06,1.37,-0.05) fwd=(0.08,-0.14,0.99)
+  Vivify: not loaded: custom-json-data. Vivify maps need them; install them from your mod manager
+  Vivify: the game uses STEREO_MULTIVIEW_ON (61 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b476 (G1ll35 d3 R415 - Salty)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.08,1.38,-0.16) fwd=(-0.00,-0.08,1.00)
+  Vivify replay recorder: BeatLeader saved this play (355384-practice-G1ll35 d3 R415-ExpertPlus-Standard-C11421361740350EA09EE5A8278C61314755B672-1798461073.bsor); Vivify's copy is not kept
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.02,1.39,-0.15) fwd=(-0.29,-0.06,0.95)
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.11,1.36,-0.14) fwd=(0.22,-0.14,0.96)
+=== end ===
+
