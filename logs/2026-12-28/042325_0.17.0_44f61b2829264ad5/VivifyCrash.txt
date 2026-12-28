@@ -1,0 +1,60 @@
+=== Vivify 0.17.0 native crash at 1798431787 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x54
+thread 29395 'UnityMain'
+pc 0x7dbad07a94  lr 0x7dbad07ab8  sp 0x7e264c4630  fp 0x7e264c4710
+backtrace:
+  #00 pc 0x7dbad07a94  libunity.so +0x6e7a94
+  #01 lr 0x7dbad07ab8  libunity.so +0x6e7ab8
+  #02 fp 0x7db631a78c  libil2cpp.so +0x21ba78c
+  #03 fp 0x7ddb45ed94  libbsml.so +0x237d94
+  #04 fp 0x7ddb483a50  libbsml.so +0x25ca50 (_ZN4BSML4Lite11CreateImageERKNS0_16TransformWrapperEPN11UnityEngine6SpriteENS4_7Vector2ES7_ +0x178)
+  #05 fp 0x7bdf7a1b70  libhighsaber.so +0x377b70
+  #06 fp 0x7bdf7af618  libhighsaber.so +0x385618
+  #07 fp 0x7bdf7ae558  libhighsaber.so +0x384558
+  #08 fp 0x7ddb5ff040  libbsml.so +0x3d8040 (_ZN4BSML19MainThreadScheduler6UpdateEv +0x1104)
+  #09 fp 0x7ddb521e08  libbsml.so +0x2fae08
+  #10 fp 0x7db631a840  libil2cpp.so +0x21ba840
+  #11 fp 0x7db631a78c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3442c (Villain Virus - GalaxyMaster & GojiCrafter)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/387a0 (_1f1e33 - A Jhintleman)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(-0.02,1.62,-0.10) fwd=(-0.32,0.41,0.85)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-quit-#1f1e33-ExpertPlus-Standard-D87A5F9BCEA19E7DD1A4956AC7E1797AA6DF4C92-1798431355.bsor (4075 frames, 73 notes, 0 walls, 0 pauses)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(-0.08,1.60,-0.07) fwd=(-0.00,-0.05,1.00)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3db71 (The Master - Galaxy as _The Master_)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/42148 (Rushiest Rush - 3psilon9)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3db71 (The Master - Galaxy as _The Master_)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/49cac (Slash Inferno - D7oomyAli x Undeceiver x LunarByte)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1b49e (Darling Dance - Emir)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1b49e (Darling Dance - Emir)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(-0.15,1.56,-0.04) fwd=(-0.88,-0.23,0.41)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-Darling Dance-Expert-Standard-97630887AA16EA4D311CE5171F0894EA3FA78625-1798431435.bsor (24490 frames, 1234 notes, 0 walls, 0 pauses)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(-0.10,1.59,-0.06) fwd=(0.38,0.15,0.91)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/491b6 (Danger - Darkrealm7)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/491b6 (Danger - Darkrealm7)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(-0.06,1.57,-0.06) fwd=(-0.47,-0.08,0.88)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-quit-Danger-ExpertPlus-Standard-35820CC7CD0DFFFE085A4FDE8BDDAA39294FDDD1-1798431669.bsor (6652 frames, 379 notes, 0 walls, 0 pauses)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.15,1.46,-0.10) fwd=(-0.35,-0.00,0.94)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1cce6 (Spin Eternally - Nolanimations)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1cce6 (Spin Eternally - Nolanimations)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(-0.19,1.54,0.04) fwd=(-0.66,-0.39,0.65)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-quit-Spin Eternally-Expert-Standard-C0CB89A82AA9E43113417572397B8F9BD4C2F236-1798431737.bsor (5450 frames, 257 notes, 0 walls, 0 pauses)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(-0.22,1.59,0.04) fwd=(0.85,-0.01,0.52)
+=== end ===
+
