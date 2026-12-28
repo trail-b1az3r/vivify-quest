@@ -1,0 +1,69 @@
+=== Vivify 0.16.9 native crash at 1798431480 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0xffffff0350e918
+thread 14736 'IL2CPP Threadpo'
+pc 0x750b663610  lr 0x73abb45254  sp 0x72ab40a8d0  fp 0x72ab40aa20
+backtrace:
+  #00 pc 0x750b663610  libil2cpp.so +0x21ce610 (il2cpp_class_is_valuetype +0x0)
+  #01 lr 0x73abb45254  libcustom-json-data.so +0xdf254
+  #02 fp 0x73abc1ac48  libcustom-json-data.so +0x1b4c48
+  #03 fp 0x73abc30dd0  libcustom-json-data.so +0x1cadd0
+  #04 fp 0x73abc311a0  libcustom-json-data.so +0x1cb1a0
+  #05 fp 0x73abc30ea8  libcustom-json-data.so +0x1caea8
+  #06 fp 0x73abc311bc  libcustom-json-data.so +0x1cb1bc
+  #07 fp 0x73abc30ea8  libcustom-json-data.so +0x1caea8
+  #08 fp 0x73abc311bc  libcustom-json-data.so +0x1cb1bc
+  #09 fp 0x73abc30ec4  libcustom-json-data.so +0x1caec4
+  #10 fp 0x73abc311bc  libcustom-json-data.so +0x1cb1bc
+  #11 fp 0x73abc30ea8  libcustom-json-data.so +0x1caea8
+  #12 fp 0x73abc19478  libcustom-json-data.so +0x1b3478 (_ZN52Hook_BeatmapDataLoader_GetBeatmapDataFromSaveData_v252hook_BeatmapDataLoader_GetBeatmapDataFromSaveData_v2EPN37BeatmapSaveDataVersion2_6_0AndEarlier15BeatmapSaveDataEPN23BeatmapSaveDataVersion417LightshowSaveDataEN15GlobalNamespace17BeatmapDifficultyEfbPNS6_19EnvironmentKeywordsEPNS6_23IEnvironmentLightGroupsEPNS6_22PlayerSpecificSettingsEPNS6_27IBeatmapLightEventConverterE +0xf80)
+  #13 fp 0x73abc32efc  libcustom-json-data.so +0x1ccefc
+  #14 fp 0x750b47325c  libil2cpp.so +0x1fde25c
+  #15 fp 0x750b64f78c  libil2cpp.so +0x21ba78c
+  #16 fp 0x73abc17bf4  libcustom-json-data.so +0x1b1bf4
+  #17 fp 0x73abc17354  libcustom-json-data.so +0x1b1354 (_ZN56Hook_BeatmapDataLoader_GetBeatmapDataFromSaveDataJson_v256hook_BeatmapDataLoader_GetBeatmapDataFromSaveDataJson_v2E13StringWrapperIPN6System6StringEES4_N15GlobalNamespace17BeatmapDifficultyEfbPNS5_16IEnvironmentInfoENS5_23BeatmapLevelDataVersionEPNS5_22PlayerSpecificSettingsEPNS5_27IBeatmapLightEventConverterE +0x1f4)
+  #18 fp 0x73abc328f0  libcustom-json-data.so +0x1cc8f0
+  #19 fp 0x750bbabdcc  libil2cpp.so +0x2716dcc
+  #20 fp 0x750b602d08  libil2cpp.so +0x216dd08
+last Vivify log lines (oldest first):
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55950 (ELECTROSOULS - lobbiblobbi)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56b0b (Mate, mate, mate, mate... - Gehaan2005)' isCustom=true hasDetails=true
+  Vivify replay recorder: not recording this level (BeatLeader is installed and records its own (Record With BeatLeader is off))
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.04,1.82,0.00) fwd=(0.24,-0.36,0.90)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.83,0.01) fwd=(-0.43,-0.23,0.87)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56b0b (Mate, mate, mate, mate... - Gehaan2005)' isCustom=true hasDetails=true
+  Vivify replay recorder: not recording this level (BeatLeader is installed and records its own (Record With BeatLeader is off))
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.00,1.83,-0.00) fwd=(0.27,-0.28,0.92)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.82,0.02) fwd=(-0.28,-0.21,0.94)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55950 (ELECTROSOULS - lobbiblobbi)' isCustom=true hasDetails=true
+  Vivify replay recorder: not recording this level (BeatLeader is installed and records its own (Record With BeatLeader is off))
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.07,1.82,0.01) fwd=(-0.10,-0.27,0.96)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.10,1.83,0.01) fwd=(-0.17,-0.23,0.96)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/922f (DADADADA Of The Bumblebee  - Mawntee)' isCustom=true hasDetails=true
+  Vivify replay recorder: not recording this level (BeatLeader is installed and records its own (Record With BeatLeader is off))
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.03,1.83,0.03) fwd=(0.00,-0.17,0.99)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.84,0.03) fwd=(-0.21,-0.01,0.98)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3aaeb (Everything You Have Done - Aquaflee)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/48070 (Corrupted Paywall - zeon, vOid & Gabriel)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3346f (Rush E - Emiru)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4cce7 (Dragon Smash Goblin - CyphFrix)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/524f4 (Reason - Sync & DarkVoid-c3u-alt)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3aaeb (Everything You Have Done - Aquaflee)' isCustom=true hasDetails=true
+  Vivify replay recorder: not recording this level (BeatLeader is installed and records its own (Record With BeatLeader is off))
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.06,1.81,0.04) fwd=(0.08,-0.23,0.97)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.03,1.85,-0.10) fwd=(0.01,0.32,0.95)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/524f4 (Reason - Sync & DarkVoid-c3u-alt)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/253be (FINAL PHASE - Hades, Daan, Josh & Aqua)' isCustom=true hasDetails=true
+=== end ===
+
