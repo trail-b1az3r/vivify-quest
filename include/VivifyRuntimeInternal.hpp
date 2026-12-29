@@ -901,10 +901,12 @@ private:
   // single-view, by name; a blit with one runs once per eye.
   std::set<std::string> _singleViewOnlyNativeShaders;
   std::set<std::string> _stereoDropsTextureShaders;
-  std::map<std::string, std::set<std::string>> _intUniformsByShader;
-  std::set<UnityEngine::Material*> _intFixedMaterials;
+  // Converted shaders whose two-eye programs read textures as flat ones, and
+  // which: as a screen effect they run once per eye (NeedsPerEyeBlit).
+  std::map<std::string, std::set<std::string>> _flatSamplerShaders;
   std::set<std::string> _perEyeBlitLogged;
-  bool NeedsPerEyeBlit(UnityEngine::Material* material, UnityEngine::RenderTexture* destination);
+  bool NeedsPerEyeBlit(UnityEngine::Material* material, UnityEngine::RenderTexture* source,
+                       UnityEngine::RenderTexture* destination);
   std::string _blitCompanionLevel;
   struct FixedFeatureMaterial { SafePtr<UnityEngine::Material> material; SafePtr<UnityEngine::Shader> shader; };
   std::unordered_map<UnityEngine::Material*, FixedFeatureMaterial> _fixedFeatureMaterials;

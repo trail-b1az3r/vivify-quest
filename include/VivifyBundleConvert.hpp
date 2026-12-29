@@ -51,7 +51,9 @@ namespace Vivify::BundleConvert {
 //     longer marked readable (Mesh.vertices crashed on them, e.g. Aether).
 // 43 (0.17.1): Geometry Patch V4 lowers loops, packed corner streams and
 // primitive numbers, and a shader's variants share one mesh layout.
-inline constexpr int kShaderConversionVersion = 43;
+// 44 (0.17.1): a shader with no stereo variant is drawn from each eye's own
+// viewpoint (GlslOptions::perEyeCamera).
+inline constexpr int kShaderConversionVersion = 44;
 inline constexpr std::string_view kRenderDependencyCacheProof = "render-dependencies-v5-unique-asset-identity";
 inline constexpr std::string_view kRenderDependencyAssetPrefix = "assets/__vivify_internal__/render/";
 // Main, companion and explicit-eye caches must agree on translator changes.
@@ -172,10 +174,15 @@ struct ShaderScan {
   // out. Fall Away's Aeroluna/OverlayUITex lays its HUD texture over the
   // screen only in its one-eye program.
   std::vector<std::string> stereoDropsTextureShaderNames;
-  // Per shader, the uniforms its GLSL programs declare as `int`.
+  // Per shader, the uniforms its GLSL programs declare as `int`. For the host
+  // tools only: Unity converts a material's float for them.
   std::map<std::string, std::set<std::string>> intUniformNames;
   // Per shader, the textures its GLSL programs sample.
   std::map<std::string, std::set<std::string>> samplerNamesByShader;
+  // Per shader, the textures its two-eye programs declare as plain sampler2D
+  // (0.17.1). Fed the two-eye picture, which is a texture array, such a
+  // sampler reads nothing.
+  std::map<std::string, std::set<std::string>> flatSamplersByShader;
   // Whether any program names _CameraDepthTexture (GLSL text, a DXBC resource
   // table, or a parameter blob): only then does the map need the depth
   // pre-pass that renders it.

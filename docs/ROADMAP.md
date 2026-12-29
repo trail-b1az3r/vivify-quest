@@ -28,7 +28,7 @@
 
 # ABANDONED:
 
-- 42Flux (unless braxed wants to fix it lol)
+- Nothing at the moment (42Flux's crash has a fix, not tried on a headset yet)
 
 ---
 

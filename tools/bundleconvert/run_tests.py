@@ -864,6 +864,46 @@ def expect_idempotent_linked(proc, fields, refusals, dst):
 
 pc_shader_case("a linked shader is left alone by a second pass", stereo_body, expect_idempotent_linked)
 
+# A shader whose author never compiled a stereo variant (Time Traveler's whole
+# bundle) has only the program reading unity_MatrixVP. Under multiview that one
+# matrix gave both eyes the same viewpoint, and a full-screen blit into the
+# two-eye texture sets only the per-eye matrices, so it drew with whatever
+# camera had been set last. Its multiview program reads each eye's own rows.
+twinless_body, _ = pc_shader_2021("Test/Twinless", [(_vs(spi=False), [])], [(_ps(spi=False), [])], keyword_names=())
+
+
+def converted_vertex(dst):
+    _, refs, entries = inspect_converted(dst)
+    ref = next(r for r in refs if r["stage"] == "0" and not r["keywords"])
+    return split_stages(entries[int(ref["blob"])]["code"].replace("\\n", "\n"))["VERTEX"]
+
+
+def expect_twinless_per_eye(proc, fields, refusals, dst):
+    if fields.get("status") != "converted":
+        return f"status {fields.get('status')} refusals={refusals}"
+    vertex = converted_vertex(dst)
+    main = vertex[vertex.index("void main()"):]
+    if "vivify_cb_UnityStereoGlobals[24 + 4 * int(gl_ViewID_OVR)]" not in main or "unity_MatrixVP" in main:
+        return f"both eyes are projected with one matrix: {vertex}"
+    if vertex.count("uniform UnityStereoGlobals") != 1:
+        return f"the per-eye block is not declared once: {vertex}"
+    return None
+
+
+def expect_twinless_mono(proc, fields, refusals, dst):
+    vertex = converted_vertex(dst)
+    if "UnityStereoGlobals" in vertex or "unity_MatrixVP[0]" not in vertex:
+        return f"a single-view program must keep the camera's own matrix: {vertex}"
+    return None
+
+
+pc_shader_case("a PC shader with no stereo variant gives each eye its own projection", twinless_body,
+               expect_twinless_per_eye)
+pc_shader_case("the same holds when stereo variants are split", twinless_body, expect_twinless_per_eye,
+               mode="--shaders-split")
+pc_shader_case("its single-view build keeps the one camera matrix", twinless_body, expect_twinless_mono,
+               mode="--shaders-single")
+
 
 # With separate stereo variants, the plain variant gets single-view code --
 # GL refuses a multiview program in the single-view framebuffers blits, render
@@ -1762,7 +1802,7 @@ def scan_native_case(label, programs, expected):
     sf = mkshader.serialized_file_with_shaders([body], sf_version=22, shader_tree=mkshader.shader_type_tree(22))
     build(path, sf_bytes=[sf], with_resource=False)
     proc = subprocess.run([CONV, "--scan", path], capture_output=True, text=True)
-    actual = {line for line in proc.stdout.splitlines() if line.startswith(("singleViewShader=", "stereoDropsTextureShader=", "intUniform="))}
+    actual = {line for line in proc.stdout.splitlines() if line.startswith(("singleViewShader=", "stereoDropsTextureShader=", "intUniform=", "flatSampler="))}
     if proc.returncode or actual != set(expected) or "sceneStageInfoComplete=0" not in proc.stdout:
         print(f"FAIL {label}: {proc.stdout} {proc.stderr}"); fails += 1
     else: print(f"ok   {label}")
@@ -1774,7 +1814,15 @@ scan_native_case("native stereo texture omissions survive the merged stage scan"
     [b"uniform sampler2D _Overlay;\n", b"#extension GL_OVR_multiview2 : require\n"],
     ["stereoDropsTextureShader=Test/Native"])
 scan_native_case("matching mono and stereo textures do not request redundant per-eye blits",
-    [b"uniform sampler2D _Overlay;\n", b"#extension GL_OVR_multiview2 : require\nuniform sampler2D _Overlay;\n"], [])
+    [b"uniform sampler2D _Overlay;\n", b"#extension GL_OVR_multiview2 : require\nuniform sampler2D _Overlay;\n"],
+    ["flatSampler=Test/Native:_Overlay"])
+# A blit's source is the two-eye picture, an array. A two-eye program that
+# declares it flat reads nothing from it, so the blit runs once per eye.
+scan_native_case("a two-eye program reading its textures flat is reported, arrays and one-eye programs are not",
+    [b"uniform highp sampler2D _OneEye;\n",
+     b"#extension GL_OVR_multiview2 : require\nuniform highp sampler2D _MainTex;\nuniform highp sampler2DArray _Prev;\n"
+     b"uniform mediump sampler2D _OneEye;\n"],
+    ["flatSampler=Test/Native:_MainTex", "flatSampler=Test/Native:_OneEye"])
 
 # A successful GLES link of VS/FS must not hide unconverted hull/domain stages.
 # The retained stage payloads are deliberately opaque: translation must not

@@ -110,6 +110,12 @@ void RecordBlit(UnityEngine::Rendering::CommandBuffer* cb,
   } else if (material) cb->Blit(source, destination, material, pass);
   else cb->Blit(source, destination);
 }
+// The two-layer array a two-eye picture is kept in.
+bool IsTwoEyeArray(UnityEngine::RenderTexture* texture) {
+  if (!IsManagedAlive(texture)) return false;
+  auto desc = texture->get_descriptor();
+  return desc.get_dimension() == UnityEngine::Rendering::TextureDimension::Tex2DArray && desc.get_volumeDepth() == 2;
+}
 // An eye-resolution size scaled by the Effect Resolution setting.
 int EffectSize(int size) {
   float const scale = GetEffectResolutionScale();
@@ -328,7 +334,7 @@ void Runtime::ApplyBlits(UnityEngine::RenderTexture* src, UnityEngine::RenderTex
     // into the two-eye texture it draws nothing, and the frame after it is
     // whatever the scratch texture last held. Run it once per eye through
     // single textures instead.
-    if (material != nullptr && NeedsPerEyeBlit(material, dst)) {
+    if (material != nullptr && NeedsPerEyeBlit(material, sourceTexture, dst)) {
       auto sourceDesc = sourceTexture->get_descriptor();
       bool const sourceArray = sourceDesc.get_dimension() == UnityEngine::Rendering::TextureDimension::Tex2DArray;
       bool const sourceFlat = sourceDesc.get_dimension() == UnityEngine::Rendering::TextureDimension::Tex2D;
@@ -360,6 +366,29 @@ void Runtime::ApplyBlits(UnityEngine::RenderTexture* src, UnityEngine::RenderTex
         auto eyeOutId = ToTargetId(eyeOut);
         auto source = srcId;
         auto target = dstId;
+        // The map's own screen textures are two-layer arrays as well. The
+        // one-eye program reads them flat, so each eye gets its layer under
+        // the texture's name (0.17.1), and the array goes back afterwards.
+        struct ScreenLayer { std::string name; UnityEngine::RenderTexture* array; UnityEngine::RenderTexture* layer; };
+        std::vector<ScreenLayer> screenLayers;
+        if (auto const flat = _flatSamplerShaders.find(ShaderNameForLog(material->get_shader().unsafePtr()));
+            flat != _flatSamplerShaders.end()) {
+          for (auto const& name : flat->second) {
+            auto const declared = _declaredTextures.find(name);
+            if (declared == _declaredTextures.end() || !IsTwoEyeArray(declared->second.texture)) continue;
+            auto layerDesc = declared->second.texture->get_descriptor();
+            layerDesc.set_dimension(UnityEngine::Rendering::TextureDimension::Tex2D);
+            layerDesc.set_volumeDepth(1);
+            layerDesc.set_vrUsage(UnityEngine::VRTextureUsage::None);
+            layerDesc.set_msaaSamples(1);
+            layerDesc.set_depthBufferBits(0);
+            layerDesc.set_memoryless(UnityEngine::RenderTextureMemoryless::None);
+            auto* layer = ClampWrap(UnityEngine::RenderTexture::GetTemporary(layerDesc).unsafePtr());
+            if (!IsManagedAlive(layer)) continue;
+            selfBlitTemps.emplace_back(layer);
+            screenLayers.push_back({name, declared->second.texture, layer});
+          }
+        }
         // The one-eye program has to be the one chosen for these blits. Where
         // the shader also has a two-eye variant (Fall Away's overlay), Unity
         // would pick that while the stereo keyword is on, so what is queued
@@ -385,6 +414,10 @@ void Runtime::ApplyBlits(UnityEngine::RenderTexture* src, UnityEngine::RenderTex
           auto* eyeMaterial = BlitMaterialFor(material, eyeOut);
           for (int eye = 0; eye < 2; eye++) {
             if (sourceArray) BlitSlice(cb, source, eye, eyeInId, -1);
+            for (auto const& screen : screenLayers) {
+              BlitSlice(cb, ToTargetId(screen.array), eye, ToTargetId(screen.layer), -1);
+              cb->SetGlobalTexture(StringW(screen.name), ToTargetId(screen.layer));
+            }
             if (pass >= 0) {
               cb->Blit(eyeInId, eyeOutId, eyeMaterial, pass);
             } else {
@@ -392,6 +425,7 @@ void Runtime::ApplyBlits(UnityEngine::RenderTexture* src, UnityEngine::RenderTex
             }
             BlitSlice(cb, eyeOutId, -1, target, eye);
           }
+          for (auto const& screen : screenLayers) cb->SetGlobalTexture(StringW(screen.name), ToTargetId(screen.array));
           flush(cb);
         });
         return;
@@ -1151,9 +1185,16 @@ UnityEngine::Material* Runtime::BlitMaterialFor(UnityEngine::Material* material,
 // Quest-built one whose programs are all single-view (found by the bundle scan
 // at selection). RSIH's end-of-song "TV shutdown" is one: its shader has no
 // stereo code, so Unity compiled no multiview program for it.
-bool Runtime::NeedsPerEyeBlit(UnityEngine::Material* material, UnityEngine::RenderTexture* destination) {
-  if ((_singleViewOnlyNativeShaders.empty() && _stereoDropsTextureShaders.empty()) || !IsAlive(material) ||
-      !IsAlive(destination)) {
+//
+// A converted shader can need it too (0.17.1): one whose two-eye program
+// declares the blit's picture, or a map screen texture, as a plain sampler2D.
+// Those are two-layer arrays, and a flat sampler reads nothing from an array:
+// Time Traveler's echo and warp effects, on nearly the whole song, covered
+// the view with it. Its single-view build then reads one eye at a time.
+bool Runtime::NeedsPerEyeBlit(UnityEngine::Material* material, UnityEngine::RenderTexture* source,
+                              UnityEngine::RenderTexture* destination) {
+  if ((_singleViewOnlyNativeShaders.empty() && _stereoDropsTextureShaders.empty() && _flatSamplerShaders.empty()) ||
+      !IsAlive(material) || !IsAlive(destination)) {
     return false;
   }
   auto descriptor = destination->get_descriptor();
@@ -1177,7 +1218,23 @@ bool Runtime::NeedsPerEyeBlit(UnityEngine::Material* material, UnityEngine::Rend
                        "path (as on PC VR), so it runs as a two-eye effect",
                        name);
     }
-    return false;
+    if (_stereoDropsTextureShaders.contains(name)) return false;
+    auto const flat = _flatSamplerShaders.find(name);
+    auto const single = _singleViewShaders.find(name);
+    if (flat == _flatSamplerShaders.end() || single == _singleViewShaders.end() || !IsAlive(single->second)) return false;
+    bool const readsPicture = flat->second.contains("_MainTex") && IsTwoEyeArray(source);
+    if (!readsPicture && std::none_of(flat->second.begin(), flat->second.end(), [&](std::string const& texture) {
+          auto const declared = _declaredTextures.find(texture);
+          return declared != _declaredTextures.end() && IsTwoEyeArray(declared->second.texture);
+        })) {
+      return false;
+    }
+    if (_perEyeBlitLogged.insert(name).second) {
+      PaperLogger.info("Vivify Blit: '{}' reads the two-eye picture as a flat texture; running its single-view "
+                       "build once per eye",
+                       name);
+    }
+    return true;
   }
   if (_perEyeBlitLogged.insert(name).second) {
     PaperLogger.info("Vivify Blit: '{}' has no two-eye program in this map's Quest bundle; running its one-eye "

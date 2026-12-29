@@ -390,6 +390,12 @@ struct GlslOptions {
   // from the left eye's clip space into the right eye's and emits it into
   // layer 1.
   bool geometryRightEyeCopy = false;
+  // The program was written for one camera: its shader has no stereo variant,
+  // so it reads unity_MatrixVP, _WorldSpaceCameraPos and their kin (0.17.1).
+  // Under multiview one draw covers both eyes, so those reads go to the row of
+  // UnityStereoGlobals that belongs to the eye being drawn -- what Unity's own
+  // stereo variants do with the same names. Vertex and pixel stages only.
+  bool perEyeCamera = false;
   // Used only when the program has no RDEF of its own.
   ExternalReflection const* reflection = nullptr;
 };
