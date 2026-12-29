@@ -1,0 +1,53 @@
+=== Vivify 0.15.53 native crash at 1798561999 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7b4de6446c
+thread 20081 'UnityMain'
+pc 0x7b4de6446c  lr 0x7a5f7e13e8  sp 0x7c20863000  fp 0x7c208630b0
+backtrace:
+  #00 pc 0x7b4de6446c
+  #01 lr 0x7a5f7e13e8  libchatplex-sdk-bs.so +0x7053e8
+  #02 fp 0x7c099a8ec4  libil2cpp.so +0x1eafec4
+  #03 fp 0x7c09d93df0  libil2cpp.so +0x229adf0
+  #04 fp 0x7c09cb378c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x7c0bb7c9f0
+  Installing hook: MirrorRendererSO_RenderMirror to offset: 0x7c0bb7dbb8
+  Installing hook: MirrorRendererSO_OnDisable to offset: 0x7c0bb7df2c
+  Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x7c0bb7d7f4
+  Installing hook: VRCenterAdjust_Start to offset: 0x7c0b62c37c
+  Installing hook: VRCenterAdjust_OnEnable to offset: 0x7c0b62c58c
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x7c0b62c658
+  Installing hook: VRCenterAdjust_Update to offset: 0x7c0b62c560
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x7c0b62c3e0
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x7c0b62c4a4
+  Installing hook: PauseController_Pause to offset: 0x7c0b69e7ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x7c0b6a8c54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x7c0b6a9734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x7c0b6a9094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x7c0b6a8d88
+  Installing hook: GamePause_Resume to offset: 0x7c0b6a4178
+  Installing hook: Recorder_InstallBindings to offset: 0x7c0b6ed294
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x7c0b6e18b8
+  Installing hook: Recorder_SpawnNote to offset: 0x7c0b5d8928
+  Installing hook: Recorder_SpawnObstacle to offset: 0x7c0b5d7dec
+  Installing hook: Recorder_NoteWasCut to offset: 0x7c0b5d9de4
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x7c0b6e744c
+  Installing hook: Recorder_ScoreStart to offset: 0x7c0b6e7038
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x7c0a1aadb4
+  Installing hook: Recorder_ProcessSwing to offset: 0x7c0a1ab690
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x7c0b5daae0
+  Installing hook: Recorder_ShowPause to offset: 0x7c0b6a8c54
+  Installing hook: Recorder_Resume to offset: 0x7c0b6a976c
+  Installing hook: Recorder_Finish to offset: 0x7c0b6381dc
+  Vivify: loaded mods (48): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  , MetaCore 1.6.3, Hollywood 1.2.2, Lapiz 0.2.23,  , transparency 0.1.1, ModifiersCoreQuest 0.1.0, Play3rdPer 0.14.8, SongCore 1.1.26, RecentlyPlayed 1.0.0, CustomJSONData 0.24.5, Tracks 2.5.4, Vivify 0.15.53, PlaylistCore 1.5.5, bl 0.9.666
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify Send Logs: uploaded 3 file part(s), 48 KB (logs/2026-12-29/163228_0.15.53_c0d4dd515e226f33 e52ff66; stored 3, deduplicated 0; 124250742 bytes saved cumulatively
+  )
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.17,2.51,-0.38) fwd=(-0.09,0.06,0.99)
+  Vivify main camera cullingMask is now 0x3818ff37
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.15,1.94,-0.41) fwd=(0.01,-0.10,1.00)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.15,2.49,-0.43) fwd=(0.08,-0.10,0.99)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.19,1.03,-0.37) fwd=(-0.06,0.03,1.00)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.18,1.59,-0.34) fwd=(-0.09,0.14,0.99)
+=== end ===
+
