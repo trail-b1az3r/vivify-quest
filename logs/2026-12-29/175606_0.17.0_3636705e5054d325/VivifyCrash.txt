@@ -1,0 +1,59 @@
+=== Vivify 0.17.0 native crash at 1798566960 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27fb0000591f
+thread 22850 'UnityMain'
+pc 0x72b4f2c9d8  lr 0x72b4f2c9a8  sp 0x714614dbf0  fp 0x714614dc90
+backtrace:
+  #00 pc 0x72b4f2c9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x72b4f2c9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x714d14dc64  libmetacore.so +0xcdc64
+  #03 fp 0x71a5fa255c  libsl2.so +0x4fb55c
+  #04 fp 0x71a5fa1e74  libsl2.so +0x4fae74
+  #05 fp 0x71a5fa1d48  libsl2.so +0x4fad48
+  #06 fp 0x71a5fa1ce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x6f7bca7774  libchroma.so +0x2a4774
+  #08 fp 0x715550b9c4  libcustom-types.so +0x2d49c4
+  #09 fp 0x71370b04a8  libil2cpp.so +0x48aa4a8
+  #10 fp 0x71349c078c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x7136339658
+  Installing hook: VRCenterAdjust_Update to offset: 0x7136339560
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x71363393e0
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x71363394a4
+  Installing hook: PauseController_Pause to offset: 0x71363ab7ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x71363b5c54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x71363b6734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x71363b6094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x71363b5d88
+  Installing hook: GamePause_Resume to offset: 0x71363b1178
+  Installing hook: Recorder_InstallBindings to offset: 0x71363fa294
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x71363ee8b8
+  Installing hook: Recorder_SpawnNote to offset: 0x71362e5928
+  Installing hook: Recorder_SpawnObstacle to offset: 0x71362e4dec
+  Installing hook: Recorder_NoteWasCut to offset: 0x71362e6de4
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x71363f444c
+  Installing hook: Recorder_ScoreStart to offset: 0x71363f4038
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x7134eb7db4
+  Installing hook: Recorder_ProcessSwing to offset: 0x7134eb8690
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x71362e7ae0
+  Installing hook: Recorder_ShowPause to offset: 0x71363b5c54
+  Installing hook: Recorder_Resume to offset: 0x71363b676c
+  Installing hook: Recorder_Finish to offset: 0x71363451dc
+  Vivify: loaded mods (52): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  3, SqoreToggler 0.7.0, datakeeper 0.2.5, graphicstweaks 0.1.13, Hollywood 1.2.2, JDFixer 3.4.0, Lapiz 0.2.23, too-many-fireworks 1.2.5, SongCore 1.1.26, MultiplayerCore 1.6.8, BeatTogether 2.2.5, BetterHaptics 0.2.2, BetterSongSearch 2.2.1
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify Send Logs: uploaded 4 file part(s), 37 KB (logs/2026-12-29/175516_0.17.0_0641c10cdaf6ecf7 f3d6135; stored 4, deduplicated 0; 124250747 bytes saved cumulatively
+  )
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.18,1.53,0.07) fwd=(-0.15,-0.16,0.97)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.18,1.55,0.05) fwd=(-0.10,-0.07,0.99)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.00,1.55,-0.00) fwd=(0.00,-0.07,1.00)
+  Vivify: not loaded: custom-json-data. Vivify maps need them; install them from your mod manager
+  Vivify: the game uses STEREO_MULTIVIEW_ON (61 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/344fc (Overthrower - Joetastic & Swifter)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.55,-0.01) fwd=(-0.03,-0.05,1.00)
+  Vivify replay recorder: BeatLeader saved this play (24771636049205741-exit-Overthrower-ExpertPlus-Standard-DC8F13ABF43B877E6C1EEFCCE94EB5A8E146C357-1798566941.bsor); Vivify's copy is not kept
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.56,-0.01) fwd=(-0.01,-0.04,1.00)
+=== end ===
+
