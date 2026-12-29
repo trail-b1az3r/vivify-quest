@@ -1,0 +1,66 @@
+=== Vivify 0.17.0 native crash at 1798482526 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27c90000407c
+thread 16538 'UnityMain'
+pc 0x7f42b2b9d8  lr 0x7f42b2b9a8  sp 0x7dbb3f6410  fp 0x7dbb3f64b0
+backtrace:
+  #00 pc 0x7f42b2b9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7f42b2b9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7dc58cfc64  libmetacore.so +0xcdc64
+  #03 fp 0x7e3298e55c  libsl2.so +0x4fb55c
+  #04 fp 0x7e3298de74  libsl2.so +0x4fae74
+  #05 fp 0x7e3298dd48  libsl2.so +0x4fad48
+  #06 fp 0x7e3298dce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x7bf9cd370c  libbl.so +0x6a970c
+  #08 fp 0x7db7cda82c  libil2cpp.so +0x1ea482c
+  #09 fp 0x7db7ff078c  libil2cpp.so +0x21ba78c
+  #10 fp 0x7bd4c95d14  libreplay4vivify.so +0x408d14
+  #11 fp 0x7bd4c915ec  libreplay4vivify.so +0x4045ec (_ZN8Playback10UpdateTimeEv +0x260)
+  #12 fp 0x7bd4c6dfbc  libreplay4vivify.so +0x3e0fbc
+  #13 fp 0x7dc588abfc  libmetacore.so +0x88bfc (_ZN8MetaCore6Events9BroadcastEi +0x8dc)
+  #14 fp 0x7dc58bc700  libmetacore.so +0xba700
+  #15 fp 0x7bd4c59934  libreplay4vivify.so +0x3cc934
+  #16 fp 0x7db7ff0840  libil2cpp.so +0x21ba840
+  #17 fp 0x7db7ff078c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Vivify custom event: type='InstantiatePrefab' time=62.026688 songTime=62.027466
+  Vivify InstantiatePrefab: asset='assets/prefabs/environment/beatlines.prefab' id='BeatLineRightID182' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='BeatLineRightID182' asset='assets/prefabs/environment/beatlines.prefab' tracks=1 animators=0 offscreenCulled=0
+  Vivify pause menu opened: syncedObjects=0 secondaryCameras=0
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-quit-UnknownSong-ExpertPlus-Standard-0D831B6C5E3C0FD5B0E439905871D14DBB1D7891-1798482106.bsor (3841 frames, 325 notes, 0 walls, 0 pauses)
+  VRCenterAdjust.OnDisable skipped: missing _settingsManager=true _settingsApplicator=true
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(-0.10,1.64,-0.09) fwd=(0.32,-0.06,0.95)
+  Vivify main camera cullingMask is now 0x3d3aff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify level end: level ended (quit or finished)
+  Vivify ResetRuntime: livePrefabs=63 preloaded=1018 synced=0 secondaryCameras=0 declaredTextures=0 assets=165
+  Vivify level end: camera effects removed
+  Vivify level end: note and saber visuals restored
+  Vivify level end: camera restored
+  Vivify level end: map prefabs destroyed
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/52e43 (Overflow - Loloppe)' isCustom=true hasDetails=true
+  Vivify Send Logs: uploaded 3 file part(s), 1089 KB (logs/2026-12-28/182252_0.17.0_6f1c0ce18fa00c02 c483a14; stored 3, deduplicated 0; 123982906 bytes saved cumulatively
+  )
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(-0.10,1.62,-0.05) fwd=(-0.01,-0.18,0.98)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-Overflow-Hard-Standard-EBDCF7FF5D1EB2B32FA51E97262ADD0AFCCB99A1-1798482185.bsor (24560 frames, 556 notes, 0 walls, 0 pauses)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.02,1.62,0.01) fwd=(0.17,-0.21,0.96)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/38419 (Scream - Serephor, CMP1111, LaidBackAries)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify replay recorder: not recording this level (a replay is being watched or rendered)
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(0.03,1.60,-0.01) fwd=(0.17,-0.33,0.93)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.05,1.62,-0.02) fwd=(-0.14,-0.11,0.98)
+  Vivify replay recorder: not recording this level (a replay is being watched or rendered)
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(0.04,1.61,-0.01) fwd=(-0.15,-0.21,0.97)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.04,1.62,-0.02) fwd=(-0.15,-0.15,0.98)
+  Vivify replay recorder: not recording this level (a replay is being watched or rendered)
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(-0.17,1.60,-0.05) fwd=(-0.99,-0.12,0.12)
+  Vivify replay render: using Replay's render camera 'MainCamera(Clone)' for map effects
+  Vivify main camera: name='MainCamera(Clone)' cullingMask=0x7efdfdf7 stereoMode=3 multipassSetting=false pos=(-0.06,1.53,-0.25) fwd=(0.10,-0.28,0.95)
+=== end ===
+
