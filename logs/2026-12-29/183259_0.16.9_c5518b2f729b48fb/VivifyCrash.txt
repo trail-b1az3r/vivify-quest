@@ -1,0 +1,61 @@
+=== Vivify 0.16.9 native crash at 1798569163 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x75006300000020
+thread 13844 'IL2CPP Threadpo'
+pc 0x72eacf373c  lr 0x72ead4164c  sp 0x71e0df6a30  fp 0x71e0df6a60
+backtrace:
+  #00 pc 0x72eacf373c  libcustom-json-data.so +0x19573c (_ZN14CustomJSONData11JSONWrapper4InitENSt6__ndk18optionalINS1_17reference_wrapperIKN9rapidjson12GenericValueINS4_4UTF8IcEENS4_19MemoryPoolAllocatorINS4_12CrtAllocatorEEEEEEEEE +0x8)
+  #01 lr 0x72ead4164c  libcustom-json-data.so +0x1e364c
+  #02 fp 0x72ead2d958  libcustom-json-data.so +0x1cf958 (_ZN52Hook_BeatmapDataLoader_GetBeatmapDataFromSaveData_v352hook_BeatmapDataLoader_GetBeatmapDataFromSaveData_v3EPN23BeatmapSaveDataVersion315BeatmapSaveDataEPN23BeatmapSaveDataVersion417LightshowSaveDataEN15GlobalNamespace17BeatmapDifficultyEfbPNS6_19EnvironmentKeywordsEPNS6_23IEnvironmentLightGroupsEPNS6_22PlayerSpecificSettingsEPNS6_27IBeatmapLightEventConverterEPN6System11Diagnostics9StopwatchE +0x17b0)
+  #03 fp 0x72ead486c0  libcustom-json-data.so +0x1ea6c0
+  #04 fp 0x728b81a460  libnoodleextensions.so +0x1e3460 (_ZN52Hook_V3_BeatmapDataLoader_GetBeatmapDataFromSaveData52hook_V3_BeatmapDataLoader_GetBeatmapDataFromSaveDataEPN23BeatmapSaveDataVersion315BeatmapSaveDataEPN23BeatmapSaveDataVersion417LightshowSaveDataEN15GlobalNamespace17BeatmapDifficultyEfbPNS6_19EnvironmentKeywordsEPNS6_23IEnvironmentLightGroupsEPNS6_22PlayerSpecificSettingsEPNS6_27IBeatmapLightEventConverterEPN6System11Diagnostics9StopwatchE +0x60)
+  #05 fp 0x728b819fd0  libnoodleextensions.so +0x1e2fd0
+  #06 fp 0x7457aa70c0  libil2cpp.so +0x1fdd0c0
+  #07 fp 0x7457c8478c  libil2cpp.so +0x21ba78c
+  #08 fp 0x72ead2c040  libcustom-json-data.so +0x1ce040
+  #09 fp 0x72ead2be18  libcustom-json-data.so +0x1cde18 (_ZN56Hook_BeatmapDataLoader_GetBeatmapDataFromSaveDataJson_v356hook_BeatmapDataLoader_GetBeatmapDataFromSaveDataJson_v3E13StringWrapperIPN6System6StringEES4_N15GlobalNamespace17BeatmapDifficultyEfbPNS5_16IEnvironmentInfoENS5_23BeatmapLevelDataVersionEPNS5_22PlayerSpecificSettingsEPNS5_27IBeatmapLightEventConverterE +0x438)
+  #10 fp 0x72ead480ac  libcustom-json-data.so +0x1ea0ac
+  #11 fp 0x74581def48  libil2cpp.so +0x2714f48
+  #12 fp 0x7457c37d08  libil2cpp.so +0x216dd08
+last Vivify log lines (oldest first):
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.04,1.85,-0.02) fwd=(-0.08,-0.11,0.99)
+  Vivify replay recorder: quit at 3.9 s; not kept
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.07,1.85,-0.06) fwd=(-0.06,0.00,1.00)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-quit-Albert fingernoodle-ExpertPlus-Standard-4BF43F6E151FA95A426C260DDA42CF457FEC93F2-1798568982.bsor (888 frames, 35 notes, 0 walls, 0 pause
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.05,1.85,0.00) fwd=(-0.08,-0.08,0.99)
+  Vivify replay recorder: quit at 1.2 s; not kept
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.03,1.85,-0.03) fwd=(-0.03,-0.09,1.00)
+  Vivify replay recorder: quit at 1.6 s; not kept
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.01,1.83,-0.01) fwd=(0.32,-0.29,0.90)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-Albert fingernoodle-ExpertPlus-Standard-4BF43F6E151FA95A426C260DDA42CF457FEC93F2-1798569003.bsor (1197 frames, 45 notes, 0 walls, 0 pauses)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.02,1.46,-0.43) fwd=(-0.17,0.15,0.97)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3bcf5 (nieuwe tune - Stupidity-101)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3bcf5 (nieuwe tune - Stupidity-101)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3bcf5 (nieuwe tune - Stupidity-101)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.06,1.54,0.04) fwd=(0.09,-0.34,0.94)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-fail-nieuwe tune-ExpertPlus-Standard-187BEA15DE6BD730123917F889C2690A1500433C-1798569061.bsor (2153 frames, 255 notes, 0 walls, 0 pauses)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.84,0.03) fwd=(-0.06,-0.13,0.99)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3bcf5 (nieuwe tune - Stupidity-101)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.00,1.84,0.01) fwd=(-0.03,-0.09,1.00)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-fail-nieuwe tune-Expert-Standard-187BEA15DE6BD730123917F889C2690A1500433C-1798569097.bsor (2226 frames, 225 notes, 0 walls, 0 pauses)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.00,1.46,-0.39) fwd=(0.04,-0.08,1.00)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3bcf5 (nieuwe tune - Stupidity-101)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3bcf5 (nieuwe tune - Stupidity-101)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4bdab (Ex-ris - Glasso050 & Let_me_be_frank)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4bdab (Ex-ris - Glasso050 & Let_me_be_frank)' isCustom=true hasDetails=true
+=== end ===
+
