@@ -1,0 +1,56 @@
+=== Vivify 0.17.0 native crash at 1798545855 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x24
+thread 7426 'UnityMain'
+pc 0x6e434275e0  lr 0x6e434275c0  sp 0x701583de10  fp 0x701583e000
+backtrace:
+  #00 pc 0x6e434275e0  libqbeatsaberplus-multiplayer.so +0x27a5e0
+  #01 lr 0x6e434275c0  libqbeatsaberplus-multiplayer.so +0x27a5c0
+  #02 fp 0x6e4345530c  libqbeatsaberplus-multiplayer.so +0x2a830c
+  #03 fp 0x6e43476ef0  libqbeatsaberplus-multiplayer.so +0x2c9ef0
+  #04 fp 0x6e56d4d430  libchatplex-sdk-bs.so +0x68b430 (_ZN6CP_SDK5Unity19MTMainThreadInvoker6UpdateEv +0x124)
+  #05 fp 0x6e56b72154  libchatplex-sdk-bs.so +0x4b0154
+  #06 fp 0x6ffb448840  libil2cpp.so +0x21ba840
+  #07 fp 0x6ffb44878c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify level end: level ended (quit or finished)
+  Vivify level end: camera effects removed
+  Vivify level end: note and saber visuals restored
+  Vivify level end: camera restored
+  Vivify level end: map prefabs destroyed
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-quit-Haggstrom-Expert-Standard-BA3902568B6768BF84E37EFE53C3C6304FC19684-1798544965.bsor (7473 frames, 108 notes, 0 walls, 0 pauses)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56ab0 (Laufey Trap Remix (From The Start) - Cumber)' isCustom=true hasDetails=true
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a4a (3 BIG SHOTS FROM [KITCHEN GUN] - Droobix)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify: the Replay mod's button is clickable again now that the map is ready
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.00,1.48,0.11) fwd=(0.00,-0.08,1.00)
+  Vivify texture decode: scanned 130 material(s), replaced 0 unsupported texture reference(s) in 1ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify main camera cullingMask is now 0x3819ff37
+  Vivify main camera: no shader in this map reads the scene depth texture; not rendering it
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify main camera: game main effect (bloom) is on; rendering it between the map's effects
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.05,1.53,0.04) fwd=(0.38,0.42,0.82)
+  Vivify main camera cullingMask is now 0x3818ff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify level end: level ended (quit or finished)
+  Vivify level end: camera effects removed
+  Vivify level end: note and saber visuals restored
+  Vivify level end: camera restored
+  Vivify level end: map prefabs destroyed
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-fail-3 BIG SHOTS FROM [KITCHEN GUN]-Expert-Standard-82D8B81F0477D2C51952854F24AA3B34587324E5-1798545067.bsor (542 frames, 73 notes, 0 walls, 
+=== end ===
+
