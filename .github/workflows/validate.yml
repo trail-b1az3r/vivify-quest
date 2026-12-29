@@ -196,6 +196,9 @@ jobs:
     - name: Check actual renderer material refresh methods
       run: CXX=g++ python3 tools/separate-eye/material_refresh_test.py
 
+    - name: Check that no shader property is set as a float and an integer
+      run: python3 tools/parameterstream/run_tests.py
+
     - name: Check actual texture cleanup ownership and lifecycle methods
       run: CXX=g++ python3 tools/separate-eye/texture_ownership_test.py
 
@@ -228,6 +231,15 @@ jobs:
         g++ -std=c++20 -Wall -Wextra -Werror -fsanitize=address,undefined -I include \
             tools/separate-eye/specialization_test.cpp -o /tmp/geometry-specialization-test
         /tmp/geometry-specialization-test
+
+  port-qmod-tests:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Test that each 1.45.3 port QMOD holds only its own library
+      run: python3 tools/portqmods/run_tests.py
 
   zip-extractor-tests:
     runs-on: ubuntu-latest

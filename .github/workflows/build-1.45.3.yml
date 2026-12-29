@@ -7,7 +7,7 @@ name: Build Quest Mod (Beat Saber 1.45.3)
 #
 # Vivify links CustomJSONData and Tracks, and neither has a qpm release for
 # 1.45.3 yet. Until they do, this builds them first from the ports in
-# trail-b1az3r/ports- (CustomJSONData 0.24.6, Tracks 2.5.5, plus Noodle
+# trail-b1az3r/ports- (CustomJSONData 0.24.6, Tracks 2.5.6, plus Noodle
 # Extensions and Chroma for players) and installs them into the runner's
 # local qpm repository, where Vivify's restore finds them (`--local`). Their
 # qmods are uploaded with Vivify's: on the headset they replace the 1.40.8
@@ -70,6 +70,7 @@ jobs:
         qpm s build
         qpm install
         qpm qmod zip
+        python3 "$GITHUB_WORKSPACE/scripts/port-qmods.py" pack .
 
     - name: Build and install Tracks (port)
       working-directory: ports/Tracks
@@ -82,10 +83,12 @@ jobs:
         PY
         qpm ndk resolve -d
         export ANDROID_NDK_HOME="$(cat ndkpath.txt)"
+        python3 "$GITHUB_WORKSPACE/scripts/port-qmods.py" version .
         qpm restore
         qpm s build
         qpm install
         qpm qmod zip
+        python3 "$GITHUB_WORKSPACE/scripts/port-qmods.py" pack .
 
     - name: Build Noodle Extensions (port, for players)
       working-directory: ports/NoodleExtensions
@@ -104,9 +107,11 @@ jobs:
           exit 1
         fi
         qpm ndk resolve -d
+        python3 "$GITHUB_WORKSPACE/scripts/port-qmods.py" version .
         qpm restore
         qpm s build
         qpm qmod zip
+        python3 "$GITHUB_WORKSPACE/scripts/port-qmods.py" pack .
 
     # The ports repository's Chroma is bsq-ports/Chroma's v1.45.3 branch
     # without its CMakeLists.txt, so it never built. Take that one file from
@@ -121,13 +126,15 @@ jobs:
         fi
         qpm ndk resolve -d
         cp ndkpath.txt scripts/ndkpath.txt
+        python3 "$GITHUB_WORKSPACE/scripts/port-qmods.py" version .
         qpm restore
         qpm s build
         qpm qmod zip
+        python3 "$GITHUB_WORKSPACE/scripts/port-qmods.py" pack .
 
     - name: Point qpm.json and mod.json at 1.45.3
       run: |
-        python3 scripts/use-game-target.py 1.45.3 --local custom-json-data=0.24.6 --local tracks=2.5.5
+        python3 scripts/use-game-target.py 1.45.3 --local custom-json-data=0.24.6 --local tracks=2.5.6
         # The vendored extern/ is 1.40.8's; qpm restores 1.45.3's instead.
         rm -rf extern extern.cmake qpm.shared.json
         cp mod.json mod.target.json
@@ -226,6 +233,8 @@ jobs:
           fi
           echo "$port: ${files[*]}"
         done
+        # Each mod's library in one QMOD only: a second copy crashes Noodle maps.
+        python3 scripts/port-qmods.py check ports/CustomJSONData ports/Tracks ports/NoodleExtensions ports/Chroma
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
