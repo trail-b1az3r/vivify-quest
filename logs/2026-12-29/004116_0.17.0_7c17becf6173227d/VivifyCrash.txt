@@ -1,0 +1,64 @@
+=== Vivify 0.17.0 native crash at 1798504867 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27fb00006473
+thread 25770 'UnityMain'
+pc 0x72b4f2c9d8  lr 0x72b4f2c9a8  sp 0x719c49b5e0  fp 0x719c49b680
+backtrace:
+  #00 pc 0x72b4f2c9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x72b4f2c9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x714d6fec64  libmetacore.so +0xcdc64
+  #03 fp 0x71a7d9b55c  libsl2.so +0x4fb55c
+  #04 fp 0x71a7d9ae74  libsl2.so +0x4fae74
+  #05 fp 0x71a7d9ad48  libsl2.so +0x4fad48
+  #06 fp 0x71a7d9ace8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x6f644dc494  libnoodleextensions.so +0x259494
+  #08 fp 0x712c23fdd8  libil2cpp.so +0x3ae9dd8
+  #09 fp 0x6f5e5b04d8  libreplay4vivify.so +0x32e4d8
+  #10 fp 0x6f59493c60  libscoresaber.so +0xc36c60
+  #11 fp 0x712c34025c  libil2cpp.so +0x3bea25c
+  #12 fp 0x712a910840  libil2cpp.so +0x21ba840
+  #13 fp 0x712a91078c  libil2cpp.so +0x21ba78c
+  #14 fp 0x72bce186c3
+  #15 fp 0x719c49d120
+last Vivify log lines (oldest first):
+  Vivify crash recovery: this map did not end cleanly last time, so it plays in recovery mode: unused assets unloaded, textures at half resolution, effects at 50% or less. 'Forget Crash Recovery' in the advanced settings turns it off for eve
+  Vivify visual check: Crash recovery mode: textures at half resolution
+  Vivify: realtime reflection probes off for this level (crash recovery mode; the game had them off)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify preload prefab: asset='assets/prefabs/universesphere.prefab' id='background' instance=true
+  Vivify PreloadInstantiatePrefabs: 1 prefab event(s) preloaded
+  Vivify catch-up event: type='SetMaterialProperty' time=0
+  Vivify catch-up: replayed 1 event(s) up to time=0
+  Vivify PrepareBeatmap done: assets=11 livePrefabs=0 preloadedPrefabs=1
+  Vivify main camera: no shader in this map reads the scene depth texture; not rendering it
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify: Reduce Debris player option = false (custom debris enabled)
+  Vivify custom event: type='InstantiatePrefab' time=1.1999999 songTime=1.2037959
+  Vivify InstantiatePrefab: asset='assets/prefabs/universesphere.prefab' id='background' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='background' asset='assets/prefabs/universesphere.prefab' tracks=0 animators=0 offscreenCulled=0
+  Vivify custom event: type='SetMaterialProperty' time=1.1999999 songTime=1.2037959
+  Vivify custom event: type='Blit' time=1.1999999 songTime=1.2037959
+  Vivify Blit skipped at time 1.1999999: Disable All Blits enabled asset='assets/shaders/glitch.mat'
+  Vivify mirror: eye pose used for the reflection (right eye): the game's was 0.000 m and 0.00 degrees from the eye's own; rect=(0.50,0.50)
+  Vivify Send Logs: uploaded 3 file part(s), 39 KB (logs/2026-12-29/004058_0.17.0_1a8a5c4d84df0719 3c11b48; stored 3, deduplicated 0; 124074442 bytes saved cumulatively
+  )
+  Vivify custom event: type='Blit' time=4.7999997 songTime=4.8024726
+  Vivify Blit skipped at time 4.7999997: Disable All Blits enabled asset='assets/shaders/chromaticaberration.mat'
+  Vivify visual check at 5s: 46 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify visual check: a live note has 4 renderer(s):
+  Vivify visual check:   'NoteCube' enabled=true active=true layer=8 material='NoteHD' shader='Custom/NoteHD' supported=true queue=2004 block: _Cutout=0.97 _Color=(1.00,0.13,0.13,1.00)
+  Vivify visual check:   'NoteArrow' enabled=true active=true layer=8 material='NoteArrowHD' shader='Custom/GlowingInstancedHD' supported=true queue=2002 block: _Cutout=0.91 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'NoteArrowGlow' enabled=true active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(1.00,0.13,0.13,0.09)
+  Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(1.00,0.13,0.13,0.09)
+  Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+  Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check: mirror 'Mirror' isEnabled=true scale=(1.00,1.00,1.00) renderer: 'Mirror' enabled=true active=true layer=4 material='PlayersPlaceMirror' shader='Custom/Mirror' supported=true queue=2005 block: _Cutout=0.00 _Color=(0.00,
+  Vivify visual check: cameras that may render the mirror: 'MainCamera' stereo=true eye=3 target=screen mask=0x3819ff37
+  Vivify visual check at 5s: 245 active renderer(s), 0 with no runnable shader; most drawn: Custom/NoteHD x69, Custom/CustomParticles x68, Custom/GlowingInstancedHD x46, N5KK7/FireTrail V2 x26, BeatSaber/UberTerra x10, Okachamie/Whisper Fire
+  Vivify visual check: main camera cullingMask=0x3819ff37 depthTextureMode=0 clearFlags=2
+  Vivify custom event: type='Blit' time=5.4 songTime=5.40101
+  Vivify Blit skipped at time 5.4: Disable All Blits enabled asset='assets/shaders/chromaticaberration.mat'
+  Vivify custom event: type='Blit' time=6 songTime=6.004354
+  Vivify Blit skipped at time 6: Disable All Blits enabled asset='assets/shaders/chromaticaberration.mat'
+=== end ===
+
