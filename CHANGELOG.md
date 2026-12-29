@@ -11,7 +11,10 @@ conversion cache version, and cached conversions are redone automatically.
 
 ## [Unreleased]
 
-Not tried on a headset.
+## [0.17.1] - beta 15
+
+Not tried on a headset. Conversion cache version 44; converted maps are
+reconverted once.
 
 ### Fixed
 
@@ -21,9 +24,9 @@ Not tried on a headset.
   CustomJSONData's and Tracks' libraries, so the game loaded both mods twice,
   and a beatmap read by one CustomJSONData was not a custom beatmap to the
   other. In the collected logs, every such crash whose mod list is complete had
-  the second copies, and the same maps showed their effects without them. The three QMODs now hold
-  their own library only and list the others as dependencies. They are new
-  versions (Tracks 2.5.6, Noodle Extensions 1.6.4, Chroma 2.10.4), which this
+  the second copies, and the same maps showed their effects without them. The
+  three QMODs now hold their own library only and list the others as
+  dependencies. They are new versions (Tracks 2.5.6, Noodle Extensions 1.6.4, Chroma 2.10.4), which this
   Vivify asks for, so a mod manager replaces the installed ones: **install
   this update with a mod manager, not with Vivify's own updater**, which
   replaces only Vivify and refuses until the others are updated. The log names
