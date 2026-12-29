@@ -1,0 +1,60 @@
+=== Vivify 0.15.44 native crash at 1798522143 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x24
+thread 2755 'UnityMain'
+pc 0x78f87f21e0  lr 0x78f8815d04  sp 0x78fbbf7170  fp 0x78fbbf72f0
+backtrace:
+  #00 pc 0x78f87f21e0  libil2cpp.so +0x21a01e0
+  #01 lr 0x78f8815d04  libil2cpp.so +0x21c3d04
+  #02 fp 0x79644a9e28  libbeatsaber-hook.so +0x5ee28 (_ZN12il2cpp_utils17ResolveVtableSlotEP11Il2CppClassS1_t +0x60)
+  #03 fp 0x77842f6af0  libhitscorevisualizer.so +0xf0af0
+  #04 fp 0x77843780f8  libhitscorevisualizer.so +0x1720f8 (_ZN58Hook_CutScoreBuffer_HandleSaberSwingRatingCounterDidChange58hook_CutScoreBuffer_HandleSaberSwingRatingCounterDidChangeEPN15GlobalNamespace14CutScoreBufferEPNS0_24ISaberSwingRatingCounterEf +0xb8)
+  #05 fp 0x7784388ac8  libhitscorevisualizer.so +0x182ac8
+  #06 fp 0x78f8d04fe0  libil2cpp.so +0x26b2fe0
+  #07 fp 0x7725abadc8  libbl.so +0x699dc8 (_ZN14ReplayRecorder24Hook_ProcessNewSwingData24hook_ProcessNewSwingDataEPN15GlobalNamespace23SaberSwingRatingCounterENS1_24BladeMovementDataElementES4_b +0x7c)
+  #08 fp 0x7725ace788  libbl.so +0x6ad788
+  #09 fp 0x7718720fec  libnoodleextensions.so +0x295fec (_ZN43Hook_SaberSwingRatingCounter_ProcessNewData43hook_SaberSwingRatingCounter_ProcessNewDataEPN15GlobalNamespace23SaberSwingRatingCounterENS0_24BladeMovementDataElementES3_b +0x214)
+  #10 fp 0x77187209a8  libnoodleextensions.so +0x2959a8
+  #11 fp 0x78f8d038dc  libil2cpp.so +0x26b18dc
+last Vivify log lines (oldest first):
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/26d82 (Play With Fire _ Hiasobi - BrightKnight)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/18f5d (Centipede - SlimyBlob & Bloo)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(0.18,1.51,-0.12) fwd=(0.47,-0.13,0.87)
+  Vivify main camera cullingMask is now 0x3d3bfd37
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-quit-Centipede-ExpertPlus-Standard-2F64D68C9690AAEB952A62D9370D1FAEC0DB5D4F-1797738803.bsor (8470 frames, 343 notes, 0 walls, 0 pauses)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.02,1.55,0.15) fwd=(0.10,-0.11,0.99)
+  Vivify main camera cullingMask is now 0x3d3aff37
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(-0.02,1.53,-0.11) fwd=(0.21,-0.19,0.96)
+  Vivify main camera cullingMask is now 0x3d3bfd37
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-quit-Centipede-ExpertPlus-Standard-2F64D68C9690AAEB952A62D9370D1FAEC0DB5D4F-1797738884.bsor (12181 frames, 527 notes, 0 walls, 0 pauses)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.00,1.54,0.06) fwd=(-0.44,-0.05,0.90)
+  Vivify main camera cullingMask is now 0x3d3aff37
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1b341 (Galaxy Collapse - Emilia)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1b341 (Galaxy Collapse - Emilia)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1b341 (Galaxy Collapse - Emilia)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1b341 (Galaxy Collapse - Emilia)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(0.31,1.34,-0.24) fwd=(0.16,-0.18,0.97)
+  Vivify main camera cullingMask is now 0x3d3bfd37
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-quit-Galaxy Collapse-ExpertPlus-Standard-C8FBB800BF323DB7C6971264096CA0C8142D4328-1798522037.bsor (1831 frames, 163 notes, 0 walls, 0 pauses)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.03,1.55,-0.28) fwd=(-0.17,-0.18,0.97)
+  Vivify main camera cullingMask is now 0x3d3aff37
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(-0.04,1.54,-0.27) fwd=(-0.11,-0.16,0.98)
+  Vivify main camera cullingMask is now 0x3d3bfd37
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-practice-quit-Galaxy Collapse-ExpertPlus-Standard-C8FBB800BF323DB7C6971264096CA0C8142D4328-1798522087.bsor (2363 frames, 248 notes, 0 walls, 
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3aff37 stereoMode=3 multipassSetting=false pos=(0.05,1.51,-0.35) fwd=(0.47,-0.37,0.80)
+  Vivify main camera cullingMask is now 0x3d3aff37
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1b341 (Galaxy Collapse - Emilia)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(-0.22,1.53,-0.47) fwd=(0.23,-0.17,0.96)
+  Vivify main camera cullingMask is now 0x3d3bfd37
+=== end ===
+
