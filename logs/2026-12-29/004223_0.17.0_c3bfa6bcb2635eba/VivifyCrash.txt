@@ -1,0 +1,64 @@
+=== Vivify 0.17.0 native crash at 1798504936 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27fb000073c5
+thread 29668 'UnityMain'
+pc 0x72b4f2c9d8  lr 0x72b4f2c9a8  sp 0x719e282600  fp 0x719e2826a0
+backtrace:
+  #00 pc 0x72b4f2c9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x72b4f2c9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x719e357c64  libmetacore.so +0xcdc64
+  #03 fp 0x71a8d6f55c  libsl2.so +0x4fb55c
+  #04 fp 0x71a8d6ee74  libsl2.so +0x4fae74
+  #05 fp 0x71a8d6ed48  libsl2.so +0x4fad48
+  #06 fp 0x71a8d6ece8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x6f60c5a494  libnoodleextensions.so +0x259494
+  #08 fp 0x711d0d7dd8  libil2cpp.so +0x3ae9dd8
+  #09 fp 0x6f571e34d8  libreplay4vivify.so +0x32e4d8
+  #10 fp 0x6f51654c60  libscoresaber.so +0xc36c60
+  #11 fp 0x711d1d83b4  libil2cpp.so +0x3bea3b4
+  #12 fp 0x711b7a8840  libil2cpp.so +0x21ba840
+  #13 fp 0x711b7a878c  libil2cpp.so +0x21ba78c
+  #14 fp 0x72bce186c3
+  #15 fp 0x719e284120
+last Vivify log lines (oldest first):
+  Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check: mirror 'Mirror' isEnabled=true scale=(1.00,1.00,1.00) renderer: 'Mirror' enabled=true active=true layer=4 material='PlayersPlaceMirror' shader='Custom/Mirror' supported=true queue=2005 block: _Cutout=0.00 _Color=(0.00,
+  Vivify visual check: cameras that may render the mirror: 'MainCamera' stereo=true eye=3 target=screen mask=0x3819ff37
+  Vivify visual check at 5s: 225 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x68, Custom/NoteHD x49, Custom/GlowingInstancedHD x46, N5KK7/FireTrail V2 x26, BeatSaber/UberTerra x10, Okachamie/Whisper Fire
+  Vivify visual check: main camera cullingMask=0x3819ff37 depthTextureMode=0 clearFlags=2
+  Vivify custom event: type='Blit' time=5.4 songTime=5.4068294
+  Vivify Blit skipped at time 5.4: Disable All Blits enabled asset='assets/shaders/chromaticaberration.mat'
+  Vivify custom event: type='Blit' time=6 songTime=6.0038295
+  Vivify Blit skipped at time 6: Disable All Blits enabled asset='assets/shaders/chromaticaberration.mat'
+  Vivify frame took 55.0ms, over the 50ms budget
+  Vivify custom event: type='Blit' time=9.599999 songTime=9.602092
+  Vivify Blit skipped at time 9.599999: Disable All Blits enabled asset='assets/shaders/chromaticaberration.mat'
+  Vivify custom event: type='Blit' time=10.2 songTime=10.20333
+  Vivify Blit skipped at time 10.2: Disable All Blits enabled asset='assets/shaders/chromaticaberration.mat'
+  Vivify custom event: type='Blit' time=10.8 songTime=10.803203
+  Vivify Blit skipped at time 10.8: Disable All Blits enabled asset='assets/shaders/chromaticaberration.mat'
+  Vivify custom event: type='SetMaterialProperty' time=10.8 songTime=10.803203
+  Vivify custom event: type='Blit' time=10.8 songTime=10.803203
+  Vivify Blit skipped at time 10.8: Disable All Blits enabled asset='assets/shaders/offset.mat'
+  Vivify custom event: type='SetMaterialProperty' time=11.7 songTime=11.705066
+  Vivify custom event: type='Blit' time=11.7 songTime=11.705066
+  Vivify Blit skipped at time 11.7: Disable All Blits enabled asset='assets/shaders/offset.mat'
+  Vivify custom event: type='SetMaterialProperty' time=12 songTime=12.003104
+  Vivify custom event: type='Blit' time=12 songTime=12.003104
+  Vivify Blit skipped at time 12: Disable All Blits enabled asset='assets/shaders/offset.mat'
+  Vivify custom event: type='SetMaterialProperty' time=13.2 songTime=13.204959
+  Vivify custom event: type='Blit' time=13.2 songTime=13.204959
+  Vivify Blit skipped at time 13.2: Disable All Blits enabled asset='assets/shaders/offset.mat'
+  Vivify custom event: type='Blit' time=14.4 songTime=14.405005
+  Vivify Blit skipped at time 14.4: Disable All Blits enabled asset='assets/shaders/chromaticaberration.mat'
+  Vivify custom event: type='SetMaterialProperty' time=14.4 songTime=14.405005
+  Vivify custom event: type='Blit' time=14.4 songTime=14.405005
+  Vivify Blit skipped at time 14.4: Disable All Blits enabled asset='assets/shaders/offset.mat'
+  Vivify custom event: type='Blit' time=15 songTime=15.005076
+  Vivify Blit skipped at time 15: Disable All Blits enabled asset='assets/shaders/chromaticaberration.mat'
+  Vivify custom event: type='Blit' time=15.599999 songTime=15.605807
+  Vivify Blit skipped at time 15.599999: Disable All Blits enabled asset='assets/shaders/chromaticaberration.mat'
+  Vivify custom event: type='SetMaterialProperty' time=15.599999 songTime=15.605807
+  Vivify custom event: type='Blit' time=15.599999 songTime=15.605807
+  Vivify Blit skipped at time 15.599999: Disable All Blits enabled asset='assets/shaders/offset.mat'
+=== end ===
+
