@@ -1,0 +1,70 @@
+=== Vivify 0.17.0 native crash at 1798514489 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x28
+thread 8889 'UnityMain'
+pc 0x762ce23d90  lr 0x762ce27794  sp 0x7879041000  fp 0x7879041020
+backtrace:
+  #00 pc 0x762ce23d90  libnoodleextensions.so +0x13dd90
+  #01 lr 0x762ce27794  libnoodleextensions.so +0x141794
+  #02 fp 0x762ce26744  libnoodleextensions.so +0x140744 (_ZN16NoodleExtensions26NoodleMovementDataProvider10InitObjectEPN15GlobalNamespace17BeatmapObjectDataE +0x140)
+  #03 fp 0x762ced8f7c  libnoodleextensions.so +0x1f2f7c
+  #04 fp 0x762ced8d10  libnoodleextensions.so +0x1f2d10
+  #05 fp 0x762cee1fd0  libnoodleextensions.so +0x1fbfd0
+  #06 fp 0x77651ef7f0  libil2cpp.so +0x5d117f0
+  #07 fp 0x77629b1a68  libil2cpp.so +0x34d3a68
+  #08 fp 0x762f77a11c  libcustom-json-data.so +0x17911c
+  #09 fp 0x762f7791b4  libcustom-json-data.so +0x1781b4
+  #10 fp 0x762f788444  libcustom-json-data.so +0x187444
+  #11 fp 0x76217d32ac  libtracks.so +0x1602ac
+  #12 fp 0x762fa4cb30  libchroma.so +0x227b30
+  #13 fp 0x762fa85afc  libchroma.so +0x260afc
+  #14 fp 0x762ce506e0  libnoodleextensions.so +0x16a6e0
+  #15 fp 0x77629b1af4  libil2cpp.so +0x34d3af4
+  #16 fp 0x77629b1a68  libil2cpp.so +0x34d3a68
+  #17 fp 0x786806069c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #18 fp 0x7868060748  libgame.so +0x19748 (android_main +0x78)
+  #19 fp 0x7868068920  libgame.so +0x21920
+  #20 fp 0x791f541470  libc.so +0x138470
+  #21 fp 0x791f4d9334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify material: context=bundle-load asset=assets/materials/finalscene-stencil/space/earth 2.mat material='earth 2' shader='Hidden/Locked/.poiyomi/Poiyomi Toon/706c4ef860f99cb4abe38e8cb6f53ed2' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/finalscene-stencil/space/particles 1.mat material='Particles 1' shader='Custom/Standard' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/spacescene/01/earth.mat material='earth' shader='Hidden/Locked/.poiyomi/Poiyomi Toon/9a097750607fd495abae9efeccba2fe5' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/spacescene/01/fakeworld1.mat material='FakeWorld1' shader='Hidden/Locked/.poiyomi/Poiyomi Toon/af94dfe35432d46cea02c86793c77ac2' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/spacescene/02/earth.mat material='earth' shader='Hidden/Locked/.poiyomi/Poiyomi Toon/cb327200916672ff3894d8d75b71c16d' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/spacescene/02/particles 1.mat material='Particles 1' shader='Custom/Standard' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/spacescene/02/stencil/earth 1.mat material='earth 1' shader='Hidden/Locked/.poiyomi/Poiyomi Toon/ecc05a90111486c34872511154e4e622' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/spacescene/02/stencil/particles 2.mat material='Particles 2' shader='Custom/Standard' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/spacescene/particles.mat material='Particles' shader='Custom/Standard' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/spacescene/skybox.mat material='SkyBox' shader='BeatSaber/Standard' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/spacescene/static.mat material='Static' shader='Custom/StaticMine' supported=true internalError=false
+  Vivify shader asset: path='assets/msdfshaderprintf/shaders/playernametext.shader' shader='MSDFShaderUn/PlayerNameText' supported=false subshaders=1
+  Vivify shader asset: path='assets/msdfshaderprintf/shaders/textprint.shader' shader='MSDFShaderUn/TextPrint' supported=true subshaders=1
+  Vivify material: context=bundle-load asset=assets/rsih saber/mats/rsih_saber_trail.mat material='RSIH_Saber_Trail' shader='Custom/rsih saber trail' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/text/mats/cpyright.mat material='cpyRight' shader='MSDFShaderUn/TextPrint' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/text/mats/hyprdrive.mat material='HyprDrive' shader='MSDFShaderUn/TextPrint' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/text/mats/infoboxs1.mat material='InfoBoxS1' shader='MSDFShaderUn/TextPrint' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/text/mats/title.mat material='Title' shader='MSDFShaderUn/TextPrint' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/text/mats/user.mat material='User' shader='MSDFShaderUn/PlayerNameText' supported=false internalError=false
+  Vivify material: context=bundle-load asset=assets/text/rendershit.mat material='RenderShit' shader='Aeroluna/OverlayUITex' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/text/spacefasttext/mats/1.mat material='1' shader='MSDFShaderUn/TextPrint' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/text/spacefasttext/mats/2.mat material='2' shader='MSDFShaderUn/TextPrint' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/text/spacefasttext/mats/3.mat material='3' shader='MSDFShaderUn/PlayerNameText' supported=false internalError=false
+  Vivify material: context=bundle-load asset=assets/text/spacefasttext/mats/4.mat material='4' shader='MSDFShaderUn/TextPrint' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/text/spacefasttext/mats/5.mat material='5' shader='MSDFShaderUn/TextPrint' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/text/spacefasttext/mats/6.mat material='6' shader='MSDFShaderUn/TextPrint' supported=true internalError=false
+  Vivify shaders: bundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/51304 (Fall Away - Cat X Pixy X Ooz)/bundleAndroid2021.vivify' converted=false total=2 runnable=1 noAndroidProgram=0 deviceRejected=1
+  Vivify: 1 of 2 shaders were built for Android but this GPU accepts none of their subshaders. A shader stage the device lacks is the usual cause -- under Vulkan on Adreno there is no geometry or tessellation stage at all. A shader that also
+  Vivify shader rejected by device: 'MSDFShaderUn/PlayerNameText' (subshaders=1 passes=3 maxLOD=-1)
+  Vivify: '51304 (Fall Away - Cat X Pixy X Ooz)' reads a screen grab; the Separate-Eye Renderer gives each eye its own copy
+  Vivify grab passes: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/51304 (Fall Away - Cat X Pixy X Ooz)/bundleAndroid2021.vivify' grabs _GrabTexture
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/51304 (Fall Away - Cat X Pixy X Ooz)/bundleAndroid2021.vivify' -> not needed
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify saber chain modelNode(smc): RightBasicSaberModel[w=(0.15,0.18,0.21) l=(0.00,0.00,0.00)] <- RightSaber[w=(0.15,0.18,0.21) l=(-0.05,-0.02,0.21)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0
+  Vivify saber chain saberNode: RightSaber[w=(0.15,0.18,0.21) l=(-0.05,-0.02,0.21)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.
+  Vivify saber chain initParent: RightSaber[w=(0.15,0.18,0.21) l=(-0.05,-0.02,0.21)] <- RightHand[w=(0.20,0.20,0.00) l=(0.20,0.20,0.00)] <- RightSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0
+  Vivify saber chain modelNode(smc): LeftBasicSaberModel[w=(-0.15,0.18,0.21) l=(0.00,0.00,0.00)] <- LeftSaber[w=(-0.15,0.18,0.21) l=(0.05,-0.02,0.21)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0.
+  Vivify saber chain saberNode: LeftSaber[w=(-0.15,0.18,0.21) l=(0.05,-0.02,0.21)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.0
+  Vivify saber chain initParent: LeftSaber[w=(-0.15,0.18,0.21) l=(0.05,-0.02,0.21)] <- LeftHand[w=(-0.20,0.20,0.00) l=(-0.20,0.20,0.00)] <- LeftSaberTrailReference[w=(0.00,0.00,0.00) l=(0.00,0.00,0.00)] <- VRGameCore[w=(0.00,0.00,0.00) l=(0.
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfdb7 stereoMode=3 multipassSetting=false pos=(-0.01,1.23,0.01) fwd=(-0.13,-0.16,0.98)
+=== end ===
+
