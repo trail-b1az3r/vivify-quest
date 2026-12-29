@@ -1,0 +1,58 @@
+=== Vivify 0.15.44 native crash at 1798522205 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x3cc0000018
+thread 20949 'UnityMain'
+pc 0x78facdc5bc  lr 0x78fa60bb44  sp 0x78f1f10e10  fp 0x78f1f10eb0
+backtrace:
+  #00 pc 0x78facdc5bc  libunity.so +0xe625bc
+  #01 lr 0x78fa60bb44  libunity.so +0x791b44
+  #02 fp 0x78f40d378c  libil2cpp.so +0x21ba78c
+  #03 fp 0x773a3493b8  libVivify.so +0x28f3b8
+  #04 fp 0x773a39fc48  libVivify.so +0x2e5c48 (_ZN6Vivify16RuntimeBehaviour6UpdateEv +0x3dc)
+  #05 fp 0x773a2bb124  libVivify.so +0x201124
+  #06 fp 0x78f40d3840  libil2cpp.so +0x21ba840
+  #07 fp 0x78f40d378c  libil2cpp.so +0x21ba78c
+  #08 fp 0x7a7451c6c3
+  #09 fp 0x78f1f13120
+last Vivify log lines (oldest first):
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x78f5a4c4a4
+  Installing hook: PauseController_Pause to offset: 0x78f5abe7ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x78f5ac8c54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x78f5ac9734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x78f5ac9094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x78f5ac8d88
+  Installing hook: GamePause_Resume to offset: 0x78f5ac4178
+  Installing hook: Recorder_InstallBindings to offset: 0x78f5b0d294
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x78f5b018b8
+  Installing hook: Recorder_SpawnNote to offset: 0x78f59f8928
+  Installing hook: Recorder_SpawnObstacle to offset: 0x78f59f7dec
+  Installing hook: Recorder_NoteWasCut to offset: 0x78f59f9de4
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x78f5b0744c
+  Installing hook: Recorder_ScoreStart to offset: 0x78f5b07038
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x78f45cadb4
+  Installing hook: Recorder_ProcessSwing to offset: 0x78f45cb690
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x78f59faae0
+  Installing hook: Recorder_ShowPause to offset: 0x78f5ac8c54
+  Installing hook: Recorder_Resume to offset: 0x78f5ac976c
+  Installing hook: Recorder_Finish to offset: 0x78f5a581dc
+  Vivify: loaded mods (68): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  pLoader.so 0.0.0, DlcSorter 0.1.13, FakeId 0.1.9, NoPromo 0.1.13, MetaCore 1.6.3, BSML 0.4.55, SqoreToggler 0.7.0, CrashReporter 0.2.0, datakeeper 0.2.5, graphicstweaks 0.1.13, Hollywood 1.2.2, imagecoverexpander 0.2.4, JDFixer 3.4.0, Lapi
+  SnipeFeed 3.4.0, SongDownloader 0.8.8, Transitions 1.2.3, unicode 0.1.7
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify Send Logs: uploaded 4 file part(s), 50 KB (logs/2026-12-29/052913_0.15.44_f533c60ba89eb003 1926cbc; stored 4, deduplicated 0; 124135299 bytes saved cumulatively
+  )
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.03,1.55,-0.06) fwd=(-0.08,-0.06,1.00)
+  Vivify main camera cullingMask is now 0x3818ff37
+  Vivify main camera cullingMask is now 0x3d3aff37
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.00,1.58,-0.08) fwd=(-0.69,0.45,0.57)
+  Vivify main camera cullingMask is now 0x3818ff37
+  Vivify main camera cullingMask is now 0x3d3aff37
+  Vivify: the game uses STEREO_MULTIVIEW_ON (61 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1b341 (Galaxy Collapse - Emilia)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(-0.18,1.54,-0.11) fwd=(0.11,-0.16,0.98)
+  Vivify main camera cullingMask is now 0x3d3bfd37
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-practice-quit-Galaxy Collapse-Expert-Standard-C8FBB800BF323DB7C6971264096CA0C8142D4328-1798522194.bsor (412 frames, 15 notes, 0 walls, 0 paus
+  Vivify replay recorder: recording this level
+=== end ===
+
