@@ -2447,10 +2447,35 @@ void* LoadedModHandle(std::string_view id) {
 // CustomJSONData and Tracks. On 1.45.3 no mod manager has them; they come
 // from this repository's release (issue #166: "no Vivify maps work"). Run
 // when a level is first selected: Noodle loads after Vivify.
+//
+// The 1.45.3 ports up to Vivify 0.17.0 also packed each other's libraries, so
+// mod managers installed a second CustomJSONData and Tracks in Modloader/libs
+// and the loader ran both. Beatmaps then lost their events, and Noodle
+// Extensions crashed on the first note (Golden Hour, 42-flux, ...). A library
+// in that folder is listed under its path instead of a mod id.
+void WarnDuplicateMapMods() {
+  CModResults results = modloader_get_loaded();
+  std::string duplicates;
+  for (size_t i = 0; i < results.size; i++) {
+    if (results.array[i].info.id == nullptr) continue;
+    std::string_view const id(results.array[i].info.id);
+    if (!id.ends_with("/libs/libcustom-json-data.so") && !id.ends_with("/libs/libtracks.so")) continue;
+    if (!duplicates.empty()) duplicates += ", ";
+    duplicates += id.substr(id.rfind('/') + 1);
+  }
+  modloader_free_results(&results);
+  if (duplicates.empty()) return;
+  PaperLogger.warn("Vivify: loaded twice: {} (a second copy is in Modloader/libs). Noodle and Vivify maps lose their "
+                   "effects or crash on the first note; update Tracks, Noodle Extensions and Chroma from the Vivify "
+                   "Quest release with a mod manager, which removes the second copies",
+                   duplicates);
+}
+
 void WarnMissingMapMods() {
   static bool checked = false;
   if (checked) return;
   checked = true;
+  WarnDuplicateMapMods();
   std::string missing;
   // The loader knows a mod by the id its own code registers, which is not
   // always its QMOD id: CustomJSONData registers as "CustomJSONData" while its

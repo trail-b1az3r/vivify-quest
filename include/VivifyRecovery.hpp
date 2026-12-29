@@ -65,6 +65,8 @@ inline constexpr char const* kOldMapTrailsEntry = "<map saber trails>";
 // once, inside Unity's worker thread (libunity +0x13ee740) right after a
 // prefab with a realtime probe spawned. The map then plays with realtime
 // reflection probes off, even with Crash Recovery Mode off.
+// That address turned out to be the overrun tools/parameterstream describes,
+// which both maps' Mochie/Water shader met; the probes may have been innocent.
 inline constexpr char const* kReflectionProbesEntry = "<realtime reflection probes>";
 
 struct Entry {

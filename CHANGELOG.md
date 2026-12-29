@@ -13,6 +13,35 @@ conversion cache version, and cached conversions are redone automatically.
 
 Not tried on a headset.
 
+### Fixed
+
+- **Beat Saber 1.45.3: Golden Hour and other Noodle maps crashed on the first
+  note, or played without their effects.** Tracks.qmod, NoodleExtensions.qmod
+  and Chroma.qmod from this repository's releases also packed
+  CustomJSONData's and Tracks' libraries, so the game loaded both mods twice,
+  and a beatmap read by one CustomJSONData was not a custom beatmap to the
+  other. In the collected logs, every such crash whose mod list is complete had
+  the second copies, and the same maps showed their effects without them. The three QMODs now hold
+  their own library only and list the others as dependencies. They are new
+  versions (Tracks 2.5.6, Noodle Extensions 1.6.4, Chroma 2.10.4), which this
+  Vivify asks for, so a mod manager replaces the installed ones: **install
+  this update with a mod manager, not with Vivify's own updater**, which
+  replaces only Vivify and refuses until the others are updated. The log names
+  any library that is still loaded twice.
+- **42-flux crashed the game.** For shaders with integer properties, Vivify
+  set a second, integer value beside the float one (since 0.15.9). Unity then
+  wrote more material data than it had made room for and crashed while
+  drawing. Only the float is set now.
+- **Time Traveler was drawn wrongly in the headset (issue #165).** Two
+  faults in converted PC shaders that have no stereo variant: both eyes used
+  one viewpoint, or an old camera's, and shaders that read a screen picture as
+  a flat texture got nothing from the headset's two-layer one. Each eye now has
+  its own camera, and those shaders get one eye's picture at a time.
+
+Maps converted from PC bundles are converted again the first time they are
+opened after this update. If an earlier crash made Vivify turn off one of a
+map's materials, "Forget Crash Recovery" in the settings turns it back on.
+
 ### Changed
 
 - **Replay4Vivify 0.6.1 renders AV1 with SVT-AV1.** Renders took about a

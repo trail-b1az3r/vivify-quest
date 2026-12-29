@@ -1320,6 +1320,8 @@ class GlslEmitter {
   bool _usedRTArrayIndexIn = false;
   bool _usedViewLayer = false;
   bool _usedPixelStereoEye = false;
+  // A read of a one-camera value answered from the per-eye block (perEyeCamera).
+  bool _usedPerEyeCamera = false;
   std::string _stereoEyeIndexType;  // set when unity_StereoEyeIndex is fed from the view
   bool _writesRTArrayIndex = false;
   bool _stereoInstanced = false;
@@ -1403,6 +1405,30 @@ std::string GlslEmitter::InterpolationQualifier(uint32_t registerIndex) const {
 }  // namespace
 
 namespace {
+
+// Where UnityStereoGlobals keeps each eye's version of a one-camera value
+// (UnityShaderVariables.cginc, the same in 2019 and 2021; the engine writes
+// view at byte 0x80, view-projection at 0x180, the camera position at 0x400).
+struct CameraRows {
+  std::string_view name;
+  uint32_t first;   // row of the left eye's
+  uint32_t stride;  // rows from there to the right eye's
+};
+CameraRows const* PerEyeCameraRows(std::string_view name) {
+  static constexpr CameraRows kRows[] = {
+      {"glstate_matrix_projection", 0, 4}, {"unity_MatrixV", 8, 4},
+      {"unity_MatrixInvV", 16, 4},         {"unity_MatrixVP", 24, 4},
+      {"unity_CameraProjection", 32, 4},   {"unity_CameraInvProjection", 40, 4},
+      {"unity_WorldToCamera", 48, 4},      {"unity_CameraToWorld", 56, 4},
+      {"_WorldSpaceCameraPos", 64, 1},
+  };
+  constexpr std::string_view kMatrix = "hlslcc_mtx4x4";
+  if (name.starts_with(kMatrix)) name.remove_prefix(kMatrix.size());
+  for (auto const& row : kRows) {
+    if (row.name == name) return &row;
+  }
+  return nullptr;
+}
 
 bool GlslEmitter::BuildConstantBuffers() {
   uint32_t highestBindPoint = 0;
@@ -2248,6 +2274,18 @@ std::string GlslEmitter::ConstantComponent(Operand const& operand, int component
   }
 
   std::string expression;
+  if (_options.perEyeCamera && _options.multiview &&
+      (_program.stage == Stage::Pixel || _program.stage == Stage::Vertex)) {
+    if (auto const* rows = PerEyeCameraRows(found->name)) {
+      uint32_t const within = byteOffset - found->startOffset;
+      std::string index = std::to_string(rows->first + within / 16u);
+      if (rowIndex.hasRelative && rowIndex.relative) index += " + " + ScalarInt(*rowIndex.relative);
+      _usedPixelStereoEye = true;
+      _usedPerEyeCamera = true;
+      return "vivify_cb_UnityStereoGlobals[" + index + " + " + std::to_string(rows->stride) +
+             " * int(gl_ViewID_OVR)]." + kComponentNames[(within % 16u) / 4u];
+    }
+  }
   if (rowIndex.hasRelative && rowIndex.relative) {
     // A dynamically indexed constant buffer only makes sense as an array
     // variable; anything else would be reading across variable boundaries at
@@ -4190,7 +4228,7 @@ GlslResult GlslEmitter::Run() {
       source += "#define VIVIFY_EYE_COPY 0\n";
     }
   }
-  if (eyeCopy) {
+  if (eyeCopy || _usedPerEyeCamera) {
     if (std::find(_uniformNames.begin(), _uniformNames.end(), "UnityStereoGlobals") == _uniformNames.end()) {
       source += "layout(std140) uniform UnityStereoGlobals { vec4 vivify_cb_UnityStereoGlobals[68]; };\n";
     }

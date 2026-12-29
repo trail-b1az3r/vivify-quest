@@ -90,6 +90,8 @@ int main(int argc, char** argv) {
     for (auto const& name : scan.stereoDropsTextureShaderNames) std::printf("stereoDropsTextureShader=%s\n", line_text(name).c_str());
     for (auto const& [shader, names] : scan.intUniformNames)
       for (auto const& name : names) std::printf("intUniform=%s:%s\n", line_text(shader).c_str(), line_text(name).c_str());
+    for (auto const& [shader, names] : scan.flatSamplersByShader)
+      for (auto const& name : names) std::printf("flatSampler=%s:%s\n", line_text(shader).c_str(), line_text(name).c_str());
     for (auto const& [name, mask] : scan.stereoBindingMasks) std::printf("stereoBindings=%s:%u\n", line_text(name).c_str(), unsigned(mask));
     for (auto const& name : scan.loweredGeometryShaderNames) std::printf("loweredGeometryShader=%s\n", line_text(name).c_str());
     for (auto const& [name, layout] : scan.loweredGeometryV4Layouts)

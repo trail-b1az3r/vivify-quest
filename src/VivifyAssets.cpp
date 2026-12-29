@@ -1207,6 +1207,7 @@ void Runtime::HandleLevelSelected(SongCore::API::LevelSelect::LevelWasSelectedEv
   _selectedMapHasVivifyRequirement = false;
   CancelPendingDownload();
   _stereoDropsTextureShaders.clear();
+  _flatSamplerShaders.clear();
   if (!event.isCustom || event.customBeatmapLevel == nullptr) {
     ReleasePlay();
     Accessibility::OnLevelSelected("");
@@ -1681,17 +1682,26 @@ void Runtime::PrepareBlitCompanion(std::string const& levelPath, std::string con
         // Metadata from an earlier conversion cannot describe new programs.
         std::error_code removeError;
         std::filesystem::remove(companion + ".overlay", removeError);
+        std::filesystem::remove(companion + ".flat", removeError);
       }
       // 0.15.10: preserve overlays whose single-view programs declare a
       // texture absent from the multiview conversion. This is a conservative
       // routing heuristic, not a proof of visual equivalence across variants.
       std::set<std::string> dropsTexture;
       std::string const listPath = companion + ".overlay";
+      // Textures the two-eye programs read as flat ones, "shader<tab>texture"
+      // per line (0.17.1).
+      std::map<std::string, std::set<std::string>> flatSamplers;
+      std::string const flatPath = companion + ".flat";
       std::error_code listError;
-      if (std::filesystem::exists(listPath, listError)) {
+      if (std::filesystem::exists(listPath, listError) && std::filesystem::exists(flatPath, listError)) {
         std::ifstream in(listPath);
         for (std::string line; std::getline(in, line);)
           if (!line.empty()) dropsTexture.insert(line);
+        std::ifstream flat(flatPath);
+        for (std::string line; std::getline(flat, line);)
+          if (size_t const tab = line.rfind('\t'); tab != std::string::npos)
+            flatSamplers[line.substr(0, tab)].insert(line.substr(tab + 1));
       } else {
         auto const twoEye = BundleConvert::ScanShaders(ConvertedBundlePath(pcBundlePath));
         auto const oneEye = BundleConvert::ScanShaders(companion);
@@ -1704,14 +1714,20 @@ void Runtime::PrepareBlitCompanion(std::string const& levelPath, std::string con
           }
           std::ofstream out(listPath);
           for (auto const& name : dropsTexture) out << name << "\n";
+          flatSamplers = twoEye.flatSamplersByShader;
+          std::ofstream flat(flatPath);
+          for (auto const& [name, samplers] : flatSamplers)
+            for (auto const& sampler : samplers) flat << name << '\t' << sampler << "\n";
         }
       }
       BSML::MainThreadScheduler::Schedule([this, levelPath, companion, forCameras, generation,
-                                           dropsTexture = std::move(dropsTexture)]() {
+                                           dropsTexture = std::move(dropsTexture),
+                                           flatSamplers = std::move(flatSamplers)]() {
         if (generation != _blitCompanionGeneration || levelPath != _selectedLevelPath) return;
         for (auto const& name : dropsTexture)
           if (_stereoDropsTextureShaders.insert(name).second)
             PaperLogger.info("Vivify Blit: '{}' samples a texture only in its single-view code; as a screen effect it will run once per eye", name);
+        _flatSamplerShaders = flatSamplers;
         LoadBlitCompanion(levelPath, companion, forCameras, generation);
       });
     } catch (std::exception const& ex) {
@@ -1986,8 +2002,7 @@ void Runtime::BeginAndroidBundleLoad(std::string const& levelPath, std::string c
   int const generation = ++_graftGeneration;
   _singleViewOnlyNativeShaders.clear();
   _stereoDropsTextureShaders.clear();
-  _intUniformsByShader.clear();
-  _intFixedMaterials.clear();
+  _flatSamplerShaders.clear();
   // Always, whatever the conversion settings (0.14.10): an empty shader draws
   // nothing, and its PC build is the only thing that can. Only turning shader
   // translation off stops it, since the PC build is DirectX without it.
@@ -2052,17 +2067,13 @@ void Runtime::BeginAndroidBundleLoad(std::string const& levelPath, std::string c
                                          scan.singleViewOnlyShaderNames.end());
     std::set<std::string> dropsTexture(scan.stereoDropsTextureShaderNames.begin(),
                                        scan.stereoDropsTextureShaderNames.end());
-    auto intUniforms = scan.intUniformNames;
     BSML::MainThreadScheduler::Schedule([this, generation, levelPath, androidBundlePath, empty, preferred,
                                          preferredFound, fallback, wantBuild, otherBuild, other,
                                          singleViewOnly = std::move(singleViewOnly),
-                                         dropsTexture = std::move(dropsTexture),
-                                         intUniforms = std::move(intUniforms)]() {
+                                         dropsTexture = std::move(dropsTexture)]() {
       if (generation != _graftGeneration || levelPath != _selectedLevelPath) return;
       _singleViewOnlyNativeShaders = singleViewOnly;
       _stereoDropsTextureShaders.insert(dropsTexture.begin(), dropsTexture.end());
-      _intUniformsByShader = intUniforms;
-      _intFixedMaterials.clear();
       _perEyeBlitLogged.clear();
       if (!singleViewOnly.empty()) {
         PaperLogger.info("Vivify: {} shader(s) in this map's Quest bundle have no two-eye program; a screen "
@@ -3823,27 +3834,11 @@ void Runtime::RepairMaterialShader(UnityEngine::Material* material, std::string_
     material->set_enableInstancing(false);
     _instancingDisabledMaterials++;
   }
-  // A Quest-built shader that declares a uniform as `int` (0.15.9). The
-  // material holds the property as a float, and on OpenGL ES a float is not
-  // loaded into an int uniform: it stays 0. Heartbeat's tunnel raymarches
-  // `_Steps` times, so with 0 steps it is black. The value is set as an
-  // integer as well, which is the form that uniform takes.
-  if (!_intUniformsByShader.empty() && _intFixedMaterials.insert(material).second) {
-    auto* intShader = material->get_shader().unsafePtr();
-    if (IsAlive(intShader)) {
-      if (auto found = _intUniformsByShader.find(ShaderNameForLog(intShader)); found != _intUniformsByShader.end()) {
-        for (auto const& name : found->second) {
-          int const id = UnityEngine::Shader::PropertyToID(StringW(name));
-          if (!material->HasFloat(id)) continue;
-          float const value = material->GetFloat(id);
-          material->SetInteger(id, static_cast<int>(std::lround(value)));
-          PaperLogger.info("Vivify material '{}': '{}' is an int in shader '{}'; set as integer {}",
-                           ToStdString(material->get_name()), name, found->first,
-                           static_cast<int>(std::lround(value)));
-        }
-      }
-    }
-  }
+  // A Quest-built shader's `int` uniforms need nothing here: Unity converts the
+  // material's float when it applies it. 0.15.9 to 0.17.0 set those values as
+  // integers too, and a name with both a float and an integer overran Unity's
+  // parameter buffer and crashed its graphics thread
+  // (tools/parameterstream/run_tests.py).
   if (_repairedMaterials.contains(material)) return;
   // A shader the level's Quest bundle shipped empty, with a PC build standing
   // in for it (BeginAndroidBundleLoad).

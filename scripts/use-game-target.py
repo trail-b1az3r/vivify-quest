@@ -13,7 +13,7 @@ a CI job that then runs `qpm restore` against qpackages.com.
 is built for the target game (its bs-cordl dependency names the target), and
 3 when something is not released yet, listing what. Anything else is an error.
 
-    python3 scripts/use-game-target.py 1.45.3 --local custom-json-data=0.24.6 --local tracks=2.5.5
+    python3 scripts/use-game-target.py 1.45.3 --local custom-json-data=0.24.6 --local tracks=2.5.6
 
 --local names a package the CI job builds and installs into the local qpm
 repository itself (trail-b1az3r/ports- for 1.45.3, until upstream releases):

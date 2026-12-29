@@ -1909,11 +1909,33 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
     }
   }
 
+  // A variant left with one-camera code in a multiview program: its shader has
+  // no stereo variant to take per-eye code from (0.17.1). All of Time
+  // Traveler's shaders are like this. Both eyes were drawn from one viewpoint,
+  // so nothing had depth, and its screen effects, whose blit sets only the
+  // per-eye matrices, drew with whatever camera had been set last. The
+  // translator reads each eye's matrices instead. A pass with a geometry or
+  // tessellation stage is left alone: those stages have eye handling of their
+  // own, which starts from the one camera matrix.
+  std::set<std::tuple<int32_t, int32_t>> stagedPasses;
+  for (auto const& ref : refs) {
+    if (ref.stage != SerializedFileParse::kProgramStageVertex && ref.stage != SerializedFileParse::kProgramStageFragment)
+      stagedPasses.emplace(ref.subShader, ref.pass);
+  }
+  auto oneCamera = [&](ParsedProgramRef const& ref) {
+    if (ref.stereoRemapped || stagedPasses.contains({ref.subShader, ref.pass})) return false;
+    for (uint16_t k : ref.keywordIndices) {
+      if (k < keywordNames.size() &&
+          (keywordNames[k].starts_with("STEREO_") || keywordNames[k] == "UNITY_SINGLE_PASS_STEREO")) return false;
+    }
+    return true;
+  };
+
   // Translate each program the variants use, once.
   auto indexOf = [&](ParsedProgramRef const& ref) { return static_cast<size_t>(&ref - refs.data()); };
   // Keyed by entry and mode: one entry can be translated both ways when a
   // plain and a stereo variant share it.
-  std::map<std::tuple<uint32_t, bool, bool, bool>, Vivify::Dxbc::GlslResult> translated;
+  std::map<std::tuple<uint32_t, bool, bool, bool, bool>, Vivify::Dxbc::GlslResult> translated;
   // Grab textures of an isolated donor get names of their own (0.15.35). A
   // named GrabPass copies the screen once per frame for the first object
   // that uses the name, whatever camera draws it. The separate-eye cameras
@@ -1965,9 +1987,10 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
     }
     bool const spi = (multiview || options.singleViewStereoEye >= 0) && spiRef[indexOf(ref)];
     options.stereoInstancedProgram = spi;
+    options.perEyeCamera = multiview && oneCamera(ref);
     options.geometryRightEyeCopy = conversionOptions.geometryRightEyeCopy;
     options.flipScreenCopyY = grabPasses.contains({ref.subShader, ref.pass});
-    auto cached = translated.find({blob, multiview, spi, options.flipScreenCopyY});
+    auto cached = translated.find({blob, multiview, spi, options.flipScreenCopyY, options.perEyeCamera});
     if (cached == translated.end()) {
       Vivify::Dxbc::GlslResult result;
       auto at = entryAt.find(blob);
@@ -1991,7 +2014,7 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
           }
         }
       }
-      cached = translated.emplace(std::make_tuple(blob, multiview, spi, options.flipScreenCopyY), std::move(result)).first;
+      cached = translated.emplace(std::make_tuple(blob, multiview, spi, options.flipScreenCopyY, options.perEyeCamera), std::move(result)).first;
     }
     return cached->second.ok ? &cached->second : nullptr;
   };
@@ -3451,6 +3474,7 @@ ShaderScan ScanShaders(std::string const& bundlePath) {
         for (auto const& program : decoded.programs) {
           if (program.raw || !SerializedFileParse::GpuProgramIsGlslSource(program.programType)) continue;
           std::string_view const text(reinterpret_cast<char const*>(program.code.data()), program.code.size());
+          bool const twoEye = text.find("GL_OVR_multiview") != std::string_view::npos;
           size_t at = 0;
           while ((at = text.find("sampler", at)) != std::string_view::npos) {
             size_t const lineStart = text.rfind('\n', at) == std::string_view::npos ? 0 : text.rfind('\n', at) + 1;
@@ -3468,7 +3492,9 @@ ShaderScan ScanShaders(std::string const& bundlePath) {
               nameStart--;
             }
             if (nameEnd > nameStart) {
-              scan.samplerNamesByShader[shader.name].emplace(text.substr(nameStart, nameEnd - nameStart));
+              auto const name = text.substr(nameStart, nameEnd - nameStart);
+              scan.samplerNamesByShader[shader.name].emplace(name);
+              if (twoEye && text.substr(at, 3) == "2D ") scan.flatSamplersByShader[shader.name].emplace(name);
             }
           }
         }
