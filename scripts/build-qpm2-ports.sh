@@ -8,7 +8,8 @@
 #
 # e.g. scripts/build-qpm2-ports.sh 1.47.0 ports headers
 #
-# <target> is a file in targets/; its patches are in targets/<target>-patches.
+# <target> is a file in targets/; its patches are in targets/<target>-patches,
+# after those for every target in targets/ports-patches.
 # The headers folder holds a checkout of each of the target's headerSources.
 # Needs qpm2, cmake, ninja, curl, and rustup's nightly with the
 # aarch64-linux-android target.
@@ -24,7 +25,7 @@ headers=$(realpath "$3")
 root=$(cd "$(dirname "$0")/.." && pwd)
 
 cd "$ports"
-for patch in "$root/targets/$target-patches"/*.patch; do
+for patch in "$root/targets/ports-patches"/*.patch "$root/targets/$target-patches"/*.patch; do
   git apply --verbose "$patch"
 done
 # The ports repository's Chroma is bsq-ports/Chroma's v1.45.3 branch without

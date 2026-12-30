@@ -1,3 +1,4 @@
+#include "VivifyMultiplayer.hpp"
 #include "VivifyPrepProgress.hpp"
 #include "VivifyAccessibility.hpp"
 #include "VivifyTextureCameraBudget.hpp"
@@ -878,6 +879,7 @@ void Runtime::ResetRuntime(std::string_view reason) {
   _reduceDebrisCached = false;
   _reduceDebris = false;
   _inMultiplayerGameplayCached = false;
+  Multiplayer::Reset();
   _inMultiplayerGameplay = false;
   _isResetting = false;
   step("done");
