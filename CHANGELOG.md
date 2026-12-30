@@ -11,6 +11,18 @@ conversion cache version, and cached conversions are redone automatically.
 
 ## [Unreleased]
 
+Not tried on a headset.
+
+### Fixed
+
+- **Beat Saber 1.45.3 and 1.47.0: a map's 3D models were missing.** Reported on
+  1.47.0 with Expedition 33 ("[Gamified Vivify] Lumière"). These games draw with
+  Unity's Universal Render Pipeline, which skips shader passes made for the old
+  pipeline ("ForwardBase", used by Standard, surface and Poiyomi shaders) without
+  an error: 140 of the 161 pieces of that map's prefab. While a Vivify map plays
+  they are now drawn too, lit by the map's own directional light and the
+  ambient light. Extra point and spot lights on such objects are still not drawn.
+
 ## [0.18.0] - beta 16
 
 Not tried on a headset. Nothing else changed for 1.40.8 and 1.45.3.

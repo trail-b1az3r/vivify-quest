@@ -1,5 +1,6 @@
 #include "VivifyThermal.hpp"
 #include "VivifyRelayWarning.hpp"
+#include "VivifyUrpLegacyShaders.hpp"
 #include "VivifyRuntimeInternal.hpp"
 #include <set>
 #include "VivifyComponents.hpp"
@@ -591,6 +592,7 @@ void LateLoad() {
   INSTALL_HOOK(PaperLogger, MainEffectRendererFeature_AddRenderPasses);
   INSTALL_HOOK(PaperLogger, MainEffectPostRenderPass_ExecutePyramidBloomPass);
   INSTALL_HOOK(PaperLogger, MainEffectPostRenderPass_ExecuteNoPostProcessPass);
+  UrpLegacyShaders::InstallHooks();
 #endif
   INSTALL_HOOK(PaperLogger, GameNoteController_Init);
   INSTALL_HOOK(PaperLogger, BombNoteController_Init);
