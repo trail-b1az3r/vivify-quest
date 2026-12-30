@@ -129,6 +129,45 @@ GlobalNamespace::BladeMovementDataElement OffsetBladeMovementData::Modify(Global
 
 void FollowedSaberTrail::Awake() {}
 
+#ifdef VIVIFY_GAME_1_45_3
+void FollowedSaberTrail::Start() {}
+
+// The game's trail gets these from its dependency container, which never sees
+// a component Vivify adds. Without them the game's own trail code throws.
+void FollowedSaberTrail::CopyInjected() {
+  auto take = [this](GlobalNamespace::SaberTrail* from) {
+    if (!IsManagedAlive(from) || from == this) return;
+    if (!IsManagedAlive(____timeHelper.unsafePtr())) ____timeHelper = from->____timeHelper;
+    if (____container == nullptr) ____container = from->____container;
+    if (____determinismConfig == nullptr) ____determinismConfig = from->____determinismConfig;
+  };
+  take(_followed);
+  if (IsManagedAlive(_controller)) take(_controller->____saberTrail.unsafePtr());
+  if (!IsManagedAlive(____timeHelper.unsafePtr()) || ____container == nullptr || ____determinismConfig == nullptr) {
+    auto trails = UnityEngine::Resources::FindObjectsOfTypeAll<GlobalNamespace::SaberTrail*>();
+    for (int i = 0; trails && i < trails.size(); i++) take(trails[i]);
+  }
+  if (!IsManagedAlive(____timeHelper.unsafePtr()) && IsManagedAlive(_saber)) ____timeHelper = _saber->____timeHelper;
+  if (auto* renderer = ____trailRenderer.unsafePtr(); IsManagedAlive(renderer) && IsManagedAlive(____timeHelper.unsafePtr()))
+    renderer->____timeHelper = ____timeHelper;
+  static bool reported = false;
+  if (!reported && (!IsManagedAlive(____timeHelper.unsafePtr()) || ____determinismConfig == nullptr)) {
+    reported = true;
+    PaperLogger.warn("Vivify saber trail: the game's {} was not found", ____determinismConfig == nullptr ? "determinism config" : "time helper");
+  }
+}
+#endif
+
+void FollowedSaberTrail::Fail(char const* where, std::string const& why) {
+  _failed = true;
+  PaperLogger.error("Vivify saber trail: {} threw ({}); the map's trail is turned off", where, why);
+  try {
+    if (auto* renderer = ____trailRenderer.unsafePtr(); IsManagedAlive(renderer)) renderer->get_gameObject()->SetActive(false);
+    set_enabled(false);
+  } catch (...) {
+  }
+}
+
 void FollowedSaberTrail::InitFollowed(GlobalNamespace::SaberTrail* followed, UnityEngine::Transform* parent,
                                       UnityEngine::Material* material, UnityEngine::Vector3 topPos,
                                       UnityEngine::Vector3 bottomPos, float_t duration,
@@ -215,6 +254,9 @@ void FollowedSaberTrail::Setup(GlobalNamespace::IBladeMovementData* movementData
   if (auto* meshRenderer = trailRenderer->____meshRenderer.unsafePtr(); IsManagedAlive(meshRenderer))
     meshRenderer->set_enabled(true);
 
+#ifdef VIVIFY_GAME_1_45_3
+  CopyInjected();
+#endif
   Init();
   Update();
   auto gameObject = get_gameObject();
@@ -263,6 +305,19 @@ void FollowedSaberTrail::Update() {
 }
 
 void FollowedSaberTrail::LateUpdate() {
+  if (_failed) return;
+  try {
+    DrawTrail();
+  } catch (CSharpException const& ex) {
+    Fail("drawing", ExceptionText(ex));
+  } catch (std::exception const& ex) {
+    Fail("drawing", ex.what());
+  } catch (...) {
+    Fail("drawing", "unknown error");
+  }
+}
+
+void FollowedSaberTrail::DrawTrail() {
   auto* trailRenderer = ____trailRenderer.unsafePtr();
   auto* meshRenderer = IsManagedAlive(trailRenderer) ? trailRenderer->____meshRenderer.unsafePtr() : nullptr;
   if (!SourceAlive() || ____movementData == nullptr || !IsManagedAlive(meshRenderer)) {

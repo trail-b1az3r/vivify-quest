@@ -136,6 +136,9 @@ void Runtime::DispatchEvent(std::string_view type, CustomJSONData::CustomEventDa
     } else if (type == kAssignObjectPrefabEvent) {
       HandleAssignObjectPrefab(customEventData, json);
     }
+  } catch (CSharpException const& ex) {
+    PaperLogger.error("Vivify event '{}' (time={}) threw and was skipped: {}",
+                      std::string(type), eventTime, ExceptionText(ex));
   } catch (std::exception const& ex) {
     PaperLogger.error("Vivify event '{}' (time={}) threw and was skipped: {}",
                       std::string(type), eventTime, ex.what());

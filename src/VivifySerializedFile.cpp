@@ -935,6 +935,24 @@ class ParsedFormWalker {
       return;
     }
 
+    if ((owner == "m_GlobalKeywordIndices" || owner == "m_LocalKeywordIndices") && elementSize == 2) {
+      Context ctx;
+      if (!CurrentContext(ctx) || ctx.container == kParameterBlobs) return;
+      if (NamedFramesBetween(ctx, ownerFrame) != 0) return;
+      ParsedProgramRef* ref = RefFor(ctx);
+      if (ref == nullptr) return;
+      size_t const begin = _fileOffset + position - 4;
+      size_t const end = _fileOffset + ((position + size_t{count} * 2 + 3) & ~size_t{3});
+      if (owner == "m_GlobalKeywordIndices") {
+        ref->keywordBytesBegin = begin;
+        ref->keywordBytesEnd = begin;
+        _globalKeywordsEnd = end;
+      } else if (ref->keywordBytesBegin != 0 && begin == _globalKeywordsEnd) {
+        ref->keywordBytesEnd = end;
+      }
+      return;
+    }
+
     if (elementSize == 4) {
       // m_ParameterBlobIndices is vector<vector<uint>>: one flat inner array per
       // player sub-program list, one value per sub-program.
@@ -1265,6 +1283,7 @@ class ParsedFormWalker {
   std::vector<Frame> _path;
   std::map<Key, size_t> _refIndex;
   std::vector<ParameterBlob> _parameterBlobs;
+  size_t _globalKeywordsEnd = 0;  // of the program entry being read
   std::vector<ParameterSchemaNode> _schema;  // the whole type, names resolved
   std::map<std::tuple<int32_t, int32_t, int32_t>, ProgramParameters> _common;
   bool _materialSafety;

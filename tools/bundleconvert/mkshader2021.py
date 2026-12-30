@@ -9,6 +9,8 @@ Unity's own type tree for the class (fixtures/shader_2021_3_16_typetree.json,
 through it field by field, alignment and all. Names Unity keeps in its common
 string table are written as common-string references, as a real bundle does.
 """
+import contextlib
+import copy
 import json
 import os
 import struct
@@ -56,6 +58,46 @@ def _build_tree():
 
 
 ROOT, FLAT = _build_tree()
+
+
+@contextlib.contextmanager
+def unity_2019_keywords():
+    """While active, m_SubPrograms entries keep their keywords as Unity 2019
+    does: m_GlobalKeywordIndices and m_LocalKeywordIndices, indices into the
+    pass's m_NameIndices, in place of m_KeywordIndices."""
+    global FLAT
+    entry = ROOT.child("m_ParsedForm").child("m_SubShaders").children[0].child("data") \
+        .child("m_Passes").children[0].child("data")
+    before, changed = FLAT, []
+
+    def flatten(node):
+        return [node] + [n for c in node.children for n in flatten(c)]
+
+    for stage in entry.children:
+        if not stage.name.startswith("prog"):
+            continue
+        for node in stage.children:
+            if node.name != "m_SubPrograms":
+                continue
+            data = node.children[0].child("data")
+            changed.append((data, data.children))
+            children = []
+            for child in data.children:
+                if child.name != "m_KeywordIndices":
+                    children.append(child)
+                    continue
+                for name in ("m_GlobalKeywordIndices", "m_LocalKeywordIndices"):
+                    twin = copy.deepcopy(child)
+                    twin.name = name
+                    children.append(twin)
+            data.children = children
+    FLAT = flatten(ROOT)
+    try:
+        yield
+    finally:
+        FLAT = before
+        for data, children in changed:
+            data.children = children
 
 
 class RealTypeTree:
@@ -220,6 +262,17 @@ def player_sub_program(blob, gpu_type, keywords=()):
             "m_GpuProgramType": gpu_type}
 
 
+def sub_program_2019(blob, gpu_type, global_keywords=(), local_keywords=()):
+    """One m_SubPrograms entry; call inside unity_2019_keywords()."""
+    value = default(ROOT.child("m_ParsedForm").child("m_SubShaders").children[0].child("data")
+                    .child("m_Passes").children[0].child("data").child("progVertex")
+                    .child("m_SubPrograms").children[0].child("data"))
+    value.update({"m_BlobIndex": blob, "m_GlobalKeywordIndices": list(global_keywords),
+                  "m_LocalKeywordIndices": list(local_keywords), "m_GpuProgramType": gpu_type,
+                  "m_ShaderRequirements": 1000 + blob})
+    return value
+
+
 def shader_body(name, platforms, store, passes, keyword_names=(), pass_names=None, dependencies=(), grab_texture="", properties=()):
     """One 2021.3.16 Shader body.
 
@@ -247,6 +300,7 @@ def shader_body(name, platforms, store, passes, keyword_names=(), pass_names=Non
         for stage, programs in spec.items():
             entry[stage]["m_PlayerSubPrograms"] = programs.get("player", [])
             entry[stage]["m_ParameterBlobIndices"] = programs.get("params", [])
+            entry[stage]["m_SubPrograms"] = programs.get("programs", [])
         entry["m_TextureName"] = grab_texture
         entry["m_ProgramMask"] = 0
         if pass_names:

@@ -50,8 +50,11 @@ int main(int argc, char** argv) {
           if (!keywords.empty()) keywords += ",";
           keywords += k < shader.keywordNames.size() ? shader.keywordNames[k] : std::to_string(k);
         }
-        std::printf("ref stage=%d list=%d index=%d blob=%u type=%d keywords=%s\n", ref.stage, ref.list,
-                    ref.index, ref.blobIndex, ref.gpuProgramType, keywords.c_str());
+        // Unity 2019's two keyword arrays, lengths included, as stored.
+        std::string stored;
+        for (size_t at = ref.keywordBytesBegin; at < ref.keywordBytesEnd; at++) stored += fmt_hex(bytes[at]);
+        std::printf("ref stage=%d list=%d index=%d blob=%u type=%d keywords=%s stored=%s\n", ref.stage, ref.list,
+                    ref.index, ref.blobIndex, ref.gpuProgramType, keywords.c_str(), stored.c_str());
       }
       auto decoded = SerializedFileParse::DecodeShaderPrograms(bytes.data(), bytes.size(), shader);
       std::printf("decodeOk=%d\n", decoded.ok ? 1 : 0);
@@ -165,6 +168,7 @@ int main(int argc, char** argv) {
     options.dropUntranslatableGeometry = std::getenv("VIVIFY_DROP_GEOMETRY") != nullptr;
     options.dropGeometryStages = std::getenv("VIVIFY_DROP_ALL_GEOMETRY") != nullptr;
     options.geometryRightEyeCopy = std::getenv("VIVIFY_GEOMETRY_EYE_COPY") != nullptr;
+    options.matchStereoParameters = std::getenv("VIVIFY_MATCH_STEREO_PARAMETERS") != nullptr;
     options.skipQuestUnusedVariants = std::getenv("VIVIFY_SKIP_UNUSED") != nullptr;
     // VIVIFY_GEOMETRY_PATCH=4: the Geometry CPU Patch V4 lowering (3 by default).
     if (char const* patch = std::getenv("VIVIFY_GEOMETRY_PATCH")) options.geometryPatchVersion = std::atoi(patch) >= 4 ? 4 : 3;
@@ -181,12 +185,12 @@ int main(int argc, char** argv) {
       std::printf("translatedTessellationShader=%s\n", line_text(name).c_str());
     std::printf("status=%s\nmessage=%s\nseen=%d translated=%d leftAlone=%d refused=%d "
                 "programs=%d outBytes=%llu\ntexSeen=%d texReadable=%d texStreamed=%d\n"
-                "linked=%d variantsLinked=%d variantsRefused=%d stereoRemapped=%d stereoSplit=%d geometryDropped=%d geometryLowered=%d skipped=%d\n",
+                "linked=%d variantsLinked=%d variantsRefused=%d stereoRemapped=%d stereoSplit=%d geometryDropped=%d geometryLowered=%d skipped=%d parametersMatched=%d\n",
                 std::string(StatusText(c.status)).c_str(), c.message.c_str(), c.shadersSeen,
                 c.shadersTranslated, c.shadersLeftAlone, c.shadersRefused, c.programsTranslated,
                 (unsigned long long)c.outputBytes, c.texturesSeen, c.texturesMarkedReadable,
                 c.texturesStreamed, c.shadersLinked, c.variantsLinked, c.variantsRefused,
-                c.stereoVariantsRemapped, c.stereoVariantsSplit, c.geometryStagesDropped, c.geometryStagesLowered, c.variantsSkipped);
+                c.stereoVariantsRemapped, c.stereoVariantsSplit, c.geometryStagesDropped, c.geometryStagesLowered, c.variantsSkipped, c.stereoParametersMatched);
     for (auto const& refusal : c.refusals) std::printf("refusal=%s\n", refusal.c_str());
     for (auto const& refusal : c.variantRefusals) std::printf("variantRefusal=%s\n", refusal.c_str());
     std::printf("geometryPatch=v%d geometryLoweredV4=%d geometryKept=%d geometryGated=%d geometryOrthographic=%d\n",

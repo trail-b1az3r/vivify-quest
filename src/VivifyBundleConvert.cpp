@@ -1602,6 +1602,7 @@ struct LinkedShader {
   int variantsLinked = 0;
   int variantsRefused = 0;
   int stereoRemapped = 0;
+  int stereoParametersMatched = 0;
   int stereoSplit = 0;
   int geometryDropped = 0;  // variants linked without their geometry stage
   int geometryLowered = 0;  // of those, the ones whose geometry work moved into the vertex stage
@@ -1730,6 +1731,49 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
   auto patchU32 = [&patches](size_t at, uint32_t value) {
     patches.push_back({at, {static_cast<uint8_t>(value & 0xff), static_cast<uint8_t>((value >> 8) & 0xff),
                             static_cast<uint8_t>((value >> 16) & 0xff), static_cast<uint8_t>((value >> 24) & 0xff)}});
+  };
+
+  // Exchanges the keywords of the entry pairs in keywordSwaps. The arrays are
+  // of different lengths, so everything from the first to the last is written
+  // again, with whatever the patches above it changed; the total stays the
+  // same. Has to be the last patch made.
+  struct KeywordSwap {
+    size_t aBegin, aEnd, bBegin, bEnd;
+  };
+  std::vector<KeywordSwap> keywordSwaps;
+  auto moveKeywords = [&] {
+    struct Piece {
+      size_t begin, end, fromBegin, fromEnd;
+    };
+    std::vector<Piece> pieces;
+    for (auto const& swap : keywordSwaps) {
+      pieces.push_back({swap.aBegin, swap.aEnd, swap.bBegin, swap.bEnd});
+      pieces.push_back({swap.bBegin, swap.bEnd, swap.aBegin, swap.aEnd});
+    }
+    std::sort(pieces.begin(), pieces.end(), [](Piece const& a, Piece const& b) { return a.begin < b.begin; });
+    size_t const begin = pieces.front().begin;
+    size_t const end = pieces.back().end;
+    if (end > nodeSize) return;
+    std::vector<uint8_t> now(nodeData + begin, nodeData + end);
+    for (auto const& patch : patches) {
+      for (size_t i = 0; i < patch.bytes.size(); i++) {
+        size_t const at = patch.fileOffset + i;
+        if (at >= begin && at < end) now[at - begin] = patch.bytes[i];
+      }
+    }
+    std::vector<uint8_t> moved;
+    moved.reserve(now.size());
+    auto copy = [&](size_t from, size_t to) {
+      moved.insert(moved.end(), now.begin() + static_cast<ptrdiff_t>(from - begin),
+                   now.begin() + static_cast<ptrdiff_t>(to - begin));
+    };
+    size_t at = begin;
+    for (auto const& piece : pieces) {
+      copy(at, piece.begin);
+      copy(piece.fromBegin, piece.fromEnd);
+      at = piece.end;
+    }
+    patches.push_back({begin, std::move(moved)});
   };
 
   // Point each plain variant at its single-pass instanced twin. PC Vivify
@@ -1862,6 +1906,8 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
       patches.push_back({shader.keywordNameFileOffsets[static_cast<size_t>(splitKeyword)], name});
     }
   } else {
+    bool const matchParameters = conversionOptions.matchStereoParameters && namesInEntries;
+    std::set<ParsedProgramRef const*> keywordsMoved;
     for (char const* stereoKeyword : {"STEREO_INSTANCING_ON", "UNITY_SINGLE_PASS_STEREO"}) {
     int32_t spiKeyword = -1;
     for (size_t i = 0; i < keywordNames.size(); i++) {
@@ -1874,7 +1920,7 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
             plain.keywordIndices.end()) {
           continue;
         }
-        for (auto const& spi : refs) {
+        for (auto& spi : refs) {
           if (spi.subShader != plain.subShader || spi.pass != plain.pass || spi.stage != plain.stage ||
               spi.player != plain.player || spi.list != plain.list || spi.hardwareTier != plain.hardwareTier) {
             continue;
@@ -1899,6 +1945,20 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
             out.stereoRemapped++;
           }
           plain.stereoRemapped = true;
+          if (matchParameters && !keywordsMoved.contains(&spi) && plain.keywordBytesEnd > plain.keywordBytesBegin &&
+              spi.keywordBytesEnd > spi.keywordBytesBegin) {
+            // From here on each ref stands for the other's entry: what is
+            // written for the plain variant goes to the twin's, and the two
+            // entries' keywords change places at the end (moveKeywords).
+            keywordsMoved.insert(&spi);
+            keywordSwaps.push_back({plain.keywordBytesBegin, plain.keywordBytesEnd,
+                                    spi.keywordBytesBegin, spi.keywordBytesEnd});
+            std::swap(plain.blobIndexFileOffset, spi.blobIndexFileOffset);
+            std::swap(plain.gpuProgramTypeFileOffset, spi.gpuProgramTypeFileOffset);
+            patchU32(plain.blobIndexFileOffset, plain.blobIndex);
+            patchU32(spi.blobIndexFileOffset, spi.blobIndex);
+            out.stereoParametersMatched++;
+          }
           if (std::string_view(stereoKeyword) == "STEREO_INSTANCING_ON") {
             spiRef[static_cast<size_t>(&plain - refs.data())] = true;
           }
@@ -2578,6 +2638,7 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
     out.reason = store.message;
     return out;
   }
+  if (!keywordSwaps.empty()) moveKeywords();
   auto rebuilt = SerializedFileParse::BuildShaderObjectBody(nodeData, nodeSize, shader, platforms, store, patches);
   if (!rebuilt.ok) {
     out.reason = rebuilt.message;
@@ -2850,6 +2911,7 @@ ShaderConversion ConvertShadersToGles(std::string const& sourcePath,
         conversion.variantsLinked += linked.variantsLinked;
         conversion.variantsRefused += linked.variantsRefused;
         conversion.stereoVariantsRemapped += linked.stereoRemapped;
+        conversion.stereoParametersMatched += linked.stereoParametersMatched;
         conversion.stereoVariantsSplit += linked.stereoSplit;
         conversion.geometryStagesDropped += linked.geometryDropped;
         conversion.geometryStagesLowered += linked.geometryLowered;

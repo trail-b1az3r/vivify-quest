@@ -22,6 +22,7 @@
 #include "UnityEngine/Rendering/Universal/RenderingData.hpp"
 #include "UnityEngine/Rendering/Universal/ScriptableRenderPass.hpp"
 #include "UnityEngine/Rendering/Universal/ScriptableRenderer.hpp"
+#include "UnityEngine/Rendering/Universal/UniversalCameraData.hpp"
 #include "UnityEngine/Rendering/Universal/UniversalResourceData.hpp"
 #include "UnityEngine/Rendering/UnsafeCommandBuffer.hpp"
 
@@ -49,6 +50,7 @@ bool failed = false;
 bool reportedDrawn = false;
 bool reportedNoTexture = false;
 bool reportedOtherCamera = false;
+int skippedCameras = 0;
 
 int Frame() { return UnityEngine::Time::get_frameCount(); }
 
@@ -130,19 +132,30 @@ MAKE_HOOK_MATCH(ScriptableRenderer_AddRenderPasses, &URP::ScriptableRenderer::Ad
                 URP::ScriptableRenderer* self, by_ref<URP::RenderingData> renderingData) {
   try {
     ownData = nullptr;
-    camera = (*renderingData->cameraData.get_camera()).unsafe_ptr();
+    // Not cameraData.get_camera(): it returns a reference, which the managed
+    // call has already followed, so reading through it again gave a pointer
+    // that was never the main camera, and no effect was ever drawn.
+    auto* frameData = renderingData->frameData;
+    auto* cameraData = frameData != nullptr ? frameData->Get<URP::UniversalCameraData*>() : nullptr;
+    camera = cameraData != nullptr ? cameraData->___camera.unsafe_ptr() : nullptr;
+  } catch (CSharpException const& ex) {
+    camera = nullptr;
+    Fail("finding the camera", ExceptionText(ex));
   } catch (...) {
     camera = nullptr;
+    Fail("finding the camera", "unknown error");
   }
   ScriptableRenderer_AddRenderPasses(self, renderingData);
   try {
     auto& runtime = Runtime::Instance();
     bool const effects = runtime.HasScreenEffects(0);
     if (!UrpScreenPass::IsMainCamera()) {
-      if (effects && !reportedOtherCamera && IsManagedAlive(camera) && !IsManagedAlive(VivifyMainCamera())) {
+      if (effects && !reportedOtherCamera && drawnFrame < Frame() - 120 && ++skippedCameras >= 240) {
         reportedOtherCamera = true;
-        PaperLogger.warn("Vivify screen effects (URP): the game has no main camera while '{}' is drawn; "
-                         "a map's screen effects are not shown", std::string(camera->get_name()));
+        auto* main = VivifyMainCamera();
+        PaperLogger.warn("Vivify screen effects (URP): not drawn for 240 cameras; URP is drawing '{}', the main camera is '{}'",
+                         IsManagedAlive(camera) ? std::string(camera->get_name()) : std::string("<unknown>"),
+                         IsManagedAlive(main) ? std::string(main->get_name()) : std::string("<none>"));
       }
       return;
     }
@@ -153,6 +166,8 @@ MAKE_HOOK_MATCH(ScriptableRenderer_AddRenderPasses, &URP::ScriptableRenderer::Ad
       return;
     }
     AddPass(self);
+  } catch (CSharpException const& ex) {
+    Fail("adding the pass", ExceptionText(ex));
   } catch (std::exception const& ex) {
     Fail("adding the pass", ex.what());
   } catch (...) {
@@ -168,6 +183,8 @@ MAKE_HOOK_MATCH(MainEffectPostRenderPass_RecordRenderGraph, &GamePass::RecordRen
   }
   try {
     Record(renderGraph, frameData);
+  } catch (CSharpException const& ex) {
+    Fail("recording the pass", ExceptionText(ex));
   } catch (std::exception const& ex) {
     Fail("recording the pass", ex.what());
   } catch (...) {
@@ -214,6 +231,8 @@ bool UrpScreenPass::Execute(PassData* data, RG::UnsafeGraphContext* context) {
                        std::string(color->get_name()), color->get_width(), color->get_height(), color->get_volumeDepth(),
                        color->get_antiAliasing());
     }
+  } catch (CSharpException const& ex) {
+    Fail("drawing", ExceptionText(ex));
   } catch (std::exception const& ex) {
     Fail("drawing", ex.what());
   } catch (...) {

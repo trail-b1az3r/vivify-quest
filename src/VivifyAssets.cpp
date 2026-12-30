@@ -285,7 +285,14 @@ int ConversionSplitMode() {
   int const geometry = (GetDrawGeometryShaderEffects() ? 8 : 0) + (GetGeometryEffectsBothEyes() ? 16 : 0) +
                        (GetGeometryRightEyeCopy() ? 32 : 0) + (GetGeometryPatchVersion() >= 4 ? 64 : 0);
   if (ReplayVariantWanted()) return 4 + geometry;
-  return (SplitStereoVariants() ? 1 : 0) + geometry;
+#ifdef VIVIFY_GAME_1_45_3
+  // +128: Unity 2019 bundles made with matchStereoParameters. Earlier ones are
+  // converted again on these games; the 1.40.8 build makes none.
+  constexpr int parameters = 128;
+#else
+  constexpr int parameters = 0;
+#endif
+  return (SplitStereoVariants() ? 1 : 0) + geometry + parameters;
 }
 
 std::string ConversionMarkerPath(std::string const& destPath) {
@@ -541,6 +548,9 @@ BundleConversionOutcome RunBundleConversionUnclaimed(std::string const& source, 
   // As 0.14.7 did (version 16 above): 2021 bundles split, 2019 not.
   options.separateStereoVariants = SplitStereoVariants();
   options.splitUnity2019 = false;
+#ifdef VIVIFY_GAME_1_45_3
+  options.matchStereoParameters = true;
+#endif
   // Opt-in (setting): links a variant whose geometry stage cannot run without
   // it, instead of leaving it to a grey stand-in. Off by default since 0.14.13.
   options.dropUntranslatableGeometry = GetDrawGeometryShaderEffects();
@@ -576,6 +586,10 @@ BundleConversionOutcome RunBundleConversionUnclaimed(std::string const& source, 
                    conversion.shadersLinked, conversion.shadersSeen, conversion.variantsLinked,
                    conversion.variantsRefused, conversion.stereoVariantsRemapped, conversion.stereoVariantsSplit,
                    conversion.shadersRefused);
+  if (conversion.stereoParametersMatched > 0) {
+    PaperLogger.info("Vivify shader conversion: {} of those variant(s) moved to their twin's entry, whose parameters are "
+                     "the program's own", conversion.stereoParametersMatched);
+  }
   if (conversion.geometryOrthographicSingleView > 0) {
     PaperLogger.info("Vivify shader conversion: {} variant(s) whose geometry stage draws only in orthographic cameras "
                      "(AreaLit light meshes) linked single-view, so the map's light camera can run them",
