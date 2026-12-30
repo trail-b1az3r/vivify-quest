@@ -1,0 +1,57 @@
+=== Vivify 0.17.1 native crash at 1798619670 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x20
+thread 15839 'UnityMain'
+pc 0x70704fae44  lr 0x71917f7af4  sp 0x7254044630  fp 0x7254044630
+backtrace:
+  #00 pc 0x70704fae44  libsongcore.so +0x23be44 (_ZN8SongCore2UI23RequirementsListManager23RequirementCellSelectedEPN4HMUI9TableViewEi +0x24)
+  #01 lr 0x71917f7af4  libil2cpp.so +0x34d3af4
+  #02 fp 0x71917f7a68  libil2cpp.so +0x34d3a68
+  #03 fp 0x71a273827c  libbsml.so +0x43a27c
+  #04 fp 0x71a27377a4  libbsml.so +0x4397a4
+  #05 fp 0x71917f7af4  libil2cpp.so +0x34d3af4
+  #06 fp 0x71917f7a68  libil2cpp.so +0x34d3a68
+  #07 fp 0x71a266a644  libbsml.so +0x36c644 (_ZN4BSML9TableView20DidSelectCellWithIdxEi +0x78)
+  #08 fp 0x7193ffec68  libil2cpp.so +0x5cdac68
+last Vivify log lines (oldest first):
+  Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify main camera cullingMask is now 0x381bff37
+  Vivify main camera: no shader in this map reads the scene depth texture; not rendering it
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify score submission: on for this play; no mod disables it, so BeatLeader uploads it
+  Vivify heat: GPU temperature 56 C, Android thermal status 0
+  Vivify visual check at 5s: 1 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify visual check: a live note has 4 renderer(s):
+  Vivify visual check:   'NoteCube' enabled=true active=true layer=8 material='NoteLW' shader='Custom/NoteLW' supported=true queue=2004 block: _Cutout=0.00 _Color=(0.26,0.78,0.02,1.00)
+  Vivify visual check:   'NoteArrow' enabled=true active=true layer=8 material='NoteArrowLW' shader='GraphicsTweaks/GlowingInstancedLWBloom' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'NoteArrowGlow' enabled=true active=true layer=8 material='NoteArrowGlow' shader='GraphicsTweaks/CustomParticlesBloom' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.26,0.78,0.02,1.00)
+  Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='GraphicsTweaks/CustomParticlesBloom' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.26,0.78,0.02,1.00)
+  Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+  Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check at 5s: 36 active renderer(s), 0 with no runnable shader; most drawn: GraphicsTweaks/CustomParticlesBloom x13, GraphicsTweaks/GlowingInstancedLWBloom x4, Backrooms/Baked Interior x4, GraphicsTweaks/Parametric3SliceSprite
+  Vivify visual check: main camera cullingMask=0x381bff37 depthTextureMode=0 clearFlags=2
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.09,1.22,-0.07) fwd=(-0.12,0.09,0.99)
+  Vivify main camera cullingMask is now 0x381aff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify level end: level ended (quit or finished)
+  Vivify level end: camera effects removed
+  Vivify level end: note and saber visuals restored
+  Vivify level end: camera restored
+  Vivify level end: map prefabs destroyed
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56b29 (Golden Hour - Error404)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56b29 (Golden Hour - Error404)/bundleAndroid2021.vivify' recorded (SHA-256 3ee227278c331c52, 38 ms)
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56b29 (Golden Hour - Error404)/bundleAndroid2021.vivify'
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56b29 (Golden Hour - Error404)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify: play button is enabled (no mod is blocking it)
+=== end ===
+
