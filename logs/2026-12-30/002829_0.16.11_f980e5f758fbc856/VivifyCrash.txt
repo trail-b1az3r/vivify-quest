@@ -1,0 +1,58 @@
+=== Vivify 0.16.11 native crash at 1798589296 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27bf00003ca0
+thread 15556 'UnityMain'
+pc 0x732bf289d8  lr 0x732bf289a8  sp 0x71da1aadc0  fp 0x71da1aae60
+backtrace:
+  #00 pc 0x732bf289d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x732bf289a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x71d2f22c64  libmetacore.so +0xcdc64
+  #03 fp 0x71cb0d2114  libil2cpp.so +0x2226114 (_ZSt14get_unexpectedv +0x0)
+  #04 fp 0x71cb0d2264  libil2cpp.so +0x2226264
+  #05 fp 0x72279afd48  libsl2.so +0x4fad48
+  #06 fp 0x72279afce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x70231e94dc  libVivify.so +0x39f4dc
+  #08 fp 0x71cb066840  libil2cpp.so +0x21ba840
+  #09 fp 0x71cb06678c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Installing hook: GamePause_Resume to offset: 0x71cca57178
+  Installing hook: Recorder_InstallBindings to offset: 0x71ccaa0294
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x71cca948b8
+  Installing hook: Recorder_SpawnNote to offset: 0x71cc98b928
+  Installing hook: Recorder_SpawnObstacle to offset: 0x71cc98adec
+  Installing hook: Recorder_NoteWasCut to offset: 0x71cc98cde4
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x71cca9a44c
+  Installing hook: Recorder_ScoreStart to offset: 0x71cca9a038
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x71cb55ddb4
+  Installing hook: Recorder_ProcessSwing to offset: 0x71cb55e690
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x71cc98dae0
+  Installing hook: Recorder_ShowPause to offset: 0x71cca5bc54
+  Installing hook: Recorder_Resume to offset: 0x71cca5c76c
+  Installing hook: Recorder_Finish to offset: 0x71cc9eb1dc
+  Vivify: loaded mods (23): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libzip.so 0
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify Send Logs: uploaded 2 file part(s), 11 KB (logs/2026-12-30/000513_0.16.11_38e38091705f7923 4bc394f; stored 2, deduplicated 0; 124380660 bytes saved cumulatively
+  )
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.07,1.23,-0.32) fwd=(-0.23,0.08,0.97)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.07,1.21,-0.13) fwd=(-0.01,-0.01,1.00)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.10,1.22,-0.16) fwd=(-0.06,-0.00,1.00)
+  Vivify: not loaded: custom-json-data. Vivify maps need them; install them from your mod manager
+  Vivify: the game uses STEREO_MULTIVIEW_ON (61 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1e6ff (Somewhere Out There - Swifter, Mawntee, Reddek)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1e6ff (Somewhere Out There - Swifter, Mawntee, Reddek)' isCustom=true hasDetails=true
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.04,1.21,-0.10) fwd=(0.02,-0.06,1.00)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.05,1.22,-0.16) fwd=(-0.40,0.07,0.92)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/36292 (Hello - Ysan)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3bbb0 (Paradigm - Elecast)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/e54dd0e2b0b12201b0b28fab14119cb4af0902b6' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3bbb0 (Paradigm - Elecast)' isCustom=true hasDetails=true
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.12,1.21,-0.13) fwd=(-0.11,-0.05,0.99)
+=== end ===
+
