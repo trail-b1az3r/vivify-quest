@@ -269,6 +269,10 @@ jobs:
         ref: c3bcdffbaf90d6c3bc2d70f68fcf6cb2da0341e3
         path: ports
 
+    - name: Apply Vivify's fixes to the ports
+      working-directory: ports
+      run: git apply --verbose "$GITHUB_WORKSPACE"/targets/ports-patches/*.patch
+
     - name: Install Ninja
       uses: seanmiddleditch/gha-setup-ninja@v3
 
@@ -327,19 +331,6 @@ jobs:
     - name: Build Noodle Extensions (port, for players)
       working-directory: ports/NoodleExtensions
       run: |
-        # The port's BeatmapCallbacksUpdater hook reads
-        #   if (beatmapOpt && controller != selfController || data != beatmapData)
-        # which also runs when the level's data is not CustomJSONData's, then
-        # sorts a null CustomBeatmapData and crashes at level start. Group the
-        # condition so it only runs on CustomJSONData beatmaps.
-        f=src/Hooks/BeatmapObjectCallBackController.cpp
-        sed -i 's/if (beatmapOpt \&\& controller != selfController || selfController->_beatmapData != beatmapData) {/if (beatmapOpt \&\& (controller != selfController || selfController->_beatmapData != beatmapData)) {/' "$f"
-        if grep -q 'beatmapOpt && (controller != selfController' "$f"; then
-          echo "Patched Noodle's level-start null check"
-        else
-          echo "::error::Noodle's level-start check was not patched (the port changed)"
-          exit 1
-        fi
         qpm ndk resolve -d
         python3 "$GITHUB_WORKSPACE/scripts/port-qmods.py" version .
         qpm restore
@@ -500,7 +491,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
-    # A fixed commit: targets/1.47.0-patches applies to it.
+    # A fixed commit: targets/ports-patches and targets/1.47.0-patches apply to it.
     - name: Check out the ports (CustomJSONData, Tracks, Noodle Extensions, Chroma)
       uses: actions/checkout@v4
       with:

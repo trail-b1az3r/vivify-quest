@@ -1,3 +1,4 @@
+#include "VivifyMultiplayer.hpp"
 #include "VivifyRuntimeInternal.hpp"
 #include "VivifyCrashReport.hpp"
 #include "VivifyRecovery.hpp"
@@ -149,6 +150,10 @@ void Runtime::HandleCustomEvent(GlobalNamespace::BeatmapCallbacksController* cal
   if (callbackController == nullptr || customEventData == nullptr) return;
 
   if (!_selectedMapHasVivifyRequirement) return;
+
+  // In multiplayer each player's map data is another copy: following them all
+  // unloaded and reloaded the whole map each time the players took turns.
+  if (!Multiplayer::IsLocalPlayer(callbackController)) return;
 
   if (!EnsureBeatmapPrepared(callbackController, customEventData->time)) return;
   std::string_view type = customEventData->type;

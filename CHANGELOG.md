@@ -22,6 +22,20 @@ Not tried on a headset.
   an error: 140 of the 161 pieces of that map's prefab. While a Vivify map plays
   they are now drawn too, lit by the map's own directional light and the
   ambient light. Extra point and spot lights on such objects are still not drawn.
+- **Beat Saber 1.45.3 and 1.47.0: screen effects were missing**, such as the
+  gunshot and the ASCII filter in Kitchen Gun. Vivify drew them inside the
+  game's own post-processing pass, and a player's log shows that pass never drew
+  them. When it does not run, Vivify now adds a pass of its own after the scene,
+  with or without the game's bloom.
+- **Multiplayer: Vivify maps could crash the game.** Every connected player has a
+  copy of the map, and Vivify followed all of them: each time the players took
+  turns it unloaded and reloaded the whole map. It now follows only your own.
+  CustomJSONData and Chroma also registered their map events again on every turn,
+  so after a minute each event ran thousands of times; Vivify leaves the repeats
+  out, on every game version. In the 1.45.3 and 1.47.0 releases, CustomJSONData
+  registers once and Noodle Extensions no longer sorts the whole map again on
+  every turn, so update those two as well. No crash log was available: the cause
+  was found in the code. Multiplayer+ was not looked at.
 
 ## [0.18.0] - beta 16
 

@@ -1,10 +1,6 @@
 Noodle Extensions for Beat Saber 1.47.0, applied by build.yml to the port
 (trail-b1az3r/ports-, 1.45.3 sources).
 
-- BeatmapObjectCallBackController.cpp: only run the hook on CustomJSONData
-  beatmaps. The ungrouped condition also ran on others, sorted a null
-  CustomBeatmapData and crashed at level start. (The 1.45.3 job makes the same
-  edit with sed.)
 - NoteController.cpp: chain links. The hook on
   BurstSliderGameNoteController.ManualUpdate exists because the game inlines
   NoteController.ManualUpdate there, which skips the hook that animates notes.
@@ -12,19 +8,6 @@ Noodle Extensions for Beat Saber 1.47.0, applied by build.yml to the port
   (0x24 to 0xc8 bytes, part of SetBigCuttableColliderSize moved into it). Now it
   applies the animation, then runs the game's own method.
 
-diff --git a/NoodleExtensions/src/Hooks/BeatmapObjectCallBackController.cpp b/NoodleExtensions/src/Hooks/BeatmapObjectCallBackController.cpp
-index 1132c47..69969ca 100644
---- a/NoodleExtensions/src/Hooks/BeatmapObjectCallBackController.cpp
-+++ b/NoodleExtensions/src/Hooks/BeatmapObjectCallBackController.cpp
-@@ -123,7 +123,7 @@ MAKE_HOOK_MATCH(BeatmapCallbacksUpdater_LateUpdate, &BeatmapCallbacksUpdater::La
-   }
- 
-   auto beatmapOpt = i2c::try_cast<CustomJSONData::CustomBeatmapData*>(selfController->_beatmapData);
--  if (beatmapOpt && controller != selfController || selfController->_beatmapData != beatmapData) {
-+  if (beatmapOpt && (controller != selfController || selfController->_beatmapData != beatmapData)) {
- 
-     CJDLogger::Logger.fmtLog<Paper::LogLevel::INF>("Using noodle sorted node");
-     controller = selfController;
 diff --git a/NoodleExtensions/src/Hooks/NoteController.cpp b/NoodleExtensions/src/Hooks/NoteController.cpp
 index 5f04dd7..008039f 100644
 --- a/NoodleExtensions/src/Hooks/NoteController.cpp
