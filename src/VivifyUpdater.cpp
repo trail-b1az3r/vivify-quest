@@ -140,11 +140,13 @@ std::optional<std::vector<uint8_t>> GetData(std::string const& url, std::string&
 }
 
 // Whether a QMOD file name is this build's (0.15.50). Releases and nightlies
-// now carry Vivify for each game version ("-bs1.45.3" marks the 1.45.3 one;
-// 1.40.8's has no game tag), Lite and full, and the 1.45.3 ports
+// now carry Vivify for each game version ("-bs1.45.3" and "-bs1.47.0" mark
+// those; 1.40.8's has no game tag), Lite and full, and the newer games' ports
 // (CustomJSONData, Tracks, Noodle Extensions, Chroma). Taking the first
 // non-Lite QMOD could install another game version's Vivify, or a port.
-#ifdef VIVIFY_GAME_1_45_3
+#ifdef VIVIFY_GAME_1_47_0
+constexpr std::string_view kGameTag = "-bs1.47.0";
+#elif defined(VIVIFY_GAME_1_45_3)
 constexpr std::string_view kGameTag = "-bs1.45.3";
 #else
 constexpr std::string_view kGameTag = "";

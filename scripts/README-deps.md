@@ -114,3 +114,22 @@ For a build that needs no network at all, commit the restored `extern/`
 directory (drop the `extern/` line from `.gitignore`). It is a few hundred MB
 of headers, so it is a trade-off — but it is the only way to be completely
 independent of anyone else's hosting.
+
+## Beat Saber 1.47.0 (qpm 2)
+
+1.47.0's libraries are only published for qpm 2, on new.qpackages.com. The
+project stays a qpm 1 project; the `build-1-47-0` job in `build.yml` converts it
+in its own checkout. To build it by hand, in a copy of the repository (this
+rewrites `qpm.json`, `mod.json` and `extern/`):
+
+    git clone https://github.com/trail-b1az3r/ports- ports      # at the commit in build.yml
+    git clone https://github.com/Fernthedev/Sombrero-quest headers/sombrero   # commit: targets/1.47.0.json
+    scripts/build-qpm2-ports.sh 1.47.0 ports headers
+    python3 scripts/use-game-target.py 1.47.0 --local custom-json-data=0.25.0 --local tracks=2.6.0
+    python3 scripts/qpm2-workspace.py migrate . --target 1.47.0
+    qpm2 ndk resolve -d && qpm2 restore
+    python3 scripts/qpm2-workspace.py cmake . --target 1.47.0 --headers headers
+    VIVIFY_GAME_TARGET=1.47.0 pwsh scripts/build.ps1
+
+In the code, `VIVIFY_GAME_1_45_3` means "1.45.3 or later" and
+`VIVIFY_GAME_1_47_0` marks what differs from 1.45.3.

@@ -58,8 +58,14 @@ def declared_dependency_libraries() -> dict:
     """Map library file name -> mod.json dependency id.
 
     qpm.shared.json records the library each dependency actually installs; a
-    dependency resolved headersOnly installs none.
+    dependency resolved headersOnly installs none. A qpm 2 build (Beat Saber
+    1.47.0) has qpm2.shared.json instead, with the files listed.
     """
+    qpm2 = ROOT / "qpm2.shared.json"
+    if qpm2.exists():
+        restored = json.loads(qpm2.read_text())["restoredDependencies"]
+        return {pathlib.PurePosixPath(binary).name: name
+                for name, entry in restored.items() for binary in entry.get("restoredBinaries", [])}
     shared = json.loads((ROOT / "qpm.shared.json").read_text())
     by_id = {}
     for entry in shared.get("restoredDependencies", []):

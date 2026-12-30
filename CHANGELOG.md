@@ -11,6 +11,19 @@ conversion cache version, and cached conversions are redone automatically.
 
 ## [Unreleased]
 
+### Added
+
+- **Beat Saber 1.47.0 (`1.47.0_38915`).** Releases now also hold Vivify, full
+  and Lite, for 1.47.0, in files ending in `-bs1.47.0.qmod`. 1.40.8 and 1.45.3
+  are still built. No mod manager has CustomJSONData, Tracks, Noodle Extensions
+  or Chroma for 1.47.0 yet, so the release carries those too, ported from their
+  1.45.3 versions (0.25.0, 2.6.0, 1.7.0 and 2.11.0); Vivify's QMOD links to
+  them. Vivify's own updater picks the 1.47.0 file. Not tried on a headset: it
+  compiles and links against 1.47.0's libraries, and every game method the five
+  mods hook was compared between 1.45.3 and 1.47.0. One hook changed: Noodle
+  Extensions no longer replaces the update of chain links, which 1.47.0
+  extended.
+
 ## [0.17.1] - beta 15
 
 Not tried on a headset. Conversion cache version 44; converted maps are

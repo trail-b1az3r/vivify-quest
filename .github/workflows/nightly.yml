@@ -6,7 +6,7 @@ name: Nightly Release
 # Actions tab to publish one now (tick `force` to rebuild an unchanged commit).
 #
 # The build is build.yml's (0.15.50), so a nightly carries what a release does:
-# Vivify for Beat Saber 1.40.8 and 1.45.3, full and Lite, and the 1.45.3 ports
+# Vivify for Beat Saber 1.40.8, 1.45.3 and 1.47.0, full and Lite, and the ports
 # (CustomJSONData, Tracks, Noodle Extensions, Chroma). The in-game updater picks
 # the QMOD for the game version and build it is running.
 
@@ -64,8 +64,8 @@ jobs:
     uses: ./.github/workflows/build.yml
     secrets: inherit
 
-  # Published when the 1.40.8 build succeeded, even if the 1.45.3 one did not:
-  # the release then simply has no -bs1.45.3 QMODs.
+  # Published when the 1.40.8 build succeeded, even if the 1.45.3 or 1.47.0
+  # one did not: the release then simply has no -bs1.45.3 or -bs1.47.0 QMODs.
   publish:
     needs: [check, build]
     if: always() && needs.check.outputs.build == 'true'
@@ -108,7 +108,7 @@ jobs:
           echo "::error::the 1.40.8 build produced no QMOD ($main); nothing is published"
           exit 1
         fi
-        for want in "Vivify-Lite-v${version}-${tag}.qmod" "Vivify-v${version}-${tag}-bs1.45.3.qmod"; do
+        for want in "Vivify-Lite-v${version}-${tag}.qmod" "Vivify-v${version}-${tag}-bs1.45.3.qmod" "Vivify-v${version}-${tag}-bs1.47.0.qmod"; do
           [ -f "out/$want" ] || echo "::warning::$want is missing from this nightly"
         done
         echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -138,6 +138,7 @@ jobs:
         - **Vivify-Lite-v…-nightly….qmod**: Beat Saber 1.40.8, Lite.
         - **…-bs1.45.3.qmod**: the same two for Beat Saber 1.45.3. The other QMODs (CustomJSONData,
           Tracks, Noodle Extensions, Chroma) are 1.45.3 ports Vivify needs there.
+        - **…-bs1.47.0.qmod**: the same for Beat Saber 1.47.0, the ports included.
 
         ### Commits since the previous nightly
         ${changes:-- (none)}

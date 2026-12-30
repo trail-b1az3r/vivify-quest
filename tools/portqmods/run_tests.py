@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
 """Tests for scripts/port-qmods.py: QMODs as qpm packs them, with the other
-ports' libraries inside, come out holding only their own.
+ports' libraries inside, come out holding only their own. Then for the 1.47.0
+build's helpers: scripts/qpm2-workspace.py and the names in the release notes.
 
     python3 tools/portqmods/run_tests.py
 """
 import contextlib, importlib.util, io, json, pathlib, tempfile, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-spec = importlib.util.spec_from_file_location("port_qmods", ROOT / "scripts" / "port-qmods.py")
-port_qmods = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(port_qmods)
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name.replace("-", "_"), ROOT / "scripts" / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+port_qmods = load("port-qmods")
 ports, links = port_qmods.load_ports()
 
 
@@ -70,4 +78,59 @@ for port in ports.values():
     wanted = links[port["id"]].get("version") or json.loads(
         (ROOT / "targets" / "1.45.3.json").read_text())["qpmDependencies"][port["id"]]
     assert wanted == "^" + port["version"], (port["id"], wanted)
+
+# 1.47.0: packed the same way, and renamed as Vivify's download links expect.
+newer = port_qmods.load_target("1.47.0")
+older_names = {pathlib.PurePosixPath(d["downloadIfMissing"]).name for d in links.values()}
+with tempfile.TemporaryDirectory() as tmp:
+    ports, links = port_qmods.load_ports("1.47.0")
+    folders = [pathlib.Path(tmp) / name for name in ports]
+    for folder in folders:
+        folder.mkdir()
+        (folder / "qpm.json").write_text(json.dumps({"info": {"version": ports[folder.name]["version"]}}))
+        make_qmod(folder, folder.name)
+        # The file names the ports' own qpm files give.
+        (folder / f"{folder.name}.qmod").rename(
+            folder / {"CustomJSONData": "custom-json-data.qmod"}.get(folder.name, f"{folder.name}.qmod"))
+    run("--target", "1.47.0", "pack", *folders)
+    code, out = run("--target", "1.47.0", "check", *folders)
+    assert code == 0, out
+    for folder in folders:
+        link = links[ports[folder.name]["id"]]["downloadIfMissing"]
+        name = next(folder.glob("*.qmod")).name
+        assert link.endswith("/" + name) and name not in older_names, (link, name)
+for port in ports.values():
+    wanted = links[port["id"]].get("version") or newer["qpmDependencies"][port["id"]]
+    assert wanted == "^" + port["version"], (port["id"], wanted)
+
+# The CMake files qpm 1 used to generate, from qpm 2's.
+workspace = load("qpm2-workspace")
+with tempfile.TemporaryDirectory() as tmp:
+    project, headers = pathlib.Path(tmp) / "Tracks", pathlib.Path(tmp) / "headers"
+    for package in ("bsml", "tinyxml2"):
+        (project / "extern" / "includes" / package).mkdir(parents=True)
+        (project / "extern" / "includes" / package / "x.hpp").write_text(package)
+    (headers / "sombrero" / "shared").mkdir(parents=True)
+    (project / "qpm.json").write_text(json.dumps({"info": {"name": "Tracks"}}))
+    (project / "qpm2.json").write_text(json.dumps({
+        "id": "tracks", "version": "2.6.0", "sharedDirectory": "shared", "dependencies": {"bsml": {}}}))
+    (project / "toolchain.json").write_text(json.dumps({
+        "compileOptions": {"includePaths": [], "systemIncludes": ["extern/includes/fmt/"], "cppFlags": ["-DA", "-DA"]},
+        "linkedBinaries": {"bsml": ["extern/libs/libbsml.so"], "tinyxml2": ["extern/libs/libtinyxml2.so"]}}))
+    with contextlib.redirect_stdout(io.StringIO()):
+        workspace.write_cmake(project, newer, headers)
+    assert (project / "extern/compat/bsml/shared/x.hpp").read_text() == "bsml"
+    assert (project / "extern/compat/sombrero/shared").is_dir()
+    cmake = (project / "extern.cmake").read_text()
+    assert "libbsml.so" in cmake and "libtinyxml2.so" not in cmake and cmake.count("-DA") == 1, cmake
+    assert 'set(COMPILE_ID "tracks")' in (project / "qpm_defines.cmake").read_text()
+
+# The release notes name the right game for each file.
+describe = load("release-notes").describe_file
+for name, start in {"Vivify-v0.18.0.qmod": "Beat Saber 1.40.8, full",
+                    "Vivify-Lite-v0.18.0-bs1.47.0.qmod": "Beat Saber 1.47.0, Lite",
+                    "Tracks.qmod": "Tracks ported to Beat Saber 1.45.3",
+                    "custom-json-data.qmod": "CustomJSONData ported to Beat Saber 1.45.3",
+                    "Chroma-bs1.47.0.qmod": "Chroma ported to Beat Saber 1.47.0"}.items():
+    assert describe(name).startswith(start), (name, describe(name))
 print("port QMODs: all passed")

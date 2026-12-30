@@ -76,9 +76,23 @@ PORTS = {
 }
 
 
+def port_label(name):
+    """The mod a port's QMOD holds ("custom-json-data.qmod" too), or None."""
+    plain = re.sub(r"[ -]", "", name).lower()
+    return next((label for key, label in PORTS.items() if key.lower() in plain), None)
+
+
+def game_version(name):
+    """The game a file is for: named in it, except 1.40.8's files and the
+    1.45.3 ports, which had their names before there was a second newer game."""
+    tagged = re.search(r"-bs(\d+\.\d+\.\d+)", name)
+    return tagged[1] if tagged else "1.45.3" if port_label(name) else "1.40.8"
+
+
 def describe_file(name):
     """What a release file is for, or None for a file the notes don't know."""
-    game = "Beat Saber 1.45.3" if "-bs1.45.3" in name else "Beat Saber 1.40.8"
+    version = game_version(name)
+    game = f"Beat Saber {version}"
     if name.startswith("Vivify-Lite-v"):
         return (f"{game}, Lite: the feature set of 0.14.7 plus the geometry-shader "
                 "setting. Install this or the full build, not both.")
@@ -92,17 +106,16 @@ def describe_file(name):
         return ("Beat Saber 1.40.8, Replay for Vivify: watch and render the replays "
                 "Vivify records on the headset (Record Replays in Vivify's settings), "
                 "no BeatLeader or ScoreSaber needed. Install it instead of Replay.")
-    for key, label in PORTS.items():
-        if key.lower() in name.lower().replace(" ", ""):
-            return (f"{label} ported to Beat Saber 1.45.3, which Vivify needs there "
-                    "and which has no release for that version yet. 1.45.3 only.")
+    if label := port_label(name):
+        return (f"{label} ported to {game}, which Vivify needs there "
+                f"and which has no release for that version yet. {version} only.")
     return None
 
 
 def file_guide(files_dir):
     files = sorted(p.name for p in Path(files_dir).glob("*.qmod"))
-    # 1.40.8 first, then 1.45.3; in each, full, Lite, Replay4Vivify, ports.
-    order = lambda n: ("-bs1.45.3" in n or describe_file(n) is not None and "1.45.3 only" in describe_file(n),
+    # 1.40.8 first, then the newer games; in each, full, Lite, Replay4Vivify, ports.
+    order = lambda n: ([int(part) for part in game_version(n).split(".")],
                        0 if n.startswith("Vivify-v") else 1 if n.startswith("Vivify-Lite") else
                        2 if n.startswith("Replay4Vivify") else 3 if n.startswith("VTR-v") else 4, n)
     lines = []
