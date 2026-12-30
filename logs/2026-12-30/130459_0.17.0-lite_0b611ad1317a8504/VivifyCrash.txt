@@ -1,0 +1,113 @@
+=== Vivify 0.17.0 native crash at 1798635881 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27be0000682d
+thread 26713 'UnityMain'
+pc 0x7b7f6e79d8  lr 0x7b7f6e79a8  sp 0x7a02e058b0  fp 0x7a02e05950
+backtrace:
+  #00 pc 0x7b7f6e79d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7b7f6e79a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7a0f34dc64  libmetacore.so +0xcdc64
+  #03 fp 0x7a661c955c  libsl2.so +0x4fb55c
+  #04 fp 0x7a661c8e74  libsl2.so +0x4fae74
+  #05 fp 0x7a661c8d48  libsl2.so +0x4fad48
+  #06 fp 0x7a661c8ce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x788dd31e54  libModifiersCoreQuest.so +0xefe54
+  #08 fp 0x79e9f2c144  libil2cpp.so +0x29a1144
+last Vivify log lines (oldest first):
+  Vivify material: context=bundle-load asset=assets/materials/note/reflectivearrow.mat material='ReflectiveArrow' shader='You/ReflectiveNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/reflectivenote.mat material='ReflectiveNote' shader='You/ReflectiveNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/note/reflectivenote_debris.mat material='ReflectiveNote_Debris' shader='You/ReflectiveNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/pedal.mat material='Pedal' shader='You/Leaf' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/post processing/buildupeffects.mat material='BuildupEffects' shader='You/EdgeHighlights' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/post processing/dropeffects.mat material='DropEffects' shader='You/DropEffects' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/ribbon.mat material='Ribbon' shader='You/Ribbon' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/saber/saberguide.mat material='SaberGuide' shader='You/SaberGuide' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/saber/sabertrail.mat material='SaberTrail' shader='You/SaberTrail' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/skybox/ambientskybox.mat material='AmbientSkybox' shader='You/AmbientSkybox' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/skybox/dropskybox.mat material='DropSkybox' shader='You/DropSkybox' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/skybox/endingskybox.mat material='EndingSkybox' shader='You/EndingSkybox' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/skybox/introskybox.mat material='IntroSkybox' shader='You/IntroSkybox' supported=true internalError=false
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=63
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43
+  Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/43a25__Lifelike_-_nasafrasa_/43a25__Lifelike_-_nasafrasa__bdb641d8b106533d.vivify'
+  Vivify material: context=bundle-load asset=assets/materials/camerawarm.mat material='CameraWarm' shader='nasafrasa/Post Processing/Warm' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/nurturesabertrail.mat material='NurtureSaberTrail' shader='nasafrasa/Unlit Nurture Saber Trail' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/pianobase.mat material='PianoBase' shader='BeatSaber/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/pianokeys.mat material='PianoKeys' shader='BeatSaber/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/pianopedal.mat material='PianoPedal' shader='BeatSaber/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/scribble.mat material='Scribble' shader='nasafrasa/Unlit' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/white.mat material='White' shader='nasafrasa/White' supported=true internalError=false
+  Vivify shader asset: path='assets/textmesh pro/shaders/tmp_sdf-mobile.shader' shader='TextMeshPro/Mobile/Distance Field' supported=true subshaders=1
+  Vivify shaders: bundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/43a25__Lifelike_-_nasafrasa_/43a25__Lifelike_-_nasafrasa__bdb641d8b106533d.vivify' converted=true total=1 runnable=1 noAndroidProgram=0 deviceReje
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=37
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43
+  Vivify bundle already preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/43a25__Lifelike_-_nasafrasa_/43a25__Lifelike_-_nasafrasa__bdb641d8b106533d.vivify'
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43
+  Vivify bundle already preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/43a25__Lifelike_-_nasafrasa_/43a25__Lifelike_-_nasafrasa__bdb641d8b106533d.vivify'
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798635894 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7afc75f108
+thread 30789 'UnityMain'
+pc 0x7b7f6e06fc  lr 0x78989a399c  sp 0x7a13061b20  fp 0x7a13061ee0
+backtrace:
+  #00 pc 0x7b7f6e06fc  libc.so +0xc76fc
+  #01 lr 0x78989a399c  libtracks.so +0x15799c
+  #02 fp 0x78989977ac  libtracks.so +0x14b7ac (_Z43InstallBeatmapObjectCallbackControllerHooksv +0x140)
+  #03 fp 0x78989a1514  libtracks.so +0x155514 (late_load +0x134)
+  #04 fp 0x7a68d72b9c  libsl2.so +0x543b9c
+  #05 fp 0x7a13b1afb4  libunity.so +0xab1fb4
+  #06 fp 0x7b7440f6c3
+  #07 fp 0x7a13062f40
+last Vivify log lines (oldest first):
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/note/reflectivenote_debris.mat material='ReflectiveNote_Debris' shader='You/ReflectiveNote' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/pedal.mat material='Pedal' shader='You/Leaf' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/post processing/buildupeffects.mat material='BuildupEffects' shader='You/EdgeHighlights' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/post processing/dropeffects.mat material='DropEffects' shader='You/DropEffects' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/ribbon.mat material='Ribbon' shader='You/Ribbon' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/saber/saberguide.mat material='SaberGuide' shader='You/SaberGuide' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/saber/sabertrail.mat material='SaberTrail' shader='You/SaberTrail' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/skybox/ambientskybox.mat material='AmbientSkybox' shader='You/AmbientSkybox' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/skybox/dropskybox.mat material='DropSkybox' shader='You/DropSkybox' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/skybox/endingskybox.mat material='EndingSkybox' shader='You/EndingSkybox' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/skybox/introskybox.mat material='IntroSkybox' shader='You/IntroSkybox' supported=true internalError=false
+  Vivify crash report:   Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=63
+  Vivify crash report:   Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' isCustom=true hasDetails=true
+  Vivify crash report:   Vivify score submission: enabled for this Vivify map
+  Vivify crash report:   Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=fal
+  Vivify crash report:   Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/S
+  Vivify crash report:   Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/43a25__Lifelike_-_nasafrasa_/43a25__Lifelike_-_nasafrasa__bdb641d8b106533d.vivify'
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/camerawarm.mat material='CameraWarm' shader='nasafrasa/Post Processing/Warm' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/nurturesabertrail.mat material='NurtureSaberTrail' shader='nasafrasa/Unlit Nurture Saber Trail' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/pianobase.mat material='PianoBase' shader='BeatSaber/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/pianokeys.mat material='PianoKeys' shader='BeatSaber/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/pianopedal.mat material='PianoPedal' shader='BeatSaber/Lit Glow Cutout Dithered' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/scribble.mat material='Scribble' shader='nasafrasa/Unlit' supported=true internalError=false
+  Vivify crash report:   Vivify material: context=bundle-load asset=assets/materials/white.mat material='White' shader='nasafrasa/White' supported=true internalError=false
+  Vivify crash report:   Vivify shader asset: path='assets/textmesh pro/shaders/tmp_sdf-mobile.shader' shader='TextMeshPro/Mobile/Distance Field' supported=true subshaders=1
+  Vivify crash report:   Vivify shaders: bundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/43a25__Lifelike_-_nasafrasa_/43a25__Lifelike_-_nasafrasa__bdb641d8b106533d.vivify' converted=true total=1 runnable=1 noAndr
+  Vivify crash report:   Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=37
+  Vivify crash report:   Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' isCustom=true hasDetails=true
+  Vivify crash report:   Vivify score submission: enabled for this Vivify map
+  Vivify crash report:   Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=fal
+  Vivify crash report:   Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/S
+  Vivify crash report:   Vivify bundle already preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/43a25__Lifelike_-_nasafrasa_/43a25__Lifelike_-_nasafrasa__bdb641d8b106533d.vivify'
+  Vivify crash report:   Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify crash report:   Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' isCustom=true hasDetails=true
+  Vivify crash report:   Vivify score submission: enabled for this Vivify map
+  Vivify crash report:   Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=fal
+  Vivify crash report:   Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/S
+  Vivify crash report:   Vivify bundle already preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/43a25__Lifelike_-_nasafrasa_/43a25__Lifelike_-_nasafrasa__bdb641d8b106533d.vivify'
+  Vivify crash report: === end ===
+  Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+=== end ===
+
