@@ -525,13 +525,18 @@ jobs:
     - name: Install Ninja
       uses: seanmiddleditch/gha-setup-ninja@v3
 
+    # Not with qpm-action@v2: it stops when the repository has no qpm2.json,
+    # which is only written further down.
     - name: Install qpm 2
-      uses: Fernthedev/qpm-action@v2
-      with:
-        workflow_token: ${{ secrets.GITHUB_TOKEN }}
-        restore: false
-        resolve_ndk: false
-        cache: false
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        gh release download v2.0.0 --repo QuestPackageManager/QPM.CLI \
+          --pattern qpm2-linux-x64.zip --dir "$RUNNER_TEMP"
+        unzip -q "$RUNNER_TEMP/qpm2-linux-x64.zip" -d "$RUNNER_TEMP/qpm2"
+        chmod +x "$RUNNER_TEMP/qpm2/qpm2"
+        echo "$RUNNER_TEMP/qpm2" >> "$GITHUB_PATH"
+        "$RUNNER_TEMP/qpm2/qpm2" --version
 
     - name: Install Rust for Tracks (nightly, aarch64-linux-android)
       run: |
