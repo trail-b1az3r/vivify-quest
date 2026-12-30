@@ -1,0 +1,57 @@
+=== Vivify 0.15.53 native crash at 1798663709 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27dd00006ad3
+thread 27389 'UnityMain'
+pc 0x76200f39d8  lr 0x76200f39a8  sp 0x74b61f8190  fp 0x74b61f8230
+backtrace:
+  #00 pc 0x76200f39d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x76200f39a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x74b7151c64  libmetacore.so +0xcdc64
+  #03 fp 0x751298955c  libsl2.so +0x4fb55c
+  #04 fp 0x7512988e74  libsl2.so +0x4fae74
+  #05 fp 0x7512988d48  libsl2.so +0x4fad48
+  #06 fp 0x7512988ce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x734b97be54  libModifiersCoreQuest.so +0xefe54
+  #08 fp 0x749a81e144  libil2cpp.so +0x29a1144
+last Vivify log lines (oldest first):
+  Vivify SetRenderingSettings: time=0 durationSeconds=0 immediate=true
+  Vivify catch-up event: type='InstantiatePrefab' time=0
+  Vivify InstantiatePrefab: asset='assets/prefabs/thetvplane.prefab' id='tvP' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='tvP' asset='assets/prefabs/thetvplane.prefab' tracks=1 animators=0 offscreenCulled=0
+  Vivify catch-up: replayed 2 event(s) up to time=0
+  Vivify PrepareBeatmap done: assets=43 livePrefabs=1 preloadedPrefabs=133
+  Vivify main camera: no shader in this map reads the scene depth texture; not rendering it
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify Game Bloom: bloom on for this map (the game had 'NoPostProcessMainEffect', post-processing off)
+  Vivify main camera: game main effect (bloom) is on; rendering it between the map's effects
+  Vivify Send Logs: uploaded 2 file part(s), 59 KB (logs/2026-12-30/204809_0.15.53_9b088b1be5a8c983 ea18fbb; stored 2, deduplicated 0; 131281371 bytes saved cumulatively
+  )
+  Vivify custom event: type='SetMaterialProperty' time=0.42857143 songTime=0.428802
+  Vivify custom event: type='SetMaterialProperty' time=0.42857143 songTime=0.428802
+  Vivify custom event: type='SetMaterialProperty' time=0.42857143 songTime=0.428802
+  Vivify custom event: type='InstantiatePrefab' time=0.85714287 songTime=0.86436415
+  Vivify InstantiatePrefab: asset='assets/prefabs/screen1.prefab' id='1' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='1' asset='assets/prefabs/screen1.prefab' tracks=1 animators=0 offscreenCulled=0
+  Vivify custom event: type='InstantiatePrefab' time=0.85714287 songTime=0.86436415
+  Vivify InstantiatePrefab: asset='assets/prefabs/screen2.prefab' id='2' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='2' asset='assets/prefabs/screen2.prefab' tracks=1 animators=0 offscreenCulled=0
+  Vivify: Reduce Debris player option = false (custom debris enabled)
+  Vivify pause menu opened: syncedObjects=0 secondaryCameras=0
+  Vivify replay recorder: quit at 3.4 s; not kept
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.02,1.41,0.02) fwd=(0.00,0.08,1.00)
+  Vivify main camera cullingMask is now 0x3818ff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify level end: level ended (quit or finished)
+  Vivify ResetRuntime: livePrefabs=3 preloaded=133 synced=0 secondaryCameras=0 declaredTextures=0 assets=43
+  Vivify level end: camera effects removed
+  Vivify level end: note and saber visuals restored
+  Vivify level end: camera restored
+  Vivify level end: map prefabs destroyed
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+  Vivify Send Logs: uploaded 2 file part(s), 46 KB (logs/2026-12-30/204818_0.15.53_613942763297b31d b8ebf05; stored 2, deduplicated 0; 131281371 bytes saved cumulatively
+  )
+=== end ===
+
