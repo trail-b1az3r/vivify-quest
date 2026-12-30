@@ -1,3 +1,4 @@
+#include "VivifyUrpLegacyShaders.hpp"
 #include "VivifyRuntimeInternal.hpp"
 #include "VivifyMirrorProbe.hpp"
 #include "VivifySeparateEye.hpp"
@@ -636,6 +637,12 @@ void RuntimeBehaviour::Update() {
 // renders are not allowed inside URP's render loop.
 #ifdef VIVIFY_GAME_1_45_3
 void RuntimeBehaviour::LateUpdate() {
+  try {
+    UrpLegacyShaders::Update();
+  } catch (...) {
+    static bool reported = false;
+    if (!reported) { reported = true; PaperLogger.error("Vivify shaders (URP): light update threw"); }
+  }
   try {
     SeparateEye::UrpPrepareFrame(VivifyMainCamera());
   } catch (...) {
