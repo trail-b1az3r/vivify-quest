@@ -1,0 +1,57 @@
+=== Vivify 0.17.1 native crash at 1798596366 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27df00002728
+thread 10061 'UnityMain'
+pc 0x7aeb0e59d8  lr 0x7aeb0e59a8  sp 0x79775b9990  fp 0x79775b9a30
+backtrace:
+  #00 pc 0x7aeb0e59d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7aeb0e59a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x797f156c64  libmetacore.so +0xcdc64
+  #03 fp 0x79ec72055c  libsl2.so +0x4fb55c
+  #04 fp 0x79ec71fe74  libsl2.so +0x4fae74
+  #05 fp 0x79ec71fd48  libsl2.so +0x4fad48
+  #06 fp 0x79ec71fce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x7807576e54  libModifiersCoreQuest.so +0xefe54
+  #08 fp 0x795b5c0144  libil2cpp.so +0x29a1144
+last Vivify log lines (oldest first):
+  Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+  Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check at 5s: 439 active renderer(s), 0 with no runnable shader; most drawn: Vivify/Textured With Lighting (VertexColor Fixed) x184, Custom/Parametric3SliceSprite x64, Custom/OpaqueNeonLight x56, Custom/TransparentNeonLight x3
+  Vivify visual check: main camera cullingMask=0x3819ff37 depthTextureMode=0 clearFlags=2
+  Vivify text check +6s: prefab='assets/prefabs/animatedlyrics.prefab' text='01 - its news to me' active=false enabled=true chars=34 shown=-1 lossyScale=(0.92,0.92,0.92) font='SanukRound-Black SDF' dynamic=true sourceFont=true mesh vertices=
+  Vivify text check +6s: prefab='assets/prefabs/animatedlyrics.prefab' text='02 - that its news to you' active=false enabled=true chars=40 shown=-1 lossyScale=(0.92,0.92,0.92) font='SanukRound-Black SDF' dynamic=true sourceFont=true mesh ver
+  Vivify text check +6s: prefab='assets/prefabs/animatedlyrics.prefab' text='03 - to which degree' active=false enabled=true chars=34 shown=-1 lossyScale=(0.92,0.92,0.92) font='SanukRound-Black SDF' dynamic=true sourceFont=true mesh vertices
+  Vivify text check +6s: prefab='assets/prefabs/animatedlyrics.prefab' text='04 - who answers to who' active=false enabled=true chars=37 shown=-1 lossyScale=(0.92,0.92,0.92) font='SanukRound-Black SDF' dynamic=true sourceFont=true mesh verti
+  Vivify text check +6s: prefab='assets/prefabs/animatedlyrics.prefab' text='05 - we could go on and on' active=false enabled=true chars=40 shown=-1 lossyScale=(0.92,0.92,0.92) font='SanukRound-Black SDF' dynamic=true sourceFont=true mesh ve
+  Vivify text check +6s: prefab='assets/prefabs/animatedlyrics.prefab' text='06 - but in the end who are we kidding' active=false enabled=true chars=74 shown=-1 lossyScale=(0.92,0.92,0.92) font='SanukRound-Black SDF' dynamic=true sourceFont=
+  Vivify text check +6s: prefab='assets/prefabs/animatedlyrics.prefab' text='07 - my divinity is past infinity' active=false enabled=true chars=53 shown=-1 lossyScale=(0.92,0.92,0.92) font='SanukRound-Black SDF' dynamic=true sourceFont=true 
+  Vivify text check +6s: prefab='assets/prefabs/animatedlyrics.prefab' text='get' active=false enabled=true chars=22 shown=-1 lossyScale=(0.92,0.92,0.92) font='SanukRound-Black SDF' dynamic=true sourceFont=true mesh vertices=0 uv2[0]=- bound
+  Vivify visual check at 30s: 8 live note(s), 8 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify visual check at 30s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check at 30s: 444 active renderer(s), 0 with no runnable shader; most drawn: Vivify/Textured With Lighting (VertexColor Fixed) x184, Custom/Parametric3SliceSprite x64, Custom/OpaqueNeonLight x56, Custom/TransparentNeonLight x
+  Vivify visual check at 90s: 8 live note(s), 8 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify replay recorder: BeatLeader saved this play (320026-The One Who's Running the Show-Hard-Standard-71E819F995873437F339FA0B3E34CD3C6338E69F-1798596200.bsor); Vivify's copy is not kept
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.04,1.14,-0.05) fwd=(0.05,-0.01,1.00)
+  Vivify main camera cullingMask is now 0x3818ff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify level end: level ended (quit or finished)
+  Vivify level end: camera effects removed
+  Vivify level end: note and saber visuals restored
+  Vivify level end: camera restored
+  Vivify level end: map prefabs destroyed
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+  Vivify Send Logs: queued behind the current upload
+  Vivify Send Logs: queued behind the current upload
+  Vivify Send Logs: relay health check succeeded
+  Vivify Send Logs: uploaded 3 file part(s), 51 KB (logs/2026-12-30/020551_0.17.1_596c8a5753ebc115 0a0e742; stored 3, deduplicated 0; 126189719 bytes saved cumulatively
+  )
+  Vivify replay recorder: recording this level
+  Vivify Send Logs: relay health check succeeded
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.04,1.13,-0.05) fwd=(-0.29,-0.05,0.95)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.04,1.13,-0.05) fwd=(-0.29,-0.05,0.96)
+  Vivify Send Logs: uploaded 3 file part(s), 51 KB (logs/2026-12-30/020557_0.17.1_3c3432fbbd68be76 75262aa; stored 2, deduplicated 1; 126189932 bytes saved cumulatively
+  )
+=== end ===
+
