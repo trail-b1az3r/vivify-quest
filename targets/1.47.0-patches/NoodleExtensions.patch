@@ -5,10 +5,12 @@ Noodle Extensions for Beat Saber 1.47.0, applied by build.yml to the port
   beatmaps. The ungrouped condition also ran on others, sorted a null
   CustomBeatmapData and crashed at level start. (The 1.45.3 job makes the same
   edit with sed.)
-- NoteController.cpp: leave BurstSliderGameNoteController.ManualUpdate to the
-  game. The hook replaces it with a copy of its 1.45.3 body; in 1.47.0 the
-  method does more itself. It still calls NoteController.ManualUpdate, which is
-  the method Noodle hooks to animate notes.
+- NoteController.cpp: chain links. The hook on
+  BurstSliderGameNoteController.ManualUpdate exists because the game inlines
+  NoteController.ManualUpdate there, which skips the hook that animates notes.
+  It replaced the method with a copy of its 1.45.3 body, and 1.47.0's does more
+  (0x24 to 0xc8 bytes, part of SetBigCuttableColliderSize moved into it). Now it
+  applies the animation, then runs the game's own method.
 
 diff --git a/NoodleExtensions/src/Hooks/BeatmapObjectCallBackController.cpp b/NoodleExtensions/src/Hooks/BeatmapObjectCallBackController.cpp
 index 1132c47..69969ca 100644
@@ -24,28 +26,80 @@ index 1132c47..69969ca 100644
      CJDLogger::Logger.fmtLog<Paper::LogLevel::INF>("Using noodle sorted node");
      controller = selfController;
 diff --git a/NoodleExtensions/src/Hooks/NoteController.cpp b/NoodleExtensions/src/Hooks/NoteController.cpp
-index 5f04dd7..9493f6d 100644
+index 5f04dd7..008039f 100644
 --- a/NoodleExtensions/src/Hooks/NoteController.cpp
 +++ b/NoodleExtensions/src/Hooks/NoteController.cpp
-@@ -453,21 +453,12 @@ MAKE_HOOK_MATCH(BeatmapObjectManager_Despawn_LinkedNotes,
-   }
+@@ -224,22 +224,23 @@ MAKE_HOOK_MATCH(NoteController_Init, &NoteController::Init, void, NoteController
+   self->Update();
  }
  
--MAKE_HOOK_MATCH(BurstSliderGameNoteController_ManualUpdate, &BurstSliderGameNoteController::ManualUpdate, void, BurstSliderGameNoteController* self) {
+-MAKE_HOOK_MATCH(NoteController_ManualUpdate, &NoteController::ManualUpdate, void, NoteController* self) {
++// Applies the note's animation, then runs the game's own update.
++static void UpdateNote(NoteController* self, void (*original)(NoteController*)) {
+ 
+-  if (!Hooks::isNoodleHookEnabled()) return NoteController_ManualUpdate(self);
++  if (!Hooks::isNoodleHookEnabled()) return original(self);
+ 
+   noteUpdateAD = nullptr;
+   noteTracks.clear();
+ 
+   static auto CustomKlass = i2c::class_of<CustomJSONData::CustomNoteData*>();
+ 
+-  if (self->_noteData->klass != CustomKlass) return NoteController_ManualUpdate(self);
++  if (self->_noteData->klass != CustomKlass) return original(self);
+ 
+   auto* customNoteData = reinterpret_cast<CustomJSONData::CustomNoteData*>(self->_noteData);
+   if (!customNoteData->customData) {
+     noteUpdateAD = nullptr;
+     noteTracks.clear();
+-    return NoteController_ManualUpdate(self);
++    return original(self);
+   }
+ 
+   // TODO: Cache deserialized animation data
+@@ -254,7 +255,7 @@ MAKE_HOOK_MATCH(NoteController_ManualUpdate, &NoteController::ManualUpdate, void
+   noteUpdateAD = &ad;
+   noteTracks = tracks;
+   if (noteTracks.empty() && !ad.animationData.parsed) {
+-    return NoteController_ManualUpdate(self);
++    return original(self);
+   }
+ 
+   NoteJump* noteJump = self->_noteMovement->_jump;
+@@ -383,7 +384,7 @@ MAKE_HOOK_MATCH(NoteController_ManualUpdate, &NoteController::ManualUpdate, void
+     }
+   }
+ 
+-  NoteController_ManualUpdate(self);
++  original(self);
+ 
+   // NoteJump.ManualUpdate will be the last place this is used after it was set in
+   // NoteController.ManualUpdate. To make sure it doesn't interfere with future notes, it's set
+@@ -392,6 +393,10 @@ MAKE_HOOK_MATCH(NoteController_ManualUpdate, &NoteController::ManualUpdate, void
+   noteTracks.clear();
+ }
+ 
++MAKE_HOOK_MATCH(NoteController_ManualUpdate, &NoteController::ManualUpdate, void, NoteController* self) {
++  UpdateNote(self, [](NoteController* note) { NoteController_ManualUpdate(note); });
++}
++
+ MAKE_HOOK_MATCH(NoteController_SendNoteWasCutEvent_LinkedNotes, &NoteController::SendNoteWasCutEvent, void,
+                 NoteController* self, by_ref<::GlobalNamespace::NoteCutInfo const> noteCutInfo) {
+ 
+@@ -454,10 +459,12 @@ MAKE_HOOK_MATCH(BeatmapObjectManager_Despawn_LinkedNotes,
+ }
+ 
+ MAKE_HOOK_MATCH(BurstSliderGameNoteController_ManualUpdate, &BurstSliderGameNoteController::ManualUpdate, void, BurstSliderGameNoteController* self) {
 -  // TRANSPILE
 -  static auto const* ManualUpdate = i2c::metadata_getter<&NoteController::ManualUpdate>::method_info();
 -  i2c::run_method<void>(self, ManualUpdate);
 -  self->SetBigCuttableColliderSize();
--}
--
- void InstallNoteControllerHooks() {
-   INSTALL_HOOK(NELogger::Logger, NoteController_Init);
-   INSTALL_HOOK(NELogger::Logger, NoteController_ManualUpdate);
- 
-   INSTALL_HOOK(NELogger::Logger, NoteController_SendNoteWasCutEvent_LinkedNotes);
-   INSTALL_HOOK(NELogger::Logger, BeatmapObjectManager_Despawn_LinkedNotes);
--
--  INSTALL_HOOK(NELogger::Logger, BurstSliderGameNoteController_ManualUpdate);
++  // The game inlines NoteController::ManualUpdate here, so the hook above does
++  // not run for chain links. 1.47.0 also updates the link's collider in this
++  // method, so run it rather than a copy.
++  UpdateNote(self, [](NoteController* note) {
++    BurstSliderGameNoteController_ManualUpdate(static_cast<BurstSliderGameNoteController*>(note));
++  });
  }
  
- NEInstallHooks(InstallNoteControllerHooks);
+ void InstallNoteControllerHooks() {
