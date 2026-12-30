@@ -1,0 +1,57 @@
+=== Vivify 0.16.12 native crash at 1798600171 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x140001021c9
+thread 7575 'UnityMain'
+pc 0x794ce49a2c  lr 0x794c7e8490  sp 0x794b3f7930  fp 0x794b3f7990
+backtrace:
+  #00 pc 0x794ce49a2c  libunity.so +0xdc8a2c
+  #01 lr 0x794c7e8490  libunity.so +0x767490
+  #02 fp 0x794808278c  libil2cpp.so +0x21ba78c
+  #03 fp 0x779b3526c0  libVivify.so +0x3396c0
+  #04 fp 0x779b34af18  libVivify.so +0x331f18
+  #05 fp 0x779b335018  libVivify.so +0x31c018 (_ZN6Vivify16RuntimeBehaviour6UpdateEv +0x1530)
+  #06 fp 0x779b23eae4  libVivify.so +0x225ae4
+  #07 fp 0x7948082840  libil2cpp.so +0x21ba840
+  #08 fp 0x794808278c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Vivify main camera cullingMask is now 0x3819ff37
+  Vivify main camera: no shader in this map reads the scene depth texture; not rendering it
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify heat: GPU temperature 57 C, Android thermal status 0
+  Vivify visual check at 5s: 5 live note(s), 5 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify visual check: a live note has 6 renderer(s) (map prefab):
+  Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteLW' shader='Custom/NoteLW' supported=true queue=2004 block: _Cutout=0.00 _Color=(0.29,0.47,0.75,1.00)
+  Vivify visual check:   'NoteArrow' enabled=false active=true layer=8 material='NoteArrowLW' shader='Custom/GlowingInstancedLW' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'NoteArrowGlow' enabled=false active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.29,0.47,0.75,1.00)
+  Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.29,0.47,0.75,1.00)
+  Vivify visual check:   'Base' enabled=true active=true layer=8 material='CustomNoteBaseMaterial' shader='Lekrkoekj/CustomObjects/CustomNote' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.29,0.47,0.75,1.00)
+  Vivify visual check:   'Arrow' enabled=true active=true layer=8 material='CustomNoteArrowMaterial' shader='Lekrkoekj/CustomObjects/CustomNoteArrow' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.29,0.47,0.75,1.00)
+  Vivify visual check: 1 light(s) on, 1 with shadows: 'Directional Light' type=1 intensity=1.00 shadows=1; ambient mode=3 intensity=1.00 sun='Directional Light'
+  Vivify visual check at 5s: 1 reflection probe(s) on: 'Reflection Probe' mode=2 refresh=0 resolution=128 importance=1 box=false pos=(0.0,1.0,31.9) texture='ReflectionProbe-0'; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check at 5s: 694 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x283, Vivify/Rock x113, Vivify/Crystal x93, Custom/Parametric3SliceSprite x45, BeatSaber/Unlit Glow Cutout Dithered Wind x36, 
+  Vivify grab texture '_GrabTexture1' at 5s: nothing bound
+  Vivify grab texture '_SceneColor' at 5s: nothing bound
+  Vivify grab texture '_WaterGrabTexture' at 5s: nothing bound
+  Vivify visual check: main camera cullingMask=0x3819ff37 depthTextureMode=1 clearFlags=2
+  Vivify visual check at 30s: 4 live note(s), 4 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify visual check at 30s: 1 reflection probe(s) on: 'Reflection Probe' mode=2 refresh=0 resolution=128 importance=1 box=false pos=(0.0,1.0,31.9) texture='ReflectionProbe-0'; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check at 30s: 692 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x282, Vivify/Rock x113, Vivify/Crystal x93, Custom/Parametric3SliceSprite x45, BeatSaber/Unlit Glow Cutout Dithered Wind x36,
+  Vivify grab texture '_GrabTexture1' at 30s: nothing bound
+  Vivify grab texture '_SceneColor' at 30s: nothing bound
+  Vivify grab texture '_WaterGrabTexture' at 30s: nothing bound
+  Vivify visual check at 90s: 7 live note(s), 7 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify grab texture '_GrabTexture1' at 90s: nothing bound
+  Vivify grab texture '_SceneColor' at 90s: nothing bound
+  Vivify grab texture '_WaterGrabTexture' at 90s: nothing bound
+  Vivify notes: a note dissolved to cutout 0.02 was on its plain material; gave it the dissolving one (fully dissolved notes stay hidden)
+  Vivify frame stall: the game did not draw for 0.6s (songTime 158.37, bundle '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56419 (harvest sky - Lekrkoekj)/bundleAndroid2021.vivify')
+  Vivify frame took 78.1ms, over the 50ms budget
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.01,1.59,-0.04) fwd=(-0.07,0.09,0.99)
+  Vivify main camera cullingMask is now 0x3818ff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify level end: level ended (quit or finished)
+  Vivify level end: camera effects removed
+  Vivify Update threw (frame 31166, songTime 0): std::bad_alloc — repeats suppressed ~1s
+=== end ===
+
