@@ -1,0 +1,78 @@
+=== Vivify 0.17.0 native crash at 1798566040 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7b85a78f08
+thread 23597 'UnityMain'
+pc 0x7bea53e714  lr 0x7918d9e99c  sp 0x7aa425bb20  fp 0x7aa425bee0
+backtrace:
+  #00 pc 0x7bea53e714  libc.so +0xc7714
+  #01 lr 0x7918d9e99c  libtracks.so +0x15799c
+  #02 fp 0x7918d927ac  libtracks.so +0x14b7ac (_Z43InstallBeatmapObjectCallbackControllerHooksv +0x140)
+  #03 fp 0x7918d9c514  libtracks.so +0x155514 (late_load +0x134)
+  #04 fp 0x7ae556fb9c  libsl2.so +0x543b9c
+  #05 fp 0x7a8a0fefb4  libunity.so +0xab1fb4
+  #06 fp 0x7bfed406c3
+  #07 fp 0x7aa425cf40
+last Vivify log lines (oldest first):
+  Vivify log files: session -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+  Vivify log files: global -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/vivify_global.txt
+  Vivify log files: report -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifyReport.txt
+  Vivify startup compatibility: custom-types legacy liveness debug checks bypassed for 1.40.8; original Unity traversal remains active
+  Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798644823 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7b89efc1a4
+thread 24755 'UnityMain'
+pc 0x7bea53e714  lr 0x78d436f1cc  sp 0x7aa2e4ea50  fp 0x7aa2e4ee10
+backtrace:
+  #00 pc 0x7bea53e714  libc.so +0xc7714
+  #01 lr 0x78d436f1cc  libplaylistcore.so +0x3481cc
+  #02 fp 0x78d436f5cc  libplaylistcore.so +0x3485cc
+  #03 fp 0x78d42d4870  libplaylistcore.so +0x2ad870 (_ZN7Hooking13__InstallHookI38Hook_MenuTransitionsHelper_RestartGameKN5Paper18ConstLoggerContextILm13EEELb1EEEvRT0_Pv +0xf8)
+  #04 fp 0x78d4255b50  libplaylistcore.so +0x22eb50 (late_load +0x294)
+  #05 fp 0x7ae3d4eb9c  libsl2.so +0x543b9c
+  #06 fp 0x7a8ed2ffb4  libunity.so +0xab1fb4
+  #07 fp 0x7bfed406c3
+  #08 fp 0x7aa2e4ff40
+last Vivify log lines (oldest first):
+  Installing hook: RelayWarning_ResultsDidActivate to offset: 0x7a89ffd8b8
+  Installing hook: GameNoteController_Init to offset: 0x7a89f781d0
+  Installing hook: BombNoteController_Init to offset: 0x7a89f752d4
+  Installing hook: BurstSliderGameNoteController_Init to offset: 0x7a89f76668
+  Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x7a8a018bb8
+  Installing hook: NoteDebris_Init to offset: 0x7a89f7b2e8
+  Installing hook: CutoutEffect_SetCutout to offset: 0x7a8a00f144
+  Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x7a8a50f968
+  Installing hook: ImageEffectController_OnRenderImage to offset: 0x7a89e6d018
+  Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x7a8a512e78
+  Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x7a8a5129f0
+  Installing hook: MirrorRendererSO_RenderMirror to offset: 0x7a8a513bb8
+  Installing hook: MirrorRendererSO_OnDisable to offset: 0x7a8a513f2c
+  Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x7a8a5137f4
+  Installing hook: VRCenterAdjust_Start to offset: 0x7a89fc237c
+  Installing hook: VRCenterAdjust_OnEnable to offset: 0x7a89fc258c
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x7a89fc2658
+  Installing hook: VRCenterAdjust_Update to offset: 0x7a89fc2560
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x7a89fc23e0
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x7a89fc24a4
+  Installing hook: PauseController_Pause to offset: 0x7a8a0347ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x7a8a03ec54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x7a8a03f734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x7a8a03f094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x7a8a03ed88
+  Installing hook: GamePause_Resume to offset: 0x7a8a03a178
+  Installing hook: Recorder_InstallBindings to offset: 0x7a8a083294
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x7a8a0778b8
+  Installing hook: Recorder_SpawnNote to offset: 0x7a89f6e928
+  Installing hook: Recorder_SpawnObstacle to offset: 0x7a89f6ddec
+  Installing hook: Recorder_NoteWasCut to offset: 0x7a89f6fde4
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x7a8a07d44c
+  Installing hook: Recorder_ScoreStart to offset: 0x7a8a07d038
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x7a88b40db4
+  Installing hook: Recorder_ProcessSwing to offset: 0x7a88b41690
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x7a89f70ae0
+  Installing hook: Recorder_ShowPause to offset: 0x7a8a03ec54
+  Installing hook: Recorder_Resume to offset: 0x7a8a03f76c
+  Installing hook: Recorder_Finish to offset: 0x7a89fce1dc
+  Vivify: loaded mods (29): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libzip.so 0
+=== end ===
+
