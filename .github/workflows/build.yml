@@ -260,10 +260,13 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
+    # Pinned to the last commit with the 1.45.3 sources: the default branch has
+    # since moved to 1.47.0 and qpm 2, which this job cannot build.
     - name: Check out the 1.45.3 ports (CustomJSONData, Tracks, Noodle Extensions, Chroma)
       uses: actions/checkout@v4
       with:
         repository: trail-b1az3r/ports-
+        ref: c3bcdffbaf90d6c3bc2d70f68fcf6cb2da0341e3
         path: ports
 
     - name: Install Ninja
