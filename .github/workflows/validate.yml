@@ -238,7 +238,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
-    - name: Test that each 1.45.3 port QMOD holds only its own library
+    - name: Test that each 1.45.3 and 1.47.0 port QMOD holds only its own library
       run: python3 tools/portqmods/run_tests.py
 
   zip-extractor-tests:

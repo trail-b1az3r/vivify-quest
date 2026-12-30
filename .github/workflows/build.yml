@@ -8,7 +8,7 @@ on:
   pull_request:
     branches: [ main, master ]
   # nightly.yml builds through this workflow, so its nightlies carry the same
-  # QMODs as a release: 1.40.8 and 1.45.3, full and Lite, and the 1.45.3 ports.
+  # QMODs as a release: 1.40.8, 1.45.3 and 1.47.0, full and Lite, and the ports.
   workflow_call:
     outputs:
       version:
@@ -482,8 +482,128 @@ jobs:
           ./Vivify-Lite-v${{ steps.mod_version.outputs.version }}-bs1.45.3.qmod
           ./ports/*/*.qmod
 
+  # The same mod for Beat Saber 1.47.0 (targets/1.47.0.json). That game's
+  # libraries are only published for qpm 2, so qpm.json is converted with
+  # scripts/qpm2-workspace.py after scripts/use-game-target.py has pointed it at
+  # them. The ports are the 1.45.3 ones, built against 1.47.0's libraries by
+  # scripts/build-qpm2-ports.sh. QMOD names carry -bs1.47.0, the ports' too.
+  build-1-47-0:
+    runs-on: ubuntu-latest
+    env:
+      VIVIFY_LOG_RELAY_URL: ${{ vars.VIVIFY_LOG_RELAY_URL }}
+      VIVIFY_GAME_TARGET: '1.47.0'
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    # A fixed commit: targets/1.47.0-patches applies to it.
+    - name: Check out the ports (CustomJSONData, Tracks, Noodle Extensions, Chroma)
+      uses: actions/checkout@v4
+      with:
+        repository: trail-b1az3r/ports-
+        ref: c3bcdffbaf90d6c3bc2d70f68fcf6cb2da0341e3
+        path: ports
+
+    - name: Read where the header-only packages come from
+      id: headers
+      run: |
+        python3 - >> "$GITHUB_OUTPUT" <<'PY'
+        import json
+        sombrero = json.load(open('targets/1.47.0.json'))['headerSources']['sombrero']
+        print(f"repository={sombrero['repository']}")
+        print(f"commit={sombrero['commit']}")
+        PY
+
+    - name: Check out Sombrero (headers only, no qpm 2 release)
+      uses: actions/checkout@v4
+      with:
+        repository: ${{ steps.headers.outputs.repository }}
+        ref: ${{ steps.headers.outputs.commit }}
+        path: headers/sombrero
+
+    - name: Install Ninja
+      uses: seanmiddleditch/gha-setup-ninja@v3
+
+    - name: Install qpm 2
+      uses: Fernthedev/qpm-action@v2
+      with:
+        workflow_token: ${{ secrets.GITHUB_TOKEN }}
+        restore: false
+        resolve_ndk: false
+        cache: false
+
+    - name: Install Rust for Tracks (nightly, aarch64-linux-android)
+      run: |
+        rustup toolchain install nightly --profile minimal
+        rustup target add aarch64-linux-android --toolchain nightly
+
+    - name: Build the ports
+      run: scripts/build-qpm2-ports.sh 1.47.0 ports headers
+
+    - name: Point the project at 1.47.0
+      run: |
+        python3 scripts/use-game-target.py 1.47.0 --local custom-json-data=0.25.0 --local tracks=2.6.0
+        python3 scripts/qpm2-workspace.py migrate . --target 1.47.0
+        cp mod.json mod.target.json
+        qpm2 ndk resolve -d
+        qpm2 restore
+        python3 scripts/qpm2-workspace.py cmake . --target 1.47.0 --headers headers
+
+    - name: Read mod version
+      id: mod_version
+      run: |
+        if [ -n "${{ github.event.inputs.version }}" ]; then
+          VERSION="${{ github.event.inputs.version }}"
+        else
+          VERSION=$(python3 -c "import json; print(json.load(open('mod.json'))['version'])")
+        fi
+        echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+    - name: Build the full mod
+      run: pwsh ./scripts/build.ps1
+
+    - name: Check the full library's dependencies can be satisfied on device
+      run: python3 scripts/check-so-dependencies.py build/libVivify.so
+
+    - name: Create the full QMOD
+      run: pwsh ./scripts/createqmod.ps1 -qmodName "Vivify-v${{ steps.mod_version.outputs.version }}-bs1.47.0"
+
+    - name: Build the lite mod
+      env:
+        VIVIFY_LITE: '1'
+      run: |
+        rm -rf build
+        pwsh ./scripts/build.ps1
+        if ! grep -aq ' (lite)' build/libVivify.so; then
+          echo "::error::the lite build produced the full library (no ' (lite)' marker)"
+          exit 1
+        fi
+
+    - name: Create the lite QMOD
+      run: |
+        python3 - <<'PY'
+        import json
+        m = json.load(open('mod.json'))
+        m['name'] = 'Vivify Lite'
+        json.dump(m, open('mod.json', 'w'), indent=2)
+        PY
+        pwsh ./scripts/createqmod.ps1 -qmodName "Vivify-Lite-v${{ steps.mod_version.outputs.version }}-bs1.47.0"
+        cp mod.target.json mod.json
+
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: Vivify-v${{ steps.mod_version.outputs.version }}-bs1.47.0
+        if-no-files-found: error
+        path: |
+          ./Vivify-v${{ steps.mod_version.outputs.version }}-bs1.47.0.qmod
+          ./Vivify-Lite-v${{ steps.mod_version.outputs.version }}-bs1.47.0.qmod
+          ./ports/*/*.qmod
+
   # Fires on a v* tag push, and on a manual run with `release` ticked. Waits
-  # for the 1.45.3 build, but publishes the 1.40.8 QMODs even when it failed.
+  # for the 1.45.3 and 1.47.0 builds, but publishes the 1.40.8 QMODs even when
+  # they failed.
   # Replay4Vivify (replay4vivify/, from donoigabriel6-a11y/Replay4Vivify, itself
   # a fork of Metalit's Replay): watches and renders replays that Vivify
   # records on the headset, without BeatLeader or ScoreSaber. Its own QMOD,
@@ -591,7 +711,7 @@ jobs:
         if-no-files-found: error
 
   release:
-    needs: [build, build-1-45-3, build-replay4vivify, build-vtr]
+    needs: [build, build-1-45-3, build-1-47-0, build-replay4vivify, build-vtr]
     if: >-
       always() && needs.build.result == 'success' &&
       ((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
@@ -614,7 +734,7 @@ jobs:
       with:
         path: artifacts
 
-    # Vivify's QMODs, and for 1.45.3 the ports' (CustomJSONData, Tracks,
+    # Vivify's QMODs, and for 1.45.3 and 1.47.0 the ports' (CustomJSONData, Tracks,
     # Noodle Extensions, Chroma), which players cannot get anywhere else yet.
     - name: Gather the QMODs
       run: |

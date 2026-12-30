@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Version and package the Beat Saber 1.45.3 ports so each mod is on the headset once.
+"""Version and package the Beat Saber 1.45.3 and 1.47.0 ports so each mod is on the headset once.
 
 The ports (trail-b1az3r/ports-) are built against each other from the CI job's
 local qpm repository. qpm knows no download link for a package that comes from
@@ -15,7 +15,9 @@ maps lost their events and Noodle Extensions crashed on the first note.
     python3 scripts/port-qmods.py pack ports/Tracks       # after `qpm qmod zip`
     python3 scripts/port-qmods.py check ports/*/          # nothing is packed twice
 
-The versions, libraries and dependencies are "ports" in targets/1.45.3.json.
+The versions, libraries and dependencies are "ports" in targets/1.45.3.json, or
+in the target named with --target (1.47.0, whose QMODs are also renamed: a
+release holds both games' ports, and their names were the same).
 The versions are above the ports' own so that a mod manager replaces an
 installed QMOD, which also takes its extra libraries out of Modloader/libs.
 """
@@ -30,15 +32,22 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
-def load_ports(target="1.45.3"):
-    data = json.loads((ROOT / "targets" / f"{target}.json").read_text())
+DEFAULT_TARGET = "1.45.3"
+
+
+def load_target(target):
+    return json.loads((ROOT / "targets" / f"{target}.json").read_text())
+
+
+def load_ports(target=DEFAULT_TARGET):
+    data = load_target(target)
     return data["ports"], data["modDependencies"]
 
 
 def port_of(directory, ports):
     name = pathlib.Path(directory).resolve().name
     if name not in ports:
-        raise SystemExit(f"::error::{name} is not one of the ports in targets/1.45.3.json")
+        raise SystemExit(f"::error::{name} is not one of the ports in the target file")
     return name
 
 
@@ -68,7 +77,7 @@ def set_version(directory, ports):
     print(f"{port['id']}: version {port['version']}")
 
 
-def pack(directory, ports, links):
+def pack(directory, ports, links, suffix=""):
     """Take other mods' libraries out of a port's QMOD and depend on those mods instead."""
     port = ports[port_of(directory, ports)]
     qmod = qmod_in(directory)
@@ -88,6 +97,8 @@ def pack(directory, ports, links):
             archive.writestr(info, json.dumps(mod, indent=2) if info.filename == "mod.json" else data,
                              compress_type=zipfile.ZIP_DEFLATED)
     os.replace(temporary, qmod)
+    if suffix and not qmod.stem.endswith(suffix):
+        qmod = qmod.rename(qmod.with_name(qmod.stem + suffix + ".qmod"))
     print(f"{qmod}: needs {', '.join(p['id'] for p in needed) or 'no other port'}")
 
 
@@ -120,16 +131,18 @@ def problems(qmod, port, ports):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--target", default=DEFAULT_TARGET, help="a file name in targets/ without .json")
     parser.add_argument("command", choices=("version", "pack", "check"))
     parser.add_argument("directories", nargs="+", help="a port's checkout, e.g. ports/Tracks")
     args = parser.parse_args(argv)
-    ports, links = load_ports()
+    ports, links = load_ports(args.target)
+    suffix = load_target(args.target).get("portQmodSuffix", "")
     failed = False
     for directory in args.directories:
         if args.command == "version":
             set_version(directory, ports)
         elif args.command == "pack":
-            pack(directory, ports, links)
+            pack(directory, ports, links, suffix)
         else:
             qmod = qmod_in(directory)
             found = problems(qmod, ports[port_of(directory, ports)], ports)

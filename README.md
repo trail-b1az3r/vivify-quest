@@ -120,8 +120,18 @@ If you genuinely cannot access `VivifySession.txt`, say so in the issue. Do not 
 but if your having lag issues, then downgrade to 0.15.53
 
 A Quest port of [Vivify](https://github.com/Aeroluna/Vivify) for **Beat Saber
-1.40.8**. It plays Vivify maps on the headset, including maps that were only
-ever built for PC.
+1.40.8, 1.45.3 and 1.47.0**. It plays Vivify maps on the headset, including maps
+that were only ever built for PC.
+
+| Beat Saber | Vivify file in the release | Also needed |
+|---|---|---|
+| 1.40.8 | `Vivify-v….qmod` | from your mod manager |
+| 1.45.3 | `Vivify-v…-bs1.45.3.qmod` | `custom-json-data`, `Tracks`, `NoodleExtensions` and `Chroma` `.qmod` from the same release |
+| 1.47.0 | `Vivify-v…-bs1.47.0.qmod` | the same four, ending in `-bs1.47.0.qmod` |
+
+The 1.47.0 build has not been tried on a headset yet. 1.45.3 and later draw with
+Unity's Universal Render Pipeline, so some map effects can look different there.
+Quest 1 stops at 1.40.8.
 
 
 ## **discord server:** ***[here](https://discord.gg/Dt7nvFaWym)***

@@ -1,0 +1,19 @@
+Chroma for Beat Saber 1.47.0, applied by build.yml to the port
+(trail-b1az3r/ports-, 1.45.3 sources).
+
+- EnvironmentEnhancementManager.cpp: qpm 2's boost-regex package holds only the
+  boost/ folder, and puts it on the include path.
+
+diff --git a/Chroma/src/environment_enhancements/EnvironmentEnhancementManager.cpp b/Chroma/src/environment_enhancements/EnvironmentEnhancementManager.cpp
+index 461ed93..113cdd7 100644
+--- a/Chroma/src/environment_enhancements/EnvironmentEnhancementManager.cpp
++++ b/Chroma/src/environment_enhancements/EnvironmentEnhancementManager.cpp
+@@ -26,7 +26,7 @@
+ #include "tracks/shared/Animation/PointDefinition.h"
+ #include "tracks/shared/Animation/TransformData.hpp"
+ 
+-#include "boost-regex/regex/include/boost/regex.hpp"
++#include <boost/regex.hpp>
+ 
+ #include "paper2_scotland2/shared/Profiler.hpp"
+ 

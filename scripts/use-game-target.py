@@ -4,12 +4,13 @@
 The repository builds for 1.40.8_7379 (qpm.json, mod.json and the vendored
 extern/). A file in targets/ describes another game version: the dependency
 ranges it needs and the game package version. This applies it in place, for
-a CI job that then runs `qpm restore` against qpackages.com.
+a CI job that then runs `qpm restore` against qpackages.com. (1.47.0's packages
+are on qpm 2's registry; scripts/qpm2-workspace.py does the rest for it.)
 
     python3 scripts/use-game-target.py 1.45.3 --check   # are its dependencies released?
     python3 scripts/use-game-target.py 1.45.3           # rewrite qpm.json and mod.json
 
---check exits 0 when every range resolves on qpackages.com to a release that
+--check exits 0 when every range resolves on the registry to a release that
 is built for the target game (its bs-cordl dependency names the target), and
 3 when something is not released yet, listing what. Anything else is an error.
 
@@ -30,6 +31,8 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NOT_READY = 3
+# qpm 1's registry. A target whose game only has qpm 2 packages names its own.
+REGISTRY = "https://qpackages.com"
 
 
 def fetch_json(url):
@@ -65,15 +68,29 @@ def satisfies(version, version_range):
     return v == parse(r)
 
 
-def newest_matching(package, version_range):
-    listing = fetch_json(f"https://qpackages.com/{package}?limit=0")
+def dependency_ranges(config):
+    """{id: range} of a package, from qpm 1's list or qpm 2's object."""
+    dependencies = config.get("dependencies", [])
+    if isinstance(dependencies, dict):
+        return {name: data["versionRange"] for name, data in dependencies.items()}
+    return {d["id"]: d["versionRange"] for d in dependencies}
+
+
+def mod_link(config):
+    """Where a package's QMOD is, as qpm 1 or qpm 2 records it."""
+    return (config.get("qmod", {}).get("downloadUrl")
+            or config.get("info", {}).get("additionalData", {}).get("modLink"))
+
+
+def newest_matching(package, version_range, registry=REGISTRY):
+    listing = fetch_json(f"{registry}/{package}?limit=0")
     versions = [entry["version"] if isinstance(entry, dict) else entry for entry in listing]
     matching = [v for v in versions if satisfies(v, version_range)]
     return max(matching, key=parse) if matching else None
 
 
-def package_config(package, version):
-    data = fetch_json(f"https://qpackages.com/{package}/{version}")
+def package_config(package, version, registry=REGISTRY):
+    data = fetch_json(f"{registry}/{package}/{version}")
     return data.get("config", data)
 
 
@@ -81,18 +98,18 @@ def check(target, local=None):
     missing = []
     resolved = {}
     local = local or {}
+    registry = target.get("registry", REGISTRY)
     for package, version_range in target["qpmDependencies"].items():
         if package in local:
             if not satisfies(local[package], version_range):
                 missing.append(f"{package} {version_range}: the local build is {local[package]}")
             continue
-        version = newest_matching(package, version_range)
+        version = newest_matching(package, version_range, registry)
         if version is None:
             missing.append(f"{package} {version_range}: no release")
             continue
         if package in target.get("mustTargetThisGame", []):
-            config = package_config(package, version)
-            cordl = next((d["versionRange"] for d in config.get("dependencies", []) if d["id"] == "bs-cordl"), "")
+            cordl = dependency_ranges(package_config(package, version, registry)).get("bs-cordl", "")
             if target["bsCordl"] not in cordl:
                 missing.append(f"{package} {version}: built for bs-cordl {cordl or '?'}, not {target['bsCordl']}")
                 continue
@@ -153,7 +170,7 @@ def apply(target, resolved, local=None):
             continue
         version = resolved.get(package)
         if version:
-            link = package_config(package, version)["info"].get("additionalData", {}).get("modLink")
+            link = mod_link(package_config(package, version, target.get("registry", REGISTRY)))
             if link:
                 dep["downloadIfMissing"] = link
     # Mod-only dependencies whose release differs per game (GraphicsTweaks).

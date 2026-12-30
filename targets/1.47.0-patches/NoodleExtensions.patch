@@ -1,0 +1,51 @@
+Noodle Extensions for Beat Saber 1.47.0, applied by build.yml to the port
+(trail-b1az3r/ports-, 1.45.3 sources).
+
+- BeatmapObjectCallBackController.cpp: only run the hook on CustomJSONData
+  beatmaps. The ungrouped condition also ran on others, sorted a null
+  CustomBeatmapData and crashed at level start. (The 1.45.3 job makes the same
+  edit with sed.)
+- NoteController.cpp: leave BurstSliderGameNoteController.ManualUpdate to the
+  game. The hook replaces it with a copy of its 1.45.3 body; in 1.47.0 the
+  method does more itself. It still calls NoteController.ManualUpdate, which is
+  the method Noodle hooks to animate notes.
+
+diff --git a/NoodleExtensions/src/Hooks/BeatmapObjectCallBackController.cpp b/NoodleExtensions/src/Hooks/BeatmapObjectCallBackController.cpp
+index 1132c47..69969ca 100644
+--- a/NoodleExtensions/src/Hooks/BeatmapObjectCallBackController.cpp
++++ b/NoodleExtensions/src/Hooks/BeatmapObjectCallBackController.cpp
+@@ -123,7 +123,7 @@ MAKE_HOOK_MATCH(BeatmapCallbacksUpdater_LateUpdate, &BeatmapCallbacksUpdater::La
+   }
+ 
+   auto beatmapOpt = i2c::try_cast<CustomJSONData::CustomBeatmapData*>(selfController->_beatmapData);
+-  if (beatmapOpt && controller != selfController || selfController->_beatmapData != beatmapData) {
++  if (beatmapOpt && (controller != selfController || selfController->_beatmapData != beatmapData)) {
+ 
+     CJDLogger::Logger.fmtLog<Paper::LogLevel::INF>("Using noodle sorted node");
+     controller = selfController;
+diff --git a/NoodleExtensions/src/Hooks/NoteController.cpp b/NoodleExtensions/src/Hooks/NoteController.cpp
+index 5f04dd7..9493f6d 100644
+--- a/NoodleExtensions/src/Hooks/NoteController.cpp
++++ b/NoodleExtensions/src/Hooks/NoteController.cpp
+@@ -453,21 +453,12 @@ MAKE_HOOK_MATCH(BeatmapObjectManager_Despawn_LinkedNotes,
+   }
+ }
+ 
+-MAKE_HOOK_MATCH(BurstSliderGameNoteController_ManualUpdate, &BurstSliderGameNoteController::ManualUpdate, void, BurstSliderGameNoteController* self) {
+-  // TRANSPILE
+-  static auto const* ManualUpdate = i2c::metadata_getter<&NoteController::ManualUpdate>::method_info();
+-  i2c::run_method<void>(self, ManualUpdate);
+-  self->SetBigCuttableColliderSize();
+-}
+-
+ void InstallNoteControllerHooks() {
+   INSTALL_HOOK(NELogger::Logger, NoteController_Init);
+   INSTALL_HOOK(NELogger::Logger, NoteController_ManualUpdate);
+ 
+   INSTALL_HOOK(NELogger::Logger, NoteController_SendNoteWasCutEvent_LinkedNotes);
+   INSTALL_HOOK(NELogger::Logger, BeatmapObjectManager_Despawn_LinkedNotes);
+-
+-  INSTALL_HOOK(NELogger::Logger, BurstSliderGameNoteController_ManualUpdate);
+ }
+ 
+ NEInstallHooks(InstallNoteControllerHooks);

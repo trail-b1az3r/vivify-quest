@@ -57,13 +57,20 @@ endif()
 # vendored extern/ describe. VIVIFY_GAME_TARGET=1.45.3 is set by
 # .github/workflows/build-1.45.3.yml after scripts/use-game-target.py has
 # pointed qpm.json at that game's dependencies; code that differs between the
-# two tests VIVIFY_GAME_1_45_3. Cached for the same reason as VIVIFY_LITE.
+# two tests VIVIFY_GAME_1_45_3. 1.47.0 is built the same way by build.yml, from
+# qpm 2 packages (scripts/qpm2-workspace.py). It is a URP game with the same
+# library APIs, so it takes the 1.45.3 code: VIVIFY_GAME_1_45_3 means "1.45.3 or
+# later", and VIVIFY_GAME_1_47_0 marks what differs again. Cached for the same
+# reason as VIVIFY_LITE.
 if(DEFINED ENV{VIVIFY_GAME_TARGET})
 	set(VIVIFY_GAME_TARGET "$ENV{VIVIFY_GAME_TARGET}" CACHE STRING "Beat Saber version built for" FORCE)
 endif()
-if("${VIVIFY_GAME_TARGET}" STREQUAL "1.45.3")
-	message(STATUS "Vivify: building for Beat Saber 1.45.3")
+if("${VIVIFY_GAME_TARGET}" MATCHES "^(1\\.45\\.3|1\\.47\\.0)$")
+	message(STATUS "Vivify: building for Beat Saber ${VIVIFY_GAME_TARGET}")
 	add_compile_definitions(VIVIFY_GAME_1_45_3=1)
+	if("${VIVIFY_GAME_TARGET}" STREQUAL "1.47.0")
+		add_compile_definitions(VIVIFY_GAME_1_47_0=1)
+	endif()
 	# beatsaber-hook 9 uses std::expected (i2c::result), which is C++23.
 	set(CMAKE_CXX_STANDARD 23)
 	set(CMAKE_CXX_STANDARD_REQUIRED 23)

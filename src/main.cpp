@@ -62,7 +62,9 @@ static modloader::ModInfo modInfo{MOD_ID, VERSION, 0};
 constexpr char const* kBuildLabel = "";
 // The Beat Saber build this library targets, in the log headers (issue #166:
 // a report named only the game version, and no log said which build it was).
-#ifdef VIVIFY_GAME_1_45_3
+#ifdef VIVIFY_GAME_1_47_0
+constexpr char const* kGameLabel = " for Beat Saber 1.47.0";
+#elif defined(VIVIFY_GAME_1_45_3)
 constexpr char const* kGameLabel = " for Beat Saber 1.45.3";
 #else
 constexpr char const* kGameLabel = " for Beat Saber 1.40.8";
@@ -948,7 +950,7 @@ char const* SettingHint(std::u16string_view label) {
        "Triangle Tessellation for itself, which draw that grass; other maps are unchanged. Slower on that map. "
        "Its own map settings still win. Off: only the two settings decide."},
       {u"Separate Eyes Keep Scene Depth (slow)",
-       "Separate-Eye Renderer on Beat Saber 1.45.3 only. Off (default): the two eye images replace the main camera's scene, so map "
+       "Separate-Eye Renderer on Beat Saber 1.45.3 and 1.47.0 only. Off (default): the two eye images replace the main camera's scene, so map "
        "effects that read scene depth (fog, outlines, raymarching) get none. On: the main camera still draws the "
        "scene for its depth, a third scene draw each frame -- much slower."},
       {u"Separate Eyes Follow Effect Resolution",
@@ -2495,7 +2497,10 @@ void WarnMissingMapMods() {
   }
   if (missing.empty()) return;
   PaperLogger.warn("Vivify: not loaded: {}. Vivify maps need them; {}", missing,
-#ifdef VIVIFY_GAME_1_45_3
+#ifdef VIVIFY_GAME_1_47_0
+                   "for Beat Saber 1.47.0 install the ports from the Vivify Quest release (custom-json-data-bs1.47.0.qmod, "
+                   "Tracks-bs1.47.0.qmod, NoodleExtensions-bs1.47.0.qmod)");
+#elif defined(VIVIFY_GAME_1_45_3)
                    "for Beat Saber 1.45.3 install the ports from the Vivify Quest release (custom-json-data.qmod, "
                    "Tracks.qmod, NoodleExtensions.qmod)");
 #else
