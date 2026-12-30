@@ -256,6 +256,10 @@ struct ParsedProgramRef {
   size_t gpuProgramTypeFileOffset = 0;   // where the SInt8 sits; 0 when not seen
   int32_t hardwareTier = 0;
   std::vector<uint16_t> keywordIndices;  // into ShaderObject::keywordNames
+  // Unity 2019: the bytes of m_GlobalKeywordIndices and m_LocalKeywordIndices,
+  // which sit together, lengths and alignment included. Equal when not seen.
+  size_t keywordBytesBegin = 0;
+  size_t keywordBytesEnd = 0;
   bool hasParameterBlob = false;         // 2021.3.10+: m_ParameterBlobIndices entry
   uint32_t parameterBlobIndex = 0;
   // The sub-program's own parameters (2019 through 2021.3.9 keep them in

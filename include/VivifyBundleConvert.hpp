@@ -235,6 +235,7 @@ struct ShaderConversion {
   int variantsRefused = 0;
   // Keyword variants pointed at their single-pass instanced twin, which carries
   // the per-eye stereo maths that multiview needs.
+  int stereoParametersMatched = 0;  // matchStereoParameters: entries that took their twin's keywords
   int stereoVariantsRemapped = 0;
   int stereoVariantsSplit = 0;  // separateStereoVariants: variants renamed to STEREO_MULTIVIEW_ON
   int geometryStagesDropped = 0;  // variants linked without the geometry stage they could not use
@@ -317,6 +318,12 @@ struct ShaderConversionOptions {
   // bundle's plain variants hold multiview programs: right for the headset,
   // invisible to single-screen cameras such as replay renderers.
   bool splitUnity2019 = false;
+  // Unity 2019 bundles, on games that render through URP (1.45.3 and later).
+  // Pointing a plain variant at its stereo twin's program leaves its entry in
+  // m_ParsedForm listing the one-camera parameters, unity_MatrixVP, while the
+  // program reads UnityStereoGlobals. With this the plain keywords move to the
+  // twin's entry instead, so that the parameters listed are the program's own.
+  bool matchStereoParameters = false;
   // Replay render mode: every program translated single-view, plain variants
   // keeping their own code. For replay and recording renderers, which draw
   // through one single-screen camera; the headset's two-eye pass draws none

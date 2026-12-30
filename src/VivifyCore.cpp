@@ -1,3 +1,4 @@
+#include "VivifyUrpShaderProbe.hpp"
 #include "VivifyMultiplayer.hpp"
 #include "VivifyPrepProgress.hpp"
 #include "VivifyAccessibility.hpp"
@@ -280,6 +281,9 @@ void Runtime::Update() {
     // whatever happens after that is not what the crash guard is for.
     if (!_loadGuardPath.empty() && CurrentSongTime() > 10.0f) DisarmLoadGuard();
     RunScheduledVisualChecks();
+#ifdef VIVIFY_GAME_1_45_3
+    UrpShaderProbe::Update(LoadedBundleIsConverted(), CurrentSongTime());
+#endif
     UpdateMaterialAnimations();
     UpdateGlobalAnimations();
     UpdateAnimatorAnimations();
@@ -633,7 +637,24 @@ void Runtime::SetPauseMenuActive(bool active) {
         }
       }
     }
+    // A prefab's own videos too: they kept playing behind the menu, so after a
+    // long pause a cut-out filmed for a later scene was already over.
+    _pausedVideos.clear();
+    for (auto& [id, prefab] : _livePrefabs) {
+      for (auto* vp : prefab.videoPlayers) {
+        if (!IsManagedAlive(vp) || !vp->get_isPlaying()) continue;
+        vp->Pause();
+        _pausedVideos.emplace_back(id, vp);
+      }
+    }
   } else {
+    for (auto& [id, vp] : _pausedVideos) {
+      auto const prefab = _livePrefabs.find(id);
+      if (prefab == _livePrefabs.end()) continue;
+      auto const& videos = prefab->second.videoPlayers;
+      if (std::find(videos.begin(), videos.end(), vp) != videos.end() && IsManagedAlive(vp)) vp->Play();
+    }
+    _pausedVideos.clear();
     for (auto& [name, cam] : _secondaryCameras) {
       if (IsAlive(cam.camera)) cam.camera->set_enabled(true);
     }
@@ -786,6 +807,7 @@ void Runtime::ResetRuntime(std::string_view reason) {
     instantiate.instance = nullptr;
   }
   _livePrefabs.clear();
+  _pausedVideos.clear();
   _instantiatePrefabs.clear();
   step("map prefabs destroyed");
   _syncedObjects.clear();

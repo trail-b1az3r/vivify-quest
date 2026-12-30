@@ -979,6 +979,81 @@ spi2019_body, _ = pc_shader_2021(
     pass_names={"STEREO_INSTANCING_ON": 7, "_Color": 8})
 
 
+# Unity 2019's own layout (0.18.1): a 2019 entry names its parameters, and on
+# 1.45.3 and later a plain variant pointed at its stereo twin's program kept a
+# list without UnityStereoGlobals, which that program reads. The plain keywords
+# have to move to the twin's entry. The arrays differ in length and the pairs
+# are interleaved, so everything between them moves too.
+def keyword_bytes(global_keywords, local_keywords):
+    out = bytearray()
+    for keywords in (global_keywords, local_keywords):
+        out += struct.pack(f"<i{len(keywords)}H", len(keywords), *keywords)
+        out += bytes(-len(out) % 4)
+    return out.hex()
+
+
+VARIANTS_2019 = [((), ()), ((3,), (4,)), ((7,), ()), ((3, 7), (4, 5, 6)), ((3,), (4, 5, 6)), ((3, 7), (4,))]
+
+
+def spi_2019_layout():
+    names = {3: "FOG", 4: "A_ON", 5: "B_ON", 6: "C_ON", 7: "STEREO_INSTANCING_ON"}
+    entries, stages = [], {}
+    for stage, gpu_type, make in ((mkshader2021.VERTEX, DX11_VERTEX_SM50, _vs),
+                                  (mkshader2021.FRAGMENT, DX11_PIXEL_SM50, _ps)):
+        programs = []
+        for on, local in VARIANTS_2019:
+            programs.append(mkshader2021.sub_program_2019(len(entries), gpu_type, on, local))
+            entries.append((mkshader.sub_program(gpu_type, make(spi=7 in on),
+                                                 keywords=[names[k] for k in on + local]), 0))
+        stages[stage] = {"programs": programs}
+    store = mkshader.build_program_store([mkshader.segmented_chunks(entries)])
+    return mkshader2021.shader_body("Swifter/Layout2019", [4], store, [stages], (),
+                                    pass_names={name: index for index, name in names.items()})
+
+
+def expect_2019_parameters(matched):
+    def check(proc, fields, refusals, dst):
+        if fields.get("linked") != "1" or fields.get("stereoRemapped") != "6" or \
+                fields.get("parametersMatched") != ("6" if matched else "0"):
+            return f"linked={fields.get('linked')} stereoRemapped={fields.get('stereoRemapped')} " \
+                   f"parametersMatched={fields.get('parametersMatched')} {refusals}"
+        _, refs, entries = inspect_converted(dst)
+        for stage in ("0", "1"):
+            mine = sorted((r for r in refs if r["stage"] == stage), key=lambda r: int(r["index"]))
+            if len(mine) != len(VARIANTS_2019):
+                return f"{len(mine)} entries in stage {stage}"
+            twin = {i: j for i, (on, local) in enumerate(VARIANTS_2019) for j, (on2, local2) in enumerate(VARIANTS_2019)
+                    if set(on) ^ set(on2) == {7} and local == local2}
+            for i, ref in enumerate(mine):
+                holds = VARIANTS_2019[twin[i] if matched else i]
+                if ref["stored"] != keyword_bytes(*holds):
+                    return f"stage {stage} entry {i} holds {ref['stored']}, not {holds}"
+                if 7 in holds[0]:
+                    continue
+                if stage == "0" and "unity_StereoMatrixVP" not in entries[int(ref["blob"])]["code"]:
+                    return f"entry {i}, now for plain {holds}, does not run its stereo twin's program"
+                if int(ref["type"]) > 5:
+                    return f"entry {i}, now for plain {holds}, is still a DirectX program"
+                if matched and 7 not in VARIANTS_2019[i][0]:
+                    return f"plain {holds} is in an entry with one-camera parameters"
+        return None
+    return check
+
+
+with mkshader2021.unity_2019_keywords():
+    layout_2019 = spi_2019_layout()
+    pc_shader_case("2019 layout: plain variants keep their entries unless asked", layout_2019,
+                   expect_2019_parameters(False))
+    for skip in (False, True):
+        os.environ["VIVIFY_MATCH_STEREO_PARAMETERS"] = "1"
+        if skip:
+            os.environ["VIVIFY_SKIP_UNUSED"] = "1"
+        pc_shader_case(f"2019 layout: plain keywords move to the entry with the program's parameters (skip={skip})",
+                       layout_2019, expect_2019_parameters(True))
+        del os.environ["VIVIFY_MATCH_STEREO_PARAMETERS"]
+        os.environ.pop("VIVIFY_SKIP_UNUSED", None)
+
+
 def expect_2019_split(proc, fields, refusals, dst):
     if fields.get("linked") != "1" or fields.get("variantsRefused") != "0":
         return f"linked={fields.get('linked')} variantsRefused={fields.get('variantsRefused')} {refusals}"

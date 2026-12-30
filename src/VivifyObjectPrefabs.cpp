@@ -2663,6 +2663,10 @@ void Runtime::ApplySaberTrailVisuals(GlobalNamespace::SaberModelController* smc,
 
     auto* trailObject = UnityEngine::GameObject::New_ctor(u"VivifyFollowedSaberTrail");
     if (!IsAlive(trailObject)) continue;
+#ifdef VIVIFY_GAME_1_45_3
+    // Off until Setup has filled in what the game's own trail code needs.
+    trailObject->SetActive(false);
+#endif
     // On the game's saber itself, which no saber mod switches off (0.17.1).
     // Under the saber's model object, ReeSabers switches it off to hide the
     // game's saber, the trail's component never ran and the map's trail never

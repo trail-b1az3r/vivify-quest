@@ -22,11 +22,29 @@ Not tried on a headset.
   an error: 140 of the 161 pieces of that map's prefab. While a Vivify map plays
   they are now drawn too, lit by the map's own directional light and the
   ambient light. Extra point and spot lights on such objects are still not drawn.
+- **Beat Saber 1.45.3 and 1.47.0: converted maps were black or had no 3D models
+  and notes.** Reported with Yoi Wa on 1.47.0; Expedition 33, above, is converted
+  too. The likely cause: a converted Unity 2019 shader draws with each eye's
+  matrices, while the list of data it needs still named the single-camera ones,
+  and the render pipeline goes by that list. Conversion now makes the two agree
+  (all 306 affected programs of Yoi Wa). This is not confirmed: it could only be
+  checked in the converted files. Shaders without a two-eye version, such as Time
+  Traveler's, are not changed by it. Unity 2019 maps are converted again on these
+  two games; nothing changes on 1.40.8. Three seconds into a converted map, up to
+  three times a session, Vivify also writes to its log what the graphics driver
+  holds for its shaders, so that the next report can settle it.
 - **Beat Saber 1.45.3 and 1.47.0: screen effects were missing**, such as the
-  gunshot and the ASCII filter in Kitchen Gun. Vivify drew them inside the
-  game's own post-processing pass, and a player's log shows that pass never drew
-  them. When it does not run, Vivify now adds a pass of its own after the scene,
-  with or without the game's bloom.
+  gunshot, the ASCII filter and the wobble in Kitchen Gun. Vivify drew them
+  inside the game's own post-processing pass, which does not run, so it now adds
+  a pass of its own after the scene, with or without the game's bloom. A first
+  test build of that pass never drew anything: it read the camera wrongly and
+  took none to be the main one.
+- **Videos in a map kept playing behind the pause menu.** After a long pause they
+  were ahead of the song, or already over: Derrick was missing from Kitchen Gun.
+  They now pause and resume with the song, on every game version.
+- **Beat Saber 1.45.3 and 1.47.0: a map with its own saber trail could crash the
+  game** (Get Your Wish). The game's trail code there needs objects Vivify did
+  not give it. If a map's trail still fails, only the trail is turned off.
 - **Multiplayer: Vivify maps could crash the game.** Every connected player has a
   copy of the map, and Vivify followed all of them: each time the players took
   turns it unloaded and reloaded the whole map. It now follows only your own.

@@ -661,6 +661,8 @@ private:
   bool _gameShaderIndexBuilt = false;
   std::unordered_map<CustomJSONData::CustomEventData*, InstantiatePrefabData> _instantiatePrefabs;
   std::unordered_map<std::string, LivePrefab> _livePrefabs;
+  // Prefab videos the pause menu stopped: prefab id and player.
+  std::vector<std::pair<std::string, UnityEngine::Video::VideoPlayer*>> _pausedVideos;
   std::vector<SyncedObject> _syncedObjects;
   std::vector<ActiveMaterialAnimation> _materialAnimations;
   std::vector<ActiveGlobalAnimation> _globalAnimations;

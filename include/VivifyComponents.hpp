@@ -33,6 +33,10 @@ public:
   DECLARE_DEFAULT_CTOR();
   DECLARE_SIMPLE_DTOR();
   DECLARE_INSTANCE_METHOD(void, Awake);
+#ifdef VIVIFY_GAME_1_45_3
+  // These games make the trail's renderer in Start, from a prefab ours has not.
+  DECLARE_INSTANCE_METHOD(void, Start);
+#endif
   DECLARE_INSTANCE_METHOD(void, SetColorSource, GlobalNamespace::Saber* saber,
                           GlobalNamespace::SaberModelController* controller);
   DECLARE_INSTANCE_METHOD(void, InitFollowed, GlobalNamespace::SaberTrail* followed, UnityEngine::Transform* parent,
@@ -60,6 +64,11 @@ private:
              int32_t samplingFrequency, int32_t granularity, float_t whiteSectionMaxDuration, UnityEngine::Color color);
   bool SourceAlive() const;
   UnityEngine::Color SourceColor();
+  // Stops the trail after an exception; one left to leave a Unity call aborts the game.
+  void Fail(char const* where, std::string const& why);
+#ifdef VIVIFY_GAME_1_45_3
+  void CopyInjected();
+#endif
 
   GlobalNamespace::SaberTrail* _followed = nullptr;
   GlobalNamespace::Saber* _saber = nullptr;
@@ -71,6 +80,8 @@ private:
   bool _reportedMoved = false;      // its renderer object was off or under an object that is off (logged once)
   bool _reportedState = false;      // what the trail draws, logged once after it starts
   int _frames = 0;
+  bool _failed = false;
+  void DrawTrail();
   void KeepRendererDrawn(GlobalNamespace::SaberTrailRenderer* trailRenderer, UnityEngine::MeshRenderer* meshRenderer);
 };
 
