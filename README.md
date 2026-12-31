@@ -123,7 +123,7 @@ A Quest port of [Vivify](https://github.com/Aeroluna/Vivify) for **Beat Saber
 1.40.8, 1.45.3 and 1.47.0**. It plays Vivify maps on the headset, including maps
 that were only ever built for PC.
 
-| Beat Saber | Vivify file in the release | Also needed |
+| Beat Saber | Vivify file in release | Also needed |
 |---|---|---|
 | 1.40.8 | `Vivify-v….qmod` | from your mod manager |
 | 1.45.3 | `Vivify-v…-bs1.45.3.qmod` | `custom-json-data`, `Tracks`, `NoodleExtensions` and `Chroma` `.qmod` from the same release |
