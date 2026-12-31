@@ -318,7 +318,7 @@ struct ShaderConversionOptions {
   // bundle's plain variants hold multiview programs: right for the headset,
   // invisible to single-screen cameras such as replay renderers.
   bool splitUnity2019 = false;
-  // Unity 2019 bundles, on games that render through URP (1.45.3 and later).
+  // Unsplit bundles, on games that render through URP (1.45.3 and later).
   // Pointing a plain variant at its stereo twin's program leaves its entry in
   // m_ParsedForm listing the one-camera parameters, unity_MatrixVP, while the
   // program reads UnityStereoGlobals. With this the plain keywords move to the

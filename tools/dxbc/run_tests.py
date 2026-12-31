@@ -1137,6 +1137,19 @@ for eye, side in enumerate(("left", "right")):
           fields.get("ok") == "1" and f"unity_StereoEyeIndex = int({eye});" in source and
           "uniform int unity_StereoEyeIndex" not in source, source or fields)
 
+# A shader's own variable named gl_ViewID ("Light", 5129a): GLSL reserves the
+# name, so the driver refused the program. It holds the eye.
+own_view_id = m.container([
+    globals_cbuffer([variable("gl_ViewID", 0, 4, SCALAR_INT)], 16),
+    m.signature_chunk([{"name": "SV_Target", "register": 0, "sv": 64}], b"OSGN"),
+    m.shex_chunk([m.insn(ITOF, m.dest(OUTPUT, 0), m.src_cb(0, 0, (X, X, X, X))) + m.insn(RET)], stage=0)])
+for mode, eye in (("glsl-mv", "gl_ViewID_OVR"), ("glsl", None)):
+    proc, fields, _, source = run(mode, own_view_id)
+    check(f"{mode}: a variable named gl_ViewID is renamed", fields.get("ok") == "1" and
+          not re.search(r"\bgl_ViewID\b", source) and
+          (f"vivify_gl_ViewID = int({eye});" in source if eye else "uniform int vivify_gl_ViewID;" in source),
+          source or fields)
+
 # Camera-owned arrays become single-layer camera textures; actual asset arrays
 # retain their dimensions. Check fetch, gather, integer load and size queries.
 for side in ("left", "right"):

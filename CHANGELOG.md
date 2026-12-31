@@ -57,6 +57,15 @@ Not tried on a headset.
   registers once and Noodle Extensions no longer sorts the whole map again on
   every turn, so update those two as well. No crash log was available: the cause
   was found in the code. Multiplayer+ was not looked at.
+- **Beat Saber 1.45.3 and 1.47.0: shaders taken from a map's PC version could draw
+  nothing.** When a Quest map ships a shader with nothing in it, Vivify uses the PC
+  version's. That one still had the fault described above for converted maps. Fall
+  Away, Hold My Hand, 42-flux and "色を喪った街" (53e9a) each have one.
+- **42-flux: the water shader was never put into the Quest map.** Vivify mistook
+  it for one made for a different use, because it lists a keyword it does not use,
+  and fell back to swapping it in while the map loads.
+- **Converted shaders with a variable named like a GLSL built-in** ("gl_ViewID", in
+  "Light" and "Teto the 31st") no longer fail to compile.
 
 ## [0.18.0] - beta 16
 

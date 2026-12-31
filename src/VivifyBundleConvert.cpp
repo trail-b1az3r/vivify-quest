@@ -1906,7 +1906,7 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
       patches.push_back({shader.keywordNameFileOffsets[static_cast<size_t>(splitKeyword)], name});
     }
   } else {
-    bool const matchParameters = conversionOptions.matchStereoParameters && namesInEntries;
+    bool const matchParameters = conversionOptions.matchStereoParameters;
     std::set<ParsedProgramRef const*> keywordsMoved;
     for (char const* stereoKeyword : {"STEREO_INSTANCING_ON", "UNITY_SINGLE_PASS_STEREO"}) {
     int32_t spiKeyword = -1;
@@ -3129,9 +3129,15 @@ ShaderMerge MergeShadersInto(std::string const& questPath, std::string const& do
         }
         // A split build's plain variants are single-view, which the headset's
         // two-eye pass draws nothing with (0.14.8's merged kaleidoscope). The
-        // donor has to be converted without the split.
-        if (std::find(shader.keywordNames.begin(), shader.keywordNames.end(), "STEREO_MULTIVIEW_ON") !=
-            shader.keywordNames.end()) {
+        // donor has to be converted without the split. The keyword's name alone
+        // says nothing: Unity 2021 can list every built-in one, used or not
+        // (42-flux's water, refused here until 0.18.1).
+        bool const split = std::any_of(shader.programRefs.begin(), shader.programRefs.end(), [&](auto const& ref) {
+          return std::any_of(ref.keywordIndices.begin(), ref.keywordIndices.end(), [&](uint16_t k) {
+            return k < shader.keywordNames.size() && shader.keywordNames[k] == "STEREO_MULTIVIEW_ON";
+          });
+        });
+        if (split) {
           donorProblems[shader.name] = "the PC build was converted with the stereo split; merging needs one without";
           continue;
         }

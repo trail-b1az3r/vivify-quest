@@ -932,6 +932,8 @@ class ParsedFormWalker {
       for (uint32_t i = 0; i < count; i++) {
         ref->keywordIndices.push_back(static_cast<uint16_t>(at[i * 2] | (at[i * 2 + 1] << 8)));
       }
+      ref->keywordBytesBegin = _fileOffset + position - 4;
+      ref->keywordBytesEnd = _fileOffset + ((position + size_t{count} * 2 + 3) & ~size_t{3});
       return;
     }
 

@@ -2164,12 +2164,20 @@ std::string UnsplitDonorPath(std::string const& pcBundlePath) {
   return path;
 }
 
+// Beside the version in a donor's marker: donors made with matchStereoParameters.
+#ifdef VIVIFY_GAME_1_45_3
+constexpr int kDonorMode = 128;
+#else
+constexpr int kDonorMode = 0;
+#endif
+
 bool DonorIsCurrent(std::string const& donorPath) {
   std::error_code ec;
   if (!std::filesystem::exists(donorPath, ec) || ec) return false;
   std::ifstream marker(ConversionMarkerPath(donorPath));
   int version = 0;
-  return static_cast<bool>(marker >> version) && version == kBundleConversionVersion;
+  int mode = 0;
+  return static_cast<bool>(marker >> version >> mode) && version == kBundleConversionVersion && mode == kDonorMode;
 }
 
 }  // namespace
@@ -2200,6 +2208,9 @@ void Runtime::ConvertPcForGraft(std::string const& levelPath, std::string const&
     if (!cached) {
       BundleConvert::ShaderConversionOptions options;
       options.separateStereoVariants = false;  // see UnsplitDonorPath
+#ifdef VIVIFY_GAME_1_45_3
+      options.matchStereoParameters = true;
+#endif
       options.specializeImmutableMaterialFeatures = MapAllowsImmutableMaterialFeatures(pcBundlePath);
       options.exposeRenderDependencies = RenderDependenciesWanted();
       auto const result = BundleConvert::ConvertShadersToGles(pcBundlePath, donor, options);
@@ -2207,7 +2218,7 @@ void Runtime::ConvertPcForGraft(std::string const& levelPath, std::string const&
       message = result.message;
       if (ok) {
         std::ofstream marker(ConversionMarkerPath(donor), std::ios::out | std::ios::trunc);
-        if (marker) marker << kBundleConversionVersion << " 0\n";
+        if (marker) marker << kBundleConversionVersion << " " << kDonorMode << "\n";
       }
     }
     // Merge the PC builds into the Quest bundle itself, so the materials load
