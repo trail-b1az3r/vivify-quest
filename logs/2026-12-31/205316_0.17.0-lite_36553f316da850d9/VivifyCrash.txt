@@ -1,0 +1,108 @@
+=== Vivify 0.17.0 native crash at 1798750375 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x30e48
+thread 24499 'Thread-3'
+pc 0x7000c51740  lr 0x7000c516f8  sp 0x6f14f7f480  fp 0x6f14f7f7b0
+backtrace:
+  #00 pc 0x7000c51740  libunity.so +0x13ee740
+  #01 lr 0x7000c516f8  libunity.so +0x13ee6f8
+  #02 fp 0x7000e379f4  libunity.so +0x15d49f4
+  #03 fp 0x716e114334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify saber trail: drawing (180 vertices, layer 12, started, shader 'Saber/SaberTrail')
+  Vivify saber trail: drawing (180 vertices, layer 12, started, shader 'Saber/SaberTrail')
+  Vivify visual check at 5s: 2 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify visual check: a live note has 4 renderer(s):
+  Vivify visual check:   'NoteCube' enabled=true active=true layer=8 material='NoteHD' shader='Custom/NoteHD' supported=true queue=2004 block: _Cutout=0.42 _Color=(0.40,0.40,0.40,1.00)
+  Vivify visual check:   'NoteArrow' enabled=true active=true layer=8 material='NoteArrowHD' shader='Custom/GlowingInstancedHD' supported=true queue=2002 block: _Cutout=0.42 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'NoteArrowGlow' enabled=true active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.40,0.40,0.40,0.58)
+  Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.40,0.40,0.40,0.58)
+  Vivify visual check: 4 light(s) on, 0 with shadows: 'LightRight' type=2 intensity=1.00 shadows=0; 'LightLeft' type=2 intensity=1.00 shadows=0; 'LightFront' type=2 intensity=2.00 shadows=0; 'LightBottom' type=2 intensity=8.00 shadows=0; amb
+  Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check: mirror 'Mirror' isEnabled=false scale=(1.00,1.00,1.00) renderer: 'Mirror' enabled=true active=true layer=4 material='PlayersPlaceReflectionProbeBlurry' shader='Custom/SimpleLit' supported=true queue=2007 block: _Cutout
+  Vivify visual check: cameras that may render the mirror: 'MainCamera' stereo=true eye=3 target=screen mask=0x3d3bfd37
+  Vivify visual check at 5s: 85 active renderer(s), 2 with no runnable shader; most drawn: Custom/CustomParticles x19, BeatSaber/Unlit Glow x16, Abstract/Debris2 x16, Saber/SaberReflective x6, Custom/NoteHD x3, Custom/SimpleLit x2, Custom/Gl
+  Vivify visual check: main camera cullingMask=0x3d3bfd37 depthTextureMode=1 clearFlags=2
+  Vivify custom event: type='Blit' time=11.2 songTime=11.200187
+  Vivify Blit skipped at time 11.2: Disable All Blits enabled asset='assets/shaders/blackout.mat'
+  Vivify notes: a note dissolved to cutout 1.00 was on its plain material; gave it the dissolving one (fully dissolved notes stay hidden)
+  Vivify custom event: type='CreateCamera' time=12.533333 songTime=12.534286
+  Vivify CreateCamera: id='NotesOneCam' colorTexture='_NotesOne' depthTexture='_NotesOne_Depth' size=1184x1232 mainEffect=true
+  Vivify culling pass on 'VivifyCamera_NotesOneCam': whitelist=true tracks=1 trackedGOs=3 movedGOs=12 camMask=0x00400000
+  Vivify culling pass on 'VivifyCamera_NotesOneCam': whitelist=true tracks=1 trackedGOs=4 movedGOs=16 camMask=0x00400000
+  Vivify culling pass on 'VivifyCamera_NotesOneCam': whitelist=true tracks=1 trackedGOs=4 movedGOs=16 camMask=0x00400000
+  Vivify: Reduce Debris player option = true (custom debris disabled)
+  Vivify custom event: type='Blit' time=12.773334 songTime=12.774573
+  Vivify Blit skipped at time 12.773334: Disable All Blits enabled asset='<none>'
+  Vivify custom event: type='SetRenderingSettings' time=12.8 songTime=12.807982
+  Vivify SetRenderingSettings: time=12.8 durationSeconds=0 immediate=true
+  Vivify custom event: type='DestroyObject' time=12.8 songTime=12.807982
+  Vivify DestroyObject: destroying live prefab id='clockscene'
+  Vivify custom event: type='SetGlobalProperty' time=12.8 songTime=12.807982
+  Vivify custom event: type='InstantiatePrefab' time=12.8 songTime=12.807982
+  Vivify InstantiatePrefab: asset='assets/monitor/monitorscene.prefab' id='monitorscene' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='monitorscene' asset='assets/monitor/monitorscene.prefab' tracks=0 animators=1 offscreenCulled=0
+  Vivify custom event: type='Blit' time=12.8 songTime=12.807982
+  Vivify Blit skipped at time 12.8: Disable All Blits enabled asset='assets/blendexperiment/blender.mat'
+  Vivify custom event: type='SetCameraProperty' time=12.8 songTime=12.807982
+  Vivify SetCameraProperty: camera='_Main' depthTextureMode=1 clearFlags=-1 hasBackground=false culling=true bloomPrePass=unset mainEffect=unset
+  Vivify custom event: type='Blit' time=12.8 songTime=12.807982
+  Vivify Blit skipped at time 12.8: Disable All Blits enabled asset='assets/shaders/distortnotes/one.mat'
+  Vivify culling pass on 'MainCamera': whitelist=false tracks=1 trackedGOs=4 movedGOs=16 camMask=0x3d3bfd37
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798750387 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x70ddd78540
+thread 26039 'UnityMain'
+pc 0x716e10b714  lr 0x6e858e2ac0  sp 0x6ff7704850  fp 0x6ff7704c10
+backtrace:
+  #00 pc 0x716e10b714  libc.so +0xc7714
+  #01 lr 0x6e858e2ac0  libsongcore.so +0x4d6ac0
+  #02 fp 0x6e857bcbd8  libsongcore.so +0x3b0bd8
+  #03 fp 0x6e858dc9c4  libsongcore.so +0x4d09c4 (late_load +0xd30)
+  #04 fp 0x705ef9cb9c  libsl2.so +0x543b9c
+  #05 fp 0x6ff48c3fb4  libunity.so +0xab1fb4
+  #06 fp 0x717498c6c3
+  #07 fp 0x6ff7705f40
+last Vivify log lines (oldest first):
+  Vivify crash report:   Vivify visual check at 5s: 2 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify crash report:   Vivify visual check: a live note has 4 renderer(s):
+  Vivify crash report:   Vivify visual check:   'NoteCube' enabled=true active=true layer=8 material='NoteHD' shader='Custom/NoteHD' supported=true queue=2004 block: _Cutout=0.42 _Color=(0.40,0.40,0.40,1.00)
+  Vivify crash report:   Vivify visual check:   'NoteArrow' enabled=true active=true layer=8 material='NoteArrowHD' shader='Custom/GlowingInstancedHD' supported=true queue=2002 block: _Cutout=0.42 _Color=(0.00,0.00,0.00,0.00)
+  Vivify crash report:   Vivify visual check:   'NoteArrowGlow' enabled=true active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.40,0.40,0.40,0.58)
+  Vivify crash report:   Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.40,0.40,0.40,0.58)
+  Vivify crash report:   Vivify visual check: 4 light(s) on, 0 with shadows: 'LightRight' type=2 intensity=1.00 shadows=0; 'LightLeft' type=2 intensity=1.00 shadows=0; 'LightFront' type=2 intensity=2.00 shadows=0; 'LightBottom' type=2 intens
+  Vivify crash report:   Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify crash report:   Vivify visual check: mirror 'Mirror' isEnabled=false scale=(1.00,1.00,1.00) renderer: 'Mirror' enabled=true active=true layer=4 material='PlayersPlaceReflectionProbeBlurry' shader='Custom/SimpleLit' supported=true qu
+  Vivify crash report:   Vivify visual check: cameras that may render the mirror: 'MainCamera' stereo=true eye=3 target=screen mask=0x3d3bfd37
+  Vivify crash report:   Vivify visual check at 5s: 85 active renderer(s), 2 with no runnable shader; most drawn: Custom/CustomParticles x19, BeatSaber/Unlit Glow x16, Abstract/Debris2 x16, Saber/SaberReflective x6, Custom/NoteHD x3, Custom/
+  Vivify crash report:   Vivify visual check: main camera cullingMask=0x3d3bfd37 depthTextureMode=1 clearFlags=2
+  Vivify crash report:   Vivify custom event: type='Blit' time=11.2 songTime=11.200187
+  Vivify crash report:   Vivify Blit skipped at time 11.2: Disable All Blits enabled asset='assets/shaders/blackout.mat'
+  Vivify crash report:   Vivify notes: a note dissolved to cutout 1.00 was on its plain material; gave it the dissolving one (fully dissolved notes stay hidden)
+  Vivify crash report:   Vivify custom event: type='CreateCamera' time=12.533333 songTime=12.534286
+  Vivify crash report:   Vivify CreateCamera: id='NotesOneCam' colorTexture='_NotesOne' depthTexture='_NotesOne_Depth' size=1184x1232 mainEffect=true
+  Vivify crash report:   Vivify culling pass on 'VivifyCamera_NotesOneCam': whitelist=true tracks=1 trackedGOs=3 movedGOs=12 camMask=0x00400000
+  Vivify crash report:   Vivify culling pass on 'VivifyCamera_NotesOneCam': whitelist=true tracks=1 trackedGOs=4 movedGOs=16 camMask=0x00400000
+  Vivify crash report:   Vivify culling pass on 'VivifyCamera_NotesOneCam': whitelist=true tracks=1 trackedGOs=4 movedGOs=16 camMask=0x00400000
+  Vivify crash report:   Vivify: Reduce Debris player option = true (custom debris disabled)
+  Vivify crash report:   Vivify custom event: type='Blit' time=12.773334 songTime=12.774573
+  Vivify crash report:   Vivify Blit skipped at time 12.773334: Disable All Blits enabled asset='<none>'
+  Vivify crash report:   Vivify custom event: type='SetRenderingSettings' time=12.8 songTime=12.807982
+  Vivify crash report:   Vivify SetRenderingSettings: time=12.8 durationSeconds=0 immediate=true
+  Vivify crash report:   Vivify custom event: type='DestroyObject' time=12.8 songTime=12.807982
+  Vivify crash report:   Vivify DestroyObject: destroying live prefab id='clockscene'
+  Vivify crash report:   Vivify custom event: type='SetGlobalProperty' time=12.8 songTime=12.807982
+  Vivify crash report:   Vivify custom event: type='InstantiatePrefab' time=12.8 songTime=12.807982
+  Vivify crash report:   Vivify InstantiatePrefab: asset='assets/monitor/monitorscene.prefab' id='monitorscene' alreadyLive=false
+  Vivify crash report:   Vivify InstantiatePrefab spawned: id='monitorscene' asset='assets/monitor/monitorscene.prefab' tracks=0 animators=1 offscreenCulled=0
+  Vivify crash report:   Vivify custom event: type='Blit' time=12.8 songTime=12.807982
+  Vivify crash report:   Vivify Blit skipped at time 12.8: Disable All Blits enabled asset='assets/blendexperiment/blender.mat'
+  Vivify crash report:   Vivify custom event: type='SetCameraProperty' time=12.8 songTime=12.807982
+  Vivify crash report:   Vivify SetCameraProperty: camera='_Main' depthTextureMode=1 clearFlags=-1 hasBackground=false culling=true bloomPrePass=unset mainEffect=unset
+  Vivify crash report:   Vivify custom event: type='Blit' time=12.8 songTime=12.807982
+  Vivify crash report:   Vivify Blit skipped at time 12.8: Disable All Blits enabled asset='assets/shaders/distortnotes/one.mat'
+  Vivify crash report:   Vivify culling pass on 'MainCamera': whitelist=false tracks=1 trackedGOs=4 movedGOs=16 camMask=0x3d3bfd37
+  Vivify crash report: === end ===
+  Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+=== end ===
+
