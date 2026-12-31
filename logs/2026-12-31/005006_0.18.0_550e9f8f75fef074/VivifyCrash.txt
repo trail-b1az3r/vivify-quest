@@ -1,0 +1,53 @@
+=== Vivify 0.18.0 native crash at 1798678198 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x12e
+thread 5907 'UnityMain'
+pc 0x7dc955b54c  lr 0x7dc6c46c68  sp 0x7dbfcedff0  fp 0x7dbfcee150
+backtrace:
+  #00 pc 0x7dc955b54c  libunity.so +0x74454c
+  #01 lr 0x7dc6c46c68  libil2cpp.so +0x6f41c68
+  #02 fp 0x7dc31ce558  libil2cpp.so +0x34c9558
+  #03 fp 0x7c44a2835c  libVivify.so +0x41e35c
+  #04 fp 0x7dc694ee1c  libil2cpp.so +0x6c49e1c
+last Vivify log lines (oldest first):
+  Vivify preload prefab: asset='assets/prefabs/city2.prefab' id='c2' instance=true
+  Vivify preload prefab: asset='assets/prefabs/city3.prefab' id='c3' instance=true
+  Vivify preload prefab: asset='assets/prefabs/carp.prefab' id='cp' instance=true
+  Vivify preload prefab: asset='assets/prefabs/car.prefab' id='cs' instance=true
+  Vivify preload prefab: asset='assets/prefabs/car.prefab' id='cr' instance=true
+  Vivify preload prefab: asset='assets/prefabs/ralsei.prefab' id='ra' instance=true
+  Vivify preload prefab: asset='assets/prefabs/susie.prefab' id='su' instance=true
+  Vivify preload prefab: asset='assets/prefabs/screen2.prefab' id='2' instance=true
+  Vivify preload prefab: asset='assets/prefabs/screen3.prefab' id='3' instance=true
+  Vivify preload prefab: asset='assets/prefabs/leftwing.prefab' id='wingL' instance=true
+  Vivify preload prefab: asset='assets/prefabs/rightwing.prefab' id='wingR' instance=true
+  Vivify preload prefab: asset='assets/prefabs/string.prefab' id='str0' instance=true
+  Vivify preload prefab: asset='assets/prefabs/string.prefab' id='str1' instance=true
+  Vivify preload prefab: asset='assets/prefabs/string.prefab' id='str2' instance=true
+  Vivify preload prefab: asset='assets/prefabs/string.prefab' id='str3' instance=true
+  Vivify preload prefab: asset='assets/prefabs/string.prefab' id='str4' instance=true
+  Vivify preload prefab: asset='assets/prefabs/string.prefab' id='str5' instance=true
+  Vivify preload prefab: asset='assets/prefabs/string.prefab' id='str6' instance=true
+  Vivify preload prefab: asset='assets/prefabs/string.prefab' id='str7' instance=true
+  Vivify preload prefab: asset='assets/prefabs/screen4.prefab' id='b0' instance=true
+  Vivify preload prefab: asset='assets/prefabs/screen4.prefab' id='b1' instance=true
+  Vivify PreloadInstantiatePrefabs: 133 prefab event(s) preloaded
+  Vivify catch-up event: type='SetRenderingSettings' time=0
+  Vivify SetRenderingSettings: resolved 'UnityEngine.QualitySettings::get_realtimeReflectionProbes'
+  Vivify SetRenderingSettings: resolved 'UnityEngine.QualitySettings::set_realtimeReflectionProbes'
+  Vivify SetRenderingSettings: time=0 durationSeconds=0 immediate=true
+  Vivify catch-up event: type='InstantiatePrefab' time=0
+  Vivify InstantiatePrefab: asset='assets/prefabs/thetvplane.prefab' id='tvP' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='tvP' asset='assets/prefabs/thetvplane.prefab' tracks=1 animators=0 offscreenCulled=0
+  Vivify catch-up: replayed 2 event(s) up to time=0
+  Vivify PrepareBeatmap done: assets=43 livePrefabs=1 preloadedPrefabs=133
+  Vivify shaders (URP): drawing the map's old-pipeline shader passes (ForwardBase, Always) too
+  Vivify separate-eye prototype: keeping normal frame: the game's post-processing pass is not running (bloom/post-processing off)
+  Vivify main camera cullingMask is now 0x381bfd37
+  Vivify main camera: no shader in this map reads the scene depth texture; not rendering it
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify foveated rendering (OpenXR): level 1 for this map (was 3), now 1; device 'Oculus Quest 3S'
+  Vivify Game Bloom: bloom on for this map (the game had 'NoPostProcessMainEffect', post-processing off)
+  Vivify main camera: game main effect (bloom) is on; rendering it between the map's effects
+=== end ===
+
