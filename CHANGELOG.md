@@ -38,7 +38,10 @@ Not tried on a headset.
   inside the game's own post-processing pass, which does not run, so it now adds
   a pass of its own after the scene, with or without the game's bloom. A first
   test build of that pass never drew anything: it read the camera wrongly and
-  took none to be the main one.
+  took none to be the main one. A second crashed the game at the start of every
+  Vivify map, because it took another object for the camera's picture; both are
+  fixed. The Separate-Eye Renderer, which has never run on these two games, stays
+  off there until it has been tried.
 - **Videos in a map kept playing behind the pause menu.** After a long pause they
   were ahead of the song, or already over: Derrick was missing from Kitchen Gun.
   They now pause and resume with the song, on every game version.
