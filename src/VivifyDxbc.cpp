@@ -1322,7 +1322,7 @@ class GlslEmitter {
   bool _usedPixelStereoEye = false;
   // A read of a one-camera value answered from the per-eye block (perEyeCamera).
   bool _usedPerEyeCamera = false;
-  std::string _stereoEyeIndexType;  // set when unity_StereoEyeIndex is fed from the view
+  std::vector<std::pair<std::string, std::string>> _eyeIndices;  // variables fed from the view, and their types
   bool _writesRTArrayIndex = false;
   bool _stereoInstanced = false;
   bool _emitViewIndexVarying = false;
@@ -1570,15 +1570,23 @@ bool GlslEmitter::BuildConstantBuffers() {
         entry.scalarDeclaration = columns == 1;
         entry.declaration = "uniform " + VecType(static_cast<int>(columns), prefix) + " " +
                             entry.name + ";";
+        // GLSL keeps names that start with gl_ for itself, and the driver
+        // refuses the whole program. "Light" (5129a) has a shader that takes
+        // its eye from a variable of its own named gl_ViewID, which nothing
+        // sets on PC either.
+        if (variable.name.starts_with("gl_")) {
+          entry.name = "vivify_" + variable.name;
+          entry.declaration = "uniform " + VecType(static_cast<int>(columns), prefix) + " " + entry.name + ";";
+        }
         if ((_options.multiview || _options.singleViewStereoEye >= 0) &&
-            variable.name == "unity_StereoEyeIndex" && columns == 1) {
+            (variable.name == "unity_StereoEyeIndex" || variable.name == "gl_ViewID") && columns == 1) {
           // Single-pass (double-wide) stereo, what PC Beat Saber used before
           // 1.29.4, draws each eye separately and tells the shader which one
           // through this uniform. Under multiview both eyes are one draw and
           // the eye is the view, so the "uniform" becomes a variable set from
           // gl_ViewID_OVR at the top of main().
-          _stereoEyeIndexType = VecType(1, prefix);
-          entry.declaration = _stereoEyeIndexType + " " + entry.name + ";";
+          _eyeIndices.emplace_back(entry.name, VecType(1, prefix));
+          entry.declaration = VecType(1, prefix) + " " + entry.name + ";";
         }
       }
       entry.elementStride = entry.elementStride == 0 ? 16 : entry.elementStride;
@@ -4107,10 +4115,10 @@ GlslResult GlslEmitter::Run() {
       addPrologue("ivec4 vInstanceID = ivec4(gl_InstanceID);");
     }
   }
-  if (!_stereoEyeIndexType.empty()) {
+  for (auto const& [name, type] : _eyeIndices) {
     std::string const eye = _options.singleViewStereoEye >= 0
                                 ? std::to_string(_options.singleViewStereoEye) : "gl_ViewID_OVR";
-    addPrologue("unity_StereoEyeIndex = " + _stereoEyeIndexType + "(" + eye + ");");
+    addPrologue(name + " = " + type + "(" + eye + ");");
   }
   if (_usedRTArrayIndexIn) {
     if (_options.singleViewStereoEye >= 0) {
@@ -4187,7 +4195,7 @@ GlslResult GlslEmitter::Run() {
   bool const needsViewId =
       _options.multiview && (_program.stage == Stage::Vertex ||
                              (_usedRTArrayIndexIn && _program.stage != Stage::Geometry) ||
-                             _usedViewLayer || _usedPixelStereoEye || !_stereoEyeIndexType.empty());
+                             _usedViewLayer || _usedPixelStereoEye || !_eyeIndices.empty());
   if (needsViewId) {
     source += "#extension GL_OVR_multiview2 : require\n";
     if (_program.stage == Stage::Vertex) source += "layout(num_views = 2) in;\n";

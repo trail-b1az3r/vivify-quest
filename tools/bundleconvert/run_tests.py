@@ -1054,6 +1054,26 @@ with mkshader2021.unity_2019_keywords():
         os.environ.pop("VIVIFY_SKIP_UNUSED", None)
 
 
+# The 2021 layout does the same when it is not split (a donor for an empty
+# Quest shader): each entry keeps its parameters and takes its twin's keywords.
+def expect_2021_parameters(proc, fields, refusals, dst):
+    if fields.get("linked") != "1" or fields.get("parametersMatched") != "2":
+        return f"linked={fields.get('linked')} parametersMatched={fields.get('parametersMatched')} {refusals}"
+    _, refs, entries = inspect_converted(dst)
+    vertex = sorted((r for r in refs if r["stage"] == "0"), key=lambda r: int(r["index"]))
+    if [r["keywords"] for r in vertex] != ["STEREO_INSTANCING_ON", ""]:
+        return f"the entries' keywords are {[r['keywords'] for r in vertex]}"
+    if "num_views" not in entries[int(vertex[1]["blob"])]["code"] or int(vertex[1]["type"]) > 5:
+        return "the plain variant is not a multiview program"
+    return None
+
+
+os.environ["VIVIFY_MATCH_STEREO_PARAMETERS"] = "1"
+pc_shader_case("2021 layout, unsplit: plain keywords move to the entry with the program's parameters",
+               stereo_body, expect_2021_parameters)
+del os.environ["VIVIFY_MATCH_STEREO_PARAMETERS"]
+
+
 def expect_2019_split(proc, fields, refusals, dst):
     if fields.get("linked") != "1" or fields.get("variantsRefused") != "0":
         return f"linked={fields.get('linked')} variantsRefused={fields.get('variantsRefused')} {refusals}"
@@ -1667,7 +1687,8 @@ else:
 # to compile it for Android (Hold My Hand's raymarched kaleidoscope). --merge
 # puts the translated PC build of that shader into the Quest bundle, under the
 # Quest shader's own path ID, so the materials that use it get a working one.
-def merge_case(quest_dependencies, expect_reference, expect_note, donor_mode="--shaders"):
+def merge_case(quest_dependencies, expect_reference, expect_note, donor_mode="--shaders",
+               keyword_names=("STEREO_INSTANCING_ON",)):
     global fails, cases
     cases += 1
     name = "Custom/PoofShaders/Kaleidoscope"
@@ -1678,7 +1699,8 @@ def merge_case(quest_dependencies, expect_reference, expect_note, donor_mode="--
     # The PC shader names a dependency in its own file: it must not survive
     # into the Quest bundle, where path 4242 is something else or nothing.
     pc_body, _ = pc_shader_2021(name, [(_vs(spi=False), []), (_vs(spi=True), [0])],
-                                [(_ps(spi=False), []), (_ps(spi=True), [0])], dependencies=[(0, 4242)])
+                                [(_ps(spi=False), []), (_ps(spi=True), [0])], dependencies=[(0, 4242)],
+                                keyword_names=keyword_names)
     pc_sf = mkshader.serialized_file_with_shaders([pc_body], sf_version=22,
                                                   shader_tree=mkshader2021.RealTypeTree())
     build(donor_src, sf_bytes=[pc_sf], with_resource=False)
@@ -1734,6 +1756,10 @@ def merge_case(quest_dependencies, expect_reference, expect_note, donor_mode="--
 merge_case([(1, 7)], (1, 7), False)
 # Counts differ: the reference is cleared, and the log says so.
 merge_case([], (0, 0), True)
+# Unity 2021 can list every built-in keyword, used or not (42-flux's water):
+# that is not a donor converted with the split.
+merge_case([(1, 7)], (1, 7), False, keyword_names=("STEREO_INSTANCING_ON", "UNITY_SINGLE_PASS_STEREO",
+                                                   "STEREO_MULTIVIEW_ON"))
 
 
 # A donor converted with the stereo split has single-view plain variants,
