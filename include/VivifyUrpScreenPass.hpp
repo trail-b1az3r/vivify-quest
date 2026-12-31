@@ -6,6 +6,7 @@
 // camera, after the scene and before any post-processing.
 namespace UnityEngine {
 class Camera;
+class RenderTexture;
 }
 namespace UnityEngine::Rendering::RenderGraphModule {
 class UnsafeGraphContext;
@@ -23,6 +24,8 @@ UnityEngine::Camera* CurrentCamera();
 // The game's post-processing pass is running for the main camera. Returns false
 // when Vivify's own pass has already drawn this frame's effects.
 bool GamePassRunning();
+// The camera's colour texture, or null. Only while a pass is executed.
+UnityEngine::RenderTexture* ColorTexture(GlobalNamespace::MainEffectPostRenderPass_PassData* data);
 // Draws the effects if this is Vivify's own pass; false for the game's.
 bool Execute(GlobalNamespace::MainEffectPostRenderPass_PassData* data,
              UnityEngine::Rendering::RenderGraphModule::UnsafeGraphContext* context);

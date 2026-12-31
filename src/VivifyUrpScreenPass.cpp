@@ -209,12 +209,33 @@ bool UrpScreenPass::GamePassRunning() {
   return drawnFrame != gamePassFrame;
 }
 
+// TextureHandle converts to four types through methods that differ only in what
+// they return, and the generated wrappers look all four up by name and
+// parameter: each gets the first, which returns a RenderTargetIdentifier. Its
+// numbers, read as a texture, crashed the game on every map. The method is chosen by its return type here, and its result checked.
+UnityEngine::RenderTexture* UrpScreenPass::ColorTexture(PassData* data) {
+  static auto* const textureClass = i2c::class_of<UnityEngine::RenderTexture*>();
+  static MethodInfo const* const convert = [] {
+    void* iterator = nullptr;
+    while (auto* method = i2c::functions::class_get_methods(i2c::class_of<RG::TextureHandle>(), &iterator)) {
+      if (std::string_view(method->name) == "op_Implicit" && method->parameters_count == 1 &&
+          i2c::functions::class_from_il2cpp_type(method->return_type) == textureClass) return method;
+    }
+    return static_cast<MethodInfo const*>(nullptr);
+  }();
+  if (convert == nullptr) throw std::runtime_error("the conversion of a texture handle to a texture was not found");
+  auto* color = cordl_internals::RunMethodRethrow<UnityEngine::RenderTexture*>(nullptr, convert, data->activeColorTexture);
+  if (color != nullptr && !i2c::functions::class_is_assignable_from(textureClass, reinterpret_cast<Il2CppObject*>(color)->klass))
+    throw std::runtime_error("the camera's colour texture is not a render texture");
+  return color;
+}
+
 bool UrpScreenPass::Execute(PassData* data, RG::UnsafeGraphContext* context) {
   if (data == nullptr || data != ownData) return false;
   ownData = nullptr;
   try {
     auto* commands = UnityEngine::Rendering::CommandBufferHelpers::GetNativeCommandBuffer(context->cmd);
-    auto* color = RG::TextureHandle::op_Implicit___UnityW___UnityEngine__RenderTexture_(data->activeColorTexture).unsafe_ptr();
+    auto* color = ColorTexture(data);
     if (!IsManagedAlive(color)) {
       if (!reportedNoTexture) {
         reportedNoTexture = true;

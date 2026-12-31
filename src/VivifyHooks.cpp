@@ -88,8 +88,7 @@ MAKE_HOOK_MATCH(MainEffectPostRenderPass_ExecutePyramidBloomPass, &GlobalNamespa
     }
     bool const drawEffects = UrpScreenPass::GamePassRunning();
     auto* commands = UnityEngine::Rendering::CommandBufferHelpers::GetNativeCommandBuffer(context->cmd);
-    auto* color = UnityEngine::Rendering::RenderGraphModule::TextureHandle::op_Implicit___UnityW___UnityEngine__RenderTexture_(
-                      data->activeColorTexture).unsafe_ptr();
+    auto* color = UrpScreenPass::ColorTexture(data);
     // The Separate-Eye Renderer's two eye images, drawn before the frame
     // (UrpPrepareFrame), go into the main image first.
     SeparateEye::NoteUrpPostPass(UrpScreenPass::CurrentCamera(), color);

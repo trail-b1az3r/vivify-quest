@@ -1723,8 +1723,13 @@ bool TryRender(UnityEngine::Camera* main, UnityEngine::RenderTexture* source, Ca
 #ifdef VIVIFY_GAME_1_45_3
 namespace {
 int urpPostPassFrame = -1;
+// It takes the main camera's scene away and draws each eye itself, and has never
+// run on these games: until Vivify's post-processing hook knew the main camera
+// (0.18.1) every frame was turned down below. Off until tried on a headset.
+constexpr bool kDrawOnUrp = false;
 }
 void NoteUrpPostPass(UnityEngine::Camera* main, UnityEngine::RenderTexture* color) {
+  if (!kDrawOnUrp) return;
   urpPostPassFrame = UnityEngine::Time::get_frameCount();
   if (!Alive(main) || !Alive(color)) return;
   mainDescriptor = color->get_descriptor(); descriptorCamera = main; descriptorHdr = main->get_allowHDR();
@@ -1735,6 +1740,10 @@ void UrpPrepareFrame(UnityEngine::Camera* main) {
   RestoreMainCamera(); // last frame's suppression and native materials
   completedFrame.Clear();
   if (!GetExperimentalSeparateEye() || !Alive(main)) return;
+  if (!kDrawOnUrp) {
+    LogRejection("not used on Beat Saber 1.45.3 and later yet");
+    return;
+  }
   // Only the game's post-processing pass can show the eye images. Without it
   // (bloom off), a main camera with its scene taken away would show black.
   if (urpPostPassFrame < UnityEngine::Time::get_frameCount() - 1) {
