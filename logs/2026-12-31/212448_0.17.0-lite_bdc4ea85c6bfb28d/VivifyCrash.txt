@@ -1,0 +1,53 @@
+=== Vivify 0.17.0 native crash at 1798752050 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x6ffa3f5000
+thread 3909 'UnityMain'
+pc 0x70549b8430  lr 0x70549b8348  sp 0x6ff73f8c00  fp 0x6ff73f8c00
+backtrace:
+  #00 pc 0x70549b8430  libbeatsaber-hook.so +0x67430 (findPattern +0x140)
+  #01 lr 0x70549b8348  libbeatsaber-hook.so +0x67348 (findPattern +0x58)
+  #02 fp 0x6e0f65a2cc  libreplay4vivify.so +0x3422cc
+  #03 fp 0x6e0f65cfb0  libreplay4vivify.so +0x344fb0 (late_load +0xf4)
+  #04 fp 0x705dfc4b9c  libsl2.so +0x543b9c
+  #05 fp 0x6ff9128fb4  libunity.so +0xab1fb4
+  #06 fp 0x717498c6c3
+  #07 fp 0x6ff73f9f40
+last Vivify log lines (oldest first):
+  Vivify log files: session -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+  Vivify log files: global -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/vivify_global-p3.txt
+  Vivify log files: report -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifyReport.txt
+  Vivify startup compatibility: custom-types legacy liveness debug checks bypassed for 1.40.8; original Unity traversal remains active
+  Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+  Installing hook: SaberModelController_Init to offset: 0x6ff5a57928
+  Installing hook: Thermal_ResultsDidActivate to offset: 0x6ff59da8b8
+  Installing hook: RelayWarning_MainMenuDidActivate to offset: 0x6ff59d6aa0
+  Installing hook: RelayWarning_LevelSelectionDidActivate to offset: 0x6ff59d5c4c
+  Installing hook: RelayWarning_ResultsDidActivate to offset: 0x6ff59da8b8
+  Installing hook: GameNoteController_Init to offset: 0x6ff59551d0
+  Installing hook: BombNoteController_Init to offset: 0x6ff59522d4
+  Installing hook: BurstSliderGameNoteController_Init to offset: 0x6ff5953668
+  Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x6ff59f5bb8
+  Installing hook: NoteDebris_Init to offset: 0x6ff59582e8
+  Installing hook: CutoutEffect_SetCutout to offset: 0x6ff59ec144
+  Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x6ff5eec968
+  Installing hook: ImageEffectController_OnRenderImage to offset: 0x6ff584a018
+  Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x6ff5eefe78
+  Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x6ff5eef9f0
+  Installing hook: MirrorRendererSO_RenderMirror to offset: 0x6ff5ef0bb8
+  Installing hook: MirrorRendererSO_OnDisable to offset: 0x6ff5ef0f2c
+  Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x6ff5ef07f4
+  Installing hook: VRCenterAdjust_Start to offset: 0x6ff599f37c
+  Installing hook: VRCenterAdjust_OnEnable to offset: 0x6ff599f58c
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x6ff599f658
+  Installing hook: VRCenterAdjust_Update to offset: 0x6ff599f560
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x6ff599f3e0
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x6ff599f4a4
+  Installing hook: PauseController_Pause to offset: 0x6ff5a117ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x6ff5a1bc54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x6ff5a1c734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x6ff5a1c094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x6ff5a1bd88
+  Installing hook: GamePause_Resume to offset: 0x6ff5a17178
+  Vivify: loaded mods (52): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  graphicstweaks 0.1.13, MetaCore 1.6.3, Hollywood 1.2.2, Lapiz 0.2.23, LiteralFix 0.1.1, SongCore 1.1.26, MultiplayerCore 1.6.8, BeatTogether 2.2.5, BetterHaptics 0.2.2, BetterSongSearch 2.2.13, IntroSkip 1.2.2, ModifiersCoreQuest 0.1.0, Re
+=== end ===
+
