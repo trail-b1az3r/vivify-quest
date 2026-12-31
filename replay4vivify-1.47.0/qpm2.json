@@ -1,0 +1,95 @@
+{
+  "configVersion": "2.0.0",
+  "id": "replay4vivify",
+  "version": "0.6.2",
+  "additionalData": {
+    "description": "Replay4Vivify",
+    "url": "https://github.com/trail-b1az3r/vivify-quest"
+  },
+  "workspace": {
+    "scripts": {
+      "build": [
+        "cmake -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -B build -Wno-dev",
+        "cmake --build build"
+      ]
+    },
+    "ndk": "^30.0.16248370",
+    "outBinaries": [
+      "build/libreplay4vivify.so"
+    ],
+    "toolchainOut": "toolchain.json",
+    "cmake": true
+  },
+  "qmod": {
+    "id": "replay4vivify",
+    "template": "mod.template.json",
+    "output": "Replay4Vivify.qmod",
+    "searchDirs": [
+      "./build",
+      "./extern/libs"
+    ],
+    "includeFiles": []
+  },
+  "dependencies": {
+    "beatsaber-hook": {
+      "versionRange": "^10.1.0",
+      "qmod": "required"
+    },
+    "bs-cordl": {
+      "versionRange": "^4700.0.1",
+      "qmod": "none"
+    },
+    "paper2_scotland2": {
+      "versionRange": "^4.9.0",
+      "qmod": "required"
+    },
+    "custom-types": {
+      "versionRange": "^1.1.1",
+      "qmod": "required"
+    },
+    "bsml": {
+      "versionRange": "^0.7.1",
+      "qmod": "required"
+    },
+    "config-utils": {
+      "versionRange": "^3.2.2",
+      "qmod": "none"
+    },
+    "conditional-dependencies": {
+      "versionRange": "^0.3.1",
+      "qmod": "none"
+    },
+    "rapidjson-macros": {
+      "versionRange": "^3.1.0",
+      "qmod": "none"
+    },
+    "metacore": {
+      "versionRange": "^2.0.8",
+      "qmod": "required"
+    },
+    "metacore-bs": {
+      "versionRange": "^1.1.2",
+      "qmod": "required"
+    },
+    "web-utils": {
+      "versionRange": "^1.0.0",
+      "qmod": "required"
+    },
+    "flamingo": {
+      "versionRange": "^1.3.4",
+      "qmod": "required"
+    },
+    "sombrero": {
+      "versionRange": "^0.2.0",
+      "qmod": "none"
+    }
+  },
+  "devDependencies": {
+    "scotland2": {
+      "versionRange": "^0.2.0",
+      "qmod": "none"
+    }
+  },
+  "dependenciesDirectory": "extern",
+  "sharedDirectory": "shared"
+}

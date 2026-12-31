@@ -1,0 +1,24 @@
+#pragma once
+
+#include "GlobalNamespace/AudioTimeSyncController.hpp"
+#include "GlobalNamespace/PlayerTransforms.hpp"
+#include "main.hpp"
+
+namespace Camera {
+
+    void SetMode(int value);
+
+    void SetupCamera();
+    void FinishReplay();
+
+    void OnPause();
+    void OnUnpause();
+    void OnRestart();
+
+    bool UpdateTime(GlobalNamespace::AudioTimeSyncController* controller);
+    void UpdateCamera(GlobalNamespace::PlayerTransforms* player);
+
+    void UpdateInputs();
+
+    void CreateReplayText();
+}
