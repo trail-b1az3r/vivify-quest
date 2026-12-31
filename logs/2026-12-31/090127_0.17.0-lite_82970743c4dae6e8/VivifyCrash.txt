@@ -1,0 +1,55 @@
+=== Vivify 0.17.0 native crash at 1798707672 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7aeb284cdc
+thread 29591 'UnityMain'
+pc 0x7b7f6e06fc  lr 0x7849ec08a0  sp 0x7a05df8af0  fp 0x7a05df8eb0
+backtrace:
+  #00 pc 0x7b7f6e06fc  libc.so +0xc76fc
+  #01 lr 0x7849ec08a0  libchatplex-sdk-bs.so +0x81a8a0
+  #02 fp 0x7849ec0ca4  libchatplex-sdk-bs.so +0x81aca4
+  #03 fp 0x7849db0e20  libchatplex-sdk-bs.so +0x70ae20
+  #04 fp 0x7849d53610  libchatplex-sdk-bs.so +0x6ad610 (_ZN6CP_SDK5Utils5Hooks12InstallHooksEv +0x40)
+  #05 fp 0x7849e2b888  libchatplex-sdk-bs.so +0x785888 (late_load +0x58)
+  #06 fp 0x7a685d3b9c  libsl2.so +0x543b9c
+  #07 fp 0x7a068b1fb4  libunity.so +0xab1fb4
+  #08 fp 0x7b7442f6c3
+  #09 fp 0x7a05df9f40
+last Vivify log lines (oldest first):
+  Vivify log files: session -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+  Vivify log files: global -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/vivify_global.txt
+  Vivify log files: report -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifyReport.txt
+  Vivify startup compatibility: custom-types legacy liveness debug checks bypassed for 1.40.8; original Unity traversal remains active
+  Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+  Installing hook: SaberModelController_Init to offset: 0x79eb400928
+  Installing hook: Thermal_ResultsDidActivate to offset: 0x79eb3838b8
+  Installing hook: RelayWarning_MainMenuDidActivate to offset: 0x79eb37faa0
+  Installing hook: RelayWarning_LevelSelectionDidActivate to offset: 0x79eb37ec4c
+  Installing hook: RelayWarning_ResultsDidActivate to offset: 0x79eb3838b8
+  Installing hook: GameNoteController_Init to offset: 0x79eb2fe1d0
+  Installing hook: BombNoteController_Init to offset: 0x79eb2fb2d4
+  Installing hook: BurstSliderGameNoteController_Init to offset: 0x79eb2fc668
+  Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x79eb39ebb8
+  Installing hook: NoteDebris_Init to offset: 0x79eb3012e8
+  Installing hook: CutoutEffect_SetCutout to offset: 0x79eb395144
+  Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x79eb895968
+  Installing hook: ImageEffectController_OnRenderImage to offset: 0x79eb1f3018
+  Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x79eb898e78
+  Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x79eb8989f0
+  Installing hook: MirrorRendererSO_RenderMirror to offset: 0x79eb899bb8
+  Installing hook: MirrorRendererSO_OnDisable to offset: 0x79eb899f2c
+  Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x79eb8997f4
+  Installing hook: VRCenterAdjust_Start to offset: 0x79eb34837c
+  Installing hook: VRCenterAdjust_OnEnable to offset: 0x79eb34858c
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x79eb348658
+  Installing hook: VRCenterAdjust_Update to offset: 0x79eb348560
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x79eb3483e0
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x79eb3484a4
+  Installing hook: PauseController_Pause to offset: 0x79eb3ba7ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x79eb3c4c54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x79eb3c5734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x79eb3c5094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x79eb3c4d88
+  Installing hook: GamePause_Resume to offset: 0x79eb3c0178
+  Vivify: loaded mods (49): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .so 0.0.0, FakeId 0.1.9, NoPromo 0.1.13, bsdc 0.6.4, BSML 0.4.55, datakeeper 0.2.5, graphicstweaks 0.1.13, MetaCore 1.6.3, Hollywood 1.2.2, Lapiz 0.2.23, LiteralFix 0.1.1, transparency 0.1.1, BetterHaptics 0.2.2, SongCore 1.1.26, BetterSon
+=== end ===
+
