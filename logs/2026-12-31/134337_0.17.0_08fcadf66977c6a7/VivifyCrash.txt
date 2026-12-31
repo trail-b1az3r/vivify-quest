@@ -1,0 +1,70 @@
+=== Vivify 0.17.0 native crash at 1798724607 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0xe0c21609695e05
+thread 19357 'IL2CPP Threadpo'
+pc 0x7964363c58  lr 0x7964363c54  sp 0x76be41b6f0  fp 0x76be41b7c0
+backtrace:
+  #00 pc 0x7964363c58  libbeatsaber-hook.so +0x5ec58 (_ZN12il2cpp_utils17ResolveVtableSlotEP11Il2CppClassS1_t +0x40)
+  #01 lr 0x7964363c54  libbeatsaber-hook.so +0x5ec54 (_ZN12il2cpp_utils17ResolveVtableSlotEP11Il2CppClassS1_t +0x3c)
+  #02 fp 0x77ba1f9e5c  libcustom-json-data.so +0x1c1e5c
+  #03 fp 0x77ba1f90b8  libcustom-json-data.so +0x1c10b8
+  #04 fp 0x77ba1f91dc  libcustom-json-data.so +0x1c11dc
+  #05 fp 0x77ba1f95f8  libcustom-json-data.so +0x1c15f8
+  #06 fp 0x77ba1f92d4  libcustom-json-data.so +0x1c12d4
+  #07 fp 0x77ba1f95f8  libcustom-json-data.so +0x1c15f8
+  #08 fp 0x77ba1f92d4  libcustom-json-data.so +0x1c12d4
+  #09 fp 0x77ba1f95dc  libcustom-json-data.so +0x1c15dc
+  #10 fp 0x77ba1f92d4  libcustom-json-data.so +0x1c12d4
+  #11 fp 0x77ba1f95dc  libcustom-json-data.so +0x1c15dc
+  #12 fp 0x77ba1f92d4  libcustom-json-data.so +0x1c12d4
+  #13 fp 0x77ba1ea9ec  libcustom-json-data.so +0x1b29ec (_ZN52Hook_BeatmapDataLoader_GetBeatmapDataFromSaveData_v252hook_BeatmapDataLoader_GetBeatmapDataFromSaveData_v2EPN37BeatmapSaveDataVersion2_6_0AndEarlier15BeatmapSaveDataEPN23BeatmapSaveDataVersion417LightshowSaveDataEN15GlobalNamespace17BeatmapDifficultyEfbPNS6_19EnvironmentKeywordsEPNS6_23IEnvironmentLightGroupsEPNS6_22PlayerSpecificSettingsEPNS6_27IBeatmapLightEventConverterE +0x4f4)
+  #14 fp 0x77ba204efc  libcustom-json-data.so +0x1ccefc
+  #15 fp 0x793ad3025c  libil2cpp.so +0x1fde25c
+  #16 fp 0x793af0c78c  libil2cpp.so +0x21ba78c
+  #17 fp 0x77ba1e9bf4  libcustom-json-data.so +0x1b1bf4
+  #18 fp 0x77ba1e9354  libcustom-json-data.so +0x1b1354 (_ZN56Hook_BeatmapDataLoader_GetBeatmapDataFromSaveDataJson_v256hook_BeatmapDataLoader_GetBeatmapDataFromSaveDataJson_v2E13StringWrapperIPN6System6StringEES4_N15GlobalNamespace17BeatmapDifficultyEfbPNS5_16IEnvironmentInfoENS5_23BeatmapLevelDataVersionEPNS5_22PlayerSpecificSettingsEPNS5_27IBeatmapLightEventConverterE +0x1f4)
+  #19 fp 0x77ba2048f0  libcustom-json-data.so +0x1cc8f0
+  #20 fp 0x793b468dcc  libil2cpp.so +0x2716dcc
+  #21 fp 0x793aebfd08  libil2cpp.so +0x216dd08
+last Vivify log lines (oldest first):
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/45ab8 (Full Throttle - Zana & WalkingKat)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.60,-0.01) fwd=(-0.23,-0.08,0.97)
+  Vivify replay recorder: BeatLeader saved this play (24771636049205741-exit-Full Throttle-Expert-Standard-F210E6E476EA6E6170A23F2F0E036B98C4E2D931-1798724226.bsor); Vivify's copy is not kept
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.04,1.61,-0.01) fwd=(0.06,-0.13,0.99)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/45ab8 (Full Throttle - Zana & WalkingKat)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3ce7a (The Purple Dimension - Cratornugget & ViSi)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.01,1.60,-0.01) fwd=(0.15,-0.12,0.98)
+  Vivify replay recorder: BeatLeader saved this play (24771636049205741-exit-The Purple Dimension-Expert-Standard-6343BBDA0B1C75D52423E6273858C1D80B6F9326-1798724372.bsor); Vivify's copy is not kept
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.61,0.02) fwd=(-0.10,-0.11,0.99)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3ce7a (The Purple Dimension - Cratornugget & ViSi)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3ce7a (The Purple Dimension - Cratornugget & ViSi)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.00,1.60,0.01) fwd=(0.09,-0.13,0.99)
+  Vivify replay recorder: BeatLeader saved this play (24771636049205741-exit-The Purple Dimension-Hard-Standard-6343BBDA0B1C75D52423E6273858C1D80B6F9326-1798724411.bsor); Vivify's copy is not kept
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.05,1.60,0.04) fwd=(-0.02,-0.16,0.99)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3ce7a (The Purple Dimension - Cratornugget & ViSi)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.00,1.58,0.22) fwd=(-0.16,-0.01,0.99)
+  Vivify replay recorder: BeatLeader saved this play (24771636049205741-exit-The Purple Dimension-ExpertPlus-Standard-6343BBDA0B1C75D52423E6273858C1D80B6F9326-1798724498.bsor); Vivify's copy is not kept
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.04,1.58,0.26) fwd=(0.02,-0.17,0.98)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8079 (The Middle - puds)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.02,1.57,0.21) fwd=(-0.19,-0.17,0.97)
+  Vivify replay recorder: BeatLeader saved this play (24771636049205741-exit-The Middle-ExpertPlus-Standard-43EB3DCFFBD1BF48237205F9A82381B8D69886D8-1798724527.bsor); Vivify's copy is not kept
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.02,1.58,0.17) fwd=(-0.02,-0.15,0.99)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4b29b (WE GO UP - Lalahti, Jonas, Danny & Tonkie)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4cf62 (DELETE IT ALL - Mawntee)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/2be6f (Go On Then, Love - ObaMart)' isCustom=true hasDetails=true
+=== end ===
+
