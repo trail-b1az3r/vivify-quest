@@ -1,0 +1,117 @@
+=== Vivify 0.18.0 native crash at 1798838378 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27fb000002d1
+thread 771 'UnityMain'
+pc 0x748fb189d8  lr 0x748fb189a8  sp 0x737653b400  fp 0x737653b4a0
+backtrace:
+  #00 pc 0x748fb189d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x748fb189a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7325904c64  libmetacore.so +0xcdc64
+  #03 fp 0x7380f9155c  libsl2.so +0x4fb55c
+  #04 fp 0x7380f90e74  libsl2.so +0x4fae74
+  #05 fp 0x7380f90d48  libsl2.so +0x4fad48
+  #06 fp 0x7380f90ce8  libsl2.so +0x4face8 (_ZSt9terminatev +0x3c)
+  #07 fp 0x713f295494  libnoodleextensions.so +0x259494
+  #08 fp 0x72fc185dd8  libil2cpp.so +0x3ae9dd8
+  #09 fp 0x7135479098  libreplay4vivify.so +0x3c1098
+  #10 fp 0x7131438c60  libscoresaber.so +0xc36c60
+  #11 fp 0x72fc2863b4  libil2cpp.so +0x3bea3b4
+  #12 fp 0x72fa856840  libil2cpp.so +0x21ba840
+  #13 fp 0x72fa85678c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Vivify visual check:   'NoteCube' enabled=true active=true layer=8 material='NoteHD' shader='Custom/NoteHD' supported=true queue=2004 block: _Cutout=0.00 _Color=(0.16,0.56,0.82,1.00)
+  Vivify visual check:   'NoteArrow' enabled=true active=true layer=8 material='NoteArrowHD' shader='Custom/GlowingInstancedHD' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+  Vivify visual check:   'NoteArrowGlow' enabled=true active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.16,0.56,0.82,1.00)
+  Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.16,0.56,0.82,1.00)
+  Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=1 intensity=0.00 sun='<none>'
+  Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check at 5s: 114 active renderer(s), 0 with no runnable shader; most drawn: N5KK7/FireTrail V2 x26, Custom/CustomParticles x20, BeatSaber/UberTerra x10, Custom/NoteHD x6, AreaLit/LightMesh x6, AreaLit/Standard x6, Particles/S
+  Vivify grab texture '_MPSGrab' at 5s: render texture dimension=5 layers=2 1008x1056 msaa=1
+  Vivify grab texture '_SceneColor' at 5s: nothing bound
+  Vivify visual check: main camera cullingMask=0x381bff37 depthTextureMode=1 clearFlags=2
+  Vivify custom event: type='SetGlobalProperty' time=19.5 songTime=19.5
+  Vivify custom event: type='SetRenderingSettings' time=20.25 songTime=20.25122
+  Vivify SetRenderingSettings: time=20.25 durationSeconds=4.6875 immediate=false
+  Vivify visual check at 30s: 8 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify visual check at 30s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check at 30s: 131 active renderer(s), 0 with no runnable shader; most drawn: N5KK7/FireTrail V2 x26, Custom/CustomParticles x25, Custom/NoteHD x13, BeatSaber/UberTerra x10, Custom/GlowingInstancedHD x8, AreaLit/LightMesh x6, 
+  Vivify grab texture '_MPSGrab' at 30s: render texture dimension=5 layers=2 1008x1056 msaa=1
+  Vivify grab texture '_SceneColor' at 30s: nothing bound
+  Vivify custom event: type='SetRenderingSettings' time=60 songTime=60.00589
+  Vivify SetRenderingSettings: time=60 durationSeconds=6 immediate=false
+  Vivify custom event: type='SetGlobalProperty' time=60 songTime=60.00589
+  Vivify custom event: type='InstantiatePrefab' time=71.25 songTime=71.252655
+  Vivify InstantiatePrefab: asset='assets/_mawntee/prefabs/tts_scene2.prefab' id='Scene2' alreadyLive=false
+  Vivify InstantiatePrefab: GPU instancing off on 1 particle system(s) of 'assets/_mawntee/prefabs/tts_scene2.prefab'
+  Vivify InstantiatePrefab spawned: id='Scene2' asset='assets/_mawntee/prefabs/tts_scene2.prefab' tracks=0 animators=1 offscreenCulled=0
+  Vivify custom event: type='SetRenderingSettings' time=72 songTime=72.00351
+  Vivify SetRenderingSettings: time=72 durationSeconds=12.75 immediate=false
+  Vivify custom event: type='Blit' time=73.125 songTime=73.12637
+  Vivify material: context=Blit asset=assets/_mawntee/materials/mildacid.mat material='MildAcid' shader='Mawntee/Post Processing/Mild Acid 2D' supported=true internalError=false
+  Vivify Blit event: time=73.125 asset='assets/_mawntee/materials/mildacid.mat' source='_Main' targets=1 priority=1 pass=-1 order=7 durationBeats=32
+  Vivify custom event: type='SetGlobalProperty' time=82.875 songTime=82.88049
+  Vivify custom event: type='InstantiatePrefab' time=84.1875 songTime=84.190186
+  Vivify InstantiatePrefab: asset='assets/_mawntee/prefabs/tts_viewyoinker.prefab' id='ViewYoinker' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='ViewYoinker' asset='assets/_mawntee/prefabs/tts_viewyoinker.prefab' tracks=1 animators=1 offscreenCulled=0
+  Vivify visual check at 90s: 12 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify grab texture '_MPSGrab' at 90s: render texture dimension=5 layers=2 1008x1056 msaa=1
+  Vivify grab texture '_SceneColor' at 90s: nothing bound
+  Vivify custom event: type='Blit' time=97.125 songTime=97.12955
+  Vivify material: context=Blit asset=assets/_mawntee/materials/mildacid2.mat material='MildAcid2' shader='Mawntee/Post Processing/Mild Acid 2D' supported=true internalError=false
+  Vivify Blit event: time=97.125 asset='assets/_mawntee/materials/mildacid2.mat' source='_Main' targets=1 priority=1 pass=-1 order=7 durationBeats=65
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798838390 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x740687baac
+thread 8603 'UnityMain'
+pc 0x748fb116fc  lr 0x719699799c  sp 0x7372451b20  fp 0x7372451ee0
+backtrace:
+  #00 pc 0x748fb116fc  libc.so +0xc76fc
+  #01 lr 0x719699799c  libtracks.so +0x15799c
+  #02 fp 0x7196985d00  libtracks.so +0x145d00 (_Z24InstallBaseProviderHooksv +0x13c)
+  #03 fp 0x7196995514  libtracks.so +0x155514 (late_load +0x134)
+  #04 fp 0x737f5deb9c  libsl2.so +0x543b9c
+  #05 fp 0x730931ffb4  libunity.so +0xab1fb4
+  #06 fp 0x748bff96c3
+last Vivify log lines (oldest first):
+  Vivify crash report:   Vivify visual check:   'NoteArrowGlow' enabled=true active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.16,0.56,0.82,1.00)
+  Vivify crash report:   Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.16,0.56,0.82,1.00)
+  Vivify crash report:   Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=1 intensity=0.00 sun='<none>'
+  Vivify crash report:   Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify crash report:   Vivify visual check at 5s: 114 active renderer(s), 0 with no runnable shader; most drawn: N5KK7/FireTrail V2 x26, Custom/CustomParticles x20, BeatSaber/UberTerra x10, Custom/NoteHD x6, AreaLit/LightMesh x6, AreaLit/S
+  Vivify crash report:   Vivify grab texture '_MPSGrab' at 5s: render texture dimension=5 layers=2 1008x1056 msaa=1
+  Vivify crash report:   Vivify grab texture '_SceneColor' at 5s: nothing bound
+  Vivify crash report:   Vivify visual check: main camera cullingMask=0x381bff37 depthTextureMode=1 clearFlags=2
+  Vivify crash report:   Vivify custom event: type='SetGlobalProperty' time=19.5 songTime=19.5
+  Vivify crash report:   Vivify custom event: type='SetRenderingSettings' time=20.25 songTime=20.25122
+  Vivify crash report:   Vivify SetRenderingSettings: time=20.25 durationSeconds=4.6875 immediate=false
+  Vivify crash report:   Vivify visual check at 30s: 8 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify crash report:   Vivify visual check at 30s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify crash report:   Vivify visual check at 30s: 131 active renderer(s), 0 with no runnable shader; most drawn: N5KK7/FireTrail V2 x26, Custom/CustomParticles x25, Custom/NoteHD x13, BeatSaber/UberTerra x10, Custom/GlowingInstancedHD x8,
+  Vivify crash report:   Vivify grab texture '_MPSGrab' at 30s: render texture dimension=5 layers=2 1008x1056 msaa=1
+  Vivify crash report:   Vivify grab texture '_SceneColor' at 30s: nothing bound
+  Vivify crash report:   Vivify custom event: type='SetRenderingSettings' time=60 songTime=60.00589
+  Vivify crash report:   Vivify SetRenderingSettings: time=60 durationSeconds=6 immediate=false
+  Vivify crash report:   Vivify custom event: type='SetGlobalProperty' time=60 songTime=60.00589
+  Vivify crash report:   Vivify custom event: type='InstantiatePrefab' time=71.25 songTime=71.252655
+  Vivify crash report:   Vivify InstantiatePrefab: asset='assets/_mawntee/prefabs/tts_scene2.prefab' id='Scene2' alreadyLive=false
+  Vivify crash report:   Vivify InstantiatePrefab: GPU instancing off on 1 particle system(s) of 'assets/_mawntee/prefabs/tts_scene2.prefab'
+  Vivify crash report:   Vivify InstantiatePrefab spawned: id='Scene2' asset='assets/_mawntee/prefabs/tts_scene2.prefab' tracks=0 animators=1 offscreenCulled=0
+  Vivify crash report:   Vivify custom event: type='SetRenderingSettings' time=72 songTime=72.00351
+  Vivify crash report:   Vivify SetRenderingSettings: time=72 durationSeconds=12.75 immediate=false
+  Vivify crash report:   Vivify custom event: type='Blit' time=73.125 songTime=73.12637
+  Vivify crash report:   Vivify material: context=Blit asset=assets/_mawntee/materials/mildacid.mat material='MildAcid' shader='Mawntee/Post Processing/Mild Acid 2D' supported=true internalError=false
+  Vivify crash report:   Vivify Blit event: time=73.125 asset='assets/_mawntee/materials/mildacid.mat' source='_Main' targets=1 priority=1 pass=-1 order=7 durationBeats=32
+  Vivify crash report:   Vivify custom event: type='SetGlobalProperty' time=82.875 songTime=82.88049
+  Vivify crash report:   Vivify custom event: type='InstantiatePrefab' time=84.1875 songTime=84.190186
+  Vivify crash report:   Vivify InstantiatePrefab: asset='assets/_mawntee/prefabs/tts_viewyoinker.prefab' id='ViewYoinker' alreadyLive=false
+  Vivify crash report:   Vivify InstantiatePrefab spawned: id='ViewYoinker' asset='assets/_mawntee/prefabs/tts_viewyoinker.prefab' tracks=1 animators=1 offscreenCulled=0
+  Vivify crash report:   Vivify visual check at 90s: 12 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify crash report:   Vivify grab texture '_MPSGrab' at 90s: render texture dimension=5 layers=2 1008x1056 msaa=1
+  Vivify crash report:   Vivify grab texture '_SceneColor' at 90s: nothing bound
+  Vivify crash report:   Vivify custom event: type='Blit' time=97.125 songTime=97.12955
+  Vivify crash report:   Vivify material: context=Blit asset=assets/_mawntee/materials/mildacid2.mat material='MildAcid2' shader='Mawntee/Post Processing/Mild Acid 2D' supported=true internalError=false
+  Vivify crash report:   Vivify Blit event: time=97.125 asset='assets/_mawntee/materials/mildacid2.mat' source='_Main' targets=1 priority=1 pass=-1 order=7 durationBeats=65
+  Vivify crash report: === end ===
+  Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+=== end ===
+
