@@ -1,0 +1,52 @@
+=== Vivify 0.16.11 native crash at 1798744622 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0xfffffffffffff8
+thread 23463 'UnityMain'
+pc 0x70cb6b5b5c  lr 0x70cb6b5b5c  sp 0x7287310040  fp 0x72873111b0
+backtrace:
+  #00 pc 0x70cb6b5b5c  libbl.so +0x6a0b5c (_ZN10BeatLeader20ReplayRecorderTicker8LateTickEv +0x764)
+  #01 lr 0x70cb6b5b5c  libbl.so +0x6a0b5c (_ZN10BeatLeader20ReplayRecorderTicker8LateTickEv +0x764)
+  #02 fp 0x728a1305b8  libil2cpp.so +0x2e195b8
+  #03 fp 0x72894d178c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Vivify: the Android bundle contains geometry shaders, but this map has no separate PC shader donor; automatic per-eye geometry rendering is unavailable for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743_Aeth
+  Vivify: '4968d (743_Aether____ . _ 111} _ , . - Swifter)' reads a screen grab; the Separate-Eye Renderer gives each eye its own copy
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743_Aether____ . _ 111} _ , . - Swifter)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743_Aether____ . _ 111} _ , . - Swifter)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongC
+  Vivify shaders: bundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743_Aether_________111________-_Swifter_/4968d__743_Aether_________111________-_Swifter__043c3b9629603e2c.vivify' converted=true total=35 r
+  Vivify: play button blocked by VivifyRenderer ("Preparing map effects...")
+  Vivify lowered geometry: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743_Aether_________111________-_Swifter_/4968d__743_Aether_________111________-_Swifter__043c3b9629603e2c.vivify' has wireframe-style geo
+  Vivify grab passes: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743_Aether_________111________-_Swifter_/4968d__743_Aether_________111________-_Swifter__043c3b9629603e2c.vivify' grabs _GrabTexture1
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743_Aether_________111________-_Swifter_/4968d__743_Aether_________111________-_Swifter__043c3b9629603e2c.vivify' -> needed by Swifter/VF
+  Vivify separate-eye classification: complete=true, 2 geometry/tessellation shader(s)
+  Vivify Projector interface: managedType=false nativeGetMaterial=true nativeSetMaterial=true
+  Vivify separate-eye donor 2 ready: 35 shader object(s), 274 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 1 ready: 35 shader object(s), 274 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 5 ready: 0 shader object(s), 0 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 0 ready: 35 shader object(s), 274 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 3 ready: 35 shader object(s), 274 asset bindings, 0 ambiguous display name(s)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743_Aether____ . _ 111} _ , . - Swifter)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743_Aether____ . _ 111} _ , . - Swifter)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongC
+  Vivify separate-eye donor 4 ready: 35 shader object(s), 274 asset bindings, 0 ambiguous display name(s)
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify renderer preflight complete: map effects ready; GPU image/performance validation is still required
+  Vivify: the Replay mod's button is clickable again now that the map is ready
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(-0.06,1.21,0.03) fwd=(0.05,0.03,1.00)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-Alien Boy-Expert-Standard-541BD3F92702A06371CF097923F3B10BBA2F5BE9-1798743826.bsor (11784 frames, 502 notes, 0 walls, 0 pauses)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.03,1.23,-0.01) fwd=(-0.05,-0.02,1.00)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/225 (Clint Eastwood - unknow)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.05,1.23,0.02) fwd=(0.09,0.08,0.99)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-743+Aether_ . _ 111} + , .-Expert-Standard-CC66335F2B8BF50FE49591DD925860B2E596018E-1798744009.bsor (19672 frames, 444 notes, 0 walls, 3 paus
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.25,0.01) fwd=(0.05,0.12,0.99)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-fail-Clint Eastwood-Expert-Standard-507F0E09326D37E09DCA08E3C2597F027DBE1940-1798744348.bsor (9624 frames, 461 notes, 0 walls, 0 pauses)
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819ff37 stereoMode=3 multipassSetting=false pos=(0.02,1.23,0.02) fwd=(0.16,0.05,0.99)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.00,1.24,-0.06) fwd=(0.03,0.10,0.99)
+  Vivify replay recorder: recording this level
+=== end ===
+
