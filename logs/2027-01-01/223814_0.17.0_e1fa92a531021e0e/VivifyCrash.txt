@@ -1,0 +1,63 @@
+=== Vivify 0.17.0 native crash at 1798842436 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27e60000655a
+thread 25978 'UnityMain'
+pc 0x78d26fe9d8  lr 0x78d26fe9a8  sp 0x7784df83d0  fp 0x7784df8470
+backtrace:
+  #00 pc 0x78d26fe9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x78d26fe9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7776355c64  libmetacore.so +0xcdc64
+  #03 fp 0x77c830855c  libsl2.so +0x4fb55c
+  #04 fp 0x77c8307e74  libsl2.so +0x4fae74
+  #05 fp 0x77c8307d48  libsl2.so +0x4fad48
+  #06 fp 0x77c8323b9c  libsl2.so +0x516b9c (__cxa_get_exception_ptr +0x0)
+  #07 fp 0x77c8323b78  libsl2.so +0x516b78
+  #08 fp 0x75fb33b9f0  libReplayDeckRecorder.so +0x51d9f0
+  #09 fp 0x75fb36ee18  libReplayDeckRecorder.so +0x550e18 (_ZN8Renderer6OnTickEPN15GlobalNamespace23AudioTimeSyncControllerE +0x404)
+  #10 fp 0x75fb387368  libReplayDeckRecorder.so +0x569368 (_ZN10BeatLeader20ReplayPlaybackTicker8LateTickEv +0x164)
+  #11 fp 0x775b96d5b8  libil2cpp.so +0x2e195b8
+  #12 fp 0x775ad0e78c  libil2cpp.so +0x21ba78c
+  #13 fp 0x78de3336c3
+  #14 fp 0x7784dfa800
+last Vivify log lines (oldest first):
+  Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x775cbd79f0
+  Installing hook: MirrorRendererSO_RenderMirror to offset: 0x775cbd8bb8
+  Installing hook: MirrorRendererSO_OnDisable to offset: 0x775cbd8f2c
+  Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x775cbd87f4
+  Installing hook: VRCenterAdjust_Start to offset: 0x775c68737c
+  Installing hook: VRCenterAdjust_OnEnable to offset: 0x775c68758c
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x775c687658
+  Installing hook: VRCenterAdjust_Update to offset: 0x775c687560
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x775c6873e0
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x775c6874a4
+  Installing hook: PauseController_Pause to offset: 0x775c6f97ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x775c703c54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x775c704734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x775c704094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x775c703d88
+  Installing hook: GamePause_Resume to offset: 0x775c6ff178
+  Installing hook: Recorder_InstallBindings to offset: 0x775c748294
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x775c73c8b8
+  Installing hook: Recorder_SpawnNote to offset: 0x775c633928
+  Installing hook: Recorder_SpawnObstacle to offset: 0x775c632dec
+  Installing hook: Recorder_NoteWasCut to offset: 0x775c634de4
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x775c74244c
+  Installing hook: Recorder_ScoreStart to offset: 0x775c742038
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x775b205db4
+  Installing hook: Recorder_ProcessSwing to offset: 0x775b206690
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x775c635ae0
+  Installing hook: Recorder_ShowPause to offset: 0x775c703c54
+  Installing hook: Recorder_Resume to offset: 0x775c70476c
+  Installing hook: Recorder_Finish to offset: 0x775c6931dc
+  Vivify: loaded mods (27): /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libzip.so 0
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify Send Logs: uploaded 2 file part(s), 7 KB (logs/2027-01-01/222501_0.17.0_658810eed52b2222 b83a91b; stored 2, deduplicated 0; 139736205 bytes saved cumulatively
+  )
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.07,1.20,0.01) fwd=(0.55,0.44,0.71)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.17,-0.01) fwd=(0.02,0.17,0.99)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.02,1.17,-0.01) fwd=(-0.04,0.16,0.99)
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.00,1.15,0.00) fwd=(0.07,0.05,1.00)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.14,0.00) fwd=(-0.05,0.01,1.00)
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+=== end ===
+
