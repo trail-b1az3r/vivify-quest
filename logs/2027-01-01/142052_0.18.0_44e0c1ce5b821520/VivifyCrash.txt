@@ -1,0 +1,390 @@
+=== Vivify 0.18.0 native crash at 1798812764 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27e5000041cc
+thread 16884 'UnityMain'
+pc 0x7d3232f9d8  lr 0x7d3232f9a8  sp 0x7be3308940  fp 0x7be33089e0
+backtrace:
+  #00 pc 0x7d3232f9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7d3232f9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7be353f108  libmetacore.so +0x11c108
+  #03 fp 0x7aa4b8653c  libcustom-json-data.so +0x2a653c
+  #04 fp 0x7aa4b85e68  libcustom-json-data.so +0x2a5e68
+  #05 fp 0x7aa4b85cf8  libcustom-json-data.so +0x2a5cf8
+  #06 fp 0x7aa4ba2d6c  libcustom-json-data.so +0x2c2d6c (__cxa_get_exception_ptr +0x0)
+  #07 fp 0x7aa4ba2d48  libcustom-json-data.so +0x2c2d48
+  #08 fp 0x7a60d44dcc  libVivify.so +0x33cdcc
+  #09 fp 0x7a60d45b40  libVivify.so +0x33db40 (_ZN6Vivify18FollowedSaberTrail10LateUpdateEv +0xbc)
+  #10 fp 0x7bd1ff25e4  libil2cpp.so +0x34c95e4
+  #11 fp 0x7bd1ff2558  libil2cpp.so +0x34c9558
+  #12 fp 0x7c3b79969c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #13 fp 0x7c3b799748  libgame.so +0x19748 (android_main +0x78)
+  #14 fp 0x7c3b7a1920  libgame.so +0x21920
+  #15 fp 0x7d32399470  libc.so +0x138470
+  #16 fp 0x7d32331334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aether .  111}  , . - Swifter)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aether .  111}  , . - Swifter)/bundleWindows2021.vivify'
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aether .  111}  , . - Swifter)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/Cus
+  Vivify: play button blocked by Vivify ("Converting PC assets...")
+  Vivify converting PC asset bundle on device: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aether .  111}  , . - Swifter)/bundleWindows2021.vivify' -> '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/Con
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aether .  111}  , . - Swifter)/bundleWindows2021.vivify' recorded (SHA-256 b7389e5d71cb5c52, 19 ms)
+  Vivify shader conversion: 35 of 35 shader(s) linked for multiview GLES, 97 keyword variant(s) linked and 0 left on DirectX (one of their stages did not translate), 387 variant(s) given their single-pass stereo twin's per-eye code, 0 stereo
+  Vivify shader conversion: 7 variant(s) lost a geometry stage the headset's two-eye pass cannot run; 14 of them (wireframe-style, one triangle in and three corners out) now do that work in the vertex stage on a prepared mesh; 0 keep the sta
+  Vivify conversion marked 3 of 3 block-compressed texture(s) readable (3 keep their pixels in a companion stream). A texture that is not readable loses its pixels at load, and decoding it then produces solid black.
+  Vivify conversion marked 14 mesh(es) readable for lowered geometry; 8 keep their vertices in a companion stream and stay as they are (they draw as the plain mesh).
+  Vivify source bundle shaders: unity=2019.4.28f1 serializedFiles=1 shaders=35 runnableOnQuest=0 platforms=[Direct3D 11(4)] programs=770 glslSource=0 binary=770 shadersWithTessellation=0 programTypes=[D3D11 vertex sm4.0, D3D11 vertex sm5.0, 
+  Vivify bundle conversion succeeded: translated 35 of 35 shader(s) (207 program(s)) across 1 serialized file(s); 0 already ran here, 0 left as they were; 3 of 3 block-compressed texture(s) marked readable (3 streamed)
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify lowered geometry: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743Aether____111_______-_Swifter_/4968d__743Aether____111_______-_Swifter__e77762ade77aedba.vivify' has wireframe-style geometry stages d
+  Vivify geometry routes for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aether .  111}  , . - Swifter)':
+    'Mawntee/Beat Saber Wireframe 3D-Noise': cpu-v3 -> CPU-lowered, 3 variant(s), patch v3; in=triangles out=triangle_strip max=3
+    'Swifter/TriangleExplosion': cpu-v3 -> CPU-lowered, 4 variant(s), patch v3; in=triangles out=triangle_strip max=3
+  Vivify grab passes: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743Aether____111_______-_Swifter_/4968d__743Aether____111_______-_Swifter__e77762ade77aedba.vivify' grabs _GrabTexture1
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743Aether____111_______-_Swifter_/4968d__743Aether____111_______-_Swifter__e77762ade77aedba.vivify' -> needed by Swifter/VFX/StarFlare, S
+  Vivify: the Android bundle contains geometry shaders, but this map has no separate PC shader donor; automatic per-eye geometry rendering is unavailable for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aethe
+  Vivify: '4968d (743Aether .  111}  , . - Swifter)' reads a screen grab; the Separate-Eye Renderer gives each eye its own copy
+  Vivify separate-eye prototype: keeping normal frame: the game's post-processing pass is not running (bloom/post-processing off)
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(-0.01,1.78,0.03) fwd=(-0.01,-0.11,0.99)
+  Vivify texture decode: scanned 222 material(s), replaced 0 unsupported texture reference(s) in 6ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify lowered geometry: mesh 'NurbsPath' is not readable; it draws as the plain mesh
+  Vivify lowered geometry: 'Drop' -- 9 renderer(s) given prepared meshes for their lowered geometry shaders (2 mesh(es) built so far)
+  Vivify lowered geometry: mesh 'CubeNoteSmooth_0' is not readable; it draws as the plain mesh
+  Vivify lowered geometry: mesh 'Tower' is not readable; it draws as the plain mesh
+  Vivify lowered geometry: 'Ambient' -- 240 renderer(s) given prepared meshes for their lowered geometry shaders (4 mesh(es) built so far)
+  Vivify: GPU instancing turned off on 64 material(s) of this converted bundle, so notes drawn together (chords, chains) each get their own transform
+  Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify event 'AssignObjectPrefab' (time=0) threw a non-std exception and was skipped
+  Vivify separate-eye prototype: keeping normal frame: the game's post-processing pass is not running (bloom/post-processing off)
+  Vivify main camera cullingMask is now 0x381bfd37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798812785 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27e500004656
+thread 18041 'UnityMain'
+pc 0x7d3232f9d8  lr 0x7d3232f9a8  sp 0x7bd70b8940  fp 0x7bd70b89e0
+backtrace:
+  #00 pc 0x7d3232f9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7d3232f9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7bf0765108  libmetacore.so +0x11c108
+  #03 fp 0x7ab0af253c  libcustom-json-data.so +0x2a653c
+  #04 fp 0x7ab0af1e68  libcustom-json-data.so +0x2a5e68
+  #05 fp 0x7ab0af1cf8  libcustom-json-data.so +0x2a5cf8
+  #06 fp 0x7ab0b0ed6c  libcustom-json-data.so +0x2c2d6c (__cxa_get_exception_ptr +0x0)
+  #07 fp 0x7ab0b0ed48  libcustom-json-data.so +0x2c2d48
+  #08 fp 0x7a6e173dcc  libVivify.so +0x33cdcc
+  #09 fp 0x7a6e174b40  libVivify.so +0x33db40 (_ZN6Vivify18FollowedSaberTrail10LateUpdateEv +0xbc)
+  #10 fp 0x7bda5875e4  libil2cpp.so +0x34c95e4
+  #11 fp 0x7bda587558  libil2cpp.so +0x34c9558
+  #12 fp 0x7c3b62569c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #13 fp 0x7c3b625748  libgame.so +0x19748 (android_main +0x78)
+  #14 fp 0x7c3b62d920  libgame.so +0x21920
+  #15 fp 0x7d32399470  libc.so +0x138470
+  #16 fp 0x7d32331334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(-0.06,1.38,-0.01) fwd=(-0.40,-0.01,0.91)
+  Vivify: the game uses STEREO_MULTIVIEW_ON (137 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aether .  111}  , . - Swifter)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aether .  111}  , . - Swifter)/bundleWindows2021.vivify'
+  Vivify: the last load of converted bundle '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743Aether____111_______-_Swifter_/4968d__743Aether____111_______-_Swifter__e77762ade77aedba.vivify' never finished (the 
+  Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743Aether____111_______-_Swifter_/4968d__743Aether____111_______-_Swifter__e77762ade77aedba.vivify' ok (SHA-256 843e6a20c2f48460, 33 ms)
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aether .  111}  , . - Swifter)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/Cus
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=false
+  Vivify lowered geometry: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743Aether____111_______-_Swifter_/4968d__743Aether____111_______-_Swifter__e77762ade77aedba.vivify' has wireframe-style geometry stages d
+  Vivify geometry routes for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aether .  111}  , . - Swifter)':
+    'Mawntee/Beat Saber Wireframe 3D-Noise': cpu-v3 -> CPU-lowered, 3 variant(s), patch v3; in=triangles out=triangle_strip max=3
+    'Swifter/TriangleExplosion': cpu-v3 -> CPU-lowered, 4 variant(s), patch v3; in=triangles out=triangle_strip max=3
+  Vivify grab passes: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743Aether____111_______-_Swifter_/4968d__743Aether____111_______-_Swifter__e77762ade77aedba.vivify' grabs _GrabTexture1
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743Aether____111_______-_Swifter_/4968d__743Aether____111_______-_Swifter__e77762ade77aedba.vivify' -> needed by Swifter/VFX/StarFlare, S
+  Vivify: the Android bundle contains geometry shaders, but this map has no separate PC shader donor; automatic per-eye geometry rendering is unavailable for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aethe
+  Vivify: '4968d (743Aether .  111}  , . - Swifter)' reads a screen grab; the Separate-Eye Renderer gives each eye its own copy
+  Vivify separate-eye prototype: keeping normal frame: the game's post-processing pass is not running (bloom/post-processing off)
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(-0.01,1.79,0.24) fwd=(-0.01,-0.11,0.99)
+  Vivify graphics: api=OpenGLES3 (11) shaderLevel=50 (SM5.0) geometryShaderStagePossible=true gpu='Adreno (TM) 740'
+  Vivify Projector interface: managedType=false nativeGetMaterial=false nativeSetMaterial=false
+  Vivify texture decode: scanned 222 material(s), replaced 0 unsupported texture reference(s) in 5ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify lowered geometry: 'Drop' -- 9 renderer(s) given prepared meshes for their lowered geometry shaders (2 mesh(es) built so far)
+  Vivify lowered geometry: mesh 'NurbsPath' is not readable; it draws as the plain mesh
+  Vivify lowered geometry: mesh 'CubeNoteSmooth_0' is not readable; it draws as the plain mesh
+  Vivify lowered geometry: mesh 'Tower' is not readable; it draws as the plain mesh
+  Vivify lowered geometry: 'Ambient' -- 240 renderer(s) given prepared meshes for their lowered geometry shaders (4 mesh(es) built so far)
+  Vivify: GPU instancing turned off on 64 material(s) of this converted bundle, so notes drawn together (chords, chains) each get their own transform
+  Vivify crash recovery: this map did not end cleanly last time, so it plays in recovery mode: unused assets unloaded, textures at half resolution, effects at 50% or less. 'Forget Crash Recovery' in the advanced settings turns it off for eve
+  Vivify visual check: Crash recovery mode: textures at half resolution
+  Vivify: realtime reflection probes off for this level (crash recovery mode; the game had them off)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify event 'AssignObjectPrefab' (time=0) threw a non-std exception and was skipped
+  Vivify notes: a note dissolved to cutout 1.00 was on its plain material; gave it the dissolving one (fully dissolved notes stay hidden)
+  Vivify separate-eye prototype: keeping normal frame: the game's post-processing pass is not running (bloom/post-processing off)
+  Vivify main camera cullingMask is now 0x381bfd37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798812814 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27e500004947
+thread 18787 'UnityMain'
+pc 0x7d3232f9d8  lr 0x7d3232f9a8  sp 0x7bd7f0b940  fp 0x7bd7f0b9e0
+backtrace:
+  #00 pc 0x7d3232f9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7d3232f9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7bea174108  libmetacore.so +0x11c108
+  #03 fp 0x7ab519c53c  libcustom-json-data.so +0x2a653c
+  #04 fp 0x7ab519be68  libcustom-json-data.so +0x2a5e68
+  #05 fp 0x7ab519bcf8  libcustom-json-data.so +0x2a5cf8
+  #06 fp 0x7ab51b8d6c  libcustom-json-data.so +0x2c2d6c (__cxa_get_exception_ptr +0x0)
+  #07 fp 0x7ab51b8d48  libcustom-json-data.so +0x2c2d48
+  #08 fp 0x7a70355dcc  libVivify.so +0x33cdcc
+  #09 fp 0x7a70356b40  libVivify.so +0x33db40 (_ZN6Vivify18FollowedSaberTrail10LateUpdateEv +0xbc)
+  #10 fp 0x7bdb3da5e4  libil2cpp.so +0x34c95e4
+  #11 fp 0x7bdb3da558  libil2cpp.so +0x34c9558
+  #12 fp 0x7c966a769c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #13 fp 0x7c966a7748  libgame.so +0x19748 (android_main +0x78)
+  #14 fp 0x7c966af920  libgame.so +0x21920
+  #15 fp 0x7d32399470  libc.so +0x138470
+  #16 fp 0x7d32331334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43
+  Vivify separate-eye prototype: keeping normal frame: the game's post-processing pass is not running (bloom/post-processing off)
+  Vivify geometry routes for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)':
+    'Bytesized/Grass': flat -> flat, 2 variant(s), patch v3; V3 lowering refused: the geometry stage does not take triangles
+  Vivify grab passes: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/43a25__Lifelike_-_nasafrasa_/43a25__Lifelike_-_nasafrasa__5d11504ba5d6c3d3.vivify' grabs _GrabTextureWater
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/43a25__Lifelike_-_nasafrasa_/43a25__Lifelike_-_nasafrasa__5d11504ba5d6c3d3.vivify' -> needed by Silent/Clear Water
+  Vivify optional triangle tessellation: 1 source shader(s) covered in both scene eyes; map-camera and blit stages remain separate
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a25 (Lifelike - nasafrasa)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43
+  Vivify separate-eye prototype: keeping normal frame: the game's post-processing pass is not running (bloom/post-processing off)
+  Vivify mono donor: tessellation translated for map cameras and rendered replays
+  Vivify renderer coverage: 'Bytesized/Grass' has paired triangle tessellation scene-eye donors; authored-camera/blit tessellation is still untranslated
+  Vivify separate-eye classification: complete=true, 1 geometry/tessellation shader(s)
+  Vivify Projector interface: managedType=false nativeGetMaterial=false nativeSetMaterial=false
+  Vivify separate-eye donor 0 ready: 16 shader object(s), 47 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 2 ready: 16 shader object(s), 47 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 3 ready: 16 shader object(s), 47 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 4 ready: 16 shader object(s), 47 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 1 ready: 16 shader object(s), 47 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 5 ready: 0 shader object(s), 0 asset bindings, 0 ambiguous display name(s)
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify renderer preflight complete: 1 source tessellation shader(s), 1 paired scene-eye shader(s), 0 untranslated in scene eyes; authored-camera/blit tessellation and PC parity remain separate
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(-0.03,1.77,0.01) fwd=(-0.01,-0.15,0.99)
+  Vivify graphics: api=OpenGLES3 (11) shaderLevel=50 (SM5.0) geometryShaderStagePossible=true gpu='Adreno (TM) 740'
+  Vivify shaders: bundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/43a25__Lifelike_-_nasafrasa_/43a25__Lifelike_-_nasafrasa__5d11504ba5d6c3d3.vivify' converted=true total=17 runnable=17 noAndroidProgram=0 deviceRe
+  Vivify texture decode: scanned 23 material(s), replaced 0 unsupported texture reference(s) in 0ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify: GPU instancing turned off on 2 material(s) of this converted bundle, so notes drawn together (chords, chains) each get their own transform
+  Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify event 'AssignObjectPrefab' (time=0) threw a non-std exception and was skipped
+  Vivify event 'AssignObjectPrefab' (time=0) threw a non-std exception and was skipped
+  Vivify separate-eye prototype: keeping normal frame: the game's post-processing pass is not running (bloom/post-processing off)
+  Vivify main camera cullingMask is now 0x381bfd37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798812837 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27e500004c5f
+thread 19579 'UnityMain'
+pc 0x7d3232f9d8  lr 0x7d3232f9a8  sp 0x7bc2d29940  fp 0x7bc2d299e0
+backtrace:
+  #00 pc 0x7d3232f9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7d3232f9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7bdc9be108  libmetacore.so +0x11c108
+  #03 fp 0x7a9d59f53c  libcustom-json-data.so +0x2a653c
+  #04 fp 0x7a9d59ee68  libcustom-json-data.so +0x2a5e68
+  #05 fp 0x7a9d59ecf8  libcustom-json-data.so +0x2a5cf8
+  #06 fp 0x7a9d5bbd6c  libcustom-json-data.so +0x2c2d6c (__cxa_get_exception_ptr +0x0)
+  #07 fp 0x7a9d5bbd48  libcustom-json-data.so +0x2c2d48
+  #08 fp 0x7a56362dcc  libVivify.so +0x33cdcc
+  #09 fp 0x7a56363b40  libVivify.so +0x33db40 (_ZN6Vivify18FollowedSaberTrail10LateUpdateEv +0xbc)
+  #10 fp 0x7bc61f85e4  libil2cpp.so +0x34c95e4
+  #11 fp 0x7bc61f8558  libil2cpp.so +0x34c9558
+  #12 fp 0x7c3b2a269c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #13 fp 0x7c3b2a2748  libgame.so +0x19748 (android_main +0x78)
+  #14 fp 0x7c3b2aa920  libgame.so +0x21920
+  #15 fp 0x7d32399470  libc.so +0x138470
+  #16 fp 0x7d32331334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a1f (you - Swifter)' androidBundle=no android2021=1563550775 pcBundle='<none>' convertedCache='<none>' cached=false
+  Vivify: play button blocked by Vivify ("Downloading assets...")
+  Vivify progress bar: shown on the floor ahead (Downloading assets)
+  Vivify bundle download: checksum=1563550775 metadataUrl='https://repo.totalbs.dev/api/v1/bundles/1563550775' saving to '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a1f (you - Swifter)/bundleAndroid2021.vivify'
+  Vivify bundle download URL resolved: 'https://cdn.repo.totalbs.dev/1563550775.vivify'
+  Vivify bundle download complete: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a1f (you - Swifter)/bundleAndroid2021.vivify' bytes=1778347 written=true
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a1f (you - Swifter)/bundleAndroid2021.vivify'
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=false
+  Vivify grab passes: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a1f (you - Swifter)/bundleAndroid2021.vivify' grabs _GrabTexture1
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/43a1f (you - Swifter)/bundleAndroid2021.vivify' -> needed by You/AmbientFlare, You/DropWisp
+  Vivify: '43a1f (you - Swifter)' reads a screen grab; the Separate-Eye Renderer gives each eye its own copy
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(-0.01,1.76,0.06) fwd=(0.02,-0.32,0.95)
+  Vivify graphics: api=OpenGLES3 (11) shaderLevel=50 (SM5.0) geometryShaderStagePossible=true gpu='Adreno (TM) 740'
+  Vivify Projector interface: managedType=false nativeGetMaterial=false nativeSetMaterial=false
+  Vivify texture decode: scanned 50 material(s), replaced 0 unsupported texture reference(s) in 0ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify shader index: 136 runnable shader name(s) available in this process
+  Vivify shader index contents: custom/rain, custom/cloudslittransparent, vivifyinternal/depthblit, vivifyinternal/depthblitarrayslice, you/galaxyparticle, you/accretion, you/ribbonvertical, you/starmask, you/blackhole, you/dropeffects, you/
+  icstweaks/opaqueneonlightbloom, graphy/graph standard, custom/notehd, hidden/postprocessing/bloom, custom/mirror, custom/saberblade, custom/glowinginstancedlw, you/saberblade, custom/customparticles, hidden/universal render pipeline/camera
+  line/fallbackerror, custom/parametricboxfakeglow, custom/shadowcasteronly, hidden/blitcopy, sprites/mask, you/blackholebeam, hidden/universal render pipeline/xr/xrocclusionmesh, custom/parametric3slicesprite, audiolink/internal/audiolink, 
+  er pipeline/xr/xrmirrorview, you/flickeringarrow, hidden/hm/kawaseblur, hidden/blitcopywithdepth, you/ambientflare, hidden/fadeloadingindicator, custom/customui, hidden/coresrp/corecopy, you/saberguide, custom/bloomprepassline, hidden/blit
+  Vivify fallback shader: using 'Custom/Glowing' (named candidate, tintable, mainTex=false)
+  Vivify shader stand-in: material 'DropNote_Debris' (shader 'You/PortalNote') had no colour or texture to carry over, so it is drawn in neutral grey rather than not at all
+  Vivify shader stand-in: material 'DropNote' (shader 'You/PortalNote') had no colour or texture to carry over, so it is drawn in neutral grey rather than not at all
+  Vivify shader repair: 0 screen/masking effect(s) left undrawn on purpose, 0 white untextured stand-in(s) dimmed to grey
+  Vivify shader repair: 2 material(s) had an unusable shader, 2 replaced, 0 could not be
+  Vivify estimated looks: 2 opaque, 0 alpha-cut, 0 alpha-blended, 0 additive glow
+  Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify reflection probe 'Reflection Probe(Clone)' reduced: 256 px -> 128 px, no HDR, refreshed once a second
+  Vivify: watching cameras (reflection probes, the map's HUD)
+  Vivify event 'AssignObjectPrefab' (time=0) threw a non-std exception and was skipped
+  VRCenterAdjust.OnEnable skipped: missing _settingsManager=true _settingsApplicator=true
+  VRCenterAdjust.Start skipped: missing _settingsManager=true _settingsApplicator=true
+  Vivify main camera cullingMask is now 0x381bfd37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  VRCenterAdjust.Update skipped: missing _settingsManager=true _settingsApplicator=true
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798812902 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27e500004fa7
+thread 20418 'UnityMain'
+pc 0x7d3232f9d8  lr 0x7d3232f9a8  sp 0x7be031b940  fp 0x7be031b9e0
+backtrace:
+  #00 pc 0x7d3232f9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7d3232f9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7bdbb95108  libmetacore.so +0x11c108
+  #03 fp 0x7a988ed53c  libcustom-json-data.so +0x2a653c
+  #04 fp 0x7a988ece68  libcustom-json-data.so +0x2a5e68
+  #05 fp 0x7a988eccf8  libcustom-json-data.so +0x2a5cf8
+  #06 fp 0x7a98909d6c  libcustom-json-data.so +0x2c2d6c (__cxa_get_exception_ptr +0x0)
+  #07 fp 0x7a98909d48  libcustom-json-data.so +0x2c2d48
+  #08 fp 0x7a53d45dcc  libVivify.so +0x33cdcc
+  #09 fp 0x7a53d46b40  libVivify.so +0x33db40 (_ZN6Vivify18FollowedSaberTrail10LateUpdateEv +0xbc)
+  #10 fp 0x7bc7dc15e4  libil2cpp.so +0x34c95e4
+  #11 fp 0x7bc7dc1558  libil2cpp.so +0x34c9558
+  #12 fp 0x7c9b52069c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #13 fp 0x7c9b520748  libgame.so +0x19748 (android_main +0x78)
+  #14 fp 0x7c9b528920  libgame.so +0x21920
+  #15 fp 0x7d32399470  libc.so +0x138470
+  #16 fp 0x7d32331334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+    'Mawntee/Beat Saber Wireframe 3D-Noise': cpu-v3 -> CPU-lowered, 3 variant(s), patch v3; in=triangles out=triangle_strip max=3
+    'Swifter/TriangleExplosion': cpu-v3 -> CPU-lowered, 4 variant(s), patch v3; in=triangles out=triangle_strip max=3
+  Vivify grab passes: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743Aether____111_______-_Swifter_/4968d__743Aether____111_______-_Swifter__0477dc8a6770e380.vivify' grabs _GrabTexture1
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743Aether____111_______-_Swifter_/4968d__743Aether____111_______-_Swifter__0477dc8a6770e380.vivify' -> needed by Swifter/VFX/StarFlare, S
+  Vivify separate-eye classification: complete=true, 2 geometry/tessellation shader(s)
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aether .  111}  , . - Swifter)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aether .  111}  , . - Swifter)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/Cus
+  Vivify separate-eye prototype: keeping normal frame: the game's post-processing pass is not running (bloom/post-processing off)
+  Vivify separate-eye donor 3 ready: 35 shader object(s), 274 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 0 ready: 35 shader object(s), 274 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 1 ready: 35 shader object(s), 274 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 2 ready: 35 shader object(s), 274 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 4 ready: 35 shader object(s), 274 asset bindings, 0 ambiguous display name(s)
+  Vivify separate-eye donor 5 ready: 0 shader object(s), 0 asset bindings, 0 ambiguous display name(s)
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify renderer preflight complete: map effects ready; GPU image/performance validation is still required
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(-0.01,1.73,-0.12) fwd=(-0.04,-0.51,0.86)
+  Vivify graphics: api=OpenGLES3 (11) shaderLevel=50 (SM5.0) geometryShaderStagePossible=true gpu='Adreno (TM) 740'
+  Vivify shaders: bundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743Aether____111_______-_Swifter_/4968d__743Aether____111_______-_Swifter__0477dc8a6770e380.vivify' converted=true total=35 runnable=35 noA
+  Vivify texture decode: scanned 226 material(s), replaced 0 unsupported texture reference(s) in 5ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify lowered geometry: mesh 'CubeNoteSmooth_0' is not readable; it draws as the plain mesh
+  Vivify lowered geometry: mesh 'NurbsPath' is not readable; it draws as the plain mesh
+  Vivify lowered geometry: mesh 'Tower' is not readable; it draws as the plain mesh
+  Vivify lowered geometry: 'Ambient' -- 240 renderer(s) given prepared meshes for their lowered geometry shaders (2 mesh(es) built so far)
+  Vivify lowered geometry: 'Drop' -- 9 renderer(s) given prepared meshes for their lowered geometry shaders (4 mesh(es) built so far)
+  Vivify: GPU instancing turned off on 64 material(s) of this converted bundle, so notes drawn together (chords, chains) each get their own transform
+  Vivify crash recovery: this map did not end cleanly last time, so it plays in recovery mode: unused assets unloaded, textures at half resolution, effects at 50% or less. 'Forget Crash Recovery' in the advanced settings turns it off for eve
+  Vivify visual check: Crash recovery mode: textures at half resolution
+  Vivify: realtime reflection probes off for this level (crash recovery mode; the game had them off)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify event 'AssignObjectPrefab' (time=0) threw a non-std exception and was skipped
+  Vivify notes: a note dissolved to cutout 1.00 was on its plain material; gave it the dissolving one (fully dissolved notes stay hidden)
+  Vivify separate-eye prototype: keeping normal frame: the game's post-processing pass is not running (bloom/post-processing off)
+  Vivify main camera cullingMask is now 0x381bfd37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify score submission: on for this play; no mod disables it, so BeatLeader uploads it
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798813023 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27e500005273
+thread 21133 'UnityMain'
+pc 0x7d3232f9d8  lr 0x7d3232f9a8  sp 0x7bcacb7940  fp 0x7bcacb79e0
+backtrace:
+  #00 pc 0x7d3232f9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7d3232f9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7bde7a8108  libmetacore.so +0x11c108
+  #03 fp 0x7aa799653c  libcustom-json-data.so +0x2a653c
+  #04 fp 0x7aa7995e68  libcustom-json-data.so +0x2a5e68
+  #05 fp 0x7aa7995cf8  libcustom-json-data.so +0x2a5cf8
+  #06 fp 0x7aa79b2d6c  libcustom-json-data.so +0x2c2d6c (__cxa_get_exception_ptr +0x0)
+  #07 fp 0x7aa79b2d48  libcustom-json-data.so +0x2c2d48
+  #08 fp 0x7a6236bdcc  libVivify.so +0x33cdcc
+  #09 fp 0x7a6236cb40  libVivify.so +0x33db40 (_ZN6Vivify18FollowedSaberTrail10LateUpdateEv +0xbc)
+  #10 fp 0x7bce1865e4  libil2cpp.so +0x34c95e4
+  #11 fp 0x7bce186558  libil2cpp.so +0x34c9558
+  #12 fp 0x7c3b7a369c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #13 fp 0x7c3b7a3748  libgame.so +0x19748 (android_main +0x78)
+  #14 fp 0x7c3b7ab920  libgame.so +0x21920
+  #15 fp 0x7d32399470  libc.so +0x138470
+  #16 fp 0x7d32331334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+  Vivify separate-eye prototype: keeping normal frame: the game's post-processing pass is not running (bloom/post-processing off)
+  Vivify updater: Looking for the build...
+  Vivify updater: Downloading Vivify 0.18.0...
+  Vivify updater: Installing Vivify 0.18.0...
+  Vivify updater: replacing /sdcard/ModData/com.beatgames.beatsaber/Modloader/mods/libVivify.so
+  Vivify updater: Installed Vivify 0.18.0 (Vivify 0.18.0). Restart Beat Saber to use it.
+  Vivify settings: 'measuredMirrorLayout' for map '4968d (743Aether .  111}  , . - Swifter)' is now false
+  Vivify settings: 'gameMirrors' for map '4968d (743Aether .  111}  , . - Swifter)' is now false
+  Vivify settings: 'mapSabers' for map '4968d (743Aether .  111}  , . - Swifter)' now follows the global setting
+  Vivify settings: 'disableCustomNoteVisuals' for map '4968d (743Aether .  111}  , . - Swifter)' is now true
+  Vivify settings: 'disableCustomNoteVisuals' for map '4968d (743Aether .  111}  , . - Swifter)' now follows the global setting
+  Vivify settings: 'gameMirrors' for map '4968d (743Aether .  111}  , . - Swifter)' now follows the global setting
+  Vivify settings: 'gameMirrors' for map '4968d (743Aether .  111}  , . - Swifter)' is now true
+  Vivify settings: 'gameMirrors' for map '4968d (743Aether .  111}  , . - Swifter)' is now false
+  Vivify settings: 'gameMirrors' for map '4968d (743Aether .  111}  , . - Swifter)' now follows the global setting
+  Vivify settings: 'measuredMirrorLayout' for map '4968d (743Aether .  111}  , . - Swifter)' now follows the global setting
+  Vivify settings: 'disableAllBlits' for map '4968d (743Aether .  111}  , . - Swifter)' is now true
+  Vivify settings: 'disableAllBlits' for map '4968d (743Aether .  111}  , . - Swifter)' now follows the global setting
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aether .  111}  , . - Swifter)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=true disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743Aether .  111}  , . - Swifter)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/Cus
+  Vivify separate-eye prototype: keeping normal frame: the game's post-processing pass is not running (bloom/post-processing off)
+  Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+  Vivify main camera: name='MainCamera' cullingMask=0x381bfd37 stereoMode=3 multipassSetting=false pos=(-0.01,1.36,-0.30) fwd=(0.06,-0.17,0.98)
+  Vivify shaders: bundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/4968d__743Aether____111_______-_Swifter_/4968d__743Aether____111_______-_Swifter__0477dc8a6770e380.vivify' converted=true total=35 runnable=35 noA
+  Vivify texture decode: scanned 226 material(s), replaced 0 unsupported texture reference(s) in 5ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify: GPU instancing turned off on 64 material(s) of this converted bundle, so notes drawn together (chords, chains) each get their own transform
+  Vivify crash recovery: this map did not end cleanly last time, so it plays in recovery mode: unused assets unloaded, textures at half resolution, effects at 50% or less. 'Forget Crash Recovery' in the advanced settings turns it off for eve
+  Vivify visual check: Crash recovery mode: textures at half resolution
+  Vivify: realtime reflection probes off for this level (crash recovery mode; the game had them off)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify event 'AssignObjectPrefab' (time=0) threw a non-std exception and was skipped
+  Vivify separate-eye prototype: keeping normal frame: the game's post-processing pass is not running (bloom/post-processing off)
+  Vivify main camera cullingMask is now 0x381bfd37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+=== end ===
+
