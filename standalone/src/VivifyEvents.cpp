@@ -29,7 +29,7 @@ std::optional<PointDefinitionW> Runtime::MakePointDefinition(rapidjson::Value co
   if (!value->IsArray()) {
     return std::nullopt;
   }
-  return PointDefinitionW(*value, type, _fallbackBeatmapAD.GetBaseProviderContext());
+  return _fallbackBeatmapAD.getPointDefinition(object, key, type);
 }
 
 std::vector<TrackW> Runtime::ReadTracks(rapidjson::Value const& object, bool v2) {
