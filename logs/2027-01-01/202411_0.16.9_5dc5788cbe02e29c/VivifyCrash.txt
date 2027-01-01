@@ -1,0 +1,61 @@
+=== Vivify 0.16.9 native crash at 1798835040 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x2e00300000001a
+thread 10032 'IL2CPP Threadpo'
+pc 0x7a0c3c173c  lr 0x7a0c40f64c  sp 0x789b7b0a30  fp 0x789b7b0a60
+backtrace:
+  #00 pc 0x7a0c3c173c  libcustom-json-data.so +0x19573c (_ZN14CustomJSONData11JSONWrapper4InitENSt6__ndk18optionalINS1_17reference_wrapperIKN9rapidjson12GenericValueINS4_4UTF8IcEENS4_19MemoryPoolAllocatorINS4_12CrtAllocatorEEEEEEEEE +0x8)
+  #01 lr 0x7a0c40f64c  libcustom-json-data.so +0x1e364c
+  #02 fp 0x7a0c3fb958  libcustom-json-data.so +0x1cf958 (_ZN52Hook_BeatmapDataLoader_GetBeatmapDataFromSaveData_v352hook_BeatmapDataLoader_GetBeatmapDataFromSaveData_v3EPN23BeatmapSaveDataVersion315BeatmapSaveDataEPN23BeatmapSaveDataVersion417LightshowSaveDataEN15GlobalNamespace17BeatmapDifficultyEfbPNS6_19EnvironmentKeywordsEPNS6_23IEnvironmentLightGroupsEPNS6_22PlayerSpecificSettingsEPNS6_27IBeatmapLightEventConverterEPN6System11Diagnostics9StopwatchE +0x17b0)
+  #03 fp 0x7a0c4166c0  libcustom-json-data.so +0x1ea6c0
+  #04 fp 0x79b2447460  libnoodleextensions.so +0x1e3460 (_ZN52Hook_V3_BeatmapDataLoader_GetBeatmapDataFromSaveData52hook_V3_BeatmapDataLoader_GetBeatmapDataFromSaveDataEPN23BeatmapSaveDataVersion315BeatmapSaveDataEPN23BeatmapSaveDataVersion417LightshowSaveDataEN15GlobalNamespace17BeatmapDifficultyEfbPNS6_19EnvironmentKeywordsEPNS6_23IEnvironmentLightGroupsEPNS6_22PlayerSpecificSettingsEPNS6_27IBeatmapLightEventConverterEPN6System11Diagnostics9StopwatchE +0x60)
+  #05 fp 0x79b2446fd0  libnoodleextensions.so +0x1e2fd0
+  #06 fp 0x7b73c540c0  libil2cpp.so +0x1fdd0c0
+  #07 fp 0x7b73e3178c  libil2cpp.so +0x21ba78c
+  #08 fp 0x7a0c3fa040  libcustom-json-data.so +0x1ce040
+  #09 fp 0x7a0c3f9e18  libcustom-json-data.so +0x1cde18 (_ZN56Hook_BeatmapDataLoader_GetBeatmapDataFromSaveDataJson_v356hook_BeatmapDataLoader_GetBeatmapDataFromSaveDataJson_v3E13StringWrapperIPN6System6StringEES4_N15GlobalNamespace17BeatmapDifficultyEfbPNS5_16IEnvironmentInfoENS5_23BeatmapLevelDataVersionEPNS5_22PlayerSpecificSettingsEPNS5_27IBeatmapLightEventConverterE +0x438)
+  #10 fp 0x7a0c4160ac  libcustom-json-data.so +0x1ea0ac
+  #11 fp 0x7b7438bf48  libil2cpp.so +0x2714f48
+  #12 fp 0x7b73de4d08  libil2cpp.so +0x216dd08
+last Vivify log lines (oldest first):
+  Installing hook: MirrorRendererSO_OnDisable to offset: 0x7b75cfbf2c
+  Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x7b75cfb7f4
+  Installing hook: VRCenterAdjust_Start to offset: 0x7b757aa37c
+  Installing hook: VRCenterAdjust_OnEnable to offset: 0x7b757aa58c
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x7b757aa658
+  Installing hook: VRCenterAdjust_Update to offset: 0x7b757aa560
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x7b757aa3e0
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x7b757aa4a4
+  Installing hook: PauseController_Pause to offset: 0x7b7581c7ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x7b75826c54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x7b75827734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x7b75827094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x7b75826d88
+  Installing hook: GamePause_Resume to offset: 0x7b75822178
+  Installing hook: Recorder_InstallBindings to offset: 0x7b7586b294
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x7b7585f8b8
+  Installing hook: Recorder_SpawnNote to offset: 0x7b75756928
+  Installing hook: Recorder_SpawnObstacle to offset: 0x7b75755dec
+  Installing hook: Recorder_NoteWasCut to offset: 0x7b75757de4
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x7b7586544c
+  Installing hook: Recorder_ScoreStart to offset: 0x7b75865038
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x7b74328db4
+  Installing hook: Recorder_ProcessSwing to offset: 0x7b74329690
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x7b75758ae0
+  Installing hook: Recorder_ShowPause to offset: 0x7b75826c54
+  Installing hook: Recorder_Resume to offset: 0x7b7582776c
+  Installing hook: Recorder_Finish to offset: 0x7b757b61dc
+  Vivify: loaded mods (63): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  o 0.0.0, DlcSorter 0.1.13, FakeId 0.1.9, BSML 0.4.55, FasterScroll 1.17.0, sslocalization 0.7.0, Loqolizer 0.7.2, anytext 1.0.1, bts-yeeter 0.3.8, christmas 1.0.1, CrashReporter 0.2.0, datakeeper 0.2.5, graphicstweaks 0.1.13, MetaCore 1.6.
+  Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+  Vivify Send Logs: uploaded 2 file part(s), 17 KB (logs/2027-01-01/202332_0.16.9_ad6028332c05a2d6 67871a3; stored 2, deduplicated 0; 138162180 bytes saved cumulatively
+  )
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.00,1.83,-0.01) fwd=(-0.11,-0.19,0.98)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.02,1.41,0.01) fwd=(0.01,-0.29,0.96)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.02,1.82,0.01) fwd=(0.04,-0.21,0.98)
+  Vivify: the game uses STEREO_MULTIVIEW_ON (60 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3c277 (B.Y.O.B. - Undeceiver & Sk4venger)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/45254 (Bad Apple!! - Kival Evan)' isCustom=true hasDetails=true
+=== end ===
+
