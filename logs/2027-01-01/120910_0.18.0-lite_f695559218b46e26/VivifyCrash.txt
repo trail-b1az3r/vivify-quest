@@ -1,0 +1,65 @@
+=== Vivify 0.18.0 native crash at 1798805326 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27d600007b86
+thread 31651 'UnityMain'
+pc 0x7a7e10d9d8  lr 0x7a7e10d9a8  sp 0x7976c59960  fp 0x7976c59a00
+backtrace:
+  #00 pc 0x7a7e10d9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7a7e10d9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7915423820  libmetacore.so +0x1d820
+  #03 fp 0x792e952fb4  libcustom-types.so +0x4f2fb4
+  #04 fp 0x792e9528cc  libcustom-types.so +0x4f28cc
+  #05 fp 0x792e9527a0  libcustom-types.so +0x4f27a0
+  #06 fp 0x792e96e5f4  libcustom-types.so +0x50e5f4 (__cxa_get_exception_ptr +0x0)
+  #07 fp 0x792e96e5d0  libcustom-types.so +0x50e5d0
+  #08 fp 0x7799772c58  libVivify.so +0x2dfc58
+  #09 fp 0x7799773914  libVivify.so +0x2e0914 (_ZN6Vivify18FollowedSaberTrail10LateUpdateEv +0xbc)
+  #10 fp 0x790814aaf4  libil2cpp.so +0x34d3af4
+  #11 fp 0x790814aa68  libil2cpp.so +0x34d3a68
+  #12 fp 0x79c966569c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #13 fp 0x79c9665748  libgame.so +0x19748 (android_main +0x78)
+  #14 fp 0x79c966d920  libgame.so +0x21920
+  #15 fp 0x7a7e177470  libc.so +0x138470
+  #16 fp 0x7a7e10f334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify preload prefab: asset='assets/libary/butterfliesportal.prefab' id='butterflyportal' instance=true
+  Vivify preload prefab: asset='assets/cylinder/cylinderscene.prefab' id='cylinderr' instance=true
+  Vivify preload prefab: asset='assets/blackhole/screenscene.prefab' id='screenscene' instance=true
+  Vivify preload prefab: asset='assets/podium/podium.prefab' id='screenpodium' instance=true
+  Vivify preload prefab: asset='assets/blackhole/blackhole.prefab' id='blackhole' instance=true
+  Vivify preload prefab: asset='assets/libary/libraryscene2.prefab' id='library2' instance=true
+  Vivify preload prefab: asset='assets/icosphere/icospherescene.prefab' id='trail' instance=true
+  Vivify preload prefab: asset='assets/monitor/monitorscene2.prefab' id='monitoralt' instance=true
+  Vivify preload prefab: asset='assets/icosphere/rain/icosphererainscene.prefab' id='nebulaskybox' instance=true
+  Vivify preload prefab: asset='assets/podium/podiumfakelitscene.prefab' id='podiumlitscene' instance=true
+  Vivify PreloadInstantiatePrefabs: 21 prefab event(s) preloaded
+  Vivify catch-up event: type='SetRenderingSettings' time=-0.26666668
+  Vivify SetRenderingSettings: resolved 'UnityEngine.QualitySettings::get_pixelLightCount'
+  Vivify SetRenderingSettings: resolved 'UnityEngine.QualitySettings::set_pixelLightCount'
+  Vivify SetRenderingSettings: time=-0.26666668 durationSeconds=0 immediate=true
+  Vivify catch-up event: type='SetGlobalProperty' time=-0.26666668
+  Vivify catch-up event: type='InstantiatePrefab' time=-0.26666668
+  Vivify InstantiatePrefab: asset='assets/abstract/clockscene.prefab' id='clockscene' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='clockscene' asset='assets/abstract/clockscene.prefab' tracks=0 animators=1 offscreenCulled=0
+  Vivify catch-up: replayed 3 event(s) up to time=-0.26666668
+  Vivify PrepareBeatmap done: assets=71 livePrefabs=1 preloadedPrefabs=21
+  Vivify custom event: type='AssignObjectPrefab' time=0 songTime=0
+  Vivify AssignObjectPrefab: objectType='saber' kind=0 asset='assets/sabers/saber.prefab' tracks=0 additive=false saberType=0
+  Vivify AssignObjectPrefab(trail): asset='assets/sabers/sabertrail.mat' saberType=0 additive=false
+  Vivify AssignObjectPrefab: objectType='saber' kind=0 asset='assets/sabers/saber.prefab' tracks=0 additive=false saberType=1
+  Vivify AssignObjectPrefab(trail): asset='assets/sabers/sabertrail.mat' saberType=1 additive=false
+  Vivify multiplayer check: inMultiplayerGameplay=false multiplayerModLoaded=false
+  Vivify sync: registered 'saber(Clone)' with 0 video / 2 animator / 3 particle component(s), startTime=0
+  Vivify event 'AssignObjectPrefab' (time=0) threw and was skipped: Method: Init failed with an exception: System.NullReferenceException: Object reference not set to an instance of an object.
+  VRCenterAdjust.OnEnable skipped: missing _settingsManager=true _settingsApplicator=true
+  Vivify custom event: type='CreateScreenTexture' time=0 songTime=0
+  Vivify custom event: type='Blit' time=0 songTime=0
+  Vivify material: context=Blit asset=assets/shaders/filmgrain.mat material='FilmGrain' shader='PostProcessing/FilmGrain' supported=true internalError=false
+  Vivify Blit event: time=0 asset='assets/shaders/filmgrain.mat' source='_Main' targets=1 priority=2 pass=-1 order=7 durationBeats=48
+  VRCenterAdjust.Start skipped: missing _settingsManager=true _settingsApplicator=true
+  Vivify main camera cullingMask is now 0x381bff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify main camera: game main effect (bloom) is on; rendering it between the map's effects
+  VRCenterAdjust.Update skipped: missing _settingsManager=true _settingsApplicator=true
+=== end ===
+
