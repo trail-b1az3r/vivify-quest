@@ -1,0 +1,52 @@
+=== Vivify 0.17.0 native crash at 1798782307 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x2896d78c7ccc5f
+thread 10465 'UnityMain'
+pc 0x6f6831bc78  lr 0x6f6831bca4  sp 0x6f76762620  fp 0x6f767626e0
+backtrace:
+  #00 pc 0x6f6831bc78  libunity.so +0x6cdc78
+  #01 lr 0x6f6831bca4  libunity.so +0x6cdca4
+  #02 fp 0x6f493e378c  libil2cpp.so +0x21ba78c
+  #03 fp 0x6f493e378c  libil2cpp.so +0x21ba78c
+last Vivify log lines (oldest first):
+  Vivify: preparing the shaders of 7 material(s) before play ('/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/51806__geekd_-_SwervyMan_/51806__geekd_-_SwervyMan__08509f912e120a2c.vivify')
+  Vivify replay render: preparing the single-view conversion of '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/51806 (geekd - SwervyMan)/bundleWindows2021.vivify' -> '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/C
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/51806__geekd_-_SwervyMan_/51806__geekd_-_SwervyMan__08509f912e120a2c.vivify' -> not needed
+  Vivify shader conversion: 7 of 7 shader(s) linked for multiview GLES, 139 keyword variant(s) linked and 0 left on DirectX (one of their stages did not translate), 0 variant(s) given their single-pass stereo twin's per-eye code, 0 stereo va
+  Vivify conversion marked 1 of 1 block-compressed texture(s) readable (1 keep their pixels in a companion stream). A texture that is not readable loses its pixels at load, and decoding it then produces solid black.
+  Vivify replay render: single-view conversion ready: translated 7 of 7 shader(s) (266 program(s)) across 1 serialized file(s); 0 already ran here, 0 left as they were; 1 of 1 block-compressed texture(s) marked readable (1 streamed)
+  Vivify: shaders of 7 material(s) prepared in 0.6s
+  Vivify shader preparation: 38 pass bind attempt(s), 19 drawn once offscreen, 0 non-binding/exception result(s), including non-draw passes; compilation is not pixel validation
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify: the Replay mod's button is clickable again now that the map is ready
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=6
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/9b0e (Nisemono Chuuihou - Rune & TheRealZeroz)' isCustom=true hasDetails=true
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-fail-volcanic-ExpertPlus-Standard-D8E8ED7E0661BAAD0C0E53F9720D557456E365DE-1798781858.bsor (6939 frames, 738 notes, 0 walls, 0 pauses)
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.12,2.02,-0.06) fwd=(-0.14,-0.11,0.98)
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.27,1.91,-0.12) fwd=(0.44,-0.53,0.72)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/30c9e (Always - Rail Zen)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/46e4f (Lay Down - Uncouth)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3b838 (Bluenation - Dr_Marc)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/26d33 (WAO!! - Alice)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1b7bf (Silentphobia - fraies)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.29,2.01,-0.03) fwd=(-0.12,-0.04,0.99)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-fail-Nisemono Chuuihou-ExpertPlus-Standard-F102C77F848203C7A5F472B96B177A13CD09B886-1798781961.bsor (10682 frames, 1037 notes, 0 walls, 0 pau
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.15,1.80,-0.02) fwd=(-0.10,-0.85,0.52)
+  Vivify replay recorder: saved /sdcard/ModData/com.beatgames.beatsaber/Mods/bl/replays/VivifyLocal-fail-Silentphobia-ExpertPlus-Standard-50194DFCA62912C6BA2D752B35452194A4DA1F9B-1798782100.bsor (2537 frames, 134 notes, 0 walls, 0 pauses)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3f19a (Change of scene - Loopymtb)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/3f19a (Change of scene - Loopymtb)' isCustom=true hasDetails=true
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.20,2.00,-0.08) fwd=(0.17,0.15,0.97)
+  Vivify replay recorder: quit at 0.8 s; not kept
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.06,1.96,-0.01) fwd=(-0.21,-0.37,0.91)
+=== end ===
+
