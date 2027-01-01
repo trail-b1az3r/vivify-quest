@@ -1,0 +1,65 @@
+=== Vivify 0.18.0 native crash at 1798805123 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27d600006aed
+thread 27405 'UnityMain'
+pc 0x7a7e10d9d8  lr 0x7a7e10d9a8  sp 0x79255fa960  fp 0x79255faa00
+backtrace:
+  #00 pc 0x7a7e10d9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7a7e10d9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7930e70820  libmetacore.so +0x1d820
+  #03 fp 0x79313dffb4  libcustom-types.so +0x4f2fb4
+  #04 fp 0x79313df8cc  libcustom-types.so +0x4f28cc
+  #05 fp 0x79313df7a0  libcustom-types.so +0x4f27a0
+  #06 fp 0x79313fb5f4  libcustom-types.so +0x50e5f4 (__cxa_get_exception_ptr +0x0)
+  #07 fp 0x79313fb5d0  libcustom-types.so +0x50e5d0
+  #08 fp 0x77b251dc58  libVivify.so +0x2dfc58
+  #09 fp 0x77b251e914  libVivify.so +0x2e0914 (_ZN6Vivify18FollowedSaberTrail10LateUpdateEv +0xbc)
+  #10 fp 0x791d41eaf4  libil2cpp.so +0x34d3af4
+  #11 fp 0x791d41ea68  libil2cpp.so +0x34d3a68
+  #12 fp 0x79c965b69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #13 fp 0x79c965b748  libgame.so +0x19748 (android_main +0x78)
+  #14 fp 0x79c9663920  libgame.so +0x21920
+  #15 fp 0x7a7e177470  libc.so +0x138470
+  #16 fp 0x7a7e10f334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify InstantiatePrefab spawned: id='vivify_prefab_512547116448' asset='assets/fogfield.prefab' tracks=0 animators=1 offscreenCulled=0
+  Vivify catch-up event: type='InstantiatePrefab' time=0
+  Vivify InstantiatePrefab: asset='assets/reflection probe.prefab' id='vivify_prefab_512547116288' alreadyLive=false
+  Vivify reflection probe 'Reflection Probe(Clone)' reduced: 512 px -> 128 px, no HDR, refreshed once a second
+  Vivify: watching cameras (reflection probes, the map's HUD)
+  Vivify texture cameras: this map's prefabs render into textures; from the next time it is selected, those cameras get single-view shaders ('Single-View Map Cameras')
+  Vivify InstantiatePrefab spawned: id='vivify_prefab_512547116288' asset='assets/reflection probe.prefab' tracks=1 animators=0 offscreenCulled=0
+  Vivify catch-up event: type='AssignObjectPrefab' time=0
+  Vivify AssignObjectPrefab: objectType='colorNotes' kind=0 asset='assets/notes/whitenotearrow.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='colorNotes' kind=1 asset='assets/notes/whitenotedot.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='colorNotes' kind=2 asset='assets/notes/whitenotearrowdebris.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='burstSliders' kind=0 asset='assets/notes/whitenotechainhead.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='burstSliders' kind=2 asset='assets/notes/whitenotechainheaddebris.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='burstSliderElements' kind=0 asset='assets/notes/whitenotechainlink.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='burstSliderElements' kind=2 asset='assets/notes/whitenotechainlinkdebris.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='saber' kind=0 asset='assets/nurture saber alt.prefab' tracks=0 additive=false saberType=0
+  Vivify AssignObjectPrefab(trail): asset='assets/materials/note/nurturesabertrail.mat' saberType=0 additive=false
+  Vivify multiplayer check: inMultiplayerGameplay=false multiplayerModLoaded=false
+  Vivify event 'AssignObjectPrefab' (time=0) threw and was skipped: Method: Init failed with an exception: System.NullReferenceException: Object reference not set to an instance of an object.
+  Vivify catch-up event: type='AssignObjectPrefab' time=0
+  Vivify AssignObjectPrefab: objectType='colorNotes' kind=0 asset='assets/notes/the other ones/blacknotearrow.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='colorNotes' kind=1 asset='assets/notes/the other ones/blacknotedot.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='colorNotes' kind=2 asset='assets/notes/the other ones/blacknotearrowdebris.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='burstSliders' kind=0 asset='assets/notes/the other ones/blacknotechainhead.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='burstSliders' kind=2 asset='assets/notes/the other ones/blacknotechainheaddebris.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='burstSliderElements' kind=0 asset='assets/notes/the other ones/blacknotechainlink.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='burstSliderElements' kind=2 asset='assets/notes/the other ones/blacknotechainlinkdebris.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='saber' kind=0 asset='assets/nurture saber.prefab' tracks=0 additive=false saberType=1
+  Vivify AssignObjectPrefab(trail): asset='assets/materials/note/nurturesabertrail.mat' saberType=1 additive=false
+  Vivify event 'AssignObjectPrefab' (time=0) threw and was skipped: Method: Init failed with an exception: System.NullReferenceException: Object reference not set to an instance of an object.
+  Vivify catch-up event: type='SetRenderingSettings' time=0
+  Vivify SetRenderingSettings: resolved 'UnityEngine.QualitySettings::get_realtimeReflectionProbes'
+  Vivify SetRenderingSettings: resolved 'UnityEngine.QualitySettings::set_realtimeReflectionProbes'
+  Vivify SetRenderingSettings: time=0 durationSeconds=0 immediate=true
+  Vivify catch-up: replayed 20 event(s) up to time=0
+  Vivify PrepareBeatmap done: assets=57 livePrefabs=17 preloadedPrefabs=35
+  Vivify main camera cullingMask is now 0x381bff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify main camera: game main effect (bloom) is on; rendering it between the map's effects
+=== end ===
+
