@@ -1,0 +1,124 @@
+=== Vivify 0.17.0 native crash at 1798810517 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27be0000672f
+thread 26467 'UnityMain'
+pc 0x7ae0f4c9d8  lr 0x7ae0f4c9a8  sp 0x7982ff85c0  fp 0x7982ff8660
+backtrace:
+  #00 pc 0x7ae0f4c9d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7ae0f4c9a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x7987f0fc64  libmetacore.so +0xcdc64
+  #03 fp 0x79e1da155c  libsl2.so +0x4fb55c
+  #04 fp 0x79e1da0e74  libsl2.so +0x4fae74
+  #05 fp 0x77c51fe9fc  libcustommodels.so +0x1ab9fc
+  #06 fp 0x77c51fe99c  libcustommodels.so +0x1ab99c (_ZSt9terminatev +0x3c)
+  #07 fp 0x77c52d3cd4  libcustommodels.so +0x280cd4
+  #08 fp 0x796a8eee8c  libil2cpp.so +0x3b89e8c
+  #09 fp 0x77c6af15dc  libchroma.so +0x2ef5dc (_ZN44Hook_NoteCutEffectSpawner_SpawnNoteCutEffect44hook_NoteCutEffectSpawner_SpawnNoteCutEffectEPN15GlobalNamespace25NoteCutCoreEffectsSpawnerE5ByRefINS0_11NoteCutInfoEEPNS0_14NoteControllerEii +0x1d4)
+  #10 fp 0x77c6af0fd8  libchroma.so +0x2eefd8
+  #11 fp 0x796a8eeb80  libil2cpp.so +0x3b89b80
+  #12 fp 0x7968f1f840  libil2cpp.so +0x21ba840
+  #13 fp 0x7968f1f78c  libil2cpp.so +0x21ba78c
+  #14 fp 0x77c209262c  libnoodleextensions.so +0x1f462c
+  #15 fp 0x796a84c15c  libil2cpp.so +0x3ae715c
+  #16 fp 0x77c20f60bc  libnoodleextensions.so +0x2580bc
+  #17 fp 0x796a84d594  libil2cpp.so +0x3ae8594
+  #18 fp 0x7968f1f78c  libil2cpp.so +0x21ba78c
+  #19 fp 0x7af50846c3
+  #20 fp 0x7982ffd800
+last Vivify log lines (oldest first):
+  Vivify AssignObjectPrefab: objectType='burstSliders' kind=0 asset='assets/prefabs/custom chain arrow.prefab' tracks=1 additive=false saberType=-
+  Vivify AssignObjectPrefab: objectType='burstSliderElements' kind=0 asset='assets/prefabs/custom chain link arrow.prefab' tracks=1 additive=false saberType=-
+  Vivify catch-up: replayed 8 event(s) up to time=0
+  Vivify PrepareBeatmap done: assets=18 livePrefabs=1 preloadedPrefabs=1
+  Vivify mirror: eye pose used for the reflection (right eye): the game's was 0.000 m and 0.00 degrees from the eye's own; rect=(0.50,0.50)
+  Vivify mirror test: 'TrackMirror' ('Custom/Mirror', reflection in _ReflectionTex): the two-eye program reads no known layout; the one-eye program reads it upright, only its left half; Vivify now draws one-eye reflections that way. Read bac
+  Vivify main camera cullingMask is now 0x3819ff37
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify main camera: game main effect (bloom) is on; rendering it between the map's effects
+  Vivify Blit check: effect(s) 'BeatSaber/VHS', 'Custom/Blur', 'Custom/Warp' -- 3+ colour(s) among 16 blocks going in, 3+ coming out (first rgb=(1,1,1)); screen 2016x2112 slices=2; _ScreenParams before the effects=(2016,2112)
+  Vivify score submission: on for this play; no mod disables it, so BeatLeader uploads it
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line' active=false enabled=true chars=29 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0)
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line2' active=false enabled=true chars=53 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line3' active=false enabled=true chars=13 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line3 (1)' active=false enabled=true chars=14 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='love u' active=false enabled=true chars=8 shown=-1 lossyScale=(1,1,1) font='Red' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0) renderer=on material='I
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line3 (2)' active=false enabled=true chars=20 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line4' active=false enabled=true chars=49 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0
+  Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line8' active=false enabled=true chars=11 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify frame stall: the game did not draw for 0.5s (songTime 2.65, bundle '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55790 (Stuckmoth - Pixy31 X SaltyFish X Pleast)/bundleAndroid2021.vivify')
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify: Reduce Debris player option = false (custom debris enabled)
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798810527 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7a8940ee04
+thread 28791 'UnityMain'
+pc 0x7ae0f456fc  lr 0x7823978e58  sp 0x799676fb10  fp 0x799676fed0
+backtrace:
+  #00 pc 0x7ae0f456fc  libc.so +0xc76fc
+  #01 lr 0x7823978e58  libBetterSongSearch.so +0x378e58
+  #02 fp 0x7823974f20  libBetterSongSearch.so +0x374f20 (late_load +0x1248)
+  #03 fp 0x79e3418b9c  libsl2.so +0x543b9c
+  #04 fp 0x798beeffb4  libunity.so +0xab1fb4
+  #05 fp 0x7af50846c3
+  #06 fp 0x7996770f40
+last Vivify log lines (oldest first):
+  Vivify crash report:   Vivify catch-up: replayed 8 event(s) up to time=0
+  Vivify crash report:   Vivify PrepareBeatmap done: assets=18 livePrefabs=1 preloadedPrefabs=1
+  Vivify crash report:   Vivify mirror: eye pose used for the reflection (right eye): the game's was 0.000 m and 0.00 degrees from the eye's own; rect=(0.50,0.50)
+  Vivify crash report:   Vivify mirror test: 'TrackMirror' ('Custom/Mirror', reflection in _ReflectionTex): the two-eye program reads no known layout; the one-eye program reads it upright, only its left half; Vivify now draws one-eye reflect
+  Vivify crash report:   Vivify main camera cullingMask is now 0x3819ff37
+  Vivify crash report:   Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify crash report:   Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify crash report:   Vivify main camera: game main effect (bloom) is on; rendering it between the map's effects
+  Vivify crash report:   Vivify Blit check: effect(s) 'BeatSaber/VHS', 'Custom/Blur', 'Custom/Warp' -- 3+ colour(s) among 16 blocks going in, 3+ coming out (first rgb=(1,1,1)); screen 2016x2112 slices=2; _ScreenParams before the effects=(201
+  Vivify crash report:   Vivify score submission: on for this play; no mod disables it, so BeatLeader uploads it
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line' active=false enabled=true chars=29 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0 
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line2' active=false enabled=true chars=53 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line3' active=false enabled=true chars=13 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line3 (1)' active=false enabled=true chars=14 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertic
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='love u' active=false enabled=true chars=8 shown=-1 lossyScale=(1,1,1) font='Red' dynamic=false sourceFont=false mesh vertices=0 uv2[0]=- bounds=(0,0,0) 
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line3 (2)' active=false enabled=true chars=20 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertic
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line4' active=false enabled=true chars=49 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0
+  Vivify crash report:   Vivify text check +1s: prefab='assets/prefabs/map.prefab' text='Lyric_Line8' active=false enabled=true chars=11 shown=-1 lossyScale=(1,1,1) font='IBMPlexSerif-Light SDF' dynamic=false sourceFont=false mesh vertices=0
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=2
+  Vivify crash report:   Vivify frame stall: the game did not draw for 0.5s (songTime 2.65, bundle '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55790 (Stuckmoth - Pixy31 X SaltyFish X Pleast)/bundleAndroid2021.vivify')
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=1 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify: Reduce Debris player option = false (custom debris enabled)
+  Vivify crash report: === end ===
+  Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+=== end ===
+
