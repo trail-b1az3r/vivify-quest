@@ -1,0 +1,57 @@
+=== Vivify 0.15.53 native crash at 1798828746 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x6f00430065007d
+thread 6796 'UnityMain'
+pc 0x74ecd123dc  lr 0x74ecd950f8  sp 0x76b0f45470  fp 0x76b0f46550
+backtrace:
+  #00 pc 0x74ecd123dc  libhitscorevisualizer.so +0xef3dc (_Z5JudgePN15GlobalNamespace14CutScoreBufferEPNS_17FlyingScoreEffectERKNS_11NoteCutInfoE +0x50)
+  #01 lr 0x74ecd950f8  libhitscorevisualizer.so +0x1720f8 (_ZN58Hook_CutScoreBuffer_HandleSaberSwingRatingCounterDidChange58hook_CutScoreBuffer_HandleSaberSwingRatingCounterDidChangeEPN15GlobalNamespace14CutScoreBufferEPNS0_24ISaberSwingRatingCounterEf +0xb8)
+  #02 fp 0x74ecda5ac8  libhitscorevisualizer.so +0x182ac8
+  #03 fp 0x76b3601fe0  libil2cpp.so +0x26b2fe0
+  #04 fp 0x74fc8bedc8  libbl.so +0x699dc8 (_ZN14ReplayRecorder24Hook_ProcessNewSwingData24hook_ProcessNewSwingDataEPN15GlobalNamespace23SaberSwingRatingCounterENS1_24BladeMovementDataElementES4_b +0x7c)
+  #05 fp 0x74fc8d2788  libbl.so +0x6ad788
+  #06 fp 0x74ebef8fec  libnoodleextensions.so +0x295fec (_ZN43Hook_SaberSwingRatingCounter_ProcessNewData43hook_SaberSwingRatingCounter_ProcessNewDataEPN15GlobalNamespace23SaberSwingRatingCounterENS0_24BladeMovementDataElementES3_b +0x214)
+  #07 fp 0x74ebef89a8  libnoodleextensions.so +0x2959a8
+  #08 fp 0x76b36008dc  libil2cpp.so +0x26b18dc
+last Vivify log lines (oldest first):
+  Vivify material: context=bundle-load asset=assets/materials/post processing/blink.mat material='Blink' shader='Custom/ScreenSplit' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/post processing/blur.mat material='Blur' shader='Custom/VivifySelectiveBlur' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/post processing/test.mat material='Test' shader='Custom/OldCamcorder' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/materials/post processing/visualeffects.mat material='VisualEffects' shader='Custom/ModularPostFX' supported=true internalError=false
+  Vivify texture decode: scanned 24 material(s), replaced 0 unsupported texture reference(s) in 0ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify preload prefab: asset='assets/prefabs & objects/animationworldbase.prefab' id='prefab_animationworldbase_1' instance=true
+  Vivify PreloadInstantiatePrefabs: 1 prefab event(s) preloaded
+  Vivify catch-up event: type='SetMaterialProperty' time=0
+  Vivify catch-up event: type='SetMaterialProperty' time=0
+  Vivify catch-up event: type='Blit' time=0
+  Vivify material: context=Blit asset=assets/materials/post processing/blink.mat material='Blink' shader='Custom/ScreenSplit' supported=true internalError=false
+  Vivify Blit event: time=0 asset='assets/materials/post processing/blink.mat' source='_Main' targets=1 priority=0 pass=-1 order=7 durationBeats=99999
+  Vivify catch-up event: type='InstantiatePrefab' time=0
+  Vivify InstantiatePrefab: asset='assets/prefabs & objects/animationworldbase.prefab' id='prefab_animationworldbase_1' alreadyLive=false
+  Vivify InstantiatePrefab: GPU instancing off on 4 particle system(s) of 'assets/prefabs & objects/animationworldbase.prefab'
+  Vivify InstantiatePrefab spawned: id='prefab_animationworldbase_1' asset='assets/prefabs & objects/animationworldbase.prefab' tracks=1 animators=1 offscreenCulled=0
+  Vivify catch-up: replayed 4 event(s) up to time=0
+  Vivify PrepareBeatmap done: assets=5 livePrefabs=1 preloadedPrefabs=1
+  Vivify field of view: 150% for this map
+  Vivify main camera: scene depth texture enabled for this map
+  Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+  Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+  Vivify Blit check: effect(s) 'Custom/ScreenSplit' -- 3+ colour(s) among 16 blocks going in, 2 coming out (first rgb=(0,0,0)); screen 3024x3168 slices=2; _ScreenParams before the effects=(3024,3168)
+  Vivify Blit: the screen came out as 2 colour(s) across all 16 blocks; every screen effect is off for the rest of this level (Flat-Screen Effect Guard in settings)
+  Vivify field of view: the headset replaced the widened projection (set m00 0.6899, now 1.0349)
+  Vivify visual check at 5s: 0 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+  Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check at 5s: 66 active renderer(s), 0 with no runnable shader; most drawn: Ree/BlurlessSaber x16, Vivify/Opacity/BrightnessTransparency x10, Custom/SnowFloor x9, Custom/Wall Glows x6, Custom/CustomParticles x5, Custom/Paramet
+  Vivify grab texture '_GrabTexture' at 5s: nothing bound
+  Vivify visual check: main camera cullingMask=0x3d3bfd37 depthTextureMode=1 clearFlags=2
+  Vivify visual check at 61s: 0 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+  Vivify visual check at 61s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+  Vivify visual check at 61s: 66 active renderer(s), 0 with no runnable shader; most drawn: Ree/BlurlessSaber x16, Vivify/Opacity/BrightnessTransparency x10, Custom/SnowFloor x9, Custom/Wall Glows x6, Custom/CustomParticles x5, Custom/Parame
+  Vivify grab texture '_GrabTexture' at 61s: nothing bound
+  Vivify custom event: type='SetMaterialProperty' time=19.542858 songTime=61.04512
+  Vivify custom event: type='SetMaterialProperty' time=48.342857 songTime=61.04512
+  Vivify: Reduce Debris player option = true (custom debris disabled)
+=== end ===
+
