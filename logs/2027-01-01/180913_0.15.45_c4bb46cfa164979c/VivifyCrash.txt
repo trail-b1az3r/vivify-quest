@@ -1,0 +1,65 @@
+=== Vivify 0.15.45 native crash at 1795631768 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x2010
+thread 27680 'games.beatsaber'
+pc 0x6ffa997b10  lr 0x6e7cd58cf8  sp 0x7fd40cf770  fp 0x7fd40cf7a0
+backtrace:
+  #00 pc 0x6ffa997b10  libil2cpp.so +0x34e6b10
+  #01 lr 0x6e7cd58cf8  libVivify.so +0x264cf8
+  #02 fp 0x6e7cd4e288  libVivify.so +0x25a288
+  #03 fp 0x7164bb8d74  libc.so +0x13bd74 (__cxa_finalize +0x94)
+  #04 fp 0x718f80e90c
+  #05 fp 0x718f7f6df8
+  #06 fp 0x718f7f8b78
+  #07 fp 0x718f7f2ff4
+  #08 fp 0x717e3ae0cc  libdl.so +0x10cc (dlclose +0xc)
+  #09 fp 0x705f77aa80  libsl2.so +0x521a80
+  #10 fp 0x705f7a1ffc  libsl2.so +0x548ffc
+  #11 fp 0x705f79dc24  libsl2.so +0x544c24 (modloader_unload +0xa4)
+  #12 fp 0x70625680a4  libmain.so +0xe80a4
+  #13 fp 0x7062566804  libmain.so +0xe6804
+  #14 fp 0x70d9a55444  libart.so +0x227444
+  #15 fp 0x7063cdfa38
+  #16 fp 0x6462
+last Vivify log lines (oldest first):
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x381aff37 stereoMode=3 multipassSetting=false pos=(0.07,1.81,-0.05) fwd=(0.67,0.16,0.72)
+  Vivify main camera cullingMask is now 0x381aff37
+  Vivify main camera cullingMask is now 0x3d3affb7
+  Vivify Send Logs: relay health check succeeded
+  Vivify Send Logs: uploaded 5 file part(s), 1208 KB (logs/2026-11-25/182921_0.15.45_0a5ca6b4553fe613 27a202d; stored 5, deduplicated 0; 47188829 bytes saved cumulatively
+  )
+  Vivify: the game uses STEREO_MULTIVIEW_ON (138 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/33232 (IX's Shadow - Pleast)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1e6ff (Somewhere Out There - Swifter, Mawntee, Reddek)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1e6ff (Somewhere Out There - Swifter, Mawntee, Reddek)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1e6ff (Somewhere Out There - Swifter, Mawntee, Reddek)' isCustom=true hasDetails=true
+  Vivify replay recorder: not recording this level (the Replay mod is not installed)
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfdb7 stereoMode=3 multipassSetting=false pos=(0.01,1.78,-0.15) fwd=(0.08,-0.15,0.99)
+  Vivify main camera cullingMask is now 0x3d3bfdb7
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3affb7 stereoMode=3 multipassSetting=false pos=(-0.03,1.78,-0.15) fwd=(-0.31,-0.17,0.93)
+  Vivify main camera cullingMask is now 0x3d3affb7
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/1ad2b (Toxic Violet Cubes - BSWC Team)' isCustom=true hasDetails=true
+  Vivify replay recorder: not recording this level (the Replay mod is not installed)
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfdb7 stereoMode=3 multipassSetting=false pos=(-0.02,1.78,-0.15) fwd=(-0.06,-0.12,0.99)
+  Vivify main camera cullingMask is now 0x3d3bfdb7
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3affb7 stereoMode=3 multipassSetting=false pos=(-0.05,1.81,-0.14) fwd=(-0.25,0.09,0.96)
+  Vivify main camera cullingMask is now 0x3d3affb7
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/14d64 (Try - Remie & Lone)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/22d2c (Rolling Girl - BigSlick)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomWIPLevels/Wharf Talk' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomWIPLevels/Rolling Girl (2)' isCustom=true hasDetails=true
+  Vivify replay recorder: not recording this level (the Replay mod is not installed)
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfdb7 stereoMode=3 multipassSetting=false pos=(-0.00,1.79,-0.16) fwd=(-0.19,-0.07,0.98)
+  Vivify main camera cullingMask is now 0x3d3bfdb7
+  Vivify main camera: name='MenuMainCamera' cullingMask=0x3d3affb7 stereoMode=3 multipassSetting=false pos=(-0.01,1.80,-0.14) fwd=(-0.11,-0.03,0.99)
+  Vivify main camera cullingMask is now 0x3d3affb7
+=== end ===
+
