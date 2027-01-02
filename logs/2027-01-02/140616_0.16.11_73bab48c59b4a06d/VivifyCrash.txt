@@ -1,0 +1,377 @@
+=== Vivify 0.16.11 native crash at 1798843379 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7a19c04ad4
+thread 480 'UnityMain'
+pc 0x7a872ec6fc  lr 0x775b95cf48  sp 0x797684caf0  fp 0x797684ceb0
+backtrace:
+  #00 pc 0x7a872ec6fc  libc.so +0xc76fc
+  #01 lr 0x775b95cf48  libchroma.so +0x333f48
+  #02 fp 0x775b8fa848  libchroma.so +0x2d1848 (_Z47MultiplayerLevelScenesTransitionSetupDataSOHookv +0x10c)
+  #03 fp 0x775b958f50  libchroma.so +0x32ff50 (late_load +0x2b4)
+  #04 fp 0x79815cdb9c  libsl2.so +0x543b9c
+  #05 fp 0x791dcf1fb4  libunity.so +0xab1fb4
+  #06 fp 0x7a8e1fa6c3
+  #07 fp 0x797684df40
+last Vivify log lines (oldest first):
+  Installing hook: GameNoteController_Init to offset: 0x7919bf81d0
+  Installing hook: BombNoteController_Init to offset: 0x7919bf52d4
+  Installing hook: BurstSliderGameNoteController_Init to offset: 0x7919bf6668
+  Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x7919c98bb8
+  Installing hook: NoteDebris_Init to offset: 0x7919bfb2e8
+  Installing hook: CutoutEffect_SetCutout to offset: 0x7919c8f144
+  Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x791a18f968
+  Installing hook: ImageEffectController_OnRenderImage to offset: 0x7919aed018
+  Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x791a192e78
+  Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x791a1929f0
+  Installing hook: MirrorRendererSO_RenderMirror to offset: 0x791a193bb8
+  Installing hook: MirrorRendererSO_OnDisable to offset: 0x791a193f2c
+  Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x791a1937f4
+  Installing hook: VRCenterAdjust_Start to offset: 0x7919c4237c
+  Installing hook: VRCenterAdjust_OnEnable to offset: 0x7919c4258c
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x7919c42658
+  Installing hook: VRCenterAdjust_Update to offset: 0x7919c42560
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x7919c423e0
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x7919c424a4
+  Installing hook: PauseController_Pause to offset: 0x7919cb47ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x7919cbec54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x7919cbf734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x7919cbf094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x7919cbed88
+  Installing hook: GamePause_Resume to offset: 0x7919cba178
+  Installing hook: Recorder_InstallBindings to offset: 0x7919d03294
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x7919cf78b8
+  Installing hook: Recorder_SpawnNote to offset: 0x7919bee928
+  Installing hook: Recorder_SpawnObstacle to offset: 0x7919beddec
+  Installing hook: Recorder_NoteWasCut to offset: 0x7919befde4
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x7919cfd44c
+  Installing hook: Recorder_ScoreStart to offset: 0x7919cfd038
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x79187c0db4
+  Installing hook: Recorder_ProcessSwing to offset: 0x79187c1690
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x7919bf0ae0
+  Installing hook: Recorder_ShowPause to offset: 0x7919cbec54
+  Installing hook: Recorder_Resume to offset: 0x7919cbf76c
+  Installing hook: Recorder_Finish to offset: 0x7919c4e1dc
+  Vivify: loaded mods (51): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  o 0.0.0, FakeId 0.1.9, BSML 0.4.55, datakeeper 0.2.5, graphicstweaks 0.1.13, MetaCore 1.6.3, Hollywood 1.2.2, imagecoverexpander 0.2.4, Lapiz 0.2.23, sslocalization 0.7.0, SongCore 1.1.26, MultiplayerCore 1.6.8, BeatTogether 2.2.5, BetterS
+=== end ===
+
+=== Vivify 0.16.11 native crash at 1798844226 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x8d80
+thread 14639 'Thread-3'
+pc 0x7918600740  lr 0x79186006f8  sp 0x7826409480  fp 0x78264097b0
+backtrace:
+  #00 pc 0x7918600740  libunity.so +0x13ee740
+  #01 lr 0x79186006f8  libunity.so +0x13ee6f8
+  #02 fp 0x79187e69f4  libunity.so +0x15d49f4
+  #03 fp 0x7a872f5334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/512c7 (RSIH - Nugget & Serephor)' androidBundle=no android2021=4091823546 pcBundle='<none>' convertedCache='<none>' cached=false
+  Vivify bundle download: checksum=4091823546 metadataUrl='https://repo.totalbs.dev/api/v1/bundles/4091823546' saving to '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/512c7 (RSIH - Nugget & Serephor)/bundleAndroid2021.v
+  Vivify bundle download URL resolved: 'https://cdn.repo.totalbs.dev/4091823546.vivify'
+  Vivify bundle download complete: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/512c7 (RSIH - Nugget & Serephor)/bundleAndroid2021.vivify' bytes=29076088 written=true
+  Vivify bundle download complete: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/512c7 (RSIH - Nugget & Serephor)/bundleAndroid2021.vivify' bytes=29076088 written=true
+  Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/512c7 (RSIH - Nugget & Serephor)/bundleAndroid2021.vivify'
+  Vivify bundle download complete: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/512c7 (RSIH - Nugget & Serephor)/bundleAndroid2021.vivify' bytes=29076088 written=true
+  Vivify: 1 shader(s) in this map's Quest bundle have no two-eye program; a screen effect using one runs once per eye
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify: the Replay mod's button is clickable again now that the map is ready
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(0.08,1.37,-0.05) fwd=(0.42,-0.03,0.91)
+  Vivify texture decode: scanned 42 material(s), replaced 0 unsupported texture reference(s) in 1ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify material 'Water': '_BackfaceReflections' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water': '_BlendNoiseSource' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_DetailTextureMode' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_FlowMapUV' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_InvertNormals' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_TexCoordSpace' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_TexCoordSpaceSwizzle' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water': '_VisualizeFlowmap' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_BackfaceReflections' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water 2': '_BlendNoiseSource' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_DetailTextureMode' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_FlowMapUV' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_InvertNormals' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_TexCoordSpace' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_TexCoordSpaceSwizzle' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water 2': '_VisualizeFlowmap' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify reflection probe 'Reflection Probe 1' reduced: 128 px -> 128 px, no HDR, refreshed once a second
+  Vivify: watching cameras (reflection probes, the map's HUD)
+  Vivify: this map has its own saber, so 'CustomSaberAPI(Clone)' (CustomModels::CustomSaberAPI) from another saber mod is off for this level; 'Map Sabers Turn Off Saber Mods' in settings keeps it
+  Vivify: this map has its own saber, so 'CustomModelsTrail1' (CustomModels::CustomSaberTrail) from another saber mod is off for this level; 'Map Sabers Turn Off Saber Mods' in settings keeps it
+  Vivify saber trail: 1 map trail(s) created (following the saber)
+  Vivify saber trail: 1 map trail(s) created (following the saber)
+  Vivify grab passes: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/512c7 (RSIH - Nugget & Serephor)/bundleAndroid2021.vivify' grabs _MWGrab
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/512c7 (RSIH - Nugget & Serephor)/bundleAndroid2021.vivify' -> not needed
+=== end ===
+
+=== Vivify 0.16.11 native crash at 1798844287 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x1a8
+thread 22504 'Thread-3'
+pc 0x791e04c740  lr 0x791e04c6f8  sp 0x782d386480  fp 0x782d3867b0
+backtrace:
+  #00 pc 0x791e04c740  libunity.so +0x13ee740
+  #01 lr 0x791e04c6f8  libunity.so +0x13ee6f8
+  #02 fp 0x791e2329f4  libunity.so +0x15d49f4
+  #03 fp 0x7a872f5334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify grab passes: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/512c7 (RSIH - Nugget & Serephor)/bundleAndroid2021.vivify' grabs _MWGrab
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/512c7 (RSIH - Nugget & Serephor)/bundleAndroid2021.vivify' -> not needed
+  Vivify: '512c7 (RSIH - Nugget & Serephor)' reads a screen grab; the Separate-Eye Renderer gives each eye its own copy
+  Vivify: 1 shader(s) in this map's Quest bundle have no two-eye program; a screen effect using one runs once per eye
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify: the Replay mod's button is clickable again now that the map is ready
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(-0.08,1.39,0.04) fwd=(0.14,0.06,0.99)
+  Vivify graphics: api=OpenGLES3 (11) shaderLevel=50 (SM5.0) geometryShaderStagePossible=true gpu='Adreno (TM) 740'
+  Vivify Projector interface: managedType=false nativeGetMaterial=true nativeSetMaterial=true
+  Vivify texture decode: scanned 42 material(s), replaced 0 unsupported texture reference(s) in 2ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify material 'Water': '_BackfaceReflections' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water': '_BlendNoiseSource' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_DetailTextureMode' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_FlowMapUV' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_InvertNormals' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_TexCoordSpace' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_TexCoordSpaceSwizzle' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water': '_VisualizeFlowmap' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_BackfaceReflections' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water 2': '_BlendNoiseSource' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_DetailTextureMode' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_FlowMapUV' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_InvertNormals' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_TexCoordSpace' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_TexCoordSpaceSwizzle' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water 2': '_VisualizeFlowmap' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify crash recovery: this map did not end cleanly last time, so it plays in recovery mode: unused assets unloaded, textures at half resolution, effects at 50% or less, skipping assets/shaders/material.mat. 'Forget Crash Recovery' in the 
+  Vivify visual check: Crash recovery mode: textures at half resolution, effect(s) skipped: assets/shaders/material.mat
+  Vivify: realtime reflection probes off for this level (crash recovery mode; the game had them off)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify Blit skipped at time 0: 'assets/shaders/material.mat' was starting when this map last went down (crash recovery; 'Forget Crash Recovery' in the advanced settings brings it back; logged once)
+  Vivify reflection probe 'Reflection Probe 1' reduced: 128 px -> 128 px, no HDR, refreshed once a second
+  Vivify: watching cameras (reflection probes, the map's HUD)
+  Vivify: this map has its own saber, so 'CustomSaberAPI(Clone)' (CustomModels::CustomSaberAPI) from another saber mod is off for this level; 'Map Sabers Turn Off Saber Mods' in settings keeps it
+  Vivify: this map has its own saber, so 'CustomModelsTrail1' (CustomModels::CustomSaberTrail) from another saber mod is off for this level; 'Map Sabers Turn Off Saber Mods' in settings keeps it
+  Vivify saber trail: 1 map trail(s) created (following the saber)
+  Vivify saber trail: 1 map trail(s) created (following the saber)
+  Vivify SetRenderingSettings: ignoring the map's realtime shadow settings ('shadows' and the rest); turn on 'Map Realtime Shadows' to let maps enable them
+  Vivify SetRenderingSettings: ignoring the map's realtimeReflectionProbes; turn on 'Map Reflection Probes' to let maps enable them
+=== end ===
+
+=== Vivify 0.16.11 native crash at 1798844358 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x1a8
+thread 25999 'Thread-3'
+pc 0x7918a02740  lr 0x7918a026f8  sp 0x7829302480  fp 0x78293027b0
+backtrace:
+  #00 pc 0x7918a02740  libunity.so +0x13ee740
+  #01 lr 0x7918a026f8  libunity.so +0x13ee6f8
+  #02 fp 0x7918be89f4  libunity.so +0x15d49f4
+  #03 fp 0x7a872f5334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=true
+  Vivify: the Replay mod's button is clickable again now that the map is ready
+  Vivify grab passes: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/512c7 (RSIH - Nugget & Serephor)/bundleAndroid2021.vivify' grabs _MWGrab
+  Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/512c7 (RSIH - Nugget & Serephor)/bundleAndroid2021.vivify' -> not needed
+  Vivify: '512c7 (RSIH - Nugget & Serephor)' reads a screen grab; the Separate-Eye Renderer gives each eye its own copy
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(0.01,1.37,0.07) fwd=(0.09,0.03,1.00)
+  Vivify graphics: api=OpenGLES3 (11) shaderLevel=50 (SM5.0) geometryShaderStagePossible=true gpu='Adreno (TM) 740'
+  Vivify Projector interface: managedType=false nativeGetMaterial=true nativeSetMaterial=true
+  Vivify texture decode: scanned 42 material(s), replaced 0 unsupported texture reference(s) in 2ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify material 'Water': '_BackfaceReflections' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water': '_BlendNoiseSource' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_DetailTextureMode' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_FlowMapUV' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_InvertNormals' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_TexCoordSpace' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_TexCoordSpaceSwizzle' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water': '_VisualizeFlowmap' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_BackfaceReflections' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water 2': '_BlendNoiseSource' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_DetailTextureMode' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_FlowMapUV' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_InvertNormals' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_TexCoordSpace' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_TexCoordSpaceSwizzle' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water 2': '_VisualizeFlowmap' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify crash recovery: this map did not end cleanly last time, so it plays in recovery mode: unused assets unloaded, textures at half resolution, effects at 50% or less, skipping assets/shaders/material.mat. 'Forget Crash Recovery' in the 
+  Vivify visual check: Crash recovery mode: textures at half resolution, effect(s) skipped: assets/shaders/material.mat
+  Vivify: realtime reflection probes off for this level (crash recovery mode; the game had them off)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify Blit skipped at time 0: 'assets/shaders/material.mat' was starting when this map last went down (crash recovery; 'Forget Crash Recovery' in the advanced settings brings it back; logged once)
+  Vivify reflection probe 'Reflection Probe 1' reduced: 128 px -> 128 px, no HDR, refreshed once a second
+  Vivify: watching cameras (reflection probes, the map's HUD)
+  Vivify: this map has its own saber, so 'CustomSaberAPI(Clone)' (CustomModels::CustomSaberAPI) from another saber mod is off for this level; 'Map Sabers Turn Off Saber Mods' in settings keeps it
+  Vivify: this map has its own saber, so 'CustomModelsTrail1' (CustomModels::CustomSaberTrail) from another saber mod is off for this level; 'Map Sabers Turn Off Saber Mods' in settings keeps it
+  Vivify saber trail: 1 map trail(s) created (following the saber)
+  Vivify saber trail: 1 map trail(s) created (following the saber)
+  Vivify SetRenderingSettings: ignoring the map's realtime shadow settings ('shadows' and the rest); turn on 'Map Realtime Shadows' to let maps enable them
+  Vivify SetRenderingSettings: ignoring the map's realtimeReflectionProbes; turn on 'Map Reflection Probes' to let maps enable them
+=== end ===
+
+=== Vivify 0.16.11 native crash at 1798845864 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x1a8
+thread 29533 'Thread-3'
+pc 0x7916c27740  lr 0x7916c276f8  sp 0x782931b480  fp 0x782931b7b0
+backtrace:
+  #00 pc 0x7916c27740  libunity.so +0x13ee740
+  #01 lr 0x7916c276f8  libunity.so +0x13ee6f8
+  #02 fp 0x7916e0d9f4  libunity.so +0x15d49f4
+  #03 fp 0x7a872f5334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify level end: done
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/512c7 (RSIH - Nugget & Serephor)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify: 1 shader(s) in this map's Quest bundle have no two-eye program; a screen effect using one runs once per eye
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify: '512c7 (RSIH - Nugget & Serephor)' reads a screen grab; the Separate-Eye Renderer gives each eye its own copy
+  Vivify: the Replay mod's button is clickable again now that the map is ready
+  Vivify replay recorder: recording this level
+  Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(0.08,1.36,-0.09) fwd=(0.07,-0.08,0.99)
+  Vivify texture decode: scanned 42 material(s), replaced 0 unsupported texture reference(s) in 1ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify material 'Water': '_BackfaceReflections' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water': '_BlendNoiseSource' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_DetailTextureMode' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_FlowMapUV' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_InvertNormals' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_TexCoordSpace' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water': '_TexCoordSpaceSwizzle' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water': '_VisualizeFlowmap' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_BackfaceReflections' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water 2': '_BlendNoiseSource' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_DetailTextureMode' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_FlowMapUV' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_InvertNormals' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_TexCoordSpace' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify material 'Water 2': '_TexCoordSpaceSwizzle' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify material 'Water 2': '_VisualizeFlowmap' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify crash recovery: this map did not end cleanly last time, so it plays in recovery mode: unused assets unloaded, textures at half resolution, effects at 50% or less, skipping assets/shaders/material.mat. 'Forget Crash Recovery' in the 
+  Vivify visual check: Crash recovery mode: textures at half resolution, effect(s) skipped: assets/shaders/material.mat
+  Vivify: realtime reflection probes off for this level (crash recovery mode; the game had them off)
+  Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify Blit skipped at time 0: 'assets/shaders/material.mat' was starting when this map last went down (crash recovery; 'Forget Crash Recovery' in the advanced settings brings it back; logged once)
+  Vivify reflection probe 'Reflection Probe 1' reduced: 128 px -> 128 px, no HDR, refreshed once a second
+  Vivify: watching cameras (reflection probes, the map's HUD)
+  Vivify: this map has its own saber, so 'CustomSaberAPI(Clone)' (CustomModels::CustomSaberAPI) from another saber mod is off for this level; 'Map Sabers Turn Off Saber Mods' in settings keeps it
+  Vivify: this map has its own saber, so 'CustomModelsTrail1' (CustomModels::CustomSaberTrail) from another saber mod is off for this level; 'Map Sabers Turn Off Saber Mods' in settings keeps it
+  Vivify saber trail: 1 map trail(s) created (following the saber)
+  Vivify saber trail: 1 map trail(s) created (following the saber)
+  Vivify SetRenderingSettings: ignoring the map's realtimeReflectionProbes; turn on 'Map Reflection Probes' to let maps enable them
+=== end ===
+
+=== Vivify 0.16.11 native crash at 1798855580 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7a08e0d508
+thread 11050 'UnityMain'
+pc 0x7a872ec6fc  lr 0x77989a299c  sp 0x7974850b20  fp 0x7974850ee0
+backtrace:
+  #00 pc 0x7a872ec6fc  libc.so +0xc76fc
+  #01 lr 0x77989a299c  libtracks.so +0x15799c
+  #02 fp 0x77989967ac  libtracks.so +0x14b7ac (_Z43InstallBeatmapObjectCallbackControllerHooksv +0x140)
+  #03 fp 0x77989a0514  libtracks.so +0x155514 (late_load +0x134)
+  #04 fp 0x798159eb9c  libsl2.so +0x543b9c
+  #05 fp 0x790d8dafb4  libunity.so +0xab1fb4
+  #06 fp 0x7a8e21a6c3
+  #07 fp 0x7974851f40
+last Vivify log lines (oldest first):
+  Vivify crash report:   Vivify score submission: enabled for this Vivify map
+  Vivify crash report:   Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=fal
+  Vivify crash report:   Vivify: play button blocked by Vivify ("Checking shaders...")
+  Vivify crash report:   Vivify: 1 shader(s) in this map's Quest bundle have no two-eye program; a screen effect using one runs once per eye
+  Vivify crash report:   Vivify: play button is enabled (no mod is blocking it)
+  Vivify crash report:   Vivify: '512c7 (RSIH - Nugget & Serephor)' reads a screen grab; the Separate-Eye Renderer gives each eye its own copy
+  Vivify crash report:   Vivify: the Replay mod's button is clickable again now that the map is ready
+  Vivify crash report:   Vivify replay recorder: recording this level
+  Vivify crash report:   Vivify main camera: name='MainCamera' cullingMask=0x3d3bfd37 stereoMode=3 multipassSetting=false pos=(0.08,1.36,-0.09) fwd=(0.07,-0.08,0.99)
+  Vivify crash report:   Vivify texture decode: scanned 42 material(s), replaced 0 unsupported texture reference(s) in 1ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+  Vivify crash report:   Vivify material 'Water': '_BackfaceReflections' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify crash report:   Vivify material 'Water': '_BlendNoiseSource' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify crash report:   Vivify material 'Water': '_DetailTextureMode' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify crash report:   Vivify material 'Water': '_FlowMapUV' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify crash report:   Vivify material 'Water': '_InvertNormals' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify crash report:   Vivify material 'Water': '_TexCoordSpace' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify crash report:   Vivify material 'Water': '_TexCoordSpaceSwizzle' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify crash report:   Vivify material 'Water': '_VisualizeFlowmap' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify crash report:   Vivify material 'Water 2': '_BackfaceReflections' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify crash report:   Vivify material 'Water 2': '_BlendNoiseSource' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify crash report:   Vivify material 'Water 2': '_DetailTextureMode' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify crash report:   Vivify material 'Water 2': '_FlowMapUV' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify crash report:   Vivify material 'Water 2': '_InvertNormals' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify crash report:   Vivify material 'Water 2': '_TexCoordSpace' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify crash report:   Vivify material 'Water 2': '_TexCoordSpaceSwizzle' is an int in shader 'Mochie/Water'; set as integer 1
+  Vivify crash report:   Vivify material 'Water 2': '_VisualizeFlowmap' is an int in shader 'Mochie/Water'; set as integer 0
+  Vivify crash report:   Vivify crash recovery: this map did not end cleanly last time, so it plays in recovery mode: unused assets unloaded, textures at half resolution, effects at 50% or less, skipping assets/shaders/material.mat. 'Forget 
+  Vivify crash report:   Vivify visual check: Crash recovery mode: textures at half resolution, effect(s) skipped: assets/shaders/material.mat
+  Vivify crash report:   Vivify: realtime reflection probes off for this level (crash recovery mode; the game had them off)
+  Vivify crash report:   Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+  Vivify crash report:   Vivify Blit skipped at time 0: 'assets/shaders/material.mat' was starting when this map last went down (crash recovery; 'Forget Crash Recovery' in the advanced settings brings it back; logged once)
+  Vivify crash report:   Vivify reflection probe 'Reflection Probe 1' reduced: 128 px -> 128 px, no HDR, refreshed once a second
+  Vivify crash report:   Vivify: watching cameras (reflection probes, the map's HUD)
+  Vivify crash report:   Vivify: this map has its own saber, so 'CustomSaberAPI(Clone)' (CustomModels::CustomSaberAPI) from another saber mod is off for this level; 'Map Sabers Turn Off Saber Mods' in settings keeps it
+  Vivify crash report:   Vivify: this map has its own saber, so 'CustomModelsTrail1' (CustomModels::CustomSaberTrail) from another saber mod is off for this level; 'Map Sabers Turn Off Saber Mods' in settings keeps it
+  Vivify crash report:   Vivify saber trail: 1 map trail(s) created (following the saber)
+  Vivify crash report:   Vivify saber trail: 1 map trail(s) created (following the saber)
+  Vivify crash report:   Vivify SetRenderingSettings: ignoring the map's realtimeReflectionProbes; turn on 'Map Reflection Probes' to let maps enable them
+  Vivify crash report: === end ===
+  Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+=== end ===
+
+=== Vivify 0.16.11 native crash at 1798855597 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7a0c94cca8
+thread 11656 'UnityMain'
+pc 0x7a872ec6fc  lr 0x7751387614  sp 0x79762409e0  fp 0x7976240da0
+backtrace:
+  #00 pc 0x7a872ec6fc  libc.so +0xc76fc
+  #01 lr 0x7751387614  libnoodleextensions.so +0x2a5614
+  #02 fp 0x7751338d88  libnoodleextensions.so +0x256d88 (_Z26InstallNoteControllerHooksv +0xfc)
+  #03 fp 0x77513811ec  libnoodleextensions.so +0x29f1ec (_Z21InstallAndRegisterAllv +0x1b8)
+  #04 fp 0x7751386e34  libnoodleextensions.so +0x2a4e34 (late_load +0x98)
+  #05 fp 0x798121eb9c  libsl2.so +0x543b9c
+  #06 fp 0x79212e8fb4  libunity.so +0xab1fb4
+  #07 fp 0x7a8e21a6c3
+  #08 fp 0x7976241f40
+last Vivify log lines (oldest first):
+  Installing hook: GameNoteController_Init to offset: 0x790c9ff1d0
+  Installing hook: BombNoteController_Init to offset: 0x790c9fc2d4
+  Installing hook: BurstSliderGameNoteController_Init to offset: 0x790c9fd668
+  Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x790ca9fbb8
+  Installing hook: NoteDebris_Init to offset: 0x790ca022e8
+  Installing hook: CutoutEffect_SetCutout to offset: 0x790ca96144
+  Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x790cf96968
+  Installing hook: ImageEffectController_OnRenderImage to offset: 0x790c8f4018
+  Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x790cf99e78
+  Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x790cf999f0
+  Installing hook: MirrorRendererSO_RenderMirror to offset: 0x790cf9abb8
+  Installing hook: MirrorRendererSO_OnDisable to offset: 0x790cf9af2c
+  Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x790cf9a7f4
+  Installing hook: VRCenterAdjust_Start to offset: 0x790ca4937c
+  Installing hook: VRCenterAdjust_OnEnable to offset: 0x790ca4958c
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x790ca49658
+  Installing hook: VRCenterAdjust_Update to offset: 0x790ca49560
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x790ca493e0
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x790ca494a4
+  Installing hook: PauseController_Pause to offset: 0x790cabb7ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x790cac5c54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x790cac6734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x790cac6094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x790cac5d88
+  Installing hook: GamePause_Resume to offset: 0x790cac1178
+  Installing hook: Recorder_InstallBindings to offset: 0x790cb0a294
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x790cafe8b8
+  Installing hook: Recorder_SpawnNote to offset: 0x790c9f5928
+  Installing hook: Recorder_SpawnObstacle to offset: 0x790c9f4dec
+  Installing hook: Recorder_NoteWasCut to offset: 0x790c9f6de4
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x790cb0444c
+  Installing hook: Recorder_ScoreStart to offset: 0x790cb04038
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x790b5c7db4
+  Installing hook: Recorder_ProcessSwing to offset: 0x790b5c8690
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x790c9f7ae0
+  Installing hook: Recorder_ShowPause to offset: 0x790cac5c54
+  Installing hook: Recorder_Resume to offset: 0x790cac676c
+  Installing hook: Recorder_Finish to offset: 0x790ca551dc
+  Vivify: loaded mods (51): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  o 0.0.0, FakeId 0.1.9, BSML 0.4.55, datakeeper 0.2.5, graphicstweaks 0.1.13, MetaCore 1.6.3, Hollywood 1.2.2, imagecoverexpander 0.2.4, Lapiz 0.2.23, sslocalization 0.7.0, SongCore 1.1.26, MultiplayerCore 1.6.8, BeatTogether 2.2.5, BetterS
+=== end ===
+
