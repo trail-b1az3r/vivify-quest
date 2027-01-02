@@ -381,8 +381,9 @@ struct ShaderConversionOptions {
   // stages, flatten the rest. 4: lower points, lines and triangles with any
   // number of emissions and primitive boundaries; keep a translated stage
   // the lowering refuses for the native or Separate-Eye routes when
-  // dropGeometryStages is set; flatten only what does not translate. 3 is
-  // the default until the Quest validation matrix is complete.
+  // dropGeometryStages is set; flatten only what does not translate. The
+  // mod asks for 4. 2 is V2.5 (GeometryRouting::kPatchV25): callers turn
+  // dropGeometryStages off for it, and the converter treats it as 3.
   int geometryPatchVersion = 3;
   // The bundle's largest submesh drawn as points, in points; set by the
   // conversion itself. V4 cannot expand one past its mesh budget (Through The

@@ -13,6 +13,18 @@ conversion cache version, and cached conversions are redone automatically.
 
 Not tried on a headset.
 
+### Changed
+
+- **Geometry Patch V4 is now the default.** Geometry-shader effects (grass,
+  wireframes, dissolves, exploding triangles) that V3 drew as a flat mesh are
+  done on the CPU, or kept on the GPU where that is not possible. Of 37 such
+  effects in 27 map files, V3 flattened 27 and V4 none. V4 makes larger copies
+  of some meshes, so it can be slower; if the frame rate stays very low, Vivify
+  goes back to V3 by itself. A version you picked in the settings stays. Maps
+  with such effects are converted again.
+- The geometry handling that was the default up to 0.16.9 is kept in the code as
+  V2.5, without a setting.
+
 ### Fixed
 
 - **Beat Saber 1.45.3 and 1.47.0: a map's 3D models were missing.** Reported on

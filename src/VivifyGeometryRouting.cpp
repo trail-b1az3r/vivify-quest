@@ -157,9 +157,9 @@ std::string Describe(Table const& table, bool separateEye, bool nativeMultiviewG
 
 PatchVersion ResolvePatchVersion(std::optional<int> storedVersion, std::optional<std::string> storedSource,
                                  int buildDefault) {
-  int const fallback = buildDefault == 4 ? 4 : 3;
+  int const fallback = buildDefault == kPatchV4 || buildDefault == kPatchV25 ? buildDefault : kPatchV3;
   PatchVersion result;
-  bool const known = storedVersion && (*storedVersion == 3 || *storedVersion == 4);
+  bool const known = storedVersion && (*storedVersion == kPatchV3 || *storedVersion == kPatchV4);
   std::string const source = storedSource.value_or(std::string(kVersionSourceDefault));
   if (known && source == kVersionSourceUser) {
     result.version = *storedVersion;

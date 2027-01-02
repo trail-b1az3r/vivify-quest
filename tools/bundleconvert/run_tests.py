@@ -1218,13 +1218,14 @@ del os.environ["VIVIFY_DROP_ALL_GEOMETRY"]
 
 # Geometry CPU Patch V4 (docs/GEOMETRY_CPU_PATCH_V4.md): the same stage under
 # V4 is lowered into the vertex stage, and every linked program says which
-# route it took (routing diagnostics). V3 stays the default.
+# route it took (routing diagnostics). The mod asks for V4; this tool defaults
+# to V3.
 def route_lines(proc):
     return [line[len("geometryRoute="):].split("|") for line in proc.stdout.splitlines()
             if line.startswith("geometryRoute=")]
 
 
-def expect_route(route, patch, dropped):
+def expect_route(route, patch, dropped, tag_patch=None):
     def check(proc, fields, refusals, dst):
         if fields.get("linked") != "1" or fields.get("variantsRefused") != "0":
             return f"linked={fields.get('linked')} variantsRefused={fields.get('variantsRefused')} {refusals}"
@@ -1238,7 +1239,7 @@ def expect_route(route, patch, dropped):
         _, refs, entries = inspect_converted(dst)
         by_stage = {r["stage"]: r for r in refs}
         code = entries[int(by_stage["0"]["blob"])]["code"]
-        tag = f"// vivify:geometry-route route={route} patch=v{patch} "
+        tag = f"// vivify:geometry-route route={route} patch=v{tag_patch or patch} "
         if tag not in code:
             return f"the linked program has no '{tag.strip()}' tag"
         if route == "cpu-v4" and "// vivify:lowered-geometry-v4 in=triangles out=triangle_strip max=3" not in code:
@@ -1255,7 +1256,13 @@ os.environ["VIVIFY_GEOMETRY_PATCH"] = "3"
 pc_shader_case("V3 still flattens a stage outside its subset, tagged flat",
                gs_pass_body, expect_route("flat", 3, "1"))
 del os.environ["VIVIFY_GEOMETRY_PATCH"]
-pc_shader_case("V3 is the default patch", gs_pass_body, expect_route("flat", 3, "1"))
+# V2.5, the default up to 0.16.9: the stage stays on the GPU even though the
+# CPU patch's option is on.
+os.environ["VIVIFY_GEOMETRY_PATCH"] = "2.5"
+pc_shader_case("V2.5 keeps a translatable stage on the GPU, tagged native",
+               gs_pass_body, expect_route("native", "2.5", "0", 3))
+del os.environ["VIVIFY_GEOMETRY_PATCH"]
+pc_shader_case("V3 is the converter tool's default patch", gs_pass_body, expect_route("flat", 3, "1"))
 del os.environ["VIVIFY_DROP_ALL_GEOMETRY"]
 os.environ["VIVIFY_GEOMETRY_PATCH"] = "4"
 pc_shader_case("V4 leaves a stage that can run natively alone, tagged native",

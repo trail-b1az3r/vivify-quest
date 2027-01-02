@@ -74,12 +74,35 @@ std::string Describe(Table const& table, bool separateEye, bool nativeMultiviewG
 //
 // The config stores the version and who chose it. A version the user picked
 // stays. One that came from the build's default follows the build's default,
-// so flipping kDefault to 4 moves everyone who never chose. One the geometry
+// so flipping the default moves everyone who never chose. One the geometry
 // watchdog set (it tripped under V4) stays at 3 until the user picks again.
 // Unknown values fall back to the default.
 inline constexpr std::string_view kVersionSourceDefault = "default";
 inline constexpr std::string_view kVersionSourceUser = "user";
 inline constexpr std::string_view kVersionSourceWatchdog = "watchdog";
+
+// The geometry patch versions. 3 and 4 are the CPU patches, chosen in the
+// settings. V2.5 is what Vivify did by default up to 0.16.9: no CPU patch, the
+// map's geometry shaders run on the GPU, with a copy of their output drawn for
+// the right eye. No setting offers it and a config cannot ask for it; a build
+// uses it only as its default (-DVIVIFY_GEOMETRY_V25_DEFAULT).
+inline constexpr int kPatchV25 = 2;
+inline constexpr int kPatchV3 = 3;
+inline constexpr int kPatchV4 = 4;
+constexpr std::string_view VersionName(int version) {
+  return version == kPatchV25 ? "V2.5" : version >= kPatchV4 ? "V4" : "V3";
+}
+
+// What a version does with geometry stages, given the two settings that V2.5
+// does not listen to.
+struct StagePolicy {
+  bool dropStages;    // ShaderConversionOptions::dropGeometryStages
+  bool rightEyeCopy;  // ShaderConversionOptions::geometryRightEyeCopy
+};
+constexpr StagePolicy PolicyFor(int version, bool cpuPatch, bool rightEyeCopy) {
+  if (version == kPatchV25) return {false, true};
+  return {cpuPatch, rightEyeCopy};
+}
 
 struct PatchVersion {
   int version = 3;
@@ -87,6 +110,7 @@ struct PatchVersion {
   bool rewrite = false;  // the stored values differ and should be saved
 };
 // storedVersion / storedSource: what the config holds (nullopt: absent).
+// buildDefault: one of the versions above; anything else counts as V3.
 PatchVersion ResolvePatchVersion(std::optional<int> storedVersion, std::optional<std::string> storedSource,
                                  int buildDefault);
 

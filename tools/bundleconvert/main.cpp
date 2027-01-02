@@ -1,10 +1,12 @@
 #include "VivifyBundleConvert.hpp"
+#include "VivifyGeometryRouting.hpp"
 #include "VivifySerializedFile.hpp"
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
 #include <iterator>
 #include <string>
+#include <string_view>
 #include <vector>
 
 using namespace Vivify::BundleConvert;
@@ -170,8 +172,16 @@ int main(int argc, char** argv) {
     options.geometryRightEyeCopy = std::getenv("VIVIFY_GEOMETRY_EYE_COPY") != nullptr;
     options.matchStereoParameters = std::getenv("VIVIFY_MATCH_STEREO_PARAMETERS") != nullptr;
     options.skipQuestUnusedVariants = std::getenv("VIVIFY_SKIP_UNUSED") != nullptr;
-    // VIVIFY_GEOMETRY_PATCH=4: the Geometry CPU Patch V4 lowering (3 by default).
-    if (char const* patch = std::getenv("VIVIFY_GEOMETRY_PATCH")) options.geometryPatchVersion = std::atoi(patch) >= 4 ? 4 : 3;
+    // VIVIFY_GEOMETRY_PATCH=4: the Geometry CPU Patch V4 lowering (3 by default
+    // here, 4 in the mod). 2.5: the default up to 0.16.9, which keeps the stage.
+    if (char const* patch = std::getenv("VIVIFY_GEOMETRY_PATCH")) {
+      namespace GR = Vivify::GeometryRouting;
+      int const version = std::string_view(patch) == "2.5" ? GR::kPatchV25 : std::atoi(patch) >= 4 ? GR::kPatchV4 : GR::kPatchV3;
+      auto const policy = GR::PolicyFor(version, options.dropGeometryStages, options.geometryRightEyeCopy);
+      options.geometryPatchVersion = version;
+      options.dropGeometryStages = policy.dropStages;
+      options.geometryRightEyeCopy = policy.rightEyeCopy;
+    }
     // Explicit caller attestation: map event data has no material writers.
     // The converter independently verifies bundle/material/animation inputs.
     options.specializeImmutableMaterialFeatures = std::getenv("VIVIFY_IMMUTABLE_MATERIAL_FEATURES") != nullptr;
@@ -193,8 +203,8 @@ int main(int argc, char** argv) {
                 c.stereoVariantsRemapped, c.stereoVariantsSplit, c.geometryStagesDropped, c.geometryStagesLowered, c.variantsSkipped, c.stereoParametersMatched);
     for (auto const& refusal : c.refusals) std::printf("refusal=%s\n", refusal.c_str());
     for (auto const& refusal : c.variantRefusals) std::printf("variantRefusal=%s\n", refusal.c_str());
-    std::printf("geometryPatch=v%d geometryLoweredV4=%d geometryKept=%d geometryGated=%d geometryOrthographic=%d\n",
-                options.geometryPatchVersion >= 4 ? 4 : 3, c.geometryStagesLoweredV4, c.geometryStagesKept,
+    std::printf("geometryPatch=%s geometryLoweredV4=%d geometryKept=%d geometryGated=%d geometryOrthographic=%d\n",
+                options.geometryPatchVersion >= 4 ? "v4" : options.geometryPatchVersion == 2 ? "v2.5" : "v3", c.geometryStagesLoweredV4, c.geometryStagesKept,
                 c.geometryStagesGated, c.geometryOrthographicSingleView);
     for (auto const& record : c.geometryRoutes)
       std::printf("geometryRoute=%s|%s|%s|%s\n", line_text(record.shader).c_str(),

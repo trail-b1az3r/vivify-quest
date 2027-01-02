@@ -807,11 +807,11 @@ void UpdateLowFpsWatchdog(float deltaSeconds, bool paused, bool playing, float s
                        "{:.1f}); suspending geometry renderers for the rest of this map",
                        gLowFpsSeconds, gLowFpsFrames, songTime);
     // Settings are left as they are: suspending the renderers is per map. The
-    // saved settings change only when V4 falls back to V3 (V4 is experimental)
+    // saved settings change only when V4 (or V2.5) falls back to V3
     // or, as the last resort below, before the game is closed. Before 0.17.1
     // every trip saved the geometry settings off, so one hitch turned the
     // effects off for every later map too.
-    if (GetGeometryPatchVersion() >= 4) DisableGeometryShaderSettingsForWatchdog();
+    if (GetGeometryPatchVersion() != 3) DisableGeometryShaderSettingsForWatchdog();
     gGeometryDisabledForLevel = true;
     auto const first = SuspendGeometryRenderers();
     PaperLogger.warn("Vivify geometry watchdog disable check 1/2: matched={} disabled={} stillEnabled={}",

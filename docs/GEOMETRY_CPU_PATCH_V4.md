@@ -1,8 +1,8 @@
 # Geometry CPU Patch V4
 
 Status: the lowering, mesh expansion, routing and host validation are
-implemented. V4 stays opt-in until the headset matrix ("Not yet implemented",
-below) passes. The sections up to "Work completed" are the original contract;
+implemented. V4 is the default since 0.18.1, ahead of the headset matrix ("Not
+yet implemented", below), with V3 as the fallback. The sections up to "Work completed" are the original contract;
 where they are stricter than what V4 now does (loops), the later sections hold.
 
 ## Goals
@@ -286,8 +286,13 @@ JSON. It exits 1 when V4 does worse than V3 on any shader.
 
 - Config: `geometryCpuPatchVersion` (3 or 4) and
   `geometryCpuPatchVersionSource` (`default`, `user`, `watchdog`).
-- Build default: V3. Building with `-DVIVIFY_GEOMETRY_V4_DEFAULT` makes V4
-  the default for users who have not chosen. A user choice is kept either way.
+- Build default: V4, for users who have not chosen. A user choice, or a
+  watchdog fallback, is kept. `-DVIVIFY_GEOMETRY_V3_DEFAULT` builds with V3.
+- V2.5 is the default up to 0.16.9 kept in code: no CPU patch, the map's
+  geometry shaders run on the GPU and a copy of their output is drawn for the
+  right eye (`GeometryRouting::kPatchV25`, `PolicyFor`). No setting offers it
+  and a config cannot select it; only `-DVIVIFY_GEOMETRY_V25_DEFAULT` builds
+  with it. The converter tool takes it as `VIVIFY_GEOMETRY_PATCH=2.5`.
 - The "Geometry Patch V4 (exp.)" toggle sits under the CPU patch toggle.
 - The crash watchdog moves a V4 user back to V3 (source `watchdog`) before it
   turns geometry settings off.

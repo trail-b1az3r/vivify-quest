@@ -155,14 +155,16 @@ constexpr std::string_view kGeometryBothEyesConfigKey = "geometryCpuPatchV3";
 // docs/GEOMETRY_CPU_PATCH_V4.md, "Default migration".
 constexpr std::string_view kGeometryPatchVersionConfigKey = "geometryCpuPatchVersion";
 constexpr std::string_view kGeometryPatchVersionSourceConfigKey = "geometryCpuPatchVersionSource";
-// V3 stays the shipped default until the Quest validation matrix is complete.
-// Build with -DVIVIFY_GEOMETRY_V4_DEFAULT to make V4 the default; installs
-// whose version was never chosen by the player then move to V4, and V3 stays
-// available as the fallback.
-#ifdef VIVIFY_GEOMETRY_V4_DEFAULT
-constexpr int kGeometryPatchBuildDefault = 4;
+// V4 is the default; V3 is its fallback. An install whose version the player
+// never chose follows this. Build with -DVIVIFY_GEOMETRY_V3_DEFAULT for V3, or
+// with -DVIVIFY_GEOMETRY_V25_DEFAULT for V2.5, the GPU geometry shaders that
+// were the default up to 0.16.9. No setting offers V2.5.
+#if defined(VIVIFY_GEOMETRY_V25_DEFAULT)
+constexpr int kGeometryPatchBuildDefault = Vivify::GeometryRouting::kPatchV25;
+#elif defined(VIVIFY_GEOMETRY_V3_DEFAULT)
+constexpr int kGeometryPatchBuildDefault = Vivify::GeometryRouting::kPatchV3;
 #else
-constexpr int kGeometryPatchBuildDefault = 3;
+constexpr int kGeometryPatchBuildDefault = Vivify::GeometryRouting::kPatchV4;
 #endif
 // Geometry-shader effects drawn a second time for the right eye (0.15.12).
 constexpr std::string_view kGeometryEyeCopyConfigKey = "geometryRightEyeCopy";
@@ -2302,11 +2304,11 @@ bool GetForceNativeRunway() { return !kLiteBuild && MapBool(kForceNativeRunwayCo
 bool GetHighRefreshRate() { return MapBool(kHighRefreshRateConfigKey, gHighRefreshRate); }
 
 bool GetGeometryEffectsBothEyes() {
-  return gGeometryBothEyes;
+  return Vivify::GeometryRouting::PolicyFor(gGeometryPatchVersion, gGeometryBothEyes, gGeometryEyeCopy).dropStages;
 }
 
 int GetGeometryPatchVersion() {
-  return gGeometryPatchVersion >= 4 ? 4 : 3;
+  return gGeometryPatchVersion;
 }
 
 void SetGeometryPatchVersion(int version, std::string_view source) {
@@ -2336,13 +2338,13 @@ void SetGeometryPatchVersion(int version, std::string_view source) {
     PaperLogger.error("Vivify settings: saving the geometry patch version failed");
   }
   if (version != gGeometryPatchVersion || gGeometryPatchVersionSource != source)
-    PaperLogger.info("Vivify settings: CPU Geometry Shader Patch V{} ({})", version, source);
+    PaperLogger.info("Vivify settings: geometry patch {} ({})", Vivify::GeometryRouting::VersionName(version), source);
   gGeometryPatchVersion = version;
   gGeometryPatchVersionSource = std::string(source);
 }
 
 bool GetGeometryRightEyeCopy() {
-  return gGeometryEyeCopy;
+  return Vivify::GeometryRouting::PolicyFor(gGeometryPatchVersion, gGeometryBothEyes, gGeometryEyeCopy).rightEyeCopy;
 }
 
 bool GetMapSabers() {
@@ -2671,10 +2673,13 @@ bool GetDrawGeometryShaderEffects() {
 }
 
 void DisableGeometryShaderSettingsForWatchdog() {
-  // V4 tripped the watchdog: fall back to V3, the compatibility path, rather
-  // than turning geometry effects off. A trip under V3 turns them off.
-  if (gGeometryPatchVersion >= 4 && gGeometryBothEyes) {
-    PaperLogger.warn("Vivify geometry watchdog: falling back from Geometry CPU Patch V4 to V3 for the next map");
+  // V4 (or V2.5) tripped the watchdog: fall back to V3, the compatibility
+  // path, rather than turning geometry effects off. A trip under V3 turns them
+  // off.
+  if (gGeometryPatchVersion == Vivify::GeometryRouting::kPatchV25 ||
+      (gGeometryPatchVersion >= Vivify::GeometryRouting::kPatchV4 && gGeometryBothEyes)) {
+    PaperLogger.warn("Vivify geometry watchdog: falling back from geometry patch {} to V3 for the next map",
+                     Vivify::GeometryRouting::VersionName(gGeometryPatchVersion));
     SetGeometryPatchVersion(3, Vivify::GeometryRouting::kVersionSourceWatchdog);
     return;
   }

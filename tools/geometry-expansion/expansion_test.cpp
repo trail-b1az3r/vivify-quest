@@ -290,6 +290,30 @@ static void Routing() {
   CHECK(v.version == 3 && v.source == "watchdog", "a watchdog fallback stays on V3");
   v = GR::ResolvePatchVersion(7, std::string("user"), 3);
   CHECK(v.version == 3 && v.rewrite, "an unknown version falls back");
+  v = GR::ResolvePatchVersion(4, std::string("user"), 4);
+  CHECK(v.version == 4 && v.source == "user" && !v.rewrite, "a user's V4 stays");
+
+  // V2.5 (the default up to 0.16.9) is reachable only as a build's default.
+  for (auto const* source : {"user", "default", "watchdog"}) {
+    v = GR::ResolvePatchVersion(GR::kPatchV25, std::string(source), 4);
+    CHECK(v.version == 4 && v.source == "default" && v.rewrite, "a config cannot ask for V2.5 (%s)", source);
+  }
+  v = GR::ResolvePatchVersion(4, std::string("default"), GR::kPatchV25);
+  CHECK(v.version == GR::kPatchV25 && v.source == "default", "a V2.5 build moves default users");
+  v = GR::ResolvePatchVersion(4, std::string("user"), GR::kPatchV25);
+  CHECK(v.version == 4, "a user's choice stays on a V2.5 build");
+  v = GR::ResolvePatchVersion(3, std::string("watchdog"), GR::kPatchV25);
+  CHECK(v.version == 3, "a watchdog fallback stays on a V2.5 build");
+  for (bool cpu : {false, true})
+    for (bool copy : {false, true}) {
+      auto const old = GR::PolicyFor(GR::kPatchV25, cpu, copy);
+      CHECK(!old.dropStages && old.rightEyeCopy, "V2.5 keeps the stage and draws both eyes");
+      for (int version : {3, 4}) {
+        auto const now = GR::PolicyFor(version, cpu, copy);
+        CHECK(now.dropStages == cpu && now.rightEyeCopy == copy, "V%d follows the settings", version);
+      }
+    }
+  CHECK(GR::VersionName(GR::kPatchV25) == "V2.5" && GR::VersionName(3) == "V3" && GR::VersionName(4) == "V4", "names");
 }
 
 int main() {
