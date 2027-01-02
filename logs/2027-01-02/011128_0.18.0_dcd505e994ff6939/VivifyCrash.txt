@@ -1,0 +1,64 @@
+=== Vivify 0.18.0 native crash at 1798852275 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da0000634e
+thread 25877 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x731531a5b0  fp 0x731531a650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72be783108  libmetacore.so +0x11c108
+  #03 fp 0x7131a46420  libreplay4vivify.so +0x479420
+  #04 fp 0x7131a45ea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x7131a45e20  libreplay4vivify.so +0x478e20
+  #06 fp 0x7131a45de4  libreplay4vivify.so +0x478de4
+  #07 fp 0x713193ce5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x713194d370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x7311be9b9c  libsl2.so +0x543b9c
+  #10 fp 0x72b75f9cbc  libunity.so +0x9bfcbc
+  #11 fp 0x737b79e69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x737b79e748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x737b7a6920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x72b3e26a84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x72b3e2757c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72b3e28344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72b3e27ab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72b3e278c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x72b3e221b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x72b3e6efb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x72b3e606d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x72b3d327b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x72b3d31c74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x72b3d33d84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x72b3e680d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x72b3e67c50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72b19da920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72b19db244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x72b3d34a60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x72b3e2757c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x72b3e2837c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x72b3d8140c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (46): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
