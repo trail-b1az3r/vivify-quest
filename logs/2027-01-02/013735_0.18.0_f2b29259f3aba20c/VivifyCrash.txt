@@ -1,0 +1,960 @@
+=== Vivify 0.18.0 native crash at 1798852275 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da0000634e
+thread 25877 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x731531a5b0  fp 0x731531a650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72be783108  libmetacore.so +0x11c108
+  #03 fp 0x7131a46420  libreplay4vivify.so +0x479420
+  #04 fp 0x7131a45ea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x7131a45e20  libreplay4vivify.so +0x478e20
+  #06 fp 0x7131a45de4  libreplay4vivify.so +0x478de4
+  #07 fp 0x713193ce5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x713194d370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x7311be9b9c  libsl2.so +0x543b9c
+  #10 fp 0x72b75f9cbc  libunity.so +0x9bfcbc
+  #11 fp 0x737b79e69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x737b79e748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x737b7a6920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x72b3e26a84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x72b3e2757c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72b3e28344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72b3e27ab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72b3e278c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x72b3e221b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x72b3e6efb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x72b3e606d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x72b3d327b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x72b3d31c74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x72b3d33d84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x72b3e680d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x72b3e67c50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72b19da920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72b19db244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x72b3d34a60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x72b3e2757c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x72b3e2837c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x72b3d8140c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (46): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798852289 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da000066e9
+thread 26446 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x72bed015b0  fp 0x72bed01650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72c0dbc108  libmetacore.so +0x11c108
+  #03 fp 0x712eac7420  libreplay4vivify.so +0x479420
+  #04 fp 0x712eac6ea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x712eac6e20  libreplay4vivify.so +0x478e20
+  #06 fp 0x712eac6de4  libreplay4vivify.so +0x478de4
+  #07 fp 0x712e9bde5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x712e9ce370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x7315bd0b9c  libsl2.so +0x543b9c
+  #10 fp 0x72ba1d5cbc  libunity.so +0x9bfcbc
+  #11 fp 0x73768e369c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x73768e3748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x73768eb920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x72b4e9aa84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x72b4e9b57c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72b4e9c344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72b4e9bab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72b4e9b8c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x72b4e961b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x72b4ee2fb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x72b4ed46d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x72b4da67b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x72b4da5c74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x72b4da7d84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x72b4edc0d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x72b4edbc50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72b2a4e920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72b2a4f244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x72b4da8a60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x72b4e9b57c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x72b4e9c37c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x72b4df540c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (46): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798852307 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da00006ac8
+thread 27416 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x72b4f025b0  fp 0x72b4f02650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72b8fac108  libmetacore.so +0x11c108
+  #03 fp 0x7122770420  libreplay4vivify.so +0x479420
+  #04 fp 0x712276fea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x712276fe20  libreplay4vivify.so +0x478e20
+  #06 fp 0x712276fde4  libreplay4vivify.so +0x478de4
+  #07 fp 0x7122666e5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x7122677370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x731741eb9c  libsl2.so +0x543b9c
+  #10 fp 0x72b35c8cbc  libunity.so +0x9bfcbc
+  #11 fp 0x737b79a69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x737b79a748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x737b7a2920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x72ada1ea84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x72ada1f57c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72ada20344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72ada1fab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72ada1f8c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x72ada1a1b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x72ada66fb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x72ada586d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x72ad92a7b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x72ad929c74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x72ad92bd84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x72ada600d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x72ada5fc50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72ab5d2920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72ab5d3244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x72ad92ca60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x72ada1f57c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x72ada2037c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x72ad97940c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (46): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798852315 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da00006d09
+thread 27955 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x72aef065b0  fp 0x72aef06650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72b1d42108  libmetacore.so +0x11c108
+  #03 fp 0x7117bfd420  libreplay4vivify.so +0x479420
+  #04 fp 0x7117bfcea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x7117bfce20  libreplay4vivify.so +0x478e20
+  #06 fp 0x7117bfcde4  libreplay4vivify.so +0x478de4
+  #07 fp 0x7117af3e5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x7117b04370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x7317be8b9c  libsl2.so +0x543b9c
+  #10 fp 0x72a9ff6cbc  libunity.so +0x9bfcbc
+  #11 fp 0x736b25e69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x736b25e748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x736b266920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x72a3836a84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x72a383757c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72a3838344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72a3837ab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72a38378c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x72a38321b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x72a387efb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x72a38706d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x72a37427b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x72a3741c74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x72a3743d84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x72a38780d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x72a3877c50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72a13ea920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72a13eb244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x72a3744a60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x72a383757c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x72a383837c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x72a379140c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (46): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798852323 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da00006dd1
+thread 28154 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x72a28d65b0  fp 0x72a28d6650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72b132f108  libmetacore.so +0x11c108
+  #03 fp 0x711fef0420  libreplay4vivify.so +0x479420
+  #04 fp 0x711feefea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x711feefe20  libreplay4vivify.so +0x478e20
+  #06 fp 0x711feefde4  libreplay4vivify.so +0x478de4
+  #07 fp 0x711fde6e5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x711fdf7370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x7314ff7b9c  libsl2.so +0x543b9c
+  #10 fp 0x72aee5ecbc  libunity.so +0x9bfcbc
+  #11 fp 0x737b79e69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x737b79e748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x737b7a6920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x72a86cfa84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x72a86d057c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72a86d1344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72a86d0ab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72a86d08c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x72a86cb1b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x72a8717fb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x72a87096d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x72a85db7b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x72a85dac74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x72a85dcd84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x72a87110d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x72a8710c50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72a6283920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72a6284244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x72a85dda60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x72a86d057c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x72a86d137c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x72a862a40c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (46): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798852366 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da00006f8b
+thread 28587 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x72c2f1e5b0  fp 0x72c2f1e650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72b8b91108  libmetacore.so +0x11c108
+  #03 fp 0x7126bdf420  libreplay4vivify.so +0x479420
+  #04 fp 0x7126bdeea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x7126bdee20  libreplay4vivify.so +0x478e20
+  #06 fp 0x7126bdede4  libreplay4vivify.so +0x478de4
+  #07 fp 0x7126ad5e5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x7126ae6370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x7316808b9c  libsl2.so +0x543b9c
+  #10 fp 0x72ae437cbc  libunity.so +0x9bfcbc
+  #11 fp 0x73768e669c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x73768e6748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x73768ee920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x72a8cbca84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x72a8cbd57c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72a8cbe344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72a8cbdab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72a8cbd8c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x72a8cb81b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x72a8d04fb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x72a8cf66d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x72a8bc87b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x72a8bc7c74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x72a8bc9d84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x72a8cfe0d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x72a8cfdc50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72a6870920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72a6871244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x72a8bcaa60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x72a8cbd57c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x72a8cbe37c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x72a8c1740c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (46): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798853086 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da000074d5
+thread 30011 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x72a12b55b0  fp 0x72a12b5650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72b1dbe108  libmetacore.so +0x11c108
+  #03 fp 0x711c058420  libreplay4vivify.so +0x479420
+  #04 fp 0x711c057ea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x711c057e20  libreplay4vivify.so +0x478e20
+  #06 fp 0x711c057de4  libreplay4vivify.so +0x478de4
+  #07 fp 0x711bf4ee5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x711bf5f370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x7314587b9c  libsl2.so +0x543b9c
+  #10 fp 0x72aa619cbc  libunity.so +0x9bfcbc
+  #11 fp 0x736b26669c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x736b266748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x736b26e920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x72a70aea84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x72a70af57c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72a70b0344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72a70afab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72a70af8c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x72a70aa1b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x72a70f6fb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x72a70e86d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x72a6fba7b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x72a6fb9c74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x72a6fbbd84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x72a70f00d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x72a70efc50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72a4c62920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72a4c63244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x72a6fbca60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x72a70af57c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x72a70b037c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x72a700940c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (46): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798853095 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da00007688
+thread 30413 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x72a51fa5b0  fp 0x72a51fa650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72a9327108  libmetacore.so +0x11c108
+  #03 fp 0x711c647420  libreplay4vivify.so +0x479420
+  #04 fp 0x711c646ea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x711c646e20  libreplay4vivify.so +0x478e20
+  #06 fp 0x711c646de4  libreplay4vivify.so +0x478de4
+  #07 fp 0x711c53de5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x711c54e370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x7310de5b9c  libsl2.so +0x543b9c
+  #10 fp 0x72a2e48cbc  libunity.so +0x9bfcbc
+  #11 fp 0x736b25a69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x736b25a748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x736b262920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x729fac1a84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x729fac257c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x729fac3344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x729fac2ab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x729fac28c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x729fabd1b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x729fb09fb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x729fafb6d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x729f9cd7b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x729f9ccc74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x729f9ced84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x729fb030d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x729fb02c50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x729d675920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x729d676244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x729f9cfa60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x729fac257c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x729fac337c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x729fa1c40c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (46): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798853178 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da00007938
+thread 31075 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x729c6875b0  fp 0x729c687650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72aed68108  libmetacore.so +0x11c108
+  #03 fp 0x711dd82420  libreplay4vivify.so +0x479420
+  #04 fp 0x711dd81ea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x711dd81e20  libreplay4vivify.so +0x478e20
+  #06 fp 0x711dd81de4  libreplay4vivify.so +0x478de4
+  #07 fp 0x711dc78e5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x711dc89370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x7316faab9c  libsl2.so +0x543b9c
+  #10 fp 0x72a723dcbc  libunity.so +0x9bfcbc
+  #11 fp 0x73768de69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x73768de748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x73768e6920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x72a2480a84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x72a248157c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72a2482344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72a2481ab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72a24818c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x72a247c1b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x72a24c8fb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x72a24ba6d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x72a238c7b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x72a238bc74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x72a238dd84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x72a24c20d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x72a24c1c50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72a0034920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72a0035244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x72a238ea60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x72a248157c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x72a248237c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x72a23db40c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (43): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798853187 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da00007ab3
+thread 31441 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x72bf1fa5b0  fp 0x72bf1fa650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72b8db3108  libmetacore.so +0x11c108
+  #03 fp 0x7121af3420  libreplay4vivify.so +0x479420
+  #04 fp 0x7121af2ea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x7121af2e20  libreplay4vivify.so +0x478e20
+  #06 fp 0x7121af2de4  libreplay4vivify.so +0x478de4
+  #07 fp 0x71219e9e5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x71219fa370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x73175ccb9c  libsl2.so +0x543b9c
+  #10 fp 0x72b0867cbc  libunity.so +0x9bfcbc
+  #11 fp 0x73768e369c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x73768e3748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x73768eb920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x72ad104a84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x72ad10557c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72ad106344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72ad105ab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72ad1058c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x72ad1001b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x72ad14cfb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x72ad13e6d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x72ad0107b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x72ad00fc74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x72ad011d84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x72ad1460d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x72ad145c50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72aacb8920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72aacb9244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x72ad012a60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x72ad10557c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x72ad10637c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x72ad05f40c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (43): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798853196 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da00007ba7
+thread 31699 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x72bc3095b0  fp 0x72bc309650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72bf1b7108  libmetacore.so +0x11c108
+  #03 fp 0x712729d420  libreplay4vivify.so +0x479420
+  #04 fp 0x712729cea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x712729ce20  libreplay4vivify.so +0x478e20
+  #06 fp 0x712729cde4  libreplay4vivify.so +0x478de4
+  #07 fp 0x7127193e5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x71271a4370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x73157aab9c  libsl2.so +0x543b9c
+  #10 fp 0x72b8860cbc  libunity.so +0x9bfcbc
+  #11 fp 0x73768d969c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x73768d9748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x73768e1920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x72b2950a84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x72b295157c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72b2952344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72b2951ab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72b29518c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x72b294c1b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x72b2998fb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x72b298a6d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x72b285c7b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x72b285bc74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x72b285dd84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x72b29920d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x72b2991c50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72b0504920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72b0505244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x72b285ea60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x72b295157c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x72b295237c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x72b28ab40c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (43): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798853692 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da00000285
+thread 692 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x72b98fc5b0  fp 0x72b98fc650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72bcd9f108  libmetacore.so +0x11c108
+  #03 fp 0x713702e420  libreplay4vivify.so +0x479420
+  #04 fp 0x713702dea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x713702de20  libreplay4vivify.so +0x478e20
+  #06 fp 0x713702dde4  libreplay4vivify.so +0x478de4
+  #07 fp 0x7136f24e5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x7136f35370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x7316f9fb9c  libsl2.so +0x543b9c
+  #10 fp 0x72b7c01cbc  libunity.so +0x9bfcbc
+  #11 fp 0x73768e769c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x73768e7748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x73768ef920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x72b362fa84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x72b363057c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72b3631344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72b3630ab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72b36308c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x72b362b1b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x72b3677fb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x72b36696d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x72b353b7b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x72b353ac74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x72b353cd84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x72b36710d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x72b3670c50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72b11e3920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72b11e4244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x72b353da60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x72b363057c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x72b363137c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x72b358a40c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (41): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798853702 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da00000515
+thread 1480 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x72b7afa5b0  fp 0x72b7afa650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72b99b1108  libmetacore.so +0x11c108
+  #03 fp 0x712d439420  libreplay4vivify.so +0x479420
+  #04 fp 0x712d438ea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x712d438e20  libreplay4vivify.so +0x478e20
+  #06 fp 0x712d438de4  libreplay4vivify.so +0x478de4
+  #07 fp 0x712d32fe5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x712d340370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x7315584b9c  libsl2.so +0x543b9c
+  #10 fp 0x72b2c15cbc  libunity.so +0x9bfcbc
+  #11 fp 0x737b79e69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x737b79e748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x737b7a6920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x72afb00a84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x72afb0157c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72afb02344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72afb01ab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72afb018c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x72afafc1b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x72afb48fb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x72afb3a6d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x72afa0c7b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x72afa0bc74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x72afa0dd84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x72afb420d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x72afb41c50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72ad6b4920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72ad6b5244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x72afa0ea60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x72afb0157c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x72afb0237c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x72afa5b40c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (41): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798853711 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da00000886
+thread 2227 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x72c050f5b0  fp 0x72c050f650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72b87b5108  libmetacore.so +0x11c108
+  #03 fp 0x71360e2420  libreplay4vivify.so +0x479420
+  #04 fp 0x71360e1ea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x71360e1e20  libreplay4vivify.so +0x478e20
+  #06 fp 0x71360e1de4  libreplay4vivify.so +0x478de4
+  #07 fp 0x7135fd8e5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x7135fe9370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x73149d8b9c  libsl2.so +0x543b9c
+  #10 fp 0x72b484ecbc  libunity.so +0x9bfcbc
+  #11 fp 0x737689f69c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x737689f748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x73768a7920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x72b1622a84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x72b162357c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72b1624344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72b1623ab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72b16238c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x72b161e1b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x72b166afb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x72b165c6d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x72b152e7b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x72b152dc74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x72b152fd84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x72b16640d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x72b1663c50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72af1d6920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72af1d7244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x72b1530a60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x72b162357c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x72b162437c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x72b157d40c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (41): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
+=== Vivify 0.18.0 native crash at 1798853847 (seconds since 1970) ===
+SIGABRT (abort), code -1, fault address 0x27da00000e4b
+thread 3710 'UnityMain'
+pc 0x7416d089d8  lr 0x7416d089a8  sp 0x72c73fa5b0  fp 0x72c73fa650
+backtrace:
+  #00 pc 0x7416d089d8  libc.so +0xce9d8 (abort +0xa8)
+  #01 lr 0x7416d089a8  libc.so +0xce9a8 (abort +0x78)
+  #02 fp 0x72c15ba108  libmetacore.so +0x11c108
+  #03 fp 0x712edee420  libreplay4vivify.so +0x479420
+  #04 fp 0x712ededea4  libreplay4vivify.so +0x478ea4
+  #05 fp 0x712edede20  libreplay4vivify.so +0x478e20
+  #06 fp 0x712ededde4  libreplay4vivify.so +0x478de4
+  #07 fp 0x712ece4e5c  libreplay4vivify.so +0x36fe5c
+  #08 fp 0x712ecf5370  libreplay4vivify.so +0x380370 (late_load +0xf0)
+  #09 fp 0x7317f7eb9c  libsl2.so +0x543b9c
+  #10 fp 0x72ba461cbc  libunity.so +0x9bfcbc
+  #11 fp 0x73768e369c  libgame.so +0x1969c (_Z8MainLoopP11android_app +0x40)
+  #12 fp 0x73768e3748  libgame.so +0x19748 (android_main +0x78)
+  #13 fp 0x73768eb920  libgame.so +0x21920
+  #14 fp 0x7416d72470  libc.so +0x138470
+  #15 fp 0x7416d0a334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Installing hook: PauseController_Pause to offset: 0x72b5e7ea84
+  Hook: PauseController_Pause installed with flamingo!
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x72b5e7f57c
+  Hook: PauseMenuManager_ShowMenu installed with flamingo!
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x72b5e80344
+  Hook: PauseMenuManager_MenuButtonPressed installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x72b5e7fab8
+  Hook: PauseController_HandlePauseMenuManagerDidPressMenuButton installed with flamingo!
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x72b5e7f8c0
+  Hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation installed with flamingo!
+  Installing hook: GamePause_Resume to offset: 0x72b5e7a1b8
+  Hook: GamePause_Resume installed with flamingo!
+  Installing hook: Recorder_InstallBindings to offset: 0x72b5ec6fb4
+  Hook: Recorder_InstallBindings installed with flamingo!
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x72b5eb86d4
+  Hook: Recorder_HeightLateUpdate installed with flamingo!
+  Installing hook: Recorder_SpawnNote to offset: 0x72b5d8a7b8
+  Hook: Recorder_SpawnNote installed with flamingo!
+  Installing hook: Recorder_SpawnObstacle to offset: 0x72b5d89c74
+  Hook: Recorder_SpawnObstacle installed with flamingo!
+  Installing hook: Recorder_NoteWasCut to offset: 0x72b5d8bd84
+  Hook: Recorder_NoteWasCut installed with flamingo!
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x72b5ec00d8
+  Hook: Recorder_ScoreLateUpdate installed with flamingo!
+  Installing hook: Recorder_ScoreStart to offset: 0x72b5ebfc50
+  Hook: Recorder_ScoreStart installed with flamingo!
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x72b3a32920
+  Hook: Recorder_ComputeSwingRating installed with flamingo!
+  Installing hook: Recorder_ProcessSwing to offset: 0x72b3a33244
+  Hook: Recorder_ProcessSwing installed with flamingo!
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x72b5d8ca60
+  Hook: Recorder_SpawnControllerStart installed with flamingo!
+  Installing hook: Recorder_ShowPause to offset: 0x72b5e7f57c
+  Hook: Recorder_ShowPause installed with flamingo!
+  Installing hook: Recorder_Resume to offset: 0x72b5e8037c
+  Hook: Recorder_Resume installed with flamingo!
+  Installing hook: Recorder_Finish to offset: 0x72b5dd940c
+  Hook: Recorder_Finish installed with flamingo!
+  Vivify: loaded mods (40): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /
+  .0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, BSFixes 1.1.1, FakeId 0.1.15, BSML 0.7.1, datakeeper 0.2.9, graphicstweaks 0.2.1, metacore 2
+=== end ===
+
