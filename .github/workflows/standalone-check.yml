@@ -1,0 +1,43 @@
+name: Standalone 2.2 build check (temporary)
+
+on:
+  push:
+    branches: [ check/standalone-build ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Create the QPM cache directory qpm-action saves
+      run: |
+        mkdir -p "$HOME/.local/share/QPM-RS/cache"
+        touch "$HOME/.local/share/QPM-RS/cache/.keep"
+    - name: Install qpm
+      uses: Fernthedev/qpm-action@v1
+      with:
+        workflow_token: ${{ secrets.GITHUB_TOKEN }}
+        restore: false
+        cache: false
+        resolve_ndk: true
+    - name: Restore and build standalone
+      working-directory: standalone
+      run: |
+        sudo apt-get install -y -qq ninja-build || true
+        qpm ndk resolve -d
+        qpm restore
+        qpm s build
+    - name: Package
+      working-directory: standalone
+      run: python3 scripts/package_qmod.py
+    - name: Static checks
+      working-directory: standalone
+      run: python3 scripts/validate_standalone.py
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: standalone-qmod
+        path: |
+          standalone/release/*.qmod
+          standalone/build/debug/libVivify.so
+        if-no-files-found: warn
