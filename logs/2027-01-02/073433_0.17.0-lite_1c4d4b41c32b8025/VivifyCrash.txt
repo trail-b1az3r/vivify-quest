@@ -1,0 +1,108 @@
+=== Vivify 0.17.0 native crash at 1798875257 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0xffffdc60003a7c
+thread 10709 'Thread-3'
+pc 0x7c222347b4  lr 0x7c22234768  sp 0x7b342f2480  fp 0x7b342f27b0
+backtrace:
+  #00 pc 0x7c222347b4  libunity.so +0x13ee7b4
+  #01 lr 0x7c22234768  libunity.so +0x13ee768
+  #02 fp 0x7c2241a9f4  libunity.so +0x15d49f4
+  #03 fp 0x7d90d57334  libc.so +0xd0334
+last Vivify log lines (oldest first):
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=1
+  Vivify sync: registered 'WarpNote(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=12.832656
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=3
+  Vivify sync: registered 'WarpNote(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=12.832656
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=3
+  Vivify sync: registered 'WarpNote(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=12.832656
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=3
+  Vivify sync: registered 'WarpBomb(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=12.867232
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=1
+  Vivify sync: registered 'WarpNote(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=12.908599
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=3
+  Vivify sync: registered 'WarpNote(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=13.012641
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=3
+  Vivify sync: registered 'WarpBomb(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=13.066619
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=1
+  Vivify sync: registered 'WarpBomb(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=13.152862
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=1
+  Vivify sync: registered 'WarpBomb(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=13.239249
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=1
+  Vivify sync: registered 'WarpBomb(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=13.344504
+  Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=1
+  Vivify custom event: type='InstantiatePrefab' time=13.40054 songTime=13.405807
+  Vivify InstantiatePrefab: asset='assets/cameras/camera19.prefab' id='prefab_camera19_1' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='prefab_camera19_1' asset='assets/cameras/camera19.prefab' tracks=1 animators=1 offscreenCulled=0
+  Vivify custom event: type='InstantiatePrefab' time=14.103365 songTime=14.110724
+  Vivify InstantiatePrefab: asset='assets/cameras/camera20.prefab' id='prefab_camera20_1' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='prefab_camera20_1' asset='assets/cameras/camera20.prefab' tracks=1 animators=1 offscreenCulled=0
+  Vivify custom event: type='InstantiatePrefab' time=14.80619 songTime=14.807891
+  Vivify InstantiatePrefab: asset='assets/cameras/camera21.prefab' id='prefab_camera21_1' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='prefab_camera21_1' asset='assets/cameras/camera21.prefab' tracks=1 animators=1 offscreenCulled=0
+  Vivify custom event: type='InstantiatePrefab' time=15.509013 songTime=15.511497
+  Vivify InstantiatePrefab: asset='assets/cameras/camera22.prefab' id='prefab_camera22_1' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='prefab_camera22_1' asset='assets/cameras/camera22.prefab' tracks=1 animators=1 offscreenCulled=0
+  Vivify custom event: type='InstantiatePrefab' time=16.211838 songTime=16.219208
+  Vivify InstantiatePrefab: asset='assets/cameras/camera23.prefab' id='prefab_camera23_1' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='prefab_camera23_1' asset='assets/cameras/camera23.prefab' tracks=1 animators=1 offscreenCulled=0
+  Vivify: Reduce Debris player option = true (custom debris disabled)
+  Vivify custom event: type='InstantiatePrefab' time=16.914663 songTime=16.916351
+  Vivify InstantiatePrefab: asset='assets/cameras/camera24.prefab' id='prefab_camera24_1' alreadyLive=false
+  Vivify InstantiatePrefab spawned: id='prefab_camera24_1' asset='assets/cameras/camera24.prefab' tracks=1 animators=1 offscreenCulled=0
+=== end ===
+
+=== Vivify 0.17.0 native crash at 1798875267 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7d17f90b40
+thread 12414 'UnityMain'
+pc 0x7d90d4e6fc  lr 0x7aa80e2ac0  sp 0x7c199f8850  fp 0x7c199f8c10
+backtrace:
+  #00 pc 0x7d90d4e6fc  libc.so +0xc76fc
+  #01 lr 0x7aa80e2ac0  libsongcore.so +0x4d6ac0
+  #02 fp 0x7aa7fbcbd8  libsongcore.so +0x3b0bd8
+  #03 fp 0x7aa80dc9c4  libsongcore.so +0x4d09c4 (late_load +0xd30)
+  #04 fp 0x7c7a3fbb9c  libsl2.so +0x543b9c
+  #05 fp 0x7c1c2bbfb4  libunity.so +0xab1fb4
+  #06 fp 0x7d8d8106c3
+  #07 fp 0x7c199f9f40
+last Vivify log lines (oldest first):
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify sync: registered 'WarpNote(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=12.832656
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify sync: registered 'WarpNote(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=12.832656
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify sync: registered 'WarpBomb(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=12.867232
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=1
+  Vivify crash report:   Vivify sync: registered 'WarpNote(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=12.908599
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify sync: registered 'WarpNote(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=13.012641
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=3
+  Vivify crash report:   Vivify sync: registered 'WarpBomb(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=13.066619
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=1
+  Vivify crash report:   Vivify sync: registered 'WarpBomb(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=13.152862
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=1
+  Vivify crash report:   Vivify sync: registered 'WarpBomb(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=13.239249
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=1
+  Vivify crash report:   Vivify sync: registered 'WarpBomb(Clone)' with 0 video / 1 animator / 0 particle component(s), startTime=13.344504
+  Vivify crash report:   Vivify note replaced: valid=1 spawned=1 replacementRenderers=2 hideOriginal=true hiddenOriginals=1
+  Vivify crash report:   Vivify custom event: type='InstantiatePrefab' time=13.40054 songTime=13.405807
+  Vivify crash report:   Vivify InstantiatePrefab: asset='assets/cameras/camera19.prefab' id='prefab_camera19_1' alreadyLive=false
+  Vivify crash report:   Vivify InstantiatePrefab spawned: id='prefab_camera19_1' asset='assets/cameras/camera19.prefab' tracks=1 animators=1 offscreenCulled=0
+  Vivify crash report:   Vivify custom event: type='InstantiatePrefab' time=14.103365 songTime=14.110724
+  Vivify crash report:   Vivify InstantiatePrefab: asset='assets/cameras/camera20.prefab' id='prefab_camera20_1' alreadyLive=false
+  Vivify crash report:   Vivify InstantiatePrefab spawned: id='prefab_camera20_1' asset='assets/cameras/camera20.prefab' tracks=1 animators=1 offscreenCulled=0
+  Vivify crash report:   Vivify custom event: type='InstantiatePrefab' time=14.80619 songTime=14.807891
+  Vivify crash report:   Vivify InstantiatePrefab: asset='assets/cameras/camera21.prefab' id='prefab_camera21_1' alreadyLive=false
+  Vivify crash report:   Vivify InstantiatePrefab spawned: id='prefab_camera21_1' asset='assets/cameras/camera21.prefab' tracks=1 animators=1 offscreenCulled=0
+  Vivify crash report:   Vivify custom event: type='InstantiatePrefab' time=15.509013 songTime=15.511497
+  Vivify crash report:   Vivify InstantiatePrefab: asset='assets/cameras/camera22.prefab' id='prefab_camera22_1' alreadyLive=false
+  Vivify crash report:   Vivify InstantiatePrefab spawned: id='prefab_camera22_1' asset='assets/cameras/camera22.prefab' tracks=1 animators=1 offscreenCulled=0
+  Vivify crash report:   Vivify custom event: type='InstantiatePrefab' time=16.211838 songTime=16.219208
+  Vivify crash report:   Vivify InstantiatePrefab: asset='assets/cameras/camera23.prefab' id='prefab_camera23_1' alreadyLive=false
+  Vivify crash report:   Vivify InstantiatePrefab spawned: id='prefab_camera23_1' asset='assets/cameras/camera23.prefab' tracks=1 animators=1 offscreenCulled=0
+  Vivify crash report:   Vivify: Reduce Debris player option = true (custom debris disabled)
+  Vivify crash report:   Vivify custom event: type='InstantiatePrefab' time=16.914663 songTime=16.916351
+  Vivify crash report:   Vivify InstantiatePrefab: asset='assets/cameras/camera24.prefab' id='prefab_camera24_1' alreadyLive=false
+  Vivify crash report:   Vivify InstantiatePrefab spawned: id='prefab_camera24_1' asset='assets/cameras/camera24.prefab' tracks=1 animators=1 offscreenCulled=0
+  Vivify crash report: === end ===
+  Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+=== end ===
+
