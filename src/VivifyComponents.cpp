@@ -1,3 +1,4 @@
+#include "VivifyUrpCameraEvents.hpp"
 #include "VivifyUrpLegacyShaders.hpp"
 #include "VivifyRuntimeInternal.hpp"
 #include "VivifyMirrorProbe.hpp"
@@ -692,6 +693,12 @@ void RuntimeBehaviour::Update() {
 // renders are not allowed inside URP's render loop.
 #ifdef VIVIFY_GAME_1_45_3
 void RuntimeBehaviour::LateUpdate() {
+  try {
+    UrpCameraEvents::Update();
+  } catch (...) {
+    static bool reported = false;
+    if (!reported) { reported = true; PaperLogger.error("Vivify cameras (URP): listening for camera events failed"); }
+  }
   try {
     UrpLegacyShaders::Update();
   } catch (...) {

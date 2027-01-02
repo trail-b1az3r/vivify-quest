@@ -219,9 +219,11 @@ void Runtime::ApplyBlits(UnityEngine::RenderTexture* src, UnityEngine::RenderTex
   if (!IsAlive(src) || (dest != nullptr && !IsAlive(dest))) return;
   bool const passthroughOnly = phase < 0 || GetDisableAllBlits() || _blitGuardAllOff || _isResetting || _pauseMenuActive ||
                                _currentBeatmapData == nullptr ||
-                               (phase == 1 ? _preEffects.empty()
-                                           : (phase == 2 ? _postEffects.empty()
-                                                         : (_preEffects.empty() && _postEffects.empty())));
+                               (phase >= kMidRenderPhase
+                                    ? _midEffects[phase - kMidRenderPhase].empty()
+                                    : (phase == 1 ? _preEffects.empty()
+                                                  : (phase == 2 ? _postEffects.empty()
+                                                                : (_preEffects.empty() && _postEffects.empty()))));
   auto destId = (dest != nullptr) ? ToTargetId(dest) : CameraTargetId();
   // Recording into a render pass (RecordScreenEffects) the commands run later
   // with the rest of the frame; executing them here would run them first.
@@ -490,6 +492,7 @@ void Runtime::ApplyBlits(UnityEngine::RenderTexture* src, UnityEngine::RenderTex
   if (phase == 0 || phase == 2) {
     renderEffects(_postEffects);
   }
+  if (phase >= kMidRenderPhase) renderEffects(_midEffects[phase - kMidRenderPhase]);
 
   if (guardProbe) emitProbe(mainCurrent, _blitGuardOut);
   setScreenParams(src);
@@ -507,6 +510,7 @@ void RecordEyeIntoLayer(UnityEngine::Rendering::CommandBuffer* commands, UnityEn
 bool Runtime::HasScreenEffects(int phase) const {
   if (GetDisableAllBlits() || _blitGuardAllOff || _isResetting || _pauseMenuActive || _currentBeatmapData == nullptr)
     return false;
+  if (phase >= kMidRenderPhase) return !_midEffects[phase - kMidRenderPhase].empty();
   if (phase == 1) return !_preEffects.empty();
   if (phase == 2) return !_postEffects.empty();
   return !_preEffects.empty() || !_postEffects.empty();
@@ -534,6 +538,62 @@ void Runtime::RecordScreenEffects(UnityEngine::Rendering::CommandBuffer* command
   } const recording(_recordingCommands, commands);
   ApplyBlits(color, color, std::string(kMainCameraId), phase);
 }
+
+#ifdef VIVIFY_GAME_1_45_3
+// What a shader's GrabPass did on the old pipeline; URP skips it. The picture
+// so far is copied and bound under every name the map's shaders grab it as.
+// Point 0 is before the opaque objects, 1 before the transparent ones.
+bool Runtime::RecordScreenGrab(UnityEngine::Rendering::CommandBuffer* commands, UnityEngine::RenderTexture* color, int point) {
+  if (commands == nullptr || !IsAlive(color)) return false;
+  auto const names = GrabTextureNames();
+  if (names.empty()) return false;
+  auto descriptor = color->get_descriptor();
+  descriptor.set_depthBufferBits(0);
+  descriptor.set_msaaSamples(1);
+  descriptor.set_useMipMap(false);
+  descriptor.set_autoGenerateMips(false);
+  descriptor.set_memoryless(UnityEngine::RenderTextureMemoryless::None);
+  auto& copy = _urpGrabs[point];
+  auto& allocation = _urpGrabAllocations[point];
+  auto const requested = RenderTexturePolicy::Describe(descriptor);
+  bool const alive = copy && IsManagedAlive(copy.ptr());
+  if (RenderTexturePolicy::NeedsAllocation(allocation, requested, alive, alive && copy->IsCreated())) {
+    ReleaseScreenGrab(point);
+    auto* texture = ClampWrap(UnityEngine::RenderTexture::New_ctor(descriptor));
+    if (!IsManagedAlive(texture)) return false;
+    texture->set_name(point == 0 ? u"Vivify Grab Opaque" : u"Vivify Grab Transparent");
+    texture->set_hideFlags(UnityEngine::HideFlags::HideAndDontSave);
+    if (!texture->Create()) { UnityEngine::Object::Destroy(texture); return false; }
+    copy = texture;
+    allocation = requested;
+  }
+  RecordBlit(commands, ToTargetId(color), ToTargetId(copy.ptr()));
+  for (auto const& name : names) commands->SetGlobalTexture(StringW(name), ToTargetId(copy.ptr()));
+  return true;
+}
+
+void Runtime::ReleaseScreenGrab(int point) {
+  auto& copy = _urpGrabs[point];
+  if (copy && IsManagedAlive(copy.ptr())) {
+    copy->Release();
+    UnityEngine::Object::Destroy(copy.ptr());
+  }
+  copy = nullptr;
+  _urpGrabAllocations[point].reset();
+}
+
+// Whether a camera's picture has to come with a scene depth texture. URP does
+// not look at depthTextureMode, where the map and RefreshMainCamera say so.
+bool Runtime::UrpCameraNeedsDepth(UnityEngine::Camera* camera) {
+  if (_currentBeatmapData == nullptr || _isResetting || !IsAlive(camera)) return false;
+  if ((camera->get_depthTextureMode().value__ & UnityEngine::DepthTextureMode::Depth.value__) == 0) return false;
+  // A CreateCamera depth texture is that camera's own depth buffer. Asking for
+  // a copy makes URP draw somewhere else and leaves that buffer empty.
+  for (auto const& [name, secondary] : _secondaryCameras)
+    if (secondary.camera == camera && secondary.depthTexturePropertyId.has_value()) return false;
+  return true;
+}
+#endif
 
 // Flat-screen guard (0.15.7). Reported: a map's screen effect turns the whole
 // view one colour, and the map is only playable with every effect off (Why's
@@ -895,6 +955,9 @@ void Runtime::ReleaseRenderTexture(UnityEngine::RenderTexture*& texture) {
 }
 
 void Runtime::ReleaseCachedBlitTextures() {
+#ifdef VIVIFY_GAME_1_45_3
+  for (int point = 0; point < 2; point++) ReleaseScreenGrab(point);
+#endif
   ReleaseRenderTexture(_mainBlitTexture);
   ReleaseRenderTexture(_scratchBlitTexture);
   ReleaseRenderTexture(_blitGuardIn);
@@ -1545,6 +1608,10 @@ void Runtime::HandleCreateCamera(rapidjson::Value const& json) {
       cam.camera->set_stereoTargetEye(UnityEngine::StereoTargetEyeMask::None);
       cam.camera->set_targetTexture(rt);
       cam.camera->set_enabled(true);
+      // One view, where the map's converted two-eye shaders draw nothing: it
+      // uses their single-view twins, like a prefab's texture camera.
+      go->AddComponent<SingleViewCameraShaders*>();
+      NoteTextureCameras(1);
     } else {
       if (IsAlive(rt)) UnityEngine::Object::Destroy(rt);
       cam.camera->set_enabled(false);

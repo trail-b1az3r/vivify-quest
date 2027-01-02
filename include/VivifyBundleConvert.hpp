@@ -55,6 +55,8 @@ namespace Vivify::BundleConvert {
 // viewpoint (GlslOptions::perEyeCamera).
 inline constexpr int kShaderConversionVersion = 44;
 inline constexpr std::string_view kRenderDependencyCacheProof = "render-dependencies-v5-unique-asset-identity";
+// LightMode names given to a shader's repeated passes (nameRepeatedPasses).
+inline constexpr char const* kRepeatedPassTags[] = {"VIVIFYPASS2", "VIVIFYPASS3", "VIVIFYPASS4", "VIVIFYPASS5"};
 inline constexpr std::string_view kRenderDependencyAssetPrefix = "assets/__vivify_internal__/render/";
 // Main, companion and explicit-eye caches must agree on translator changes.
 inline std::string ShaderCacheVersion(std::string_view scope) {
@@ -236,6 +238,7 @@ struct ShaderConversion {
   // Keyword variants pointed at their single-pass instanced twin, which carries
   // the per-eye stereo maths that multiview needs.
   int stereoParametersMatched = 0;  // matchStereoParameters: entries that took their twin's keywords
+  int repeatedPassesNamed = 0;  // nameRepeatedPasses
   int stereoVariantsRemapped = 0;
   int stereoVariantsSplit = 0;  // separateStereoVariants: variants renamed to STEREO_MULTIVIEW_ON
   int geometryStagesDropped = 0;  // variants linked without the geometry stage they could not use
@@ -324,6 +327,12 @@ struct ShaderConversionOptions {
   // program reads UnityStereoGlobals. With this the plain keywords move to the
   // twin's entry instead, so that the parameters listed are the program's own.
   bool matchStereoParameters = false;
+  // For the same games. URP draws only the first pass of an object for each
+  // "LightMode" ("By Design", Unity's tracker), where the old pipeline drew
+  // them all: a second untagged or ForwardBase pass, such as Poiyomi's outline,
+  // was missing. Each further one gets a name of its own, kRepeatedPassTags,
+  // which the mod asks URP to draw too.
+  bool nameRepeatedPasses = false;
   // Replay render mode: every program translated single-view, plain variants
   // keeping their own code. For replay and recording renderers, which draw
   // through one single-screen camera; the headset's two-eye pass draws none

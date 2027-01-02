@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cstring>
 #include <array>
+#include <initializer_list>
 #include <map>
 #include <set>
 #include <tuple>
@@ -888,7 +889,73 @@ class ParsedFormWalker {
     return &_shader.programRefs.back();
   }
 
+  // The named frames from the root, for a path that has to match exactly.
+  bool PathIs(std::initializer_list<std::string_view> wanted) const {
+    auto next = wanted.begin();
+    for (auto const& frame : _path) {
+      if (frame.name.empty() || frame.name == "data") continue;
+      if (next == wanted.end() || frame.name != *next) return false;
+      ++next;
+    }
+    return next == wanted.end();
+  }
+
+  ShaderObject::PassTags& TagsOf(int32_t subShader, int32_t pass) {
+    for (auto& tags : _shader.passTags)
+      if (tags.subShader == subShader && tags.pass == pass) return tags;
+    auto& added = _shader.passTags.emplace_back();
+    added.subShader = subShader;
+    added.pass = pass;
+    return added;
+  }
+
+  // map<string, string>: count, then two strings an entry, each its length, its
+  // characters and padding to 4. Recorded only if that lands exactly on `end`.
+  void FindPassTags(size_t start, size_t end, int32_t subShader, int32_t pass) {
+    uint8_t const* const base = _data();
+    auto u32 = [base](size_t at) {
+      return static_cast<uint32_t>(base[at]) | (static_cast<uint32_t>(base[at + 1]) << 8) |
+             (static_cast<uint32_t>(base[at + 2]) << 16) | (static_cast<uint32_t>(base[at + 3]) << 24);
+    };
+    if (end < start || end - start < 4) return;
+    uint32_t const count = u32(start);
+    size_t at = start + 4;
+    size_t insert = 0, value = 0;
+    std::string lightMode;
+    for (uint32_t i = 0; i < count; i++) {
+      size_t const entry = at;
+      std::string_view text[2];
+      size_t lengthAt[2];
+      for (int part = 0; part < 2; part++) {
+        if (at > end || end - at < 4) return;
+        uint32_t const length = u32(at);
+        if (length > end - at - 4) return;
+        lengthAt[part] = at;
+        text[part] = std::string_view(reinterpret_cast<char const*>(base + at + 4), length);
+        at = (at + 4 + length + 3) & ~static_cast<size_t>(3);
+      }
+      if (text[0] == "LIGHTMODE") {
+        value = lengthAt[1];
+        lightMode = text[1];
+      }
+      if (insert == 0 && text[0] > "LIGHTMODE") insert = entry;
+    }
+    if (at != end) return;
+    for (char& c : lightMode) if (c >= 'a' && c <= 'z') c = static_cast<char>(c - 'a' + 'A');
+    auto& tags = TagsOf(subShader, pass);
+    tags.countFileOffset = _fileOffset + start;
+    tags.count = count;
+    tags.insertFileOffset = _fileOffset + (insert != 0 ? insert : end);
+    tags.lightModeFileOffset = value != 0 ? _fileOffset + value : 0;
+    tags.lightMode = std::move(lightMode);
+  }
+
   void OnScalar(std::string_view name, size_t position, int32_t byteSize) {
+    if (name == "m_Type" && byteSize == 4 && PathIs({"m_ParsedForm", "m_SubShaders", "m_Passes", "m_Type"})) {
+      int32_t subShader, pass;
+      if (PassOf(subShader, pass)) TagsOf(subShader, pass).type = _data()[position];
+      return;
+    }
     if (name != "m_BlobIndex" && name != "m_GpuProgramType" && name != "m_ShaderHardwareTier") return;
     Context ctx;
     if (!CurrentContext(ctx) || ctx.container == kParameterBlobs) return;
@@ -1195,6 +1262,16 @@ class ParsedFormWalker {
           }
         }
       }
+      return true;
+    }
+
+    if (name == "tags" && PathIs({"m_ParsedForm", "m_SubShaders", "m_Passes", "m_State", "m_Tags", "tags"})) {
+      int32_t subShader, pass;
+      if (!PassOf(subShader, pass)) return false;
+      Record record;
+      size_t const start = _reader.position();
+      RecordReader(_reader, _schema, _children).Read(nodeIndex, record);
+      if (_reader.ok()) FindPassTags(start, _reader.position(), subShader, pass);
       return true;
     }
 

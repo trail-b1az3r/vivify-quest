@@ -280,6 +280,8 @@ enum class PostProcessingOrder {
   AfterMainEffect,
 };
 inline constexpr int kMidRenderOrderCount = 6;
+// Phases of ApplyBlits from here on are the mid-render orders (1.45.3 and later).
+inline constexpr int kMidRenderPhase = 10;
 struct BlitMaterialData {
   UnityEngine::Material* material = nullptr;
   int priority = 0;

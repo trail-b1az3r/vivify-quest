@@ -2169,12 +2169,18 @@ bool GetMultipassRenderingEnabled() {
 // geometry-shader effects again). The Separate-Eye Renderer now gives each eye
 // its own copy under those names (0.15.49) on the selected map flagged here.
 void NoteMapGrabsScreen(std::string const& levelPath) {
-  if (kLiteBuild || levelPath.empty()) return;
+  if (levelPath.empty()) return;
+#ifdef VIVIFY_GAME_1_45_3
+  constexpr char const* use = "Vivify copies the picture for it (URP)";  // VivifyUrpScreenPass.cpp
+#else
+  if (kLiteBuild) return;
+  constexpr char const* use = "the Separate-Eye Renderer gives each eye its own copy";
+#endif
   std::string const key = MapKeyOf(levelPath);
   std::lock_guard lock(gMapOverridesMutex);
   if (key == gGrabMapKey) return;
   gGrabMapKey = key;
-  PaperLogger.info("Vivify: '{}' reads a screen grab; the Separate-Eye Renderer gives each eye its own copy", key);
+  PaperLogger.info("Vivify: '{}' reads a screen grab; {}", key, use);
 }
 
 // The player's answer to a map's photosensitivity warning (0.17.0), kept with

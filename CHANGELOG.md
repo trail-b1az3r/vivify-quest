@@ -27,6 +27,30 @@ Not tried on a headset.
 
 ### Fixed
 
+- **Beat Saber 1.45.3 and 1.47.0: more of what 1.40.8 does now works.** These
+  games' render pipeline (URP) leaves out things Vivify and its maps relied on,
+  without an error. Found by comparing the code with Unity's own; none of it has
+  been seen on a headset:
+  - **Map cameras.** Their pictures never reached the map's shaders. They, a map's
+    texture cameras and its live reflections also draw with the map's single-view
+    shaders again, where the normal ones draw nothing. For a converted map that
+    can take until the second time it is selected.
+  - **Objects hidden from, or shown only to, one camera** (`culling`).
+  - **Glass, shockwaves and other effects that bend the picture behind them**
+    (GrabPass). They get a copy of the picture from before the solid objects and
+    one from before the transparent ones, so transparent objects do not show
+    through them.
+  - **Scene depth**, for raymarched and soft effects. The setting for it had no
+    effect, and with anti-aliasing on a map's own objects were missing from it.
+  - **Screen effects in the middle of the frame** (`order` before or after the
+    skybox, the opaque or the transparent objects).
+  - **Shaders with several passes**, such as Poiyomi's outlines: only the first
+    was drawn. Seen in 10 of 60 map files. This needs the conversion, so maps made
+    for Quest are not changed by it; converted maps are converted again.
+  - Fall Away's text in front of the notes, and thrown or spun ReeSabers.
+  - Still missing there: extra point and spot lights, the combined depth and
+    normals picture some ambient occlusion shaders read, and the Separate-Eye
+    Renderer.
 - **Beat Saber 1.45.3 and 1.47.0: a map's 3D models were missing.** Reported on
   1.47.0 with Expedition 33 ("[Gamified Vivify] Lumière"). These games draw with
   Unity's Universal Render Pipeline, which skips shader passes made for the old

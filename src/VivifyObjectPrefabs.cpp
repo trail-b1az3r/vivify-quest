@@ -1466,6 +1466,7 @@ void Runtime::OnAnyCameraPostRender(UnityEngine::Camera* camera) {
 }
 
 void Runtime::InstallCameraCallbacks() {
+#ifndef VIVIFY_GAME_1_45_3  // URP: VivifyUrpCameraEvents.cpp calls both for every camera
   static bool installed = false;
   if (installed) return;
   installed = true;
@@ -1490,6 +1491,7 @@ void Runtime::InstallCameraCallbacks() {
       System::Delegate::Combine(reinterpret_cast<System::Delegate*>(UnityEngine::Camera::getStaticF_onPostRender()),
                                 reinterpret_cast<System::Delegate*>(post))));
   PaperLogger.info("Vivify: watching cameras (reflection probes, the map's HUD)");
+#endif
 }
 
 // Fall Away's HUD text, on layer 17, follows the head at the distance the map

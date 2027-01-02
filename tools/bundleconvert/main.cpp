@@ -171,6 +171,7 @@ int main(int argc, char** argv) {
     options.dropGeometryStages = std::getenv("VIVIFY_DROP_ALL_GEOMETRY") != nullptr;
     options.geometryRightEyeCopy = std::getenv("VIVIFY_GEOMETRY_EYE_COPY") != nullptr;
     options.matchStereoParameters = std::getenv("VIVIFY_MATCH_STEREO_PARAMETERS") != nullptr;
+    options.nameRepeatedPasses = std::getenv("VIVIFY_NAME_REPEATED_PASSES") != nullptr;
     options.skipQuestUnusedVariants = std::getenv("VIVIFY_SKIP_UNUSED") != nullptr;
     // VIVIFY_GEOMETRY_PATCH=4: the Geometry CPU Patch V4 lowering (3 by default
     // here, 4 in the mod). 2.5: the default up to 0.16.9, which keeps the stage.
@@ -195,12 +196,12 @@ int main(int argc, char** argv) {
       std::printf("translatedTessellationShader=%s\n", line_text(name).c_str());
     std::printf("status=%s\nmessage=%s\nseen=%d translated=%d leftAlone=%d refused=%d "
                 "programs=%d outBytes=%llu\ntexSeen=%d texReadable=%d texStreamed=%d\n"
-                "linked=%d variantsLinked=%d variantsRefused=%d stereoRemapped=%d stereoSplit=%d geometryDropped=%d geometryLowered=%d skipped=%d parametersMatched=%d\n",
+                "linked=%d variantsLinked=%d variantsRefused=%d stereoRemapped=%d stereoSplit=%d geometryDropped=%d geometryLowered=%d skipped=%d parametersMatched=%d repeatedPasses=%d\n",
                 std::string(StatusText(c.status)).c_str(), c.message.c_str(), c.shadersSeen,
                 c.shadersTranslated, c.shadersLeftAlone, c.shadersRefused, c.programsTranslated,
                 (unsigned long long)c.outputBytes, c.texturesSeen, c.texturesMarkedReadable,
                 c.texturesStreamed, c.shadersLinked, c.variantsLinked, c.variantsRefused,
-                c.stereoVariantsRemapped, c.stereoVariantsSplit, c.geometryStagesDropped, c.geometryStagesLowered, c.variantsSkipped, c.stereoParametersMatched);
+                c.stereoVariantsRemapped, c.stereoVariantsSplit, c.geometryStagesDropped, c.geometryStagesLowered, c.variantsSkipped, c.stereoParametersMatched, c.repeatedPassesNamed);
     for (auto const& refusal : c.refusals) std::printf("refusal=%s\n", refusal.c_str());
     for (auto const& refusal : c.variantRefusals) std::printf("variantRefusal=%s\n", refusal.c_str());
     std::printf("geometryPatch=%s geometryLoweredV4=%d geometryKept=%d geometryGated=%d geometryOrthographic=%d\n",
