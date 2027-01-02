@@ -1,0 +1,57 @@
+=== Vivify 0.15.53 native crash at 1798861048 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7eb77c0ce0
+thread 8596 'UnityMain'
+pc 0x7f5315c6fc  lr 0x7bd51cc230  sp 0x7db91f8750  fp 0x7db91f8b10
+backtrace:
+  #00 pc 0x7f5315c6fc  libc.so +0xc76fc
+  #01 lr 0x7bd51cc230  libreplay.so +0x39a230
+  #02 fp 0x7bd51cc630  libreplay.so +0x39a630
+  #03 fp 0x7bd5171dec  libreplay.so +0x33fdec (_ZN7Hooking13__InstallHookI33Hook_PauseController_get_canPauseKN5Paper18ConstLoggerContextILm7EEELb1EEEvRT0_Pv +0xfc)
+  #04 fp 0x7bd5175994  libreplay.so +0x343994 (late_load +0xf4)
+  #05 fp 0x7e36b7ab9c  libsl2.so +0x543b9c
+  #06 fp 0x7dbc2fefb4  libunity.so +0xab1fb4
+  #07 fp 0x7f42f186c3
+  #08 fp 0x7db91f9f40
+last Vivify log lines (oldest first):
+  Installing hook: GameNoteController_Init to offset: 0x7db77c81d0
+  Installing hook: BombNoteController_Init to offset: 0x7db77c52d4
+  Installing hook: BurstSliderGameNoteController_Init to offset: 0x7db77c6668
+  Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x7db7868bb8
+  Installing hook: NoteDebris_Init to offset: 0x7db77cb2e8
+  Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x7db7d5f968
+  Installing hook: ImageEffectController_OnRenderImage to offset: 0x7db76bd018
+  Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x7db7d62e78
+  Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x7db7d629f0
+  Installing hook: MirrorRendererSO_RenderMirror to offset: 0x7db7d63bb8
+  Installing hook: MirrorRendererSO_OnDisable to offset: 0x7db7d63f2c
+  Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x7db7d637f4
+  Installing hook: VRCenterAdjust_Start to offset: 0x7db781237c
+  Installing hook: VRCenterAdjust_OnEnable to offset: 0x7db781258c
+  Installing hook: VRCenterAdjust_OnDisable to offset: 0x7db7812658
+  Installing hook: VRCenterAdjust_Update to offset: 0x7db7812560
+  Installing hook: VRCenterAdjust_ResetRoom to offset: 0x7db78123e0
+  Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x7db78124a4
+  Installing hook: PauseController_Pause to offset: 0x7db78847ec
+  Installing hook: PauseMenuManager_ShowMenu to offset: 0x7db788ec54
+  Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x7db788f734
+  Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x7db788f094
+  Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x7db788ed88
+  Installing hook: GamePause_Resume to offset: 0x7db788a178
+  Installing hook: Recorder_InstallBindings to offset: 0x7db78d3294
+  Installing hook: Recorder_HeightLateUpdate to offset: 0x7db78c78b8
+  Installing hook: Recorder_SpawnNote to offset: 0x7db77be928
+  Installing hook: Recorder_SpawnObstacle to offset: 0x7db77bddec
+  Installing hook: Recorder_NoteWasCut to offset: 0x7db77bfde4
+  Installing hook: Recorder_ScoreLateUpdate to offset: 0x7db78cd44c
+  Installing hook: Recorder_ScoreStart to offset: 0x7db78cd038
+  Installing hook: Recorder_ComputeSwingRating to offset: 0x7db6390db4
+  Installing hook: Recorder_ProcessSwing to offset: 0x7db6391690
+  Installing hook: Recorder_SpawnControllerStart to offset: 0x7db77c0ae0
+  Installing hook: Recorder_ShowPause to offset: 0x7db788ec54
+  Installing hook: Recorder_Resume to offset: 0x7db788f76c
+  Installing hook: Recorder_Finish to offset: 0x7db781e1dc
+  Vivify: loaded mods (72): /data/user/0/com.beatgames.beatsaber/files/libs/libVirtualCameraSystem.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so
+  songdetails.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/early_mods/libBSMapLoader.so 0.0.0, FakeId 0.1.9, BSML 0.4.55, FasterScroll 1.17.0, anytext 1.0.1,  , da
+  , PlaylistManager 1.4.1, practicetweaqs 0.1.0, QBeatSaberPlus-GameTweaker 6.4.5, QBeatSaberPlus-MenuMusic 6.4.5, QBeatSaberPlus-Multiplayer 6.4.5, QBeatSaberPlus-NoteTweaker 6.4.5, ReeSabers 0.3.18, Replay 0.5.2, scorepercentage 3.3.4, Sni
+=== end ===
+
