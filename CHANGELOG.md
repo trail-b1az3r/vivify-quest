@@ -51,6 +51,13 @@ Not tried on a headset.
   - Still missing there: extra point and spot lights, the combined depth and
     normals picture some ambient occlusion shaders read, and the Separate-Eye
     Renderer.
+- **Beat Saber 1.45.3 and 1.47.0: no black picture after a screen effect or a
+  screen grab.** A test build of the above showed Get Your Wish, Yoi Wa and
+  Expedition 33 all black on 1.47.0, the pause menu included. Unity's blit command
+  can turn two-eye drawing off, and URP turns it on only once per camera, so
+  nothing after the first grab was drawn. Vivify now turns it back on after each
+  of its steps, and copies grabs without a blit where it can. Screen effects, in
+  earlier builds too, had the same fault.
 - **Beat Saber 1.45.3 and 1.47.0: a map's 3D models were missing.** Reported on
   1.47.0 with Expedition 33 ("[Gamified Vivify] Lumière"). These games draw with
   Unity's Universal Render Pipeline, which skips shader passes made for the old

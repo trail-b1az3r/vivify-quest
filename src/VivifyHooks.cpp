@@ -103,6 +103,7 @@ MAKE_HOOK_MATCH(MainEffectPostRenderPass_ExecutePyramidBloomPass, &GlobalNamespa
       return;
     }
     runtime.RecordScreenEffects(commands, color, 0);
+    UrpScreenPass::RestoreBothEyes(commands);
     if (!gReportedUrpEffects) {
       gReportedUrpEffects = true;
       PaperLogger.info("Vivify screen effects (URP): recorded into the game's post-processing pass on '{}'",

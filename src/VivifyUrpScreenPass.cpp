@@ -8,6 +8,7 @@
 #include "VivifyRuntimeInternal.hpp"
 #include "GlobalNamespace/MainEffectPostRenderPass.hpp"
 #include "System/Collections/Generic/List_1.hpp"
+#include "UnityEngine/Experimental/Rendering/XRPass.hpp"
 #include "UnityEngine/Rendering/CommandBufferHelpers.hpp"
 #include "UnityEngine/Rendering/ContextContainer.hpp"
 #include "UnityEngine/Rendering/DrawingSettings.hpp"
@@ -68,6 +69,9 @@ SafePtr<RenderFunc> renderFunc;
 // URP records and runs one camera's passes before setting up the next one's.
 UnityEngine::Camera* camera = nullptr;  // only compared, never dereferenced
 bool cameraNeedsDepth = false;
+// The current camera's eyes. Set while its passes are recorded; it lives until
+// the camera is done, which is after they have run.
+UnityEngine::Experimental::Rendering::XRPass* eyes = nullptr;
 int gamePassFrame = -10;
 int drawnFrame = -10;
 bool failed = false;
@@ -187,6 +191,7 @@ MAKE_HOOK_MATCH(ScriptableRenderer_AddRenderPasses, &URP::ScriptableRenderer::Ad
   try {
     for (auto& own : passes) own.data = nullptr;
     cameraNeedsDepth = false;
+    eyes = nullptr;
     // Not cameraData.get_camera(): it returns a reference, which the managed
     // call has already followed, so reading through it again gave a pointer
     // that was never the main camera, and no effect was ever drawn.
@@ -254,6 +259,11 @@ MAKE_HOOK_MATCH(ScriptableRenderer_AddRenderPasses, &URP::ScriptableRenderer::Ad
 
 MAKE_HOOK_MATCH(MainEffectPostRenderPass_RecordRenderGraph, &GamePass::RecordRenderGraph, void, GamePass* self,
                 RG::RenderGraph* renderGraph, UnityEngine::Rendering::ContextContainer* frameData) {
+  try {
+    eyes = frameData->Get<URP::UniversalCameraData*>()->get_xr();
+  } catch (...) {
+    eyes = nullptr;
+  }
   int job = 0;
   while (job < kJobs && !(passes[job].pass && self == passes[job].pass.ptr())) job++;
   if (job == kJobs) {
@@ -302,6 +312,21 @@ void UrpScreenPass::InstallHooks() {
   INSTALL_HOOK(PaperLogger, DepthOnlyPass_InitRendererListParams);
   INSTALL_HOOK(PaperLogger, ScriptableRenderer_AddRenderPasses);
   INSTALL_HOOK(PaperLogger, MainEffectPostRenderPass_RecordRenderGraph);
+}
+
+bool UrpScreenPass::DrawsBothEyes() {
+  return eyes != nullptr && eyes->get_enabled() && eyes->get_singlePassEnabled();
+}
+
+void UrpScreenPass::RestoreBothEyes(UnityEngine::Rendering::CommandBuffer* commands) {
+  if (commands == nullptr || eyes == nullptr) return;
+  eyes->StartSinglePass(commands);  // does nothing for a one-view camera
+  static bool reported = false;
+  if (!reported) {
+    reported = true;
+    PaperLogger.info("Vivify screen effects (URP): two-eye drawing is turned back on after each of Vivify's steps (both eyes at once: {})",
+                     DrawsBothEyes());
+  }
 }
 
 UnityEngine::Camera* UrpScreenPass::CurrentCamera() { return camera; }
@@ -353,6 +378,14 @@ bool UrpScreenPass::Execute(PassData* data, RG::UnsafeGraphContext* context) {
       }
       return true;
     }
+    // However this ends: a blit that was recorded before a failure counts too.
+    struct Restore {
+      UnityEngine::Rendering::CommandBuffer* commands;
+      ~Restore() {
+        try { UrpScreenPass::RestoreBothEyes(commands); }
+        catch (...) { Fail("turning two-eye drawing back on", "unknown error"); }
+      }
+    } const restore{commands};
     auto& runtime = Runtime::Instance();
     if (job == kGrabOpaque || job == kGrabTransparent) {
       bool const grabbed = runtime.RecordScreenGrab(commands, color, job == kGrabTransparent ? 1 : 0);

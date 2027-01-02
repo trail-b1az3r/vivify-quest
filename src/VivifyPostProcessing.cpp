@@ -7,7 +7,9 @@
 #include "UnityEngine/Canvas.hpp"
 #include "VivifyRecovery.hpp"
 #ifdef VIVIFY_GAME_1_45_3
+#include "UnityEngine/Rendering/CopyTextureSupport.hpp"
 #include "UnityEngine/Rendering/RenderTextureSubElement.hpp"
+#include "VivifyUrpScreenPass.hpp"
 #endif
 #include <ctime>
 #include "VivifyComponents.hpp"
@@ -397,7 +399,13 @@ void Runtime::ApplyBlits(UnityEngine::RenderTexture* src, UnityEngine::RenderTex
         // so far is run, the keyword goes off for the two eye blits, and
         // comes back on after (0.15.8).
         flush(cb);
+#ifdef VIVIFY_GAME_1_45_3
+        // Recording, the keyword's state now is not its state when this runs.
+        bool const stereoWasOn = recording ? UrpScreenPass::DrawsBothEyes()
+                                           : UnityEngine::Shader::IsKeywordEnabled(StringW("STEREO_MULTIVIEW_ON"));
+#else
         bool const stereoWasOn = UnityEngine::Shader::IsKeywordEnabled(StringW("STEREO_MULTIVIEW_ON"));
+#endif
         BlitPolicy::DrawSingleView(stereoWasOn, [&](bool enabled) {
           // Recorded, the keyword has to change at that point in the buffer.
 #ifdef VIVIFY_GAME_1_45_3
@@ -567,7 +575,11 @@ bool Runtime::RecordScreenGrab(UnityEngine::Rendering::CommandBuffer* commands, 
     copy = texture;
     allocation = requested;
   }
-  RecordBlit(commands, ToTargetId(color), ToTargetId(copy.ptr()));
+  // A plain copy where it can be one: a blit changes how everything after it is
+  // drawn (UrpScreenPass::RestoreBothEyes).
+  static bool const canCopy = UnityEngine::SystemInfo::get_copyTextureSupport().value__ != 0;
+  if (canCopy && color->get_antiAliasing() <= 1) commands->CopyTexture(ToTargetId(color), ToTargetId(copy.ptr()));
+  else RecordBlit(commands, ToTargetId(color), ToTargetId(copy.ptr()));
   for (auto const& name : names) commands->SetGlobalTexture(StringW(name), ToTargetId(copy.ptr()));
   return true;
 }
