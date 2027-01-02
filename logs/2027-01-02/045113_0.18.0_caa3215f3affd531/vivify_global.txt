@@ -1,0 +1,900 @@
+=== Vivify 0.18.0 for Beat Saber 1.40.8 session started 2027-01-01 22:42:36 ===
+2027-01-01 22:42:36 [INFO] Vivify log files: session -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2027-01-01 22:42:36 [INFO] Vivify log files: global -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/vivify_global.txt
+2027-01-01 22:42:36 [INFO] Vivify log files: report -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifyReport.txt
+2027-01-01 22:42:36 [INFO] Vivify startup compatibility: custom-types legacy liveness debug checks bypassed for 1.40.8; original Unity traversal remains active
+2027-01-01 22:42:36 [INFO] Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2027-01-01 22:42:36 [INFO] Installing hook: SaberModelController_Init to offset: 0x750e5be928
+2027-01-01 22:42:36 [INFO] Installing hook: Thermal_ResultsDidActivate to offset: 0x750e5418b8
+2027-01-01 22:42:36 [INFO] Installing hook: RelayWarning_MainMenuDidActivate to offset: 0x750e53daa0
+2027-01-01 22:42:36 [INFO] Installing hook: RelayWarning_LevelSelectionDidActivate to offset: 0x750e53cc4c
+2027-01-01 22:42:36 [INFO] Installing hook: RelayWarning_ResultsDidActivate to offset: 0x750e5418b8
+2027-01-01 22:42:36 [INFO] Installing hook: GameNoteController_Init to offset: 0x750e4bc1d0
+2027-01-01 22:42:36 [INFO] Installing hook: BombNoteController_Init to offset: 0x750e4b92d4
+2027-01-01 22:42:36 [INFO] Installing hook: BurstSliderGameNoteController_Init to offset: 0x750e4ba668
+2027-01-01 22:42:36 [INFO] Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x750e55cbb8
+2027-01-01 22:42:36 [INFO] Installing hook: NoteDebris_Init to offset: 0x750e4bf2e8
+2027-01-01 22:42:36 [INFO] Installing hook: CutoutEffect_SetCutout to offset: 0x750e553144
+2027-01-01 22:42:36 [INFO] Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x750ea53968
+2027-01-01 22:42:36 [INFO] Installing hook: ImageEffectController_OnRenderImage to offset: 0x750e3b1018
+2027-01-01 22:42:36 [INFO] Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x750ea56e78
+2027-01-01 22:42:36 [INFO] Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x750ea569f0
+2027-01-01 22:42:36 [INFO] Installing hook: MirrorRendererSO_RenderMirror to offset: 0x750ea57bb8
+2027-01-01 22:42:36 [INFO] Installing hook: MirrorRendererSO_OnDisable to offset: 0x750ea57f2c
+2027-01-01 22:42:36 [INFO] Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x750ea577f4
+2027-01-01 22:42:36 [INFO] Installing hook: VRCenterAdjust_Start to offset: 0x750e50637c
+2027-01-01 22:42:36 [INFO] Installing hook: VRCenterAdjust_OnEnable to offset: 0x750e50658c
+2027-01-01 22:42:36 [INFO] Installing hook: VRCenterAdjust_OnDisable to offset: 0x750e506658
+2027-01-01 22:42:36 [INFO] Installing hook: VRCenterAdjust_Update to offset: 0x750e506560
+2027-01-01 22:42:36 [INFO] Installing hook: VRCenterAdjust_ResetRoom to offset: 0x750e5063e0
+2027-01-01 22:42:36 [INFO] Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x750e5064a4
+2027-01-01 22:42:36 [INFO] Installing hook: PauseController_Pause to offset: 0x750e5787ec
+2027-01-01 22:42:36 [INFO] Installing hook: PauseMenuManager_ShowMenu to offset: 0x750e582c54
+2027-01-01 22:42:36 [INFO] Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x750e583734
+2027-01-01 22:42:36 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x750e583094
+2027-01-01 22:42:36 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x750e582d88
+2027-01-01 22:42:36 [INFO] Installing hook: GamePause_Resume to offset: 0x750e57e178
+2027-01-01 22:42:36 [INFO] Installing hook: Recorder_InstallBindings to offset: 0x750e5c7294
+2027-01-01 22:42:36 [INFO] Installing hook: Recorder_HeightLateUpdate to offset: 0x750e5bb8b8
+2027-01-01 22:42:36 [INFO] Installing hook: Recorder_SpawnNote to offset: 0x750e4b2928
+2027-01-01 22:42:36 [INFO] Installing hook: Recorder_SpawnObstacle to offset: 0x750e4b1dec
+2027-01-01 22:42:36 [INFO] Installing hook: Recorder_NoteWasCut to offset: 0x750e4b3de4
+2027-01-01 22:42:36 [INFO] Installing hook: Recorder_ScoreLateUpdate to offset: 0x750e5c144c
+2027-01-01 22:42:36 [INFO] Installing hook: Recorder_ScoreStart to offset: 0x750e5c1038
+2027-01-01 22:42:36 [INFO] Installing hook: Recorder_ComputeSwingRating to offset: 0x750d084db4
+2027-01-01 22:42:36 [INFO] Installing hook: Recorder_ProcessSwing to offset: 0x750d085690
+2027-01-01 22:42:36 [INFO] Installing hook: Recorder_SpawnControllerStart to offset: 0x750e4b4ae0
+2027-01-01 22:42:36 [INFO] Installing hook: Recorder_ShowPause to offset: 0x750e582c54
+2027-01-01 22:42:36 [INFO] Installing hook: Recorder_Resume to offset: 0x750e58376c
+2027-01-01 22:42:36 [INFO] Installing hook: Recorder_Finish to offset: 0x750e5121dc
+2027-01-01 22:42:36 [INFO] Vivify: loaded mods (59): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavcodec.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavformat.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libsl2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libzip.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libweb-utils.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaverplusplus.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libcustom-types.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libreflectcpp.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0
+2027-01-01 22:42:36 [INFO] .0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, FakeId 0.1.9, NoPromo 0.1.13, BSML 0.4.55, anytext 1.0.1, christmaseve 1.0.0, CrashReporter 0.2.0, datakeeper 0.2.5, graphicstweaks 0.1.13, MetaCore 1.6.3, Hollywood 1.2.2, Lapiz 0.2.23, mod-list 0.2.7, sslocalization 0.7.0, tricksaberlite 0.1.1, SongCore 1.1.26, MultiplayerCore 1.6.8, BeatTogether 2.2.5, BetterHaptics 0.2.2, /data/user/0/com.beatgames.beatsaber/files/shims/libqountersplusplus.so 0.0.0, HeartBeatLanReceiver 0.4.4, ModifiersCoreQuest 0.1.0, QuestSounds 1.5.4, CustomJSONData 0.24.5, Tracks 2.5.4, Vivify 0.18.0, airbuds-search 2.0.1, BeatCam 0.1.0, beatmapscanner 1.0.3, PlaylistCore 1.5.5, bl 0.9.666, BetterSongList 1.0.8, ChatPlexSDK-BS 6.4.5, Chroma 2.10.3, CustomModels 1.2.1, DiscordRichPresence 0.3.8, MappingExtensions 0.25.4, NoodleExtensions 1.6.3, PlaylistManager 1.4.1, QBeatSaberPlus-GameTweaker 6.4.5, QBeatSaberPlus-MenuMusic 6.4.5, QBeatSaberPlus-Multiplayer 6.4.5, ScoreSaber 3.5.6, SongDownloader 0.8.8, unicod
+2027-01-01 22:42:36 [INFO] e 0.1.7
+2027-01-01 22:42:39 [INFO] Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+2027-01-01 22:42:42 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.12,1.63,-0.10) fwd=(0.49,-0.42,0.76)
+2027-01-01 22:42:45 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.06,1.64,-0.05) fwd=(0.18,-0.28,0.94)
+2027-01-01 22:42:46 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.02,1.66,-0.05) fwd=(-0.04,-0.05,1.00)
+2027-01-01 22:42:51 [INFO] Vivify: the game uses STEREO_MULTIVIEW_ON (62 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+2027-01-01 22:42:51 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7' isCustom=true hasDetails=true
+2027-01-01 22:42:51 [INFO] Vivify score submission: enabled for this Vivify map
+2027-01-01 22:42:51 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=false farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=true gameMirrors=true mapSabers=true
+2027-01-01 22:42:51 [INFO] Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7/bundleAndroid2021.vivify' recorded (SHA-256 3ee227278c331c52, 66 ms)
+2027-01-01 22:42:51 [INFO] Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7/bundleAndroid2021.vivify'
+2027-01-01 22:42:51 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2027-01-01 22:42:51 [INFO] Vivify progress bar: shown on the floor ahead (Checking shaders)
+2027-01-01 22:42:52 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2027-01-01 22:42:54 [INFO] Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=true
+2027-01-01 22:42:56 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7' isCustom=true hasDetails=true
+2027-01-01 22:42:56 [INFO] Vivify score submission: enabled for this Vivify map
+2027-01-01 22:42:56 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=false farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=true gameMirrors=true mapSabers=true
+2027-01-01 22:42:56 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2027-01-01 22:42:56 [INFO] Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7/bundleAndroid2021.vivify' -> needed by GoldenHour/SwingSpark, GoldenHour/SwingRiseClouds, GoldenHour/RainLook, GoldenHour/VistaShoot, GoldenHour/StarFlare
+2027-01-01 22:42:56 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7' isCustom=true hasDetails=true
+2027-01-01 22:42:56 [INFO] Vivify score submission: enabled for this Vivify map
+2027-01-01 22:42:56 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=false farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=true gameMirrors=true mapSabers=true
+2027-01-01 22:42:58 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2027-01-01 22:43:00 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:43:00 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.05,1.65,-0.03) fwd=(0.29,-0.37,0.88)
+2027-01-01 22:43:00 [INFO] Vivify graphics: api=OpenGLES3 (11) shaderLevel=50 (SM5.0) geometryShaderStagePossible=true gpu='Adreno (TM) 740'
+2027-01-01 22:43:00 [INFO] Vivify Projector interface: managedType=false nativeGetMaterial=true nativeSetMaterial=true
+2027-01-01 22:43:00 [INFO] Vivify texture decode: scanned 110 material(s), replaced 0 unsupported texture reference(s) in 3ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+2027-01-01 22:43:01 [INFO] Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+2027-01-01 22:43:01 [INFO] Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+2027-01-01 22:43:01 [INFO] Vivify main camera cullingMask is now 0x3819fd37
+2027-01-01 22:43:01 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 22:43:01 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 22:43:01 [INFO] Vivify main camera: game main effect (bloom) is on; rendering it between the map's effects
+2027-01-01 22:43:07 [WARN] Vivify score submission: off for this play, disabled by tricksaberlite; BeatLeader will not upload it
+2027-01-01 22:43:07 [INFO] Vivify heat: GPU temperature 65 C, Android thermal status 0
+2027-01-01 22:43:07 [WARN] Vivify frame stall: the game did not draw for 6.3s (songTime 6.40, bundle '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7/bundleAndroid2021.vivify')
+2027-01-01 22:43:07 [INFO] Vivify visual check at 6s: 0 live note(s), 0 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 22:43:07 [INFO] Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+2027-01-01 22:43:07 [INFO] Vivify visual check at 6s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 22:43:07 [INFO] Vivify visual check at 6s: 1962 active renderer(s), 0 with no runnable shader; most drawn: GoldenHour/VistaLeaves x576, GoldenHour/VistaWood x527, GoldenHour/SwingTree x256, GoldenHour/SwingLeaves x256, GoldenHour/VistaFlora x229, Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10; screen effects: 0 before, 0 after the main effect
+2027-01-01 22:43:07 [INFO] Vivify visual check: main camera cullingMask=0x3819fd37 depthTextureMode=1 clearFlags=2
+2027-01-01 22:43:07 [WARN] Vivify frame took 82.2ms, over the 50ms budget
+2027-01-01 22:43:07 [INFO] Vivify Blit check: effect(s) 'GoldenHour/RainLook' -- 3+ colour(s) among 16 blocks going in, 3+ coming out (first rgb=(223,162,182)); screen 1520x1584 slices=2; _ScreenParams before the effects=(1520,1584)
+2027-01-01 22:43:17 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.46,1.70,-1.13) fwd=(-0.21,-0.10,0.97)
+2027-01-01 22:43:17 [INFO] Vivify main camera cullingMask is now 0x3818ff37
+2027-01-01 22:43:17 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 22:43:17 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 22:43:17 [INFO] Vivify level end: level ended (quit or finished)
+2027-01-01 22:43:17 [INFO] Vivify level end: camera effects removed
+2027-01-01 22:43:17 [INFO] Vivify level end: note and saber visuals restored
+2027-01-01 22:43:17 [INFO] Vivify level end: camera restored
+2027-01-01 22:43:17 [INFO] Vivify level end: map prefabs destroyed
+2027-01-01 22:43:17 [INFO] Vivify level end: render textures released
+2027-01-01 22:43:17 [INFO] Vivify level end: render settings restored
+2027-01-01 22:43:17 [INFO] Vivify level end: done
+2027-01-01 22:43:43 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7' isCustom=true hasDetails=true
+2027-01-01 22:43:43 [INFO] Vivify score submission: enabled for this Vivify map
+2027-01-01 22:43:43 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=false farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=true gameMirrors=true mapSabers=true
+2027-01-01 22:43:43 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2027-01-01 22:43:45 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2027-01-01 22:43:46 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:43:47 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.12,1.71,0.00) fwd=(0.07,-0.01,1.00)
+2027-01-01 22:43:47 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.03,1.70,-0.01) fwd=(0.09,0.01,1.00)
+2027-01-01 22:43:50 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:43:50 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.01,1.69,0.00) fwd=(0.12,-0.08,0.99)
+2027-01-01 22:43:51 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.02,1.69,0.00) fwd=(0.15,-0.07,0.99)
+2027-01-01 22:44:08 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56a16 (Duvet - Roadmanreginald)' isCustom=true hasDetails=true
+2027-01-01 22:44:12 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56d8d (Ben Type Beat VII - _aqua_)' isCustom=true hasDetails=true
+2027-01-01 22:44:16 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56a16 (Duvet - Roadmanreginald)' isCustom=true hasDetails=true
+2027-01-01 22:44:24 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56d7e (Flower In A Hurricane -  Theo)' isCustom=true hasDetails=true
+2027-01-01 22:44:24 [INFO] Vivify score submission: enabled for this Vivify map
+2027-01-01 22:44:24 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=false farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=true gameMirrors=true mapSabers=true
+2027-01-01 22:44:24 [INFO] Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56d7e (Flower In A Hurricane -  Theo)' androidBundle=no android2021=0 pcBundle='<none>' convertedCache='<none>' cached=false
+2027-01-01 22:44:24 [WARN] Vivify: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56d7e (Flower In A Hurricane -  Theo)' has no Android bundle, no PC bundle to convert, and no bundle checksum in Info.dat to download one by
+2027-01-01 22:44:24 [INFO] Vivify: play button blocked by Vivify ("No Vivify assets found for this map.")
+2027-01-01 22:44:35 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56703 (Love Is In The Air, Pt. 1 - SinisterOnQuest)' isCustom=true hasDetails=true
+2027-01-01 22:44:35 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2027-01-01 22:44:37 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5335b (Love is in the Air  - WDG_Softpaws, FreakyJackVR, Muzzleahoy)' isCustom=true hasDetails=true
+2027-01-01 22:44:41 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:44:41 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.09,1.69,0.05) fwd=(0.03,-0.02,1.00)
+2027-01-01 22:44:55 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.01,1.67,-0.01) fwd=(-0.36,-0.29,0.89)
+2027-01-01 22:45:03 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56dee (ACT LIKE DAT (matty.wav flip) - snatac)' isCustom=true hasDetails=true
+2027-01-01 22:45:04 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/2b547 (505 - voltage4536)' isCustom=true hasDetails=true
+2027-01-01 22:45:04 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56cb9 (10 Things I Hate About You - Thing_wof)' isCustom=true hasDetails=true
+2027-01-01 22:45:05 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56dee (ACT LIKE DAT (matty.wav flip) - snatac)' isCustom=true hasDetails=true
+2027-01-01 22:45:05 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56d8d (Ben Type Beat VII - _aqua_)' isCustom=true hasDetails=true
+2027-01-01 22:45:06 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56cb9 (10 Things I Hate About You - Thing_wof)' isCustom=true hasDetails=true
+2027-01-01 22:45:08 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56cb9 (10 Things I Hate About You - Thing_wof)' isCustom=true hasDetails=true
+2027-01-01 22:45:08 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56cb9 (10 Things I Hate About You - Thing_wof)' isCustom=true hasDetails=true
+2027-01-01 22:45:10 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:45:10 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.02,1.69,0.04) fwd=(0.07,-0.09,0.99)
+2027-01-01 22:45:40 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.69,0.02) fwd=(-0.00,-0.10,1.00)
+2027-01-01 22:45:42 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56cb9 (10 Things I Hate About You - Thing_wof)' isCustom=true hasDetails=true
+2027-01-01 22:45:44 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:45:44 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.05,1.70,-0.00) fwd=(-0.12,-0.04,0.99)
+2027-01-01 22:46:09 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.14,1.71,0.02) fwd=(0.00,0.20,0.98)
+2027-01-01 22:46:26 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/45234 (OverDrive - Komeijisan051)' isCustom=true hasDetails=true
+2027-01-01 22:46:27 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/45234 (OverDrive - Komeijisan051)' isCustom=true hasDetails=true
+2027-01-01 22:46:28 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/45234 (OverDrive - Komeijisan051)' isCustom=true hasDetails=true
+2027-01-01 22:46:30 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:46:31 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.03,1.70,0.01) fwd=(0.06,-0.03,1.00)
+2027-01-01 22:46:55 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.69,-0.03) fwd=(0.16,-0.03,0.99)
+2027-01-01 22:46:56 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/51586 (PIXELATED KISSES - Syn0Sin)' isCustom=true hasDetails=true
+2027-01-01 22:46:57 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/d55e3e7eb5b5e63fb696f1b6f337e5ad786ac515' isCustom=true hasDetails=true
+2027-01-01 22:46:58 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56db4 (PUPA - kyross)' isCustom=true hasDetails=true
+2027-01-01 22:46:59 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56db4 (PUPA - kyross)' isCustom=true hasDetails=true
+2027-01-01 22:47:00 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56db4 (PUPA - kyross)' isCustom=true hasDetails=true
+2027-01-01 22:47:03 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56db4 (PUPA - kyross)' isCustom=true hasDetails=true
+2027-01-01 22:47:05 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:47:06 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.05,1.64,-0.06) fwd=(-0.33,-0.40,0.85)
+2027-01-01 22:48:41 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.07,1.71,-0.12) fwd=(0.17,0.14,0.97)
+2027-01-01 22:48:46 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/78d4fc8bbdd1be73e2c353feeae8482a5f8a1b6d' isCustom=true hasDetails=true
+2027-01-01 22:48:48 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:48:49 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.00,1.70,-0.10) fwd=(0.01,-0.01,1.00)
+2027-01-01 22:50:13 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.17,1.69,0.01) fwd=(-0.11,-0.17,0.98)
+2027-01-01 22:50:15 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/41c67 (QUATTUORUX - Azurii)' isCustom=true hasDetails=true
+2027-01-01 22:50:16 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/41c67 (QUATTUORUX - Azurii)' isCustom=true hasDetails=true
+2027-01-01 22:50:18 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:50:19 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.00,1.70,-0.00) fwd=(-0.04,0.04,1.00)
+2027-01-01 22:50:36 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.05,1.69,-0.02) fwd=(0.04,-0.07,1.00)
+2027-01-01 22:50:37 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/51557 (Red Lips - arraticamethyst)' isCustom=true hasDetails=true
+2027-01-01 22:50:38 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/51581 (Rock with you - MrseiyaYT)' isCustom=true hasDetails=true
+2027-01-01 22:50:39 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/421a2 (Roommates - AndrewFCC)' isCustom=true hasDetails=true
+2027-01-01 22:50:41 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/136bd (Sayori Vs Monika Rap Battle - Spookley)' isCustom=true hasDetails=true
+2027-01-01 22:50:41 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/502f8 (Screaming Tree Chicken - CyphFrix)' isCustom=true hasDetails=true
+2027-01-01 22:50:42 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5156d (See Myself - Cabers)' isCustom=true hasDetails=true
+2027-01-01 22:50:42 [INFO] Vivify score submission: enabled for this Vivify map
+2027-01-01 22:50:42 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=false farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=true gameMirrors=true mapSabers=true
+2027-01-01 22:50:42 [INFO] Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5156d (See Myself - Cabers)/bundleWindows2021.vivify'
+2027-01-01 22:50:42 [INFO] Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5156d (See Myself - Cabers)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5156d (See Myself - Cabers)/bundleWindows2021.vivify' convertedCache='/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/5156d__See_Myself_-_Cabers_/5156d__See_Myself_-_Cabers__7442b51d9c8904ae.vivify' cached=false
+2027-01-01 22:50:42 [INFO] Vivify: play button blocked by Vivify ("Converting PC assets...")
+2027-01-01 22:50:42 [INFO] Vivify converting PC asset bundle on device: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5156d (See Myself - Cabers)/bundleWindows2021.vivify' -> '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/5156d__See_Myself_-_Cabers_/5156d__See_Myself_-_Cabers__7442b51d9c8904ae.vivify'
+2027-01-01 22:50:42 [INFO] Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/5156d (See Myself - Cabers)/bundleWindows2021.vivify' recorded (SHA-256 9f4952eb9c81c2eb, 24 ms)
+2027-01-01 22:50:42 [INFO] Vivify shader conversion: 11 of 11 shader(s) linked for multiview GLES, 64 keyword variant(s) linked and 0 left on DirectX (one of their stages did not translate), 136 variant(s) given their single-pass stereo twin's per-eye code, 0 stereo variant(s) moved to STEREO_MULTIVIEW_ON beside single-view plain variants, 0 shader(s) refused
+2027-01-01 22:50:42 [INFO] Vivify conversion marked 1 of 1 block-compressed texture(s) readable (1 keep their pixels in a companion stream). A texture that is not readable loses its pixels at load, and decoding it then produces solid black.
+2027-01-01 22:50:42 [INFO] Vivify source bundle shaders: unity=2019.4.28f1 serializedFiles=1 shaders=11 runnableOnQuest=0 platforms=[Direct3D 11(4)] programs=222 glslSource=0 binary=222 shadersWithTessellation=0 programTypes=[D3D11 vertex sm4.0, D3D11 vertex sm5.0, D3D11 pixel sm4.0, D3D11 pixel sm5.0]
+2027-01-01 22:50:42 [INFO] Vivify bundle conversion succeeded: translated 11 of 11 shader(s) (84 program(s)) across 1 serialized file(s); 0 already ran here, 0 left as they were; 1 of 1 block-compressed texture(s) marked readable (1 streamed)
+2027-01-01 22:50:42 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2027-01-01 22:50:43 [INFO] Vivify grab passes: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/5156d__See_Myself_-_Cabers_/5156d__See_Myself_-_Cabers__7442b51d9c8904ae.vivify' grabs _GrabTexture, _GrabTexture1
+2027-01-01 22:50:43 [INFO] Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/ConvertedBundles/5156d__See_Myself_-_Cabers_/5156d__See_Myself_-_Cabers__7442b51d9c8904ae.vivify' -> not needed
+2027-01-01 22:50:43 [INFO] Vivify: '5156d (See Myself - Cabers)' reads a screen grab; the Separate-Eye Renderer gives each eye its own copy
+2027-01-01 22:50:44 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/d4a5 (Shiawase No Monosashi - ETAN)' isCustom=true hasDetails=true
+2027-01-01 22:50:45 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4aafe (Shy Toy Soldier - Cush)' isCustom=true hasDetails=true
+2027-01-01 22:50:46 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55d2e (Stolen From Each Other - )' isCustom=true hasDetails=true
+2027-01-01 22:50:46 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/35577 (THE WORLD REVOLVING - Specture7)' isCustom=true hasDetails=true
+2027-01-01 22:50:48 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55d2e (Stolen From Each Other - )' isCustom=true hasDetails=true
+2027-01-01 22:50:50 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:50:50 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.01,1.70,0.00) fwd=(0.01,-0.02,1.00)
+2027-01-01 22:50:54 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.13,1.69,0.00) fwd=(0.03,-0.01,1.00)
+2027-01-01 22:50:57 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:50:57 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.01,1.70,-0.06) fwd=(-0.05,-0.01,1.00)
+2027-01-01 22:51:44 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.12,1.69,-0.04) fwd=(0.42,-0.04,0.91)
+2027-01-01 22:53:11 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e5c (Zara - Devour)' isCustom=true hasDetails=true
+2027-01-01 22:53:11 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/55d2e (Stolen From Each Other - )' isCustom=true hasDetails=true
+2027-01-01 22:53:13 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e5c (Zara - Devour)' isCustom=true hasDetails=true
+2027-01-01 22:53:19 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:53:19 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.03,1.69,-0.05) fwd=(-0.02,-0.07,1.00)
+2027-01-01 22:53:50 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.04,1.70,-0.12) fwd=(0.10,-0.02,1.00)
+2027-01-01 22:53:58 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e5b (OH MY GOSH ITS THE SIX AGAIN WHY - KrItEE)' isCustom=true hasDetails=true
+2027-01-01 22:54:00 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e5b (OH MY GOSH ITS THE SIX AGAIN WHY - KrItEE)' isCustom=true hasDetails=true
+2027-01-01 22:54:01 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e5b (OH MY GOSH ITS THE SIX AGAIN WHY - KrItEE)' isCustom=true hasDetails=true
+2027-01-01 22:54:02 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:54:03 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.08,1.69,-0.09) fwd=(-0.06,-0.09,0.99)
+2027-01-01 22:54:20 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.11,1.69,-0.13) fwd=(0.02,-0.05,1.00)
+2027-01-01 22:54:36 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e51 (Hitori no Yoru - Emiru, Astra6.3)' isCustom=true hasDetails=true
+2027-01-01 22:54:38 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e51 (Hitori no Yoru - Emiru, Astra6.3)' isCustom=true hasDetails=true
+2027-01-01 22:54:39 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e51 (Hitori no Yoru - Emiru, Astra6.3)' isCustom=true hasDetails=true
+2027-01-01 22:54:39 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e51 (Hitori no Yoru - Emiru, Astra6.3)' isCustom=true hasDetails=true
+2027-01-01 22:54:43 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e51 (Hitori no Yoru - Emiru, Astra6.3)' isCustom=true hasDetails=true
+2027-01-01 22:54:44 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e51 (Hitori no Yoru - Emiru, Astra6.3)' isCustom=true hasDetails=true
+2027-01-01 22:54:46 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e51 (Hitori no Yoru - Emiru, Astra6.3)' isCustom=true hasDetails=true
+2027-01-01 22:54:55 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:54:56 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.02,1.69,-0.11) fwd=(-0.19,0.04,0.98)
+2027-01-01 22:55:19 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.02,1.69,-0.12) fwd=(0.02,-0.10,0.99)
+2027-01-01 22:55:24 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e51 (Hitori no Yoru - Emiru, Astra6.3)' isCustom=true hasDetails=true
+2027-01-01 22:55:25 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e51 (Hitori no Yoru - Emiru, Astra6.3)' isCustom=true hasDetails=true
+2027-01-01 22:55:40 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56cc8 (RuLe - Jabob)' isCustom=true hasDetails=true
+2027-01-01 22:55:43 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:55:43 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.11,1.70,-0.12) fwd=(-0.06,-0.01,1.00)
+2027-01-01 22:56:30 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.69,-0.24) fwd=(0.30,-0.06,0.95)
+2027-01-01 22:56:49 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e07 ( - Rapi)' isCustom=true hasDetails=true
+2027-01-01 22:56:54 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e17 ( - mizosan)' isCustom=true hasDetails=true
+2027-01-01 22:56:57 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:56:58 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.07,1.69,-0.14) fwd=(-0.15,-0.05,0.99)
+2027-01-01 22:58:44 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.31,1.38,-0.54) fwd=(0.07,0.04,1.00)
+2027-01-01 22:59:03 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e03 (Artificial Snow - Various Mappers)' isCustom=true hasDetails=true
+2027-01-01 22:59:05 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e03 (Artificial Snow - Various Mappers)' isCustom=true hasDetails=true
+2027-01-01 22:59:07 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e03 (Artificial Snow - Various Mappers)' isCustom=true hasDetails=true
+2027-01-01 22:59:07 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e03 (Artificial Snow - Various Mappers)' isCustom=true hasDetails=true
+2027-01-01 22:59:16 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e00 (Kjxzs Pattern Test - Kjxz)' isCustom=true hasDetails=true
+2027-01-01 22:59:19 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:59:19 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.01,1.71,0.01) fwd=(-0.01,0.04,1.00)
+2027-01-01 22:59:25 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.05,1.68,0.03) fwd=(0.14,-0.12,0.98)
+2027-01-01 22:59:28 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:59:28 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.05,1.69,0.02) fwd=(0.07,-0.03,1.00)
+2027-01-01 22:59:33 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.09,1.68,0.03) fwd=(-0.12,-0.12,0.99)
+2027-01-01 22:59:36 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56e00 (Kjxzs Pattern Test - Kjxz)' isCustom=true hasDetails=true
+2027-01-01 22:59:39 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 22:59:39 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.10,1.69,0.04) fwd=(-0.08,-0.02,1.00)
+2027-01-01 22:59:49 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.13,1.69,0.01) fwd=(0.01,-0.05,1.00)
+2027-01-01 22:59:59 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56df8 (Want me20 I WANT TO FINISH IT - )' isCustom=true hasDetails=true
+2027-01-01 23:00:02 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56df4 (Lindenbaum - Baguette)' isCustom=true hasDetails=true
+2027-01-01 23:00:07 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:00:07 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.08,1.70,0.06) fwd=(-0.11,0.07,0.99)
+2027-01-01 23:00:29 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.03,1.69,0.04) fwd=(0.16,-0.06,0.99)
+2027-01-01 23:00:36 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56df3 (S0N6F0RMYD34TH - mdChomp)' isCustom=true hasDetails=true
+2027-01-01 23:00:44 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:00:44 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.13,1.69,0.02) fwd=(-0.13,0.04,0.99)
+2027-01-01 23:02:08 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.11,1.69,-0.05) fwd=(-0.00,-0.03,1.00)
+2027-01-01 23:06:29 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56d8b (Those Luminous Noises Are God - UglyerApe)' isCustom=true hasDetails=true
+2027-01-01 23:06:33 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:06:34 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.01,1.39,-0.01) fwd=(-0.29,-0.15,0.94)
+2027-01-01 23:06:45 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.17,1.35,-0.02) fwd=(-0.82,-0.35,0.44)
+2027-01-01 23:29:53 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/34417 (Reunion - Joetastic)' isCustom=true hasDetails=true
+2027-01-01 23:30:02 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/25b6 (reunion - BBbear)' isCustom=true hasDetails=true
+2027-01-01 23:30:07 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/b46f (Reunion - AaltopahWi)' isCustom=true hasDetails=true
+2027-01-01 23:31:54 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7' isCustom=true hasDetails=true
+2027-01-01 23:31:54 [INFO] Vivify score submission: enabled for this Vivify map
+2027-01-01 23:31:54 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=false farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=true gameMirrors=true mapSabers=true
+2027-01-01 23:31:54 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2027-01-01 23:31:56 [INFO] Vivify settings: 'effectResolutionPercent' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 25
+2027-01-01 23:31:56 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2027-01-01 23:31:59 [INFO] Vivify settings: 'effectResolutionPercent' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' now follows the global setting
+2027-01-01 23:32:00 [INFO] Vivify settings: 'effectResolutionPercent' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 25
+2027-01-01 23:32:02 [INFO] Vivify settings: 'vivifyFoveationLevel' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 0
+2027-01-01 23:32:05 [INFO] Vivify settings: 'vivifyFoveationLevel' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' now follows the global setting
+2027-01-01 23:32:11 [INFO] Vivify settings: 'offscreenCullingV2' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now true
+2027-01-01 23:32:14 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:32:15 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.23,1.16,0.10) fwd=(-0.10,-0.10,0.99)
+2027-01-01 23:32:15 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.23,1.16,0.10) fwd=(-0.12,-0.11,0.99)
+2027-01-01 23:32:24 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:32:24 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.26,1.15,0.12) fwd=(0.00,-0.14,0.99)
+2027-01-01 23:32:25 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.26,1.15,0.12) fwd=(-0.01,-0.13,0.99)
+2027-01-01 23:32:28 [INFO] Vivify settings: 'effectResolutionPercent' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' now follows the global setting
+2027-01-01 23:32:29 [INFO] Vivify settings: 'effectResolutionPercent' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 25
+2027-01-01 23:32:30 [INFO] Vivify settings: 'effectResolutionPercent' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' now follows the global setting
+2027-01-01 23:32:33 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:32:33 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.24,1.15,0.11) fwd=(-0.16,-0.09,0.98)
+2027-01-01 23:32:34 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.24,1.15,0.11) fwd=(-0.17,-0.10,0.98)
+2027-01-01 23:32:36 [INFO] Vivify settings: 'effectResolutionPercent' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 25
+2027-01-01 23:32:37 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/37929 (From The Start - August)' isCustom=true hasDetails=true
+2027-01-01 23:32:39 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:32:39 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.23,1.15,0.11) fwd=(-0.41,-0.09,0.91)
+2027-01-01 23:32:52 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.21,1.15,0.10) fwd=(-0.68,-0.03,0.73)
+2027-01-01 23:32:54 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7' isCustom=true hasDetails=true
+2027-01-01 23:32:54 [INFO] Vivify score submission: enabled for this Vivify map
+2027-01-01 23:32:54 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=25% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=true farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=true gameMirrors=true mapSabers=true
+2027-01-01 23:32:54 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2027-01-01 23:32:56 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2027-01-01 23:33:01 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:33:01 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.24,1.15,0.11) fwd=(-0.02,-0.10,0.99)
+2027-01-01 23:33:02 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.24,1.15,0.11) fwd=(-0.02,-0.10,0.99)
+=== Vivify 0.18.0 for Beat Saber 1.40.8 session started 2027-01-01 23:33:15 ===
+2027-01-01 23:33:15 [INFO] Vivify log files: session -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2027-01-01 23:33:15 [INFO] Vivify log files: global -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/vivify_global.txt
+2027-01-01 23:33:15 [INFO] Vivify log files: report -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifyReport.txt
+2027-01-01 23:33:15 [INFO] Vivify startup compatibility: custom-types legacy liveness debug checks bypassed for 1.40.8; original Unity traversal remains active
+2027-01-01 23:33:15 [INFO] Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+2027-01-01 23:33:15 [INFO] Installing hook: SaberModelController_Init to offset: 0x750ba3b928
+2027-01-01 23:33:15 [INFO] Installing hook: Thermal_ResultsDidActivate to offset: 0x750b9be8b8
+2027-01-01 23:33:15 [INFO] Installing hook: RelayWarning_MainMenuDidActivate to offset: 0x750b9baaa0
+2027-01-01 23:33:15 [INFO] Installing hook: RelayWarning_LevelSelectionDidActivate to offset: 0x750b9b9c4c
+2027-01-01 23:33:15 [INFO] Installing hook: RelayWarning_ResultsDidActivate to offset: 0x750b9be8b8
+2027-01-01 23:33:15 [INFO] Installing hook: GameNoteController_Init to offset: 0x750b9391d0
+2027-01-01 23:33:15 [INFO] Installing hook: BombNoteController_Init to offset: 0x750b9362d4
+2027-01-01 23:33:15 [INFO] Installing hook: BurstSliderGameNoteController_Init to offset: 0x750b937668
+2027-01-01 23:33:15 [INFO] Installing hook: NoteCutCoreEffectsSpawner_SpawnNoteCutEffect to offset: 0x750b9d9bb8
+2027-01-01 23:33:15 [INFO] Installing hook: NoteDebris_Init to offset: 0x750b93c2e8
+2027-01-01 23:33:15 [INFO] Installing hook: CutoutEffect_SetCutout to offset: 0x750b9d0144
+2027-01-01 23:33:15 [INFO] Installing hook: AlwaysVisibleQuad_OnEnable to offset: 0x750bed0968
+2027-01-01 23:33:15 [INFO] Installing hook: ImageEffectController_OnRenderImage to offset: 0x750b82e018
+2027-01-01 23:33:15 [INFO] Installing hook: MirrorRendererSO_RenderMirrorTexture to offset: 0x750bed3e78
+2027-01-01 23:33:15 [INFO] Installing hook: MirrorRendererSO_PrepareForNextFrame to offset: 0x750bed39f0
+2027-01-01 23:33:15 [INFO] Installing hook: MirrorRendererSO_RenderMirror to offset: 0x750bed4bb8
+2027-01-01 23:33:15 [INFO] Installing hook: MirrorRendererSO_OnDisable to offset: 0x750bed4f2c
+2027-01-01 23:33:15 [INFO] Installing hook: MirrorRendererSO_CreateOrUpdateMirrorCamera to offset: 0x750bed47f4
+2027-01-01 23:33:15 [INFO] Installing hook: VRCenterAdjust_Start to offset: 0x750b98337c
+2027-01-01 23:33:15 [INFO] Installing hook: VRCenterAdjust_OnEnable to offset: 0x750b98358c
+2027-01-01 23:33:15 [INFO] Installing hook: VRCenterAdjust_OnDisable to offset: 0x750b983658
+2027-01-01 23:33:15 [INFO] Installing hook: VRCenterAdjust_Update to offset: 0x750b983560
+2027-01-01 23:33:15 [INFO] Installing hook: VRCenterAdjust_ResetRoom to offset: 0x750b9833e0
+2027-01-01 23:33:15 [INFO] Installing hook: VRCenterAdjust_SetRoomTransformOffset to offset: 0x750b9834a4
+2027-01-01 23:33:15 [INFO] Installing hook: PauseController_Pause to offset: 0x750b9f57ec
+2027-01-01 23:33:15 [INFO] Installing hook: PauseMenuManager_ShowMenu to offset: 0x750b9ffc54
+2027-01-01 23:33:15 [INFO] Installing hook: PauseMenuManager_MenuButtonPressed to offset: 0x750ba00734
+2027-01-01 23:33:15 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidPressMenuButton to offset: 0x750ba00094
+2027-01-01 23:33:15 [INFO] Installing hook: PauseController_HandlePauseMenuManagerDidFinishResumeAnimation to offset: 0x750b9ffd88
+2027-01-01 23:33:15 [INFO] Installing hook: GamePause_Resume to offset: 0x750b9fb178
+2027-01-01 23:33:15 [INFO] Installing hook: Recorder_InstallBindings to offset: 0x750ba44294
+2027-01-01 23:33:15 [INFO] Installing hook: Recorder_HeightLateUpdate to offset: 0x750ba388b8
+2027-01-01 23:33:15 [INFO] Installing hook: Recorder_SpawnNote to offset: 0x750b92f928
+2027-01-01 23:33:15 [INFO] Installing hook: Recorder_SpawnObstacle to offset: 0x750b92edec
+2027-01-01 23:33:15 [INFO] Installing hook: Recorder_NoteWasCut to offset: 0x750b930de4
+2027-01-01 23:33:15 [INFO] Installing hook: Recorder_ScoreLateUpdate to offset: 0x750ba3e44c
+2027-01-01 23:33:15 [INFO] Installing hook: Recorder_ScoreStart to offset: 0x750ba3e038
+2027-01-01 23:33:15 [INFO] Installing hook: Recorder_ComputeSwingRating to offset: 0x750a501db4
+2027-01-01 23:33:15 [INFO] Installing hook: Recorder_ProcessSwing to offset: 0x750a502690
+2027-01-01 23:33:15 [INFO] Installing hook: Recorder_SpawnControllerStart to offset: 0x750b931ae0
+2027-01-01 23:33:15 [INFO] Installing hook: Recorder_ShowPause to offset: 0x750b9ffc54
+2027-01-01 23:33:15 [INFO] Installing hook: Recorder_Resume to offset: 0x750ba0076c
+2027-01-01 23:33:15 [INFO] Installing hook: Recorder_Finish to offset: 0x750b98f1dc
+2027-01-01 23:33:15 [INFO] Vivify: loaded mods (59): /data/user/0/com.beatgames.beatsaber/files/libs/libc++_shared.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavutil.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libswresample.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavcodec.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libavformat.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libsl2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libpaper2_scotland2.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaber-hook.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libzip.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libweb-utils.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libbeatsaverplusplus.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libcustom-types.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libreflectcpp.so 0.0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libsongdetails.so 0
+2027-01-01 23:33:15 [INFO] .0.0, /data/user/0/com.beatgames.beatsaber/files/libs/libtinyxml2.so 0.0.0, FakeId 0.1.9, NoPromo 0.1.13, BSML 0.4.55, anytext 1.0.1, christmaseve 1.0.0, CrashReporter 0.2.0, datakeeper 0.2.5, graphicstweaks 0.1.13, MetaCore 1.6.3, Hollywood 1.2.2, Lapiz 0.2.23, mod-list 0.2.7, sslocalization 0.7.0, tricksaberlite 0.1.1, SongCore 1.1.26, MultiplayerCore 1.6.8, BeatTogether 2.2.5, BetterHaptics 0.2.2, /data/user/0/com.beatgames.beatsaber/files/shims/libqountersplusplus.so 0.0.0, HeartBeatLanReceiver 0.4.4, ModifiersCoreQuest 0.1.0, QuestSounds 1.5.4, CustomJSONData 0.24.5, Tracks 2.5.4, Vivify 0.18.0, airbuds-search 2.0.1, BeatCam 0.1.0, beatmapscanner 1.0.3, PlaylistCore 1.5.5, bl 0.9.666, BetterSongList 1.0.8, ChatPlexSDK-BS 6.4.5, Chroma 2.10.3, CustomModels 1.2.1, DiscordRichPresence 0.3.8, MappingExtensions 0.25.4, NoodleExtensions 1.6.3, PlaylistManager 1.4.1, QBeatSaberPlus-GameTweaker 6.4.5, QBeatSaberPlus-MenuMusic 6.4.5, QBeatSaberPlus-Multiplayer 6.4.5, ScoreSaber 3.5.6, SongDownloader 0.8.8, unicod
+2027-01-01 23:33:15 [INFO] e 0.1.7
+2027-01-01 23:33:17 [INFO] Vivify AudioLink: running (AudioLink 3.1.2 shader), publishing _AudioTexture
+2027-01-01 23:33:20 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.17,0.95,-0.05) fwd=(0.14,-0.91,0.40)
+2027-01-01 23:33:25 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.05,1.18,-0.04) fwd=(0.22,-0.11,0.97)
+2027-01-01 23:33:27 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.10,1.18,-0.07) fwd=(0.72,-0.01,0.69)
+2027-01-01 23:33:30 [INFO] Vivify: the game uses STEREO_MULTIVIEW_ON (62 global keywords); converted shaders get separate single-view and multiview programs (2021 bundles)
+2027-01-01 23:33:30 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7' isCustom=true hasDetails=true
+2027-01-01 23:33:30 [INFO] Vivify score submission: enabled for this Vivify map
+2027-01-01 23:33:30 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=25% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=true farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=true gameMirrors=true mapSabers=true
+2027-01-01 23:33:30 [INFO] Vivify bundle check: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7/bundleAndroid2021.vivify' ok (SHA-256 3ee227278c331c52, 64 ms)
+2027-01-01 23:33:30 [INFO] Vivify fixed material: chart eligibility=false for '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7/bundleAndroid2021.vivify'
+2027-01-01 23:33:30 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2027-01-01 23:33:30 [INFO] Vivify progress bar: shown on the floor ahead (Checking shaders)
+2027-01-01 23:33:32 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2027-01-01 23:33:33 [INFO] Vivify depth copy: PC 2D material=true PC array-slice material=true native slice binding=true
+2027-01-01 23:33:35 [INFO] Vivify scene depth scan: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7/bundleAndroid2021.vivify' -> needed by GoldenHour/SwingSpark, GoldenHour/SwingRiseClouds, GoldenHour/RainLook, GoldenHour/VistaShoot, GoldenHour/StarFlare
+2027-01-01 23:33:40 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:33:40 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.02,1.17,-0.02) fwd=(-0.05,-0.05,1.00)
+2027-01-01 23:33:41 [INFO] Vivify graphics: api=OpenGLES3 (11) shaderLevel=50 (SM5.0) geometryShaderStagePossible=true gpu='Adreno (TM) 740'
+2027-01-01 23:33:41 [INFO] Vivify Projector interface: managedType=false nativeGetMaterial=true nativeSetMaterial=true
+2027-01-01 23:33:41 [INFO] Vivify texture decode: scanned 110 material(s), replaced 0 unsupported texture reference(s) in 3ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+2027-01-01 23:33:41 [INFO] Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+2027-01-01 23:33:41 [INFO] Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+2027-01-01 23:33:41 [INFO] Vivify main camera cullingMask is now 0x3819fd37
+2027-01-01 23:33:41 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:33:41 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:33:41 [INFO] Vivify main camera: game main effect (bloom) is on; rendering it between the map's effects
+2027-01-01 23:33:41 [WARN] Vivify score submission: off for this play, disabled by tricksaberlite; BeatLeader will not upload it
+2027-01-01 23:33:44 [INFO] Vivify Blit check: effect(s) 'GoldenHour/RainLook' -- 2 colour(s) among 16 blocks going in, 2 coming out (first rgb=(3,3,3)); screen 1520x1584 slices=2; _ScreenParams before the effects=(1520,1584)
+2027-01-01 23:33:46 [INFO] Vivify heat: GPU temperature 66 C, Android thermal status 0
+2027-01-01 23:33:46 [INFO] Vivify visual check at 5s: 2 live note(s), 2 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:33:46 [INFO] Vivify visual check: a live note has 5 renderer(s) (map prefab):
+2027-01-01 23:33:46 [INFO] Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteLW' shader='Custom/NoteLW' supported=true queue=2004 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:33:46 [INFO] Vivify visual check:   'NoteArrow' enabled=false active=true layer=8 material='NoteArrowLW' shader='Custom/GlowingInstancedLW' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+2027-01-01 23:33:46 [INFO] Vivify visual check:   'NoteArrowGlow' enabled=false active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:33:46 [INFO] Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:33:46 [INFO] Vivify visual check:   'Note' enabled=true active=true layer=8 material='NoteDotR' shader='GoldenHour/Note' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:33:46 [INFO] Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+2027-01-01 23:33:46 [INFO] Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:33:46 [INFO] Vivify visual check at 5s: 61 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, Custom/NoteHD x3, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2, GoldenHour/RainLily x2; screen effects: 0 before, 1 after the main effect
+2027-01-01 23:33:46 [INFO] Vivify visual check: main camera cullingMask=0x3819fd37 depthTextureMode=1 clearFlags=2
+2027-01-01 23:34:11 [INFO] Vivify visual check at 30s: 8 live note(s), 8 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:34:11 [INFO] Vivify visual check at 30s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:34:11 [INFO] Vivify visual check at 30s: 67 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, GoldenHour/Note x8, BeatSaber/AlyngsFiretrail x4, Custom/NoteHD x3, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2; screen effects: 0 before, 0 after the main effect
+2027-01-01 23:34:31 [INFO] Vivify notes: a note dissolved to cutout 0.05 was on its plain material; gave it the dissolving one (fully dissolved notes stay hidden)
+2027-01-01 23:34:34 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.14,1.23,0.00) fwd=(-0.65,0.18,0.74)
+2027-01-01 23:34:34 [INFO] Vivify main camera cullingMask is now 0x3818ff37
+2027-01-01 23:34:34 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:34:34 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:34:34 [INFO] Vivify main camera: game main effect (bloom) is on; rendering it between the map's effects
+2027-01-01 23:34:34 [INFO] Vivify level end: level ended (quit or finished)
+2027-01-01 23:34:34 [INFO] Vivify level end: camera effects removed
+2027-01-01 23:34:34 [INFO] Vivify level end: note and saber visuals restored
+2027-01-01 23:34:34 [INFO] Vivify level end: camera restored
+2027-01-01 23:34:34 [INFO] Vivify level end: map prefabs destroyed
+2027-01-01 23:34:34 [INFO] Vivify level end: render textures released
+2027-01-01 23:34:34 [INFO] Vivify level end: render settings restored
+2027-01-01 23:34:34 [INFO] Vivify level end: done
+2027-01-01 23:35:16 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/569bf (Happy Brithday (Piano Instrumental) - FREAKYUNCLEWESLEY, CPBS)' isCustom=true hasDetails=true
+2027-01-01 23:35:16 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/d55e3e7eb5b5e63fb696f1b6f337e5ad786ac515' isCustom=true hasDetails=true
+2027-01-01 23:35:17 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7' isCustom=true hasDetails=true
+2027-01-01 23:35:17 [INFO] Vivify score submission: enabled for this Vivify map
+2027-01-01 23:35:17 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=25% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=true farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=true gameMirrors=true mapSabers=true
+2027-01-01 23:35:17 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2027-01-01 23:35:19 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2027-01-01 23:35:25 [INFO] Vivify settings: 'vivifyFoveationLevel' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 0
+2027-01-01 23:35:25 [INFO] Vivify settings: 'vivifyFoveationLevel' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 1
+2027-01-01 23:35:26 [INFO] Vivify settings: 'vivifyFoveationLevel' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 2
+2027-01-01 23:35:27 [INFO] Vivify settings: 'vivifyFoveationLevel' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 3
+2027-01-01 23:35:27 [INFO] Vivify settings: 'vivifyFoveationLevel' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 4
+2027-01-01 23:35:31 [INFO] Vivify settings: 'autoEffectResolution' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now true
+2027-01-01 23:35:33 [INFO] Vivify settings: 'autoEffectResolution' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now false
+2027-01-01 23:35:35 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:35:35 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.01,1.31,0.04) fwd=(0.08,-0.33,0.94)
+2027-01-01 23:35:36 [INFO] Vivify texture decode: scanned 110 material(s), replaced 0 unsupported texture reference(s) in 3ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+2027-01-01 23:35:36 [INFO] Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+2027-01-01 23:35:36 [INFO] Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+2027-01-01 23:35:36 [INFO] Vivify main camera cullingMask is now 0x3819fd37
+2027-01-01 23:35:36 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:35:36 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:35:36 [INFO] Vivify main camera: game main effect (bloom) is on; rendering it between the map's effects
+2027-01-01 23:35:36 [INFO] Vivify foveated rendering: level 4 for this map (was 4), eye-tracked false, accepted true; device 'Oculus Quest 3S'
+2027-01-01 23:35:36 [WARN] Vivify score submission: off for this play, disabled by tricksaberlite; BeatLeader will not upload it
+2027-01-01 23:35:39 [INFO] Vivify Blit check: effect(s) 'GoldenHour/RainLook' -- 1 colour(s) among 16 blocks going in, 1 coming out (first rgb=(1,1,1)); screen 1520x1584 slices=2; _ScreenParams before the effects=(1520,1584)
+2027-01-01 23:35:41 [INFO] Vivify visual check at 5s: 2 live note(s), 2 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:35:41 [INFO] Vivify visual check: a live note has 5 renderer(s) (map prefab):
+2027-01-01 23:35:41 [INFO] Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteLW' shader='Custom/NoteLW' supported=true queue=2004 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:35:41 [INFO] Vivify visual check:   'NoteArrow' enabled=false active=true layer=8 material='NoteArrowLW' shader='Custom/GlowingInstancedLW' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+2027-01-01 23:35:41 [INFO] Vivify visual check:   'NoteArrowGlow' enabled=false active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:35:41 [INFO] Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:35:41 [INFO] Vivify visual check:   'Note' enabled=true active=true layer=8 material='NoteDotR' shader='GoldenHour/Note' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:35:41 [INFO] Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+2027-01-01 23:35:41 [INFO] Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:35:41 [INFO] Vivify visual check at 5s: 61 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, Custom/NoteHD x3, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2, GoldenHour/RainLily x2; screen effects: 0 before, 1 after the main effect
+2027-01-01 23:35:41 [INFO] Vivify visual check: main camera cullingMask=0x3819fd37 depthTextureMode=1 clearFlags=2
+2027-01-01 23:36:06 [INFO] Vivify visual check at 30s: 8 live note(s), 8 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:36:06 [INFO] Vivify visual check at 30s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:36:06 [INFO] Vivify visual check at 30s: 67 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, GoldenHour/Note x8, BeatSaber/AlyngsFiretrail x4, Custom/NoteHD x3, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2; screen effects: 0 before, 0 after the main effect
+2027-01-01 23:36:45 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.37,0.00) fwd=(-0.09,0.01,1.00)
+2027-01-01 23:36:45 [INFO] Vivify main camera cullingMask is now 0x3818ff37
+2027-01-01 23:36:45 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:36:45 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:36:45 [INFO] Vivify level end: level ended (quit or finished)
+2027-01-01 23:36:45 [INFO] Vivify level end: camera effects removed
+2027-01-01 23:36:45 [INFO] Vivify level end: note and saber visuals restored
+2027-01-01 23:36:45 [INFO] Vivify level end: camera restored
+2027-01-01 23:36:45 [INFO] Vivify level end: map prefabs destroyed
+2027-01-01 23:36:45 [INFO] Vivify level end: render textures released
+2027-01-01 23:36:45 [INFO] Vivify level end: render settings restored
+2027-01-01 23:36:45 [INFO] Vivify level end: done
+2027-01-01 23:37:37 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7' isCustom=true hasDetails=true
+2027-01-01 23:37:37 [INFO] Vivify score submission: enabled for this Vivify map
+2027-01-01 23:37:37 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=25% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=true farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=true gameMirrors=true mapSabers=true
+2027-01-01 23:37:37 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2027-01-01 23:37:38 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2027-01-01 23:37:40 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:37:40 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.06,1.35,0.01) fwd=(-0.47,-0.15,0.87)
+2027-01-01 23:37:41 [INFO] Vivify texture decode: scanned 110 material(s), replaced 0 unsupported texture reference(s) in 4ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+2027-01-01 23:37:41 [INFO] Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+2027-01-01 23:37:41 [INFO] Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+2027-01-01 23:37:41 [INFO] Vivify main camera cullingMask is now 0x3819fd37
+2027-01-01 23:37:41 [INFO] Vivify main camera: scene depth texture enabled for this map
+2027-01-01 23:37:41 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:37:41 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:37:41 [INFO] Vivify foveated rendering: level 4 for this map (was 4), eye-tracked false, accepted true; device 'Oculus Quest 3S'
+2027-01-01 23:37:41 [WARN] Vivify score submission: off for this play, disabled by tricksaberlite; BeatLeader will not upload it
+2027-01-01 23:37:44 [INFO] Vivify Blit check: effect(s) 'GoldenHour/RainLook' -- 2 colour(s) among 16 blocks going in, 2 coming out (first rgb=(0,0,0)); screen 1072x1120 slices=2; _ScreenParams before the effects=(1072,1120)
+2027-01-01 23:37:46 [INFO] Vivify visual check at 5s: 2 live note(s), 2 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:37:46 [INFO] Vivify visual check: a live note has 5 renderer(s) (map prefab):
+2027-01-01 23:37:46 [INFO] Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteLW' shader='Custom/NoteLW' supported=true queue=2004 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:37:46 [INFO] Vivify visual check:   'NoteArrow' enabled=false active=true layer=8 material='NoteArrowLW' shader='Custom/GlowingInstancedLW' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+2027-01-01 23:37:46 [INFO] Vivify visual check:   'NoteArrowGlow' enabled=false active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:37:46 [INFO] Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:37:46 [INFO] Vivify visual check:   'Note' enabled=true active=true layer=8 material='NoteDotR' shader='GoldenHour/Note' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:37:46 [INFO] Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+2027-01-01 23:37:46 [INFO] Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:37:46 [INFO] Vivify visual check at 5s: 61 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, Custom/NoteHD x3, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2, GoldenHour/RainLily x2; screen effects: 0 before, 1 after the main effect
+2027-01-01 23:37:46 [INFO] Vivify visual check: main camera cullingMask=0x3819fd37 depthTextureMode=1 clearFlags=2
+2027-01-01 23:38:11 [INFO] Vivify visual check at 30s: 8 live note(s), 8 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:38:11 [INFO] Vivify visual check at 30s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:38:11 [INFO] Vivify visual check at 30s: 67 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, GoldenHour/Note x8, BeatSaber/AlyngsFiretrail x4, Custom/NoteHD x3, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2; screen effects: 0 before, 0 after the main effect
+2027-01-01 23:38:19 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.35,0.07) fwd=(-0.05,-0.13,0.99)
+2027-01-01 23:38:19 [INFO] Vivify main camera cullingMask is now 0x3818ff37
+2027-01-01 23:38:19 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:38:19 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:38:19 [INFO] Vivify level end: level ended (quit or finished)
+2027-01-01 23:38:19 [INFO] Vivify level end: camera effects removed
+2027-01-01 23:38:19 [INFO] Vivify level end: note and saber visuals restored
+2027-01-01 23:38:19 [INFO] Vivify level end: camera restored
+2027-01-01 23:38:19 [INFO] Vivify level end: map prefabs destroyed
+2027-01-01 23:38:19 [INFO] Vivify level end: render textures released
+2027-01-01 23:38:19 [INFO] Vivify level end: render settings restored
+2027-01-01 23:38:19 [INFO] Vivify level end: done
+2027-01-01 23:38:23 [INFO] Vivify settings: 'vivifyFoveationLevel' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 3
+2027-01-01 23:38:23 [INFO] Vivify settings: 'vivifyFoveationLevel' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 2
+2027-01-01 23:38:23 [INFO] Vivify settings: 'vivifyFoveationLevel' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 1
+2027-01-01 23:38:23 [INFO] Vivify settings: 'vivifyFoveationLevel' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 0
+2027-01-01 23:38:24 [INFO] Vivify settings: 'vivifyFoveationLevel' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' now follows the global setting
+2027-01-01 23:38:25 [INFO] Vivify settings: 'effectResolutionPercent' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 30
+2027-01-01 23:38:26 [INFO] Vivify settings: 'effectResolutionPercent' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 35
+2027-01-01 23:38:26 [INFO] Vivify settings: 'effectResolutionPercent' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 40
+2027-01-01 23:38:26 [INFO] Vivify settings: 'effectResolutionPercent' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 35
+2027-01-01 23:38:26 [INFO] Vivify settings: 'effectResolutionPercent' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 30
+2027-01-01 23:38:27 [INFO] Vivify settings: 'effectResolutionPercent' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 25
+2027-01-01 23:38:27 [INFO] Vivify settings: 'effectResolutionPercent' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' now follows the global setting
+2027-01-01 23:38:30 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:38:30 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.01,1.33,0.02) fwd=(0.19,-0.20,0.96)
+2027-01-01 23:38:31 [INFO] Vivify texture decode: scanned 110 material(s), replaced 0 unsupported texture reference(s) in 4ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+2027-01-01 23:38:31 [INFO] Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+2027-01-01 23:38:31 [INFO] Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+2027-01-01 23:38:31 [INFO] Vivify main camera cullingMask is now 0x3819fd37
+2027-01-01 23:38:31 [INFO] Vivify main camera: scene depth texture enabled for this map
+2027-01-01 23:38:31 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:38:31 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:38:31 [WARN] Vivify score submission: off for this play, disabled by tricksaberlite; BeatLeader will not upload it
+2027-01-01 23:38:34 [INFO] Vivify Blit check: effect(s) 'GoldenHour/RainLook' -- 3+ colour(s) among 16 blocks going in, 3+ coming out (first rgb=(0,0,0)); screen 1072x1120 slices=2; _ScreenParams before the effects=(1072,1120)
+2027-01-01 23:38:36 [INFO] Vivify visual check at 5s: 2 live note(s), 2 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:38:36 [INFO] Vivify visual check: a live note has 5 renderer(s) (map prefab):
+2027-01-01 23:38:36 [INFO] Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteLW' shader='Custom/NoteLW' supported=true queue=2004 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:38:36 [INFO] Vivify visual check:   'NoteArrow' enabled=false active=true layer=8 material='NoteArrowLW' shader='Custom/GlowingInstancedLW' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+2027-01-01 23:38:36 [INFO] Vivify visual check:   'NoteArrowGlow' enabled=false active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:38:36 [INFO] Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:38:36 [INFO] Vivify visual check:   'Note' enabled=true active=true layer=8 material='NoteDotR' shader='GoldenHour/Note' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:38:36 [INFO] Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+2027-01-01 23:38:36 [INFO] Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:38:36 [INFO] Vivify visual check at 5s: 61 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, Custom/NoteHD x3, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2, GoldenHour/RainLily x2; screen effects: 0 before, 1 after the main effect
+2027-01-01 23:38:36 [INFO] Vivify visual check: main camera cullingMask=0x3819fd37 depthTextureMode=1 clearFlags=2
+2027-01-01 23:39:01 [INFO] Vivify visual check at 30s: 8 live note(s), 8 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:39:01 [INFO] Vivify visual check at 30s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:39:01 [INFO] Vivify visual check at 30s: 67 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, GoldenHour/Note x8, BeatSaber/AlyngsFiretrail x4, Custom/NoteHD x3, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2; screen effects: 0 before, 0 after the main effect
+2027-01-01 23:39:57 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.02,1.41,-0.06) fwd=(-0.05,-0.23,0.97)
+2027-01-01 23:39:57 [INFO] Vivify main camera cullingMask is now 0x3818ff37
+2027-01-01 23:39:57 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:39:57 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:39:57 [INFO] Vivify level end: level ended (quit or finished)
+2027-01-01 23:39:57 [INFO] Vivify level end: camera effects removed
+2027-01-01 23:39:57 [INFO] Vivify level end: note and saber visuals restored
+2027-01-01 23:39:57 [INFO] Vivify level end: camera restored
+2027-01-01 23:39:57 [INFO] Vivify level end: map prefabs destroyed
+2027-01-01 23:39:57 [INFO] Vivify level end: render textures released
+2027-01-01 23:39:57 [INFO] Vivify level end: render settings restored
+2027-01-01 23:39:57 [INFO] Vivify level end: done
+2027-01-01 23:40:06 [INFO] Vivify settings: 'autoEffectResolution' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' now follows the global setting
+2027-01-01 23:40:06 [INFO] Vivify settings: 'offscreenCullingV2' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now false
+2027-01-01 23:40:07 [INFO] Vivify settings: 'offscreenCullingV2' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' now follows the global setting
+2027-01-01 23:40:08 [INFO] Vivify settings: 'offscreenCullingV2' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now true
+2027-01-01 23:40:50 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7' isCustom=true hasDetails=true
+2027-01-01 23:40:50 [INFO] Vivify score submission: enabled for this Vivify map
+2027-01-01 23:40:50 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=true farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=true gameMirrors=true mapSabers=true
+2027-01-01 23:40:50 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2027-01-01 23:40:52 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2027-01-01 23:40:55 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:40:56 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.00,1.34,0.01) fwd=(-0.03,-0.10,0.99)
+2027-01-01 23:40:56 [INFO] Vivify texture decode: scanned 110 material(s), replaced 0 unsupported texture reference(s) in 3ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+2027-01-01 23:40:56 [INFO] Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+2027-01-01 23:40:56 [INFO] Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+2027-01-01 23:40:56 [INFO] Vivify main camera cullingMask is now 0x3819fd37
+2027-01-01 23:40:56 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:40:56 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:40:56 [INFO] Vivify Blit check: effect(s) 'GoldenHour/RainLook' -- 3+ colour(s) among 16 blocks going in, 3+ coming out (first rgb=(0,0,0)); screen 1520x1584 slices=2; _ScreenParams before the effects=(1520,1584)
+2027-01-01 23:40:56 [WARN] Vivify score submission: off for this play, disabled by tricksaberlite; BeatLeader will not upload it
+2027-01-01 23:40:56 [INFO] Vivify visual check at 22s: 4 live note(s), 4 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:40:56 [INFO] Vivify visual check: a live note has 5 renderer(s) (map prefab):
+2027-01-01 23:40:56 [INFO] Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteLW' shader='Custom/NoteLW' supported=true queue=2004 block: _Cutout=0.00 _Color=(1.00,0.82,0.44,1.00)
+2027-01-01 23:40:56 [INFO] Vivify visual check:   'NoteArrow' enabled=false active=true layer=8 material='NoteArrowLW' shader='Custom/GlowingInstancedLW' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+2027-01-01 23:40:56 [INFO] Vivify visual check:   'NoteArrowGlow' enabled=false active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(1.00,0.82,0.44,1.00)
+2027-01-01 23:40:56 [INFO] Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(1.00,0.82,0.44,1.00)
+2027-01-01 23:40:56 [INFO] Vivify visual check:   'Note' enabled=true active=true layer=8 material='NoteDotL' shader='GoldenHour/Note' supported=true queue=2000 block: _Cutout=0.00 _Color=(1.00,0.82,0.44,1.00)
+2027-01-01 23:40:56 [INFO] Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+2027-01-01 23:40:56 [INFO] Vivify visual check at 22s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:40:56 [INFO] Vivify visual check at 22s: 61 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, GoldenHour/Note x4, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2, GoldenHour/RainLily x2; screen effects: 0 before, 1 after the main effect
+2027-01-01 23:40:56 [INFO] Vivify visual check: main camera cullingMask=0x3819fd37 depthTextureMode=1 clearFlags=2
+2027-01-01 23:40:59 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(0.00,1.34,0.02) fwd=(0.03,-0.18,0.98)
+2027-01-01 23:40:59 [INFO] Vivify main camera cullingMask is now 0x3818ff37
+2027-01-01 23:40:59 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:40:59 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:40:59 [INFO] Vivify level end: level ended (quit or finished)
+2027-01-01 23:40:59 [INFO] Vivify level end: camera effects removed
+2027-01-01 23:40:59 [INFO] Vivify level end: note and saber visuals restored
+2027-01-01 23:40:59 [INFO] Vivify level end: camera restored
+2027-01-01 23:40:59 [INFO] Vivify level end: map prefabs destroyed
+2027-01-01 23:40:59 [INFO] Vivify level end: render textures released
+2027-01-01 23:40:59 [INFO] Vivify level end: render settings restored
+2027-01-01 23:40:59 [INFO] Vivify level end: done
+2027-01-01 23:41:03 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:41:04 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.02,1.43,-0.03) fwd=(-0.09,-0.07,0.99)
+2027-01-01 23:41:04 [INFO] Vivify texture decode: scanned 110 material(s), replaced 0 unsupported texture reference(s) in 4ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+2027-01-01 23:41:04 [INFO] Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+2027-01-01 23:41:04 [INFO] Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+2027-01-01 23:41:04 [INFO] Vivify main camera cullingMask is now 0x3819fd37
+2027-01-01 23:41:04 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:41:04 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:41:04 [INFO] Vivify Blit check: effect(s) 'GoldenHour/RainLook' -- 3+ colour(s) among 16 blocks going in, 3+ coming out (first rgb=(0,0,0)); screen 1520x1584 slices=2; _ScreenParams before the effects=(1520,1584)
+2027-01-01 23:41:04 [WARN] Vivify score submission: off for this play, disabled by tricksaberlite; BeatLeader will not upload it
+2027-01-01 23:41:04 [INFO] Vivify visual check at 22s: 4 live note(s), 4 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:41:04 [INFO] Vivify visual check: a live note has 5 renderer(s) (map prefab):
+2027-01-01 23:41:04 [INFO] Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteLW' shader='Custom/NoteLW' supported=true queue=2004 block: _Cutout=0.00 _Color=(1.00,0.82,0.44,1.00)
+2027-01-01 23:41:04 [INFO] Vivify visual check:   'NoteArrow' enabled=false active=true layer=8 material='NoteArrowLW' shader='Custom/GlowingInstancedLW' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+2027-01-01 23:41:04 [INFO] Vivify visual check:   'NoteArrowGlow' enabled=false active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(1.00,0.82,0.44,1.00)
+2027-01-01 23:41:04 [INFO] Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(1.00,0.82,0.44,1.00)
+2027-01-01 23:41:04 [INFO] Vivify visual check:   'Note' enabled=true active=true layer=8 material='NoteDotL' shader='GoldenHour/Note' supported=true queue=2000 block: _Cutout=0.00 _Color=(1.00,0.82,0.44,1.00)
+2027-01-01 23:41:04 [INFO] Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+2027-01-01 23:41:04 [INFO] Vivify visual check at 22s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:41:04 [INFO] Vivify visual check at 22s: 61 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, GoldenHour/Note x4, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2, GoldenHour/RainLily x2; screen effects: 0 before, 1 after the main effect
+2027-01-01 23:41:04 [INFO] Vivify visual check: main camera cullingMask=0x3819fd37 depthTextureMode=1 clearFlags=2
+2027-01-01 23:41:12 [INFO] Vivify visual check at 30s: 8 live note(s), 8 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:41:12 [INFO] Vivify visual check at 30s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:41:12 [INFO] Vivify visual check at 30s: 67 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, GoldenHour/Note x8, BeatSaber/AlyngsFiretrail x4, Custom/NoteHD x3, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2; screen effects: 0 before, 0 after the main effect
+2027-01-01 23:42:12 [INFO] Vivify visual check at 90s: 6 live note(s), 6 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:42:25 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.01,1.36,-0.00) fwd=(-0.19,-0.01,0.98)
+2027-01-01 23:42:25 [INFO] Vivify main camera cullingMask is now 0x3818ff37
+2027-01-01 23:42:25 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:42:25 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:42:25 [INFO] Vivify level end: level ended (quit or finished)
+2027-01-01 23:42:25 [INFO] Vivify level end: camera effects removed
+2027-01-01 23:42:25 [INFO] Vivify level end: note and saber visuals restored
+2027-01-01 23:42:25 [INFO] Vivify level end: camera restored
+2027-01-01 23:42:25 [INFO] Vivify level end: map prefabs destroyed
+2027-01-01 23:42:25 [INFO] Vivify level end: render textures released
+2027-01-01 23:42:25 [INFO] Vivify level end: render settings restored
+2027-01-01 23:42:25 [INFO] Vivify level end: done
+2027-01-01 23:43:05 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7' isCustom=true hasDetails=true
+2027-01-01 23:43:05 [INFO] Vivify score submission: enabled for this Vivify map
+2027-01-01 23:43:05 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=true farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=true gameMirrors=true mapSabers=true
+2027-01-01 23:43:05 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2027-01-01 23:43:06 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2027-01-01 23:43:08 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:43:08 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.00,1.32,0.03) fwd=(0.19,-0.30,0.93)
+2027-01-01 23:43:09 [INFO] Vivify texture decode: scanned 110 material(s), replaced 0 unsupported texture reference(s) in 4ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+2027-01-01 23:43:09 [INFO] Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+2027-01-01 23:43:09 [INFO] Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+2027-01-01 23:43:09 [INFO] Vivify main camera cullingMask is now 0x3819fd37
+2027-01-01 23:43:09 [INFO] Vivify main camera: scene depth texture enabled for this map
+2027-01-01 23:43:09 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:43:09 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:43:09 [WARN] Vivify score submission: off for this play, disabled by tricksaberlite; BeatLeader will not upload it
+2027-01-01 23:43:12 [INFO] Vivify Blit check: effect(s) 'GoldenHour/RainLook' -- 3+ colour(s) among 16 blocks going in, 3+ coming out (first rgb=(0,0,0)); screen 1072x1120 slices=2; _ScreenParams before the effects=(1072,1120)
+2027-01-01 23:43:14 [INFO] Vivify visual check at 5s: 2 live note(s), 2 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:43:14 [INFO] Vivify visual check: a live note has 5 renderer(s) (map prefab):
+2027-01-01 23:43:14 [INFO] Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteLW' shader='Custom/NoteLW' supported=true queue=2004 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:43:14 [INFO] Vivify visual check:   'NoteArrow' enabled=false active=true layer=8 material='NoteArrowLW' shader='Custom/GlowingInstancedLW' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+2027-01-01 23:43:14 [INFO] Vivify visual check:   'NoteArrowGlow' enabled=false active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:43:14 [INFO] Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:43:14 [INFO] Vivify visual check:   'Note' enabled=true active=true layer=8 material='NoteDotR' shader='GoldenHour/Note' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:43:14 [INFO] Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+2027-01-01 23:43:14 [INFO] Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:43:14 [INFO] Vivify visual check at 5s: 61 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, Custom/NoteHD x3, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2, GoldenHour/RainLily x2; screen effects: 0 before, 1 after the main effect
+2027-01-01 23:43:14 [INFO] Vivify visual check: main camera cullingMask=0x3819fd37 depthTextureMode=1 clearFlags=2
+2027-01-01 23:43:39 [INFO] Vivify visual check at 30s: 8 live note(s), 8 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:43:39 [INFO] Vivify visual check at 30s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:43:39 [INFO] Vivify visual check at 30s: 67 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, GoldenHour/Note x8, BeatSaber/AlyngsFiretrail x4, Custom/NoteHD x3, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2; screen effects: 0 before, 0 after the main effect
+2027-01-01 23:44:09 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.02,1.42,-0.06) fwd=(-0.01,-0.10,0.99)
+2027-01-01 23:44:09 [INFO] Vivify main camera cullingMask is now 0x3818ff37
+2027-01-01 23:44:09 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:44:09 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:44:09 [INFO] Vivify level end: level ended (quit or finished)
+2027-01-01 23:44:09 [INFO] Vivify level end: camera effects removed
+2027-01-01 23:44:09 [INFO] Vivify level end: note and saber visuals restored
+2027-01-01 23:44:09 [INFO] Vivify level end: camera restored
+2027-01-01 23:44:09 [INFO] Vivify level end: map prefabs destroyed
+2027-01-01 23:44:09 [INFO] Vivify level end: render textures released
+2027-01-01 23:44:09 [INFO] Vivify level end: render settings restored
+2027-01-01 23:44:09 [INFO] Vivify level end: done
+2027-01-01 23:44:14 [INFO] Vivify settings: 'effectResolutionPercent' for map '8b8059661b137d5181d9173d2c9dcd335a444cb7' is now 25
+2027-01-01 23:44:18 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:44:18 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.00,1.41,-0.03) fwd=(0.17,-0.18,0.97)
+2027-01-01 23:44:19 [INFO] Vivify texture decode: scanned 110 material(s), replaced 0 unsupported texture reference(s) in 4ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+2027-01-01 23:44:19 [INFO] Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+2027-01-01 23:44:19 [INFO] Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+2027-01-01 23:44:19 [INFO] Vivify main camera cullingMask is now 0x3819fd37
+2027-01-01 23:44:19 [INFO] Vivify main camera: scene depth texture enabled for this map
+2027-01-01 23:44:19 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:44:19 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:44:19 [WARN] Vivify score submission: off for this play, disabled by tricksaberlite; BeatLeader will not upload it
+2027-01-01 23:44:22 [INFO] Vivify Blit check: effect(s) 'GoldenHour/RainLook' -- 1 colour(s) among 16 blocks going in, 1 coming out (first rgb=(0,0,0)); screen 1072x1120 slices=2; _ScreenParams before the effects=(1072,1120)
+2027-01-01 23:44:24 [INFO] Vivify visual check at 5s: 2 live note(s), 2 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:44:24 [INFO] Vivify visual check: a live note has 5 renderer(s) (map prefab):
+2027-01-01 23:44:24 [INFO] Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteLW' shader='Custom/NoteLW' supported=true queue=2004 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:44:24 [INFO] Vivify visual check:   'NoteArrow' enabled=false active=true layer=8 material='NoteArrowLW' shader='Custom/GlowingInstancedLW' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+2027-01-01 23:44:24 [INFO] Vivify visual check:   'NoteArrowGlow' enabled=false active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:44:24 [INFO] Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:44:24 [INFO] Vivify visual check:   'Note' enabled=true active=true layer=8 material='NoteDotR' shader='GoldenHour/Note' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:44:24 [INFO] Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+2027-01-01 23:44:24 [INFO] Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:44:24 [INFO] Vivify visual check at 5s: 61 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, Custom/NoteHD x3, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2, GoldenHour/RainLily x2; screen effects: 0 before, 1 after the main effect
+2027-01-01 23:44:24 [INFO] Vivify visual check: main camera cullingMask=0x3819fd37 depthTextureMode=1 clearFlags=2
+2027-01-01 23:44:38 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.06,1.42,-0.03) fwd=(-0.36,-0.06,0.93)
+2027-01-01 23:44:38 [INFO] Vivify main camera cullingMask is now 0x3818ff37
+2027-01-01 23:44:38 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:44:38 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:44:38 [INFO] Vivify level end: level ended (quit or finished)
+2027-01-01 23:44:38 [INFO] Vivify level end: camera effects removed
+2027-01-01 23:44:38 [INFO] Vivify level end: note and saber visuals restored
+2027-01-01 23:44:38 [INFO] Vivify level end: camera restored
+2027-01-01 23:44:38 [INFO] Vivify level end: map prefabs destroyed
+2027-01-01 23:44:38 [INFO] Vivify level end: render textures released
+2027-01-01 23:44:38 [INFO] Vivify level end: render settings restored
+2027-01-01 23:44:38 [INFO] Vivify level end: done
+2027-01-01 23:45:06 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:45:06 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.01,1.68,0.01) fwd=(0.04,-0.10,0.99)
+2027-01-01 23:45:07 [INFO] Vivify texture decode: scanned 110 material(s), replaced 0 unsupported texture reference(s) in 4ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+2027-01-01 23:45:07 [INFO] Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+2027-01-01 23:45:07 [INFO] Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+2027-01-01 23:45:07 [INFO] Vivify main camera cullingMask is now 0x3819fd37
+2027-01-01 23:45:07 [INFO] Vivify main camera: scene depth texture enabled for this map
+2027-01-01 23:45:07 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:45:07 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:45:07 [WARN] Vivify score submission: off for this play, disabled by tricksaberlite; BeatLeader will not upload it
+2027-01-01 23:45:10 [INFO] Vivify Blit check: effect(s) 'GoldenHour/RainLook' -- 1 colour(s) among 16 blocks going in, 1 coming out (first rgb=(0,0,0)); screen 1072x1120 slices=2; _ScreenParams before the effects=(1072,1120)
+2027-01-01 23:45:12 [INFO] Vivify visual check at 5s: 2 live note(s), 2 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:45:12 [INFO] Vivify visual check: a live note has 5 renderer(s) (map prefab):
+2027-01-01 23:45:12 [INFO] Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteLW' shader='Custom/NoteLW' supported=true queue=2004 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:45:12 [INFO] Vivify visual check:   'NoteArrow' enabled=false active=true layer=8 material='NoteArrowLW' shader='Custom/GlowingInstancedLW' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+2027-01-01 23:45:12 [INFO] Vivify visual check:   'NoteArrowGlow' enabled=false active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:45:12 [INFO] Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:45:12 [INFO] Vivify visual check:   'Note' enabled=true active=true layer=8 material='NoteDotR' shader='GoldenHour/Note' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:45:12 [INFO] Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+2027-01-01 23:45:12 [INFO] Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:45:12 [INFO] Vivify visual check at 5s: 61 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, Custom/NoteHD x3, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2, GoldenHour/RainLily x2; screen effects: 0 before, 1 after the main effect
+2027-01-01 23:45:12 [INFO] Vivify visual check: main camera cullingMask=0x3819fd37 depthTextureMode=1 clearFlags=2
+2027-01-01 23:45:24 [INFO] Vivify level end: level ended (quit or finished)
+2027-01-01 23:45:24 [INFO] Vivify level end: camera effects removed
+2027-01-01 23:45:24 [INFO] Vivify level end: note and saber visuals restored
+2027-01-01 23:45:24 [INFO] Vivify level end: camera restored
+2027-01-01 23:45:24 [INFO] Vivify level end: map prefabs destroyed
+2027-01-01 23:45:24 [INFO] Vivify level end: render textures released
+2027-01-01 23:45:24 [INFO] Vivify level end: render settings restored
+2027-01-01 23:45:24 [INFO] Vivify level end: done
+2027-01-01 23:45:24 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:45:24 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(0.01,1.67,-0.01) fwd=(-0.07,-0.27,0.96)
+2027-01-01 23:45:25 [INFO] Vivify texture decode: scanned 110 material(s), replaced 0 unsupported texture reference(s) in 4ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+2027-01-01 23:45:25 [INFO] Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+2027-01-01 23:45:25 [INFO] Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+2027-01-01 23:45:25 [INFO] Vivify main camera: scene depth texture enabled for this map
+2027-01-01 23:45:25 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:45:25 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:45:25 [WARN] Vivify score submission: off for this play, disabled by tricksaberlite; BeatLeader will not upload it
+2027-01-01 23:45:28 [INFO] Vivify Blit check: effect(s) 'GoldenHour/RainLook' -- 1 colour(s) among 16 blocks going in, 1 coming out (first rgb=(0,0,0)); screen 1072x1120 slices=2; _ScreenParams before the effects=(1072,1120)
+2027-01-01 23:45:30 [INFO] Vivify visual check at 5s: 2 live note(s), 2 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:45:30 [INFO] Vivify visual check: a live note has 5 renderer(s) (map prefab):
+2027-01-01 23:45:30 [INFO] Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteLW' shader='Custom/NoteLW' supported=true queue=2004 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:45:30 [INFO] Vivify visual check:   'NoteArrow' enabled=false active=true layer=8 material='NoteArrowLW' shader='Custom/GlowingInstancedLW' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+2027-01-01 23:45:30 [INFO] Vivify visual check:   'NoteArrowGlow' enabled=false active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:45:30 [INFO] Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:45:30 [INFO] Vivify visual check:   'Note' enabled=true active=true layer=8 material='NoteDotR' shader='GoldenHour/Note' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:45:30 [INFO] Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+2027-01-01 23:45:30 [INFO] Vivify visual check at 5s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:45:30 [INFO] Vivify visual check at 5s: 61 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, Custom/NoteHD x3, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2, GoldenHour/RainLily x2; screen effects: 0 before, 1 after the main effect
+2027-01-01 23:45:30 [INFO] Vivify visual check: main camera cullingMask=0x3819fd37 depthTextureMode=1 clearFlags=2
+2027-01-01 23:45:55 [INFO] Vivify visual check at 30s: 8 live note(s), 8 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:45:55 [INFO] Vivify visual check at 30s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:45:55 [INFO] Vivify visual check at 30s: 67 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, GoldenHour/Note x8, BeatSaber/AlyngsFiretrail x4, Custom/NoteHD x3, GoldenHour/RainSilhouette x2, GoldenHour/RainBird x2; screen effects: 0 before, 0 after the main effect
+2027-01-01 23:46:55 [INFO] Vivify visual check at 90s: 6 live note(s), 6 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:47:37 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.23,1.67,-0.04) fwd=(0.14,-0.19,0.97)
+2027-01-01 23:47:37 [INFO] Vivify main camera cullingMask is now 0x3818ff37
+2027-01-01 23:47:37 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:47:37 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:47:37 [INFO] Vivify level end: level ended (quit or finished)
+2027-01-01 23:47:37 [INFO] Vivify level end: camera effects removed
+2027-01-01 23:47:37 [INFO] Vivify level end: note and saber visuals restored
+2027-01-01 23:47:37 [INFO] Vivify level end: camera restored
+2027-01-01 23:47:37 [INFO] Vivify level end: map prefabs destroyed
+2027-01-01 23:47:37 [INFO] Vivify level end: render textures released
+2027-01-01 23:47:37 [INFO] Vivify level end: render settings restored
+2027-01-01 23:47:37 [INFO] Vivify level end: done
+2027-01-01 23:47:43 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:47:44 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.20,1.68,-0.03) fwd=(0.07,-0.14,0.99)
+2027-01-01 23:47:44 [INFO] Vivify texture decode: scanned 110 material(s), replaced 0 unsupported texture reference(s) in 4ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+2027-01-01 23:47:44 [INFO] Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+2027-01-01 23:47:44 [INFO] Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+2027-01-01 23:47:45 [INFO] Vivify main camera cullingMask is now 0x3819fd37
+2027-01-01 23:47:45 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:47:45 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:47:45 [INFO] Vivify Blit check: effect(s) 'GoldenHour/RainLook' -- 3+ colour(s) among 16 blocks going in, 3+ coming out (first rgb=(0,0,0)); screen 1072x1120 slices=2; _ScreenParams before the effects=(1072,1120)
+2027-01-01 23:47:45 [WARN] Vivify score submission: off for this play, disabled by tricksaberlite; BeatLeader will not upload it
+2027-01-01 23:47:45 [INFO] Vivify visual check at 115s: 1 live note(s), 1 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:47:45 [INFO] Vivify visual check: a live note has 5 renderer(s) (map prefab):
+2027-01-01 23:47:45 [INFO] Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteLW' shader='Custom/NoteLW' supported=true queue=2004 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:47:45 [INFO] Vivify visual check:   'NoteArrow' enabled=false active=true layer=8 material='NoteArrowLW' shader='Custom/GlowingInstancedLW' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+2027-01-01 23:47:45 [INFO] Vivify visual check:   'NoteArrowGlow' enabled=false active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:47:45 [INFO] Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:47:45 [INFO] Vivify visual check:   'Note' enabled=true active=true layer=8 material='NoteArrowR' shader='GoldenHour/Note' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:47:45 [INFO] Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+2027-01-01 23:47:45 [INFO] Vivify visual check at 115s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:47:45 [INFO] Vivify visual check at 115s: 48 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, Custom/GrabPassTexture1 x1, Custom/BloomSkyboxQuad x1, GoldenHour/DawnSky x1, GoldenHour/DawnSea x1; screen effects: 0 before, 1 after the main effect
+2027-01-01 23:47:45 [INFO] Vivify visual check: main camera cullingMask=0x3819fd37 depthTextureMode=1 clearFlags=2
+2027-01-01 23:47:45 [INFO] Vivify visual check at 115s: 1 live note(s), 1 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:47:45 [INFO] Vivify visual check at 115s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:47:45 [INFO] Vivify visual check at 115s: 48 active renderer(s), 0 with no runnable shader; most drawn: Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, Custom/GrabPassTexture1 x1, Custom/BloomSkyboxQuad x1, GoldenHour/DawnSky x1, GoldenHour/DawnSea x1; screen effects: 0 before, 0 after the main effect
+2027-01-01 23:47:45 [INFO] Vivify visual check at 115s: 1 live note(s), 1 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:47:48 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.27,1.68,-0.08) fwd=(-0.03,-0.08,1.00)
+2027-01-01 23:47:48 [INFO] Vivify main camera cullingMask is now 0x3818ff37
+2027-01-01 23:47:48 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:47:48 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:47:48 [INFO] Vivify level end: level ended (quit or finished)
+2027-01-01 23:47:48 [INFO] Vivify level end: camera effects removed
+2027-01-01 23:47:48 [INFO] Vivify level end: note and saber visuals restored
+2027-01-01 23:47:48 [INFO] Vivify level end: camera restored
+2027-01-01 23:47:48 [INFO] Vivify level end: map prefabs destroyed
+2027-01-01 23:47:48 [INFO] Vivify level end: render textures released
+2027-01-01 23:47:48 [INFO] Vivify level end: render settings restored
+2027-01-01 23:47:48 [INFO] Vivify level end: done
+2027-01-01 23:47:51 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:47:51 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.18,1.68,-0.03) fwd=(0.08,-0.12,0.99)
+2027-01-01 23:47:52 [INFO] Vivify texture decode: scanned 110 material(s), replaced 0 unsupported texture reference(s) in 4ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+2027-01-01 23:47:52 [INFO] Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+2027-01-01 23:47:52 [INFO] Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+2027-01-01 23:47:52 [INFO] Vivify main camera cullingMask is now 0x3819fd37
+2027-01-01 23:47:52 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:47:52 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:47:52 [INFO] Vivify Blit check: effect(s) 'GoldenHour/RainLook' -- 3+ colour(s) among 16 blocks going in, 3+ coming out (first rgb=(30,23,26)); screen 1072x1120 slices=2; _ScreenParams before the effects=(1072,1120)
+2027-01-01 23:47:52 [WARN] Vivify score submission: off for this play, disabled by tricksaberlite; BeatLeader will not upload it
+2027-01-01 23:47:52 [INFO] Vivify visual check at 101s: 2 live note(s), 2 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:47:52 [INFO] Vivify visual check: a live note has 5 renderer(s) (map prefab):
+2027-01-01 23:47:52 [INFO] Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteLW' shader='Custom/NoteLW' supported=true queue=2004 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:47:52 [INFO] Vivify visual check:   'NoteArrow' enabled=false active=true layer=8 material='NoteArrowLW' shader='Custom/GlowingInstancedLW' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+2027-01-01 23:47:52 [INFO] Vivify visual check:   'NoteArrowGlow' enabled=false active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:47:52 [INFO] Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:47:52 [INFO] Vivify visual check:   'Note' enabled=true active=true layer=8 material='NoteArrowR' shader='GoldenHour/Note' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:47:52 [INFO] Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+2027-01-01 23:47:52 [INFO] Vivify visual check at 101s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:47:52 [INFO] Vivify visual check at 101s: 271 active renderer(s), 0 with no runnable shader; most drawn: GoldenHour/VistaLeaves x118, GoldenHour/VistaWood x103, Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, GoldenHour/Note x2, Custom/GrabPassTexture1 x1; screen effects: 0 before, 1 after the main effect
+2027-01-01 23:47:52 [INFO] Vivify visual check: main camera cullingMask=0x3819fd37 depthTextureMode=1 clearFlags=2
+2027-01-01 23:47:52 [INFO] Vivify visual check at 101s: 2 live note(s), 2 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:47:52 [INFO] Vivify visual check at 101s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:47:52 [INFO] Vivify visual check at 101s: 271 active renderer(s), 0 with no runnable shader; most drawn: GoldenHour/VistaLeaves x118, GoldenHour/VistaWood x103, Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, GoldenHour/Note x2, Custom/GrabPassTexture1 x1; screen effects: 0 before, 0 after the main effect
+2027-01-01 23:47:52 [INFO] Vivify visual check at 101s: 2 live note(s), 2 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:48:21 [INFO] Vivify level end: level ended (quit or finished)
+2027-01-01 23:48:21 [INFO] Vivify level end: camera effects removed
+2027-01-01 23:48:21 [INFO] Vivify level end: note and saber visuals restored
+2027-01-01 23:48:21 [INFO] Vivify level end: camera restored
+2027-01-01 23:48:21 [INFO] Vivify level end: map prefabs destroyed
+2027-01-01 23:48:21 [INFO] Vivify level end: render textures released
+2027-01-01 23:48:21 [INFO] Vivify level end: render settings restored
+2027-01-01 23:48:21 [INFO] Vivify level end: done
+2027-01-01 23:48:21 [INFO] Vivify replay recorder: not recording this level (the Replay mod is not installed (Replay or Replay4Vivify))
+2027-01-01 23:48:21 [INFO] Vivify main camera: name='MainCamera' cullingMask=0x3819fd37 stereoMode=3 multipassSetting=false pos=(-0.14,1.69,-0.00) fwd=(-0.04,0.01,1.00)
+2027-01-01 23:48:21 [INFO] Vivify texture decode: scanned 110 material(s), replaced 0 unsupported texture reference(s) in 4ms, skipped 0 over budget, refused 0 unreadable and 0 blank
+2027-01-01 23:48:21 [INFO] Vivify: maps may turn realtime reflection probes on (reduced: 128 px, one face a frame, no HDR)
+2027-01-01 23:48:21 [INFO] Vivify: realtime shadows off for this level (the game had shadow quality 0; turn on 'Map Realtime Shadows' to keep them)
+2027-01-01 23:48:22 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:48:22 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:48:22 [INFO] Vivify Blit check: effect(s) 'GoldenHour/RainLook' -- 3+ colour(s) among 16 blocks going in, 3+ coming out (first rgb=(0,0,0)); screen 1072x1120 slices=2; _ScreenParams before the effects=(1072,1120)
+2027-01-01 23:48:22 [WARN] Vivify score submission: off for this play, disabled by tricksaberlite; BeatLeader will not upload it
+2027-01-01 23:48:22 [INFO] Vivify visual check at 101s: 2 live note(s), 2 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:48:22 [INFO] Vivify visual check: a live note has 5 renderer(s) (map prefab):
+2027-01-01 23:48:22 [INFO] Vivify visual check:   'NoteCube' enabled=false active=true layer=8 material='NoteLW' shader='Custom/NoteLW' supported=true queue=2004 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:48:22 [INFO] Vivify visual check:   'NoteArrow' enabled=false active=true layer=8 material='NoteArrowLW' shader='Custom/GlowingInstancedLW' supported=true queue=2002 block: _Cutout=0.00 _Color=(0.00,0.00,0.00,0.00)
+2027-01-01 23:48:22 [INFO] Vivify visual check:   'NoteArrowGlow' enabled=false active=true layer=8 material='NoteArrowGlow' shader='Custom/CustomParticles' supported=true queue=3005 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:48:22 [INFO] Vivify visual check:   'NoteCircleGlow' enabled=false active=true layer=8 material='NoteCircleGlow' shader='Custom/CustomParticles' supported=true queue=2600 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:48:22 [INFO] Vivify visual check:   'Note' enabled=true active=true layer=8 material='NoteArrowR' shader='GoldenHour/Note' supported=true queue=2000 block: _Cutout=0.00 _Color=(0.83,0.53,1.00,1.00)
+2027-01-01 23:48:22 [INFO] Vivify visual check: 0 light(s) on, 0 with shadows; ambient mode=3 intensity=1.00 sun='<none>'
+2027-01-01 23:48:22 [INFO] Vivify visual check at 101s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:48:22 [INFO] Vivify visual check at 101s: 271 active renderer(s), 0 with no runnable shader; most drawn: GoldenHour/VistaLeaves x118, GoldenHour/VistaWood x103, Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, GoldenHour/Note x2, Custom/GrabPassTexture1 x1; screen effects: 0 before, 1 after the main effect
+2027-01-01 23:48:22 [INFO] Vivify visual check: main camera cullingMask=0x3819fd37 depthTextureMode=1 clearFlags=2
+2027-01-01 23:48:22 [INFO] Vivify visual check at 101s: 2 live note(s), 2 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:48:22 [INFO] Vivify visual check at 101s: 0 reflection probe(s) on; environment reflection mode=0 custom='<none>' intensity=1.00
+2027-01-01 23:48:22 [INFO] Vivify visual check at 101s: 271 active renderer(s), 0 with no runnable shader; most drawn: GoldenHour/VistaLeaves x118, GoldenHour/VistaWood x103, Custom/CustomParticles x13, BeatSaber/Unlit Glow x12, BeatSaber/Cosmic Fresnel x10, BeatSaber/AlyngsFiretrail x4, GoldenHour/Note x2, Custom/GrabPassTexture1 x1; screen effects: 0 before, 0 after the main effect
+2027-01-01 23:48:22 [INFO] Vivify visual check at 101s: 2 live note(s), 2 with a map prefab; 0 game note(s) whose body cannot draw; 0 map-prefab note(s) with nothing that can draw
+2027-01-01 23:50:18 [INFO] Vivify main camera: name='MenuMainCamera' cullingMask=0x3818ff37 stereoMode=3 multipassSetting=false pos=(-0.14,1.67,-0.03) fwd=(0.06,-0.18,0.98)
+2027-01-01 23:50:18 [INFO] Vivify main camera cullingMask is now 0x3818ff37
+2027-01-01 23:50:18 [INFO] Vivify main camera: the game's per-layer cull distances: none (along the view direction)
+2027-01-01 23:50:18 [INFO] Vivify main camera: per-layer cull distances off for this map (Far Culling is 0)
+2027-01-01 23:50:18 [INFO] Vivify level end: level ended (quit or finished)
+2027-01-01 23:50:18 [INFO] Vivify level end: camera effects removed
+2027-01-01 23:50:18 [INFO] Vivify level end: note and saber visuals restored
+2027-01-01 23:50:18 [INFO] Vivify level end: camera restored
+2027-01-01 23:50:18 [INFO] Vivify level end: map prefabs destroyed
+2027-01-01 23:50:18 [INFO] Vivify level end: render textures released
+2027-01-01 23:50:18 [INFO] Vivify level end: render settings restored
+2027-01-01 23:50:18 [INFO] Vivify level end: done
+2027-01-01 23:50:30 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7' isCustom=true hasDetails=true
+2027-01-01 23:50:30 [INFO] Vivify score submission: enabled for this Vivify map
+2027-01-01 23:50:30 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=25% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=true farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=true gameMirrors=true mapSabers=true
+2027-01-01 23:50:30 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2027-01-01 23:50:32 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2027-01-01 23:51:03 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56d0a (Nya Nya Song - Cartendo)' isCustom=true hasDetails=true
+2027-01-01 23:51:03 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/8b8059661b137d5181d9173d2c9dcd335a444cb7' isCustom=true hasDetails=true
+2027-01-01 23:51:03 [INFO] Vivify score submission: enabled for this Vivify map
+2027-01-01 23:51:03 [INFO] Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=25% sceneDepth=true prepareShaders=false geometryEffects=false offscreenCulling=true farCulling=0m crashGuard=true pcBundleForMissingShaders=false replayRenderMode=false windowsBundleForThisMap=false mapRealtimeShadows=false mapReflectionProbes=reduced crashRecovery=true gameMirrors=true mapSabers=true
+2027-01-01 23:51:03 [INFO] Vivify: play button blocked by Vivify ("Checking shaders...")
+2027-01-01 23:51:06 [INFO] Vivify: play button is enabled (no mod is blocking it)
+2027-01-01 23:51:10 [INFO] Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/56d0a (Nya Nya Song - Cartendo)' isCustom=true hasDetails=true
+2027-01-01 23:51:15 [INFO] Vivify Send Logs: relay health check succeeded
