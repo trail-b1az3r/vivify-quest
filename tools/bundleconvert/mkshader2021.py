@@ -273,7 +273,7 @@ def sub_program_2019(blob, gpu_type, global_keywords=(), local_keywords=()):
     return value
 
 
-def shader_body(name, platforms, store, passes, keyword_names=(), pass_names=None, dependencies=(), grab_texture="", properties=()):
+def shader_body(name, platforms, store, passes, keyword_names=(), pass_names=None, dependencies=(), grab_texture="", properties=(), pass_tags=None):
     """One 2021.3.16 Shader body.
 
     store: (offsets, compressed_lengths, decompressed_lengths, blob) as
@@ -306,6 +306,10 @@ def shader_body(name, platforms, store, passes, keyword_names=(), pass_names=Non
         if pass_names:
             entry["m_NameIndices"] = [{"first": k, "second": v} for k, v in pass_names.items()]
         pass_values.append(entry)
+    # pass_tags: one (m_Type, [(tag, value), ...]) per pass.
+    for entry, (pass_type, tags) in zip(pass_values, pass_tags or ()):
+        entry["m_Type"] = pass_type
+        entry["m_State"]["m_Tags"]["tags"] = [{"first": k, "second": v} for k, v in tags]
     subshader = default(ROOT.child("m_ParsedForm").child("m_SubShaders").children[0].child("data"))
     subshader["m_Passes"] = pass_values
     parsed["m_SubShaders"] = [subshader]

@@ -288,7 +288,8 @@ int ConversionSplitMode() {
 #ifdef VIVIFY_GAME_1_45_3
   // +128: Unity 2019 bundles made with matchStereoParameters. Earlier ones are
   // converted again on these games; the 1.40.8 build makes none.
-  constexpr int parameters = 128;
+  // +256: every bundle made with nameRepeatedPasses, the same.
+  constexpr int parameters = 128 + 256;
 #else
   constexpr int parameters = 0;
 #endif
@@ -550,6 +551,7 @@ BundleConversionOutcome RunBundleConversionUnclaimed(std::string const& source, 
   options.splitUnity2019 = false;
 #ifdef VIVIFY_GAME_1_45_3
   options.matchStereoParameters = true;
+  options.nameRepeatedPasses = true;
 #endif
   // Opt-in (setting): links a variant whose geometry stage cannot run without
   // it, instead of leaving it to a grey stand-in. Off by default since 0.14.13.
@@ -586,6 +588,10 @@ BundleConversionOutcome RunBundleConversionUnclaimed(std::string const& source, 
                    conversion.shadersLinked, conversion.shadersSeen, conversion.variantsLinked,
                    conversion.variantsRefused, conversion.stereoVariantsRemapped, conversion.stereoVariantsSplit,
                    conversion.shadersRefused);
+  if (conversion.repeatedPassesNamed > 0) {
+    PaperLogger.info("Vivify converter: gave {} repeated shader pass(es) a name of their own; URP draws only one of each",
+                     conversion.repeatedPassesNamed);
+  }
   if (conversion.stereoParametersMatched > 0) {
     PaperLogger.info("Vivify shader conversion: {} of those variant(s) moved to their twin's entry, whose parameters are "
                      "the program's own", conversion.stereoParametersMatched);
@@ -1685,6 +1691,9 @@ void Runtime::PrepareBlitCompanion(std::string const& levelPath, std::string con
         options.singleViewOnly = true;
         options.renameArchiveFiles = true;
         options.skipQuestUnusedVariants = !kLiteBuild;
+#ifdef VIVIFY_GAME_1_45_3
+        options.nameRepeatedPasses = true;
+#endif
         options.specializeImmutableMaterialFeatures = MapAllowsImmutableMaterialFeatures(pcBundlePath);
         options.exposeRenderDependencies = RenderDependenciesWanted();
         auto const result = BundleConvert::ConvertShadersToGles(pcBundlePath, companion, options);
@@ -2164,9 +2173,10 @@ std::string UnsplitDonorPath(std::string const& pcBundlePath) {
   return path;
 }
 
-// Beside the version in a donor's marker: donors made with matchStereoParameters.
+// Beside the version in a donor's marker: donors made with matchStereoParameters
+// and nameRepeatedPasses.
 #ifdef VIVIFY_GAME_1_45_3
-constexpr int kDonorMode = 128;
+constexpr int kDonorMode = 128 + 256;
 #else
 constexpr int kDonorMode = 0;
 #endif
@@ -2210,6 +2220,7 @@ void Runtime::ConvertPcForGraft(std::string const& levelPath, std::string const&
       options.separateStereoVariants = false;  // see UnsplitDonorPath
 #ifdef VIVIFY_GAME_1_45_3
       options.matchStereoParameters = true;
+      options.nameRepeatedPasses = true;
 #endif
       options.specializeImmutableMaterialFeatures = MapAllowsImmutableMaterialFeatures(pcBundlePath);
       options.exposeRenderDependencies = RenderDependenciesWanted();

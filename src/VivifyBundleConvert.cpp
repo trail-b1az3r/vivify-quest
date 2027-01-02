@@ -17,6 +17,7 @@
 #include <cctype>
 #include <cstring>
 #include <filesystem>
+#include <iterator>
 #include <fstream>
 #include <string>
 #include <vector>
@@ -1603,6 +1604,7 @@ struct LinkedShader {
   int variantsRefused = 0;
   int stereoRemapped = 0;
   int stereoParametersMatched = 0;
+  int repeatedPassesNamed = 0;
   int stereoSplit = 0;
   int geometryDropped = 0;  // variants linked without their geometry stage
   int geometryLowered = 0;  // of those, the ones whose geometry work moved into the vertex stage
@@ -2644,6 +2646,53 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
     out.reason = rebuilt.message;
     return out;
   }
+  // Everything spliced here precedes the replaced program store. Done from back
+  // to front, preserving four-byte alignment. RewriteSerializedFile updates
+  // object byte sizes and offsets around the larger body afterwards.
+  struct Splice { size_t at, oldSpan; std::vector<uint8_t> bytes; };
+  std::vector<Splice> splices;
+  if (conversionOptions.nameRepeatedPasses) {
+    auto const putString = [](std::vector<uint8_t>& bytes, std::string_view text) {
+      for (int i = 0; i != 4; ++i) bytes.push_back(static_cast<uint8_t>(text.size() >> (i * 8)));
+      bytes.insert(bytes.end(), text.begin(), text.end());
+      while (bytes.size() % 4) bytes.push_back(0);
+    };
+    std::set<std::pair<int32_t, std::string>> drawn;
+    std::map<int32_t, size_t> extra;
+    auto passes = shader.passTags;
+    std::sort(passes.begin(), passes.end(), [](auto const& a, auto const& b) {
+      return std::tie(a.subShader, a.pass) < std::tie(b.subShader, b.pass);
+    });
+    for (auto const& tags : passes) {
+      if (tags.type != 0 || tags.countFileOffset < shader.bodyFileOffset ||
+          (!tags.lightMode.empty() && tags.lightMode != "FORWARDBASE" && tags.lightMode != "ALWAYS")) continue;
+      if (drawn.emplace(tags.subShader, tags.lightMode).second) continue;
+      size_t& next = extra[tags.subShader];
+      if (next == std::size(kRepeatedPassTags)) continue;
+      std::string_view const name = kRepeatedPassTags[next];
+      std::vector<uint8_t> bytes;
+      if (tags.lightModeFileOffset != 0) {
+        putString(bytes, name);
+        size_t const oldSpan = 4 + ((tags.lightMode.size() + 3) & ~size_t(3));
+        splices.push_back({tags.lightModeFileOffset - shader.bodyFileOffset, oldSpan, std::move(bytes)});
+      } else if (tags.lightMode.empty()) {
+        putString(bytes, "LIGHTMODE");
+        putString(bytes, name);
+        size_t const countAt = tags.countFileOffset - shader.bodyFileOffset;
+        size_t const insertAt = tags.insertFileOffset - shader.bodyFileOffset;
+        // From the count up to the new entry in one piece: with no tags before
+        // it both would be at the same place.
+        if (insertAt < countAt + 4 || insertAt > rebuilt.body.size()) continue;
+        std::vector<uint8_t> whole;
+        for (int i = 0; i != 4; ++i) whole.push_back(static_cast<uint8_t>((tags.count + 1) >> (i * 8)));
+        whole.insert(whole.end(), rebuilt.body.begin() + countAt + 4, rebuilt.body.begin() + insertAt);
+        whole.insert(whole.end(), bytes.begin(), bytes.end());
+        splices.push_back({countAt, insertAt - countAt, std::move(whole)});
+      }
+      ++next;
+      ++out.repeatedPassesNamed;
+    }
+  }
   if (conversionOptions.namespaceEyeShaders || conversionOptions.namespaceSingleViewShaders ||
       conversionOptions.specializeImmutableMaterialFeatures) {
     std::string prefix;
@@ -2681,9 +2730,6 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
       for (size_t offset : shader.grabTextureNameOffsets) if (offset) { suffixed.insert(offset); offsets.push_back(offset); }
     std::sort(offsets.begin(), offsets.end(), std::greater<size_t>());
     offsets.erase(std::unique(offsets.begin(), offsets.end()), offsets.end());
-    // Name fields precede the replaced program store. Splice from back to
-    // front, preserving four-byte alignment. RewriteSerializedFile updates
-    // object byte sizes and offsets around the larger body afterwards.
     for (size_t absolute : offsets) {
       if (absolute < shader.bodyFileOffset) { out.reason = "invalid shader name offset"; return out; }
       size_t const at = absolute - shader.bodyFileOffset;
@@ -2702,9 +2748,17 @@ LinkedShader ConvertThroughParsedForm(uint8_t const* nodeData, size_t nodeSize,
       replacement.insert(replacement.end(), rebuilt.body.begin() + at + 4, rebuilt.body.begin() + at + 4 + length);
       if (suffix) replacement.insert(replacement.end(), grabSuffix.begin(), grabSuffix.end());
       while (replacement.size() % 4) replacement.push_back(0);
-      rebuilt.body.erase(rebuilt.body.begin() + at, rebuilt.body.begin() + at + oldSpan);
-      rebuilt.body.insert(rebuilt.body.begin() + at, replacement.begin(), replacement.end());
+      splices.push_back({at, oldSpan, std::move(replacement)});
     }
+  }
+  std::sort(splices.begin(), splices.end(), [](auto const& a, auto const& b) { return a.at > b.at; });
+  for (auto const& splice : splices) {
+    if (splice.at > rebuilt.body.size() || rebuilt.body.size() - splice.at < splice.oldSpan) {
+      out.reason = "a field to rename is outside the shader";
+      return out;
+    }
+    rebuilt.body.erase(rebuilt.body.begin() + splice.at, rebuilt.body.begin() + splice.at + splice.oldSpan);
+    rebuilt.body.insert(rebuilt.body.begin() + splice.at, splice.bytes.begin(), splice.bytes.end());
   }
   out.converted = true;
   out.body = std::move(rebuilt.body);
@@ -2912,6 +2966,7 @@ ShaderConversion ConvertShadersToGles(std::string const& sourcePath,
         conversion.variantsRefused += linked.variantsRefused;
         conversion.stereoVariantsRemapped += linked.stereoRemapped;
         conversion.stereoParametersMatched += linked.stereoParametersMatched;
+        conversion.repeatedPassesNamed += linked.repeatedPassesNamed;
         conversion.stereoVariantsSplit += linked.stereoSplit;
         conversion.geometryStagesDropped += linked.geometryDropped;
         conversion.geometryStagesLowered += linked.geometryLowered;

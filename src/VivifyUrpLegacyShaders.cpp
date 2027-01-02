@@ -3,6 +3,7 @@
 #ifdef VIVIFY_GAME_1_45_3
 #include <array>
 
+#include "VivifyBundleConvert.hpp"
 #include "VivifyRuntimeInternal.hpp"
 #include "UnityEngine/ColorSpace.hpp"
 #include "UnityEngine/QualitySettings.hpp"
@@ -20,10 +21,14 @@ namespace {
 // "Vertex" and "VertexLM" are left out: they read the old vertex light arrays,
 // which nothing fills here, so they would draw black. ForwardAdd draws one more
 // time per extra light, which URP has no loop for.
+// Besides these two, it also adds the names the converter gives a shader's second and later
+// passes (BundleConvert::kRepeatedPassTags): URP draws one pass per name.
 constexpr std::array<char const*, 2> kLegacyTags{"ForwardBase", "Always"};
 // What the old pipeline turned on for a ForwardBase pass. Without
-// LIGHTPROBE_SH a surface shader leaves out the ambient light.
-constexpr std::array<char const*, 2> kLegacyKeywords{"DIRECTIONAL", "LIGHTPROBE_SH"};
+// LIGHTPROBE_SH a surface shader leaves out the ambient light. SHADOWS_DEPTH
+// is for the ShadowCaster passes drawn into the scene depth
+// (VivifyUrpScreenPass.cpp).
+constexpr std::array<char const*, 3> kLegacyKeywords{"DIRECTIONAL", "LIGHTPROBE_SH", "SHADOWS_DEPTH"};
 
 bool active = false;
 bool drawFailed = false;
@@ -123,11 +128,13 @@ MAKE_HOOK_MATCH(DrawObjectsPass_InitRendererLists, &UnityEngine::Rendering::Univ
   int const own = tags != nullptr ? tags->_size : 0;
   if (tags != nullptr) {
     try {
-      for (auto const* name : kLegacyTags) {
+      auto const add = [tags](char const* name) {
         UnityEngine::Rendering::ShaderTagId tag;
         tag._ctor(StringW(name));
         tags->Add(tag);
-      }
+      };
+      for (auto const* name : kLegacyTags) add(name);
+      for (auto const* name : BundleConvert::kRepeatedPassTags) add(name);
     } catch (...) {
       drawFailed = true;
       PaperLogger.error("Vivify shaders (URP): could not add the old pipeline's shader passes; objects using them are not drawn");

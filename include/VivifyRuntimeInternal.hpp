@@ -120,6 +120,9 @@ public:
   }
 
   void AddMidRenderCommandBuffers(UnityEngine::Camera* camera);
+  // Around every camera's render, hidden reflection-probe cameras included.
+  void OnAnyCameraPreCull(UnityEngine::Camera* camera);
+  void OnAnyCameraPostRender(UnityEngine::Camera* camera);
   void RemoveMidRenderCommandBuffers();
   void CacheMainRenderDescriptor(UnityEngine::RenderTexture* src);
   bool HasMidRenderEffects() const {
@@ -196,6 +199,11 @@ public:
   // runs later in the frame -- on the camera's colour texture, in place.
   // phase as ApplyBlits (1 before the game's bloom, 2 after).
   void RecordScreenEffects(UnityEngine::Rendering::CommandBuffer* commands, UnityEngine::RenderTexture* color, int phase);
+#ifdef VIVIFY_GAME_1_45_3
+  bool RecordScreenGrab(UnityEngine::Rendering::CommandBuffer* commands, UnityEngine::RenderTexture* color, int point);
+  void ReleaseScreenGrab(int point);
+  bool UrpCameraNeedsDepth(UnityEngine::Camera* camera);
+#endif
   bool HasScreenEffects(int phase) const;
 
 #ifndef VIVIFY_GAME_1_45_3
@@ -583,8 +591,6 @@ private:
   float _lastSaberLightSweep = 0.0f;
   void NoteReflectionProbes(UnityEngine::GameObject* root);
   void RefreshSlowProbes();
-  void OnAnyCameraPreCull(UnityEngine::Camera* camera);
-  void OnAnyCameraPostRender(UnityEngine::Camera* camera);
   void InstallCameraCallbacks();
   std::vector<UnityEngine::ReflectionProbe*> _slowProbes;
   float _lastSlowProbeRefresh = 0.0f;
@@ -687,6 +693,10 @@ private:
   std::vector<ActiveBlitEffect> _postEffects;
 
   std::array<std::vector<ActiveBlitEffect>, kMidRenderOrderCount> _midEffects;
+#ifdef VIVIFY_GAME_1_45_3
+  std::array<SafePtr<UnityEngine::RenderTexture>, 2> _urpGrabs;
+  std::array<std::optional<RenderTexturePolicy::Descriptor>, 2> _urpGrabAllocations;
+#endif
 
   std::vector<std::pair<int, SafePtr<UnityEngine::Rendering::CommandBuffer>>> _activeMidCommandBuffers;
   // Reused buffers (see ImmediateCommandBuffer): one for immediate blits, one

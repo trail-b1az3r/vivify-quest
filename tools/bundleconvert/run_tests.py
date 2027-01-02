@@ -631,7 +631,8 @@ def _ps(spi, flat=True):
 
 def pc_shader_2021(name, vertex_programs, fragment_programs, keyword_names=("STEREO_INSTANCING_ON",),
                    share_vertex=False, vertex_params=None, fragment_params_blobs=None, pass_names=None,
-                   entry_keywords=None, dependencies=(), geometry_programs=(), grab_texture="", properties=()):
+                   entry_keywords=None, dependencies=(), geometry_programs=(), grab_texture="", properties=(),
+                   pass_tags=None):
     """A PC (Direct3D 11) shader in 2021.3.16's layout. *_programs: list of
     (dxbc, keyword index list). Every program gets a parameter blob after it,
     as 2021.3.10+ stores them, and fragments live in a second segment. With
@@ -670,8 +671,9 @@ def pc_shader_2021(name, vertex_programs, fragment_programs, keyword_names=("STE
     if geometry_refs:
         stages[mkshader2021.GEOMETRY] = {"player": [geometry_refs], "params": [geometry_params]}
     store = mkshader.build_program_store([mkshader.segmented_chunks(entries)])
-    return mkshader2021.shader_body(name, [4], store, [stages], keyword_names, pass_names=pass_names,
-                                    dependencies=dependencies, grab_texture=grab_texture, properties=properties), entries
+    return mkshader2021.shader_body(name, [4], store, [stages] * len(pass_tags or [None]), keyword_names,
+                                    pass_names=pass_names, dependencies=dependencies, grab_texture=grab_texture,
+                                    properties=properties, pass_tags=pass_tags), entries
 
 
 def inspect_converted(dst):
@@ -1072,6 +1074,69 @@ os.environ["VIVIFY_MATCH_STEREO_PARAMETERS"] = "1"
 pc_shader_case("2021 layout, unsplit: plain keywords move to the entry with the program's parameters",
                stereo_body, expect_2021_parameters)
 del os.environ["VIVIFY_MATCH_STEREO_PARAMETERS"]
+
+
+# URP (1.45.3 and later) draws one pass for each LightMode, so a shader's
+# repeated passes get names of their own. Queue sorts after LIGHTMODE and
+# DisableBatching before it; the entry goes where the sorted map has it.
+REPEATED = [
+    (0, []),
+    (0, [("DisableBatching", "true"), ("QUEUE", "Transparent")]),
+    (0, [("LIGHTMODE", "FORWARDBASE"), ("QUEUE", "Transparent")]),
+    (0, [("LIGHTMODE", "ForwardBase"), ("QUEUE", "Transparent")]),
+    (0, [("LIGHTMODE", "SHADOWCASTER")]),
+    (0, [("LIGHTMODE", "SHADOWCASTER")]),
+    (2, []),
+    (0, [("QUEUE", "Transparent")]),
+]
+REPEATED_NAMED = {
+    1: [("DisableBatching", "true"), ("LIGHTMODE", "VIVIFYPASS2"), ("QUEUE", "Transparent")],
+    3: [("LIGHTMODE", "VIVIFYPASS3"), ("QUEUE", "Transparent")],
+    7: [("LIGHTMODE", "VIVIFYPASS4"), ("QUEUE", "Transparent")],
+}
+
+
+def tag_map(tags):
+    out = struct.pack("<i", len(tags))
+    for text in (t for pair in tags for t in pair):
+        out += struct.pack("<i", len(text)) + text.encode() + b"\x00" * (-len(text) % 4)
+    return out
+
+
+def expect_pass_tags(named):
+    def check(proc, fields, refusals, dst):
+        wanted = [REPEATED_NAMED.get(i, tags) if named else tags for i, (_, tags) in enumerate(REPEATED)]
+        if fields.get("linked") != "1" or fields.get("repeatedPasses") != ("3" if named else "0"):
+            return f"linked={fields.get('linked')} repeatedPasses={fields.get('repeatedPasses')} {refusals}"
+        _, _, _, nodes, data = read_converted(dst)
+        off, size, _, _ = nodes[0]
+        body, at = data[off:off + size], 0
+        for index, tags in enumerate(wanted):
+            if not tags:
+                continue
+            found = body.find(tag_map(tags), at)
+            if found < 0:
+                return f"pass {index}'s tags are not {tags}"
+            at = found + 4
+        if not named and b"VIVIFYPASS" in body:
+            return "a pass was named without being asked"
+        _, refs, _ = inspect_converted(dst)  # the rest of the shader is still readable
+        return None if refs else "the converted shader has no programs left"
+    return check
+
+
+repeated_body, _ = pc_shader_2021(
+    "Poiyomi/Outline",
+    [(_vs(spi=False), []), (_vs(spi=True), [0])],
+    [(_ps(spi=False), []), (_ps(spi=True), [0])], pass_tags=REPEATED)
+pc_shader_case("repeated passes keep their tags unless asked", repeated_body, expect_pass_tags(False))
+os.environ["VIVIFY_NAME_REPEATED_PASSES"] = "1"
+pc_shader_case("repeated passes each get a LightMode of their own", repeated_body, expect_pass_tags(True))
+pc_shader_case("repeated passes are named in an isolated donor too", repeated_body, expect_pass_tags(True),
+               mode="--shaders-mono-isolated")
+pc_shader_case("a shader without repeated passes is not touched", stereo_body,
+               lambda proc, fields, refusals, dst: None if fields.get("repeatedPasses") == "0" else str(fields))
+del os.environ["VIVIFY_NAME_REPEATED_PASSES"]
 
 
 def expect_2019_split(proc, fields, refusals, dst):

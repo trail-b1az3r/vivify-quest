@@ -338,6 +338,18 @@ struct ShaderObject {
   std::vector<size_t> keywordNameFileOffsets;
   // Each pass's m_NameIndices, inverted: (subShader, pass) -> index -> name.
   std::map<std::pair<int32_t, int32_t>, std::map<int32_t, std::string>> passNames;
+  // A pass's own tags (m_State.m_Tags), so that it can be given another
+  // "LightMode". Offsets are file absolute; 0 where the walk did not find them.
+  struct PassTags {
+    int32_t subShader = -1, pass = -1;
+    int32_t type = 0;  // 0 ordinary, 1 UsePass, 2 GrabPass
+    size_t countFileOffset = 0;
+    uint32_t count = 0;
+    size_t insertFileOffset = 0;     // where a LIGHTMODE entry sorts
+    size_t lightModeFileOffset = 0;  // its value's length field, if it has one
+    std::string lightMode;           // upper case, "" for none
+  };
+  std::vector<PassTags> passTags;
   // The SerializedProgramParameters layout, for ParseParameterBlob.
   std::vector<ParameterSchemaNode> parameterSchema;
   bool materialPropertiesRead = false;
