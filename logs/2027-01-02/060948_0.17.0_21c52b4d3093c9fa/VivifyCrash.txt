@@ -1,0 +1,56 @@
+=== Vivify 0.17.0 native crash at 1798745836 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 1, fault address 0x80
+thread 27445 'UnityMain'
+pc 0x717b363270  lr 0x717b363270  sp 0x72ea9f8ee0  fp 0x72ea9f8ef0
+backtrace:
+  #00 pc 0x717b363270  libBetterSongSearch.so +0x356270
+  #01 lr 0x717b363270  libBetterSongSearch.so +0x356270
+  #02 fp 0x717b3630ec  libBetterSongSearch.so +0x3560ec (_ZN16BetterSongSearch2UI15ViewControllers18SongListController9OnDestroyEv +0x46c)
+  #03 fp 0x717b21d9a0  libBetterSongSearch.so +0x2109a0
+  #04 fp 0x72cab27840  libil2cpp.so +0x21ba840
+  #05 fp 0x72cab2778c  libil2cpp.so +0x21ba78c
+  #06 fp 0x745e08e6c3
+  #07 fp 0x72ea9f9f80
+last Vivify log lines (oldest first):
+  Vivify ResetRuntime: livePrefabs=1 preloaded=1 synced=0 secondaryCameras=0 declaredTextures=0 assets=1
+  Vivify level end: camera effects removed
+  Vivify level end: note and saber visuals restored
+  Vivify level end: camera restored
+  Vivify level end: map prefabs destroyed
+  Vivify level end: render textures released
+  Vivify level end: render settings restored
+  Vivify level end: done
+  Vivify Send Logs: uploaded 2 file part(s), 42 KB (logs/2026-12-31/193700_0.17.0_e47c8de7ebbcd844 32e4790; stored 2, deduplicated 0; 133149932 bytes saved cumulatively
+  )
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4a3da (NEVER (feat. Evil Neuro) - TheDoctorTTV)' isCustom=true hasDetails=true
+  Vivify ResetRuntime: livePrefabs=0 preloaded=0 synced=0 secondaryCameras=0 declaredTextures=0 assets=0
+  Vivify level selected: path='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743_Aether____ . _ 111} _ , . - Swifter)' isCustom=true hasDetails=true
+  Vivify score submission: enabled for this Vivify map
+  Vivify settings for this level: standInShading=true convertPcBundlesOnDevice=true disableCustomNoteVisuals=false disableAllBlits=false multipassRendering=false effectResolution=100% sceneDepth=true prepareShaders=false geometryEffects=fals
+  Vivify bundle selection: level='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743_Aether____ . _ 111} _ , . - Swifter)' androidBundle=no android2021=0 pcBundle='/sdcard/ModData/com.beatgames.beatsaber/Mods/SongC
+  Vivify: play button blocked by Vivify ("Converting PC assets...")
+  Vivify converting PC asset bundle on device: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743_Aether____ . _ 111} _ , . - Swifter)/bundleAndroid2021 (2).vivify' -> '/sdcard/ModData/com.beatgames.beatsaber/Mods
+  Vivify shader conversion: 0 of 35 shader(s) linked for multiview GLES, 0 keyword variant(s) linked and 0 left on DirectX (one of their stages did not translate), 0 variant(s) given their single-pass stereo twin's per-eye code, 0 stereo var
+  Vivify source bundle shaders: unity=2021.3.16f1 serializedFiles=1 shaders=35 runnableOnQuest=35 platforms=[OpenGL ES 3.x(9), Vulkan(18)] programs=1424 glslSource=370 binary=1054 shadersWithTessellation=0 programTypes=[unknown, GLES 3.1 AEP
+  Vivify bundle conversion succeeded: already targets Android and has no DirectX shaders to translate
+  Vivify: play button is enabled (no mod is blocking it)
+  Vivify bundle preloaded: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743_Aether____ . _ 111} _ , . - Swifter)/bundleAndroid2021 (2).vivify'
+  Vivify material: context=bundle-load asset=assets/aether/materials/ambient/261 - bokeh.mat material='261 - Bokeh' shader='Swifter/Aether/Blit/Bokeh' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/aether/materials/bridge/propagating grid.mat material='Propagating Grid' shader='Swifter/Aether/PropagatingGrid' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/aether/materials/buildup/541 - terrain.mat material='541 - Terrain' shader='Swifter/Aether/SimpleTerrainFog' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/aether/materials/custom objects/black outline note debris.mat material='Black Outline Note Debris' shader='Swifter/Aether/OutlineNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/aether/materials/custom objects/black outline note.mat material='Black Outline Note' shader='Swifter/Aether/OutlineNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/aether/materials/custom objects/saber/saber trail.mat material='Saber Trail' shader='Swifter/Aether/SaberTrail' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/aether/materials/custom objects/terrain note debris.mat material='Terrain Note Debris' shader='Swifter/Aether/SimpleTerrainFog' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/aether/materials/custom objects/terrain note.mat material='Terrain Note' shader='Swifter/Aether/SimpleTerrainFog' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/aether/materials/custom objects/white outline note debris.mat material='White Outline Note Debris' shader='Swifter/Aether/OutlineNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/aether/materials/custom objects/white outline note.mat material='White Outline Note' shader='Swifter/Aether/OutlineNote' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/aether/materials/fadewhite.mat material='FadeWhite' shader='Swifter/Aether/Blit/SimpleColor' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/aether/materials/intro/introbokeh.mat material='IntroBokeh' shader='Swifter/Aether/Blit/Bokeh' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/aether/materials/intro/introdarkness.mat material='IntroDarkness' shader='Swifter/Aether/SimpleColor' supported=true internalError=false
+  Vivify material: context=bundle-load asset=assets/aether/materials/intro/introskybox.mat material='IntroSkybox' shader='Swifter/Aether/RainbowSkybox' supported=true internalError=false
+  Vivify: '4968d (743_Aether____ . _ 111} _ , . - Swifter)' reads a screen grab; the Separate-Eye Renderer gives each eye its own copy
+  Vivify: the Replay mod's button is clickable again now that the map is ready
+=== end ===
+
