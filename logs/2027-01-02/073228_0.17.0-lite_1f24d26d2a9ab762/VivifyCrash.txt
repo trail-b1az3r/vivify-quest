@@ -1,0 +1,22 @@
+=== Vivify 0.17.0 native crash at 1798875135 (seconds since 1970) ===
+SIGSEGV (bad memory access), code 2, fault address 0x7cfb202cac
+thread 10405 'UnityMain'
+pc 0x7d90d4e6fc  lr 0x7a95f9699c  sp 0x7c1b90ab20  fp 0x7c1b90aee0
+backtrace:
+  #00 pc 0x7d90d4e6fc  libc.so +0xc76fc
+  #01 lr 0x7a95f9699c  libtracks.so +0x15799c
+  #02 fp 0x7a95f84d00  libtracks.so +0x145d00 (_Z24InstallBaseProviderHooksv +0x13c)
+  #03 fp 0x7a95f94514  libtracks.so +0x155514 (late_load +0x134)
+  #04 fp 0x7c7ac1cb9c  libsl2.so +0x543b9c
+  #05 fp 0x7c130bcfb4  libunity.so +0xab1fb4
+  #06 fp 0x7d8b3bd6c3
+  #07 fp 0x7c1b90bf40
+last Vivify log lines (oldest first):
+  Vivify log files: session -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+  Vivify log files: global -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/vivify_global-p4.txt
+  Vivify log files: report -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifyReport.txt
+  Vivify startup compatibility: custom-types legacy liveness debug checks bypassed for 1.40.8; original Unity traversal remains active
+  Vivify crash recovery: '/sdcard/ModData/com.beatgames.beatsaber/Mods/SongCore/CustomLevels/4968d (743_Aether____ . _ 111} _ , . - Swifter)' did not end: the game crashed or was closed while it played (last sign of life 45 s into the song);
+  Vivify file logging active -> /sdcard/ModData/com.beatgames.beatsaber/Mods/Vivify/VivifySession.txt
+=== end ===
+
